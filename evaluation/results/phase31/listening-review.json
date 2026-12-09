@@ -1,0 +1,85 @@
+[
+  {
+    "id": "en-01",
+    "audio_path": "metrics/speech-fixtures/en-01.wav",
+    "reference": "Book a train from Chhatrapati Shivaji Maharaj Terminus for 2 passengers.",
+    "hypothesis": "Book a train from C. H. Hatrapati Shivaji Maharaj Terminus for 2 passengers.",
+    "suspected_issue": [
+      "Different word boundaries with identical space-free text"
+    ]
+  },
+  {
+    "id": "hi-01",
+    "audio_path": "metrics/speech-fixtures/hi-01.wav",
+    "reference": "हज़रत निज़ामुद्दीन से २ टिकट चाहिए।",
+    "hypothesis": "Hazrat Nizamuddin se do ticket chahe.",
+    "suspected_issue": [
+      "Devanagari reference versus Latin hypothesis"
+    ]
+  },
+  {
+    "id": "hinglish-01",
+    "audio_path": "metrics/speech-fixtures/hinglish-01.wav",
+    "reference": "Lokmanya Tilak Terminus से 3 berths चाहिए।",
+    "hypothesis": "Lakmanjya tilak terminus se din burst chage.",
+    "suspected_issue": [
+      "Devanagari reference versus Latin hypothesis",
+      "Hindi voice switches phonemization for English spans"
+    ]
+  },
+  {
+    "id": "hi-02",
+    "audio_path": "metrics/speech-fixtures/hi-02.wav",
+    "reference": "अहमदाबाद जंक्शन की ट्रेन का किराया ८५० रुपये है क्या?",
+    "hypothesis": "Fambad Junction की train का किराया ₹850 है क्या?",
+    "suspected_issue": [
+      "Listen for synthetic pronunciation and exact words"
+    ]
+  },
+  {
+    "id": "en-03",
+    "audio_path": "metrics/speech-fixtures/en-03.wav",
+    "reference": "Does the train stop at Nizamabad before Hazrat Nizamuddin?",
+    "hypothesis": "Does the train stop at Nizamabad before Hazrat Nizamuddin?",
+    "suspected_issue": [
+      "Listen for synthetic pronunciation and exact words"
+    ]
+  },
+  {
+    "id": "en-06",
+    "audio_path": "metrics/speech-fixtures/en-06.wav",
+    "reference": "Is Shivaji Nagar a different stop?",
+    "hypothesis": "Is Shivaji Nagar a different stop?",
+    "suspected_issue": [
+      "Listen for synthetic pronunciation and exact words"
+    ]
+  },
+  {
+    "id": "hinglish-06",
+    "audio_path": "metrics/speech-fixtures/hinglish-06.wav",
+    "reference": "Chhatrapati Shivaji Maharaj Terminus पर platform change हुआ?",
+    "hypothesis": "C H Hatra Party Shivaji Maharaj Terminus PER Platform Change hua.",
+    "suspected_issue": [
+      "Devanagari reference versus Latin hypothesis",
+      "Hindi voice switches phonemization for English spans"
+    ]
+  },
+  {
+    "id": "hi-07",
+    "audio_path": "metrics/speech-fixtures/hi-07.wav",
+    "reference": "क्या यह ट्रेन निज़ामाबाद जाती है?",
+    "hypothesis": "Ya ya trini mama ja bihe.",
+    "suspected_issue": [
+      "Devanagari reference versus Latin hypothesis"
+    ]
+  },
+  {
+    "id": "hinglish-07",
+    "audio_path": "metrics/speech-fixtures/hinglish-07.wav",
+    "reference": "Shivaji Nagar वाला bus stop दिखाओ।",
+    "hypothesis": "शिवाजी नगर माला bus stop दिखाओ।",
+    "suspected_issue": [
+      "Hindi voice switches phonemization for English spans"
+    ]
+  }
+]
