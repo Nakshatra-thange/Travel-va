@@ -9,6 +9,7 @@ from aiohttp import web
 
 from .config import ROOT, Config
 from .metrics import Metrics
+from .pipeline import AudioSettings
 from .preprocessing import NoiseMode, RNNoiseLibrary
 from .room import Session
 
@@ -36,7 +37,7 @@ async def local_only(request, handler):
 
 
 def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
-               session_factory=Session):
+               session_factory=Session, on_audio=None):
     app = web.Application(middlewares=[local_only], client_max_size=4096)
     metrics = Metrics(metrics_path)
     active = {}
@@ -79,22 +80,22 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
 
     async def issue(request):
         try:
-            mode = NoiseMode(request.query.get("noise_mode", NoiseMode.WEBRTC))
+            settings = AudioSettings.from_query(request.query)
         except ValueError:
-            raise web.HTTPBadRequest(text="Invalid noise suppression mode.") from None
-        if mode is NoiseMode.RNNOISE and rnnoise_library is None:
+            raise web.HTTPBadRequest(text="Invalid audio preprocessing settings.") from None
+        if settings.noise_mode is NoiseMode.RNNOISE and rnnoise_library is None:
             raise web.HTTPServiceUnavailable(text="RNNoise is unavailable on the server. Select another mode.")
         if len(active) >= MAX_SESSIONS:
             raise web.HTTPTooManyRequests(text="All local session slots are in use.")
         name = "phase1-" + uuid.uuid4().hex
         identity = "browser-" + uuid.uuid4().hex
-        session = session_factory(config, metrics, name, identity, tone, mode, rnnoise_library)
+        session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=on_audio)
         ready = asyncio.get_running_loop().create_future()
         active[name] = asyncio.create_task(own(session, ready))
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": mode},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict()},
             headers={"Cache-Control": "no-store"},
         )
 

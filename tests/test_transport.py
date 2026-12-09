@@ -105,7 +105,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         closed = asyncio.Event()
 
         class FakeSession:
-            def __init__(self, config, metrics, name, identity, tone, mode, library):
+            def __init__(self, config, metrics, name, identity, tone, settings, library, on_audio):
                 self.name = name
 
             async def connect(self):
@@ -124,10 +124,11 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(response.status, 403)
                 async with client.post("/token?noise_mode=unknown", headers=HEADERS) as response:
                     self.assertEqual(response.status, 400)
-                async with client.post("/token?noise_mode=off", headers=HEADERS) as response:
+                async with client.post("/token?noise_mode=off&resample=false", headers=HEADERS) as response:
                     self.assertEqual(response.status, 200)
                     result = await response.json()
-                    self.assertEqual(result["noise_mode"], "off")
+                    self.assertEqual(result["audio"], dict(noise_mode="off", resample=False,
+                                                           echo_cancellation=True, auto_gain_control=True))
                     self.assertEqual(response.headers["Cache-Control"], "no-store")
                     self.assertNotIn(CONFIG.secret, json.dumps(result))
                 async with client.post("/metrics/" + result["session"], headers=HEADERS,
@@ -144,3 +145,36 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(row["noise_suppression_requested"], False)
             self.assertIs(row["noise_suppression"], True)
             self.assertNotIn("extra", row)
+
+    async def test_receiver_flushes_output_during_graceful_shutdown(self):
+        chunks = []
+        got_frame = asyncio.Event()
+        frame = rtc.AudioFrame.create(48000, 1, 480)
+
+        class Stream:
+            aclose = AsyncMock()
+
+            async def __aiter__(self):
+                for _ in range(3):
+                    yield SimpleNamespace(frame=frame)
+                got_frame.set()
+                await asyncio.Future()
+
+        async def on_audio(room, track, chunk):
+            self.assertEqual((room, track), ("room", "track"))
+            chunks.append(chunk)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            metrics = Metrics(Path(tmp) / "events.jsonl")
+            session = Session(CONFIG, metrics, "room", "user", on_audio=on_audio)
+            track = SimpleNamespace(sid="track", kind=rtc.TrackKind.KIND_AUDIO)
+            publication = SimpleNamespace(source=rtc.TrackSource.SOURCE_MICROPHONE)
+            with patch.object(rtc.AudioStream, "from_track", return_value=Stream()), patch.object(
+                    session.room, "disconnect", new_callable=AsyncMock):
+                session.subscribed(track, publication, SimpleNamespace(identity="user"))
+                await asyncio.wait_for(got_frame.wait(), 2)
+                await session.close()
+            self.assertEqual(sum(chunk.samples.size for chunk in chunks), 480)
+            self.assertTrue(all(chunk.sample_rate == 16000 for chunk in chunks))
+            self.assertEqual(chunks[-1].start_sample + chunks[-1].samples.size, 480)
+            Stream.aclose.assert_awaited_once()

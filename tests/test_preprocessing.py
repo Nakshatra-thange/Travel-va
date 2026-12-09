@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
+from transport.pipeline import AudioPipeline, AudioSettings
 from transport.preprocessing import FRAME_SAMPLES, RNNOISE_PATH, RNNoise, RNNoiseLibrary, SignalLevels
 from transport.resampling import StreamingResampler
 
@@ -150,3 +151,45 @@ class ResamplingTests(unittest.TestCase):
             with self.subTest(shape=pcm.shape, dtype=pcm.dtype), self.assertRaises(ValueError):
                 resampler.process(pcm)
         self.assertEqual(resampler.finish().size, 0)
+
+
+class AudioPipelineTests(unittest.TestCase):
+    def test_typed_settings_defaults_and_validation(self):
+        self.assertEqual(AudioSettings.from_query({}), AudioSettings())
+        settings = AudioSettings.from_query({"noise_mode": "off", "echo_cancellation": "false",
+                                             "auto_gain_control": "false", "resample": "false"})
+        self.assertEqual(settings.as_dict(), dict(noise_mode="off", echo_cancellation=False,
+                                                 auto_gain_control=False, resample=False))
+        for key, value in (("noise_mode", "invalid"), ("echo_cancellation", "1"), ("resample", "")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                AudioSettings.from_query({key: value})
+
+    def test_output_samples_remain_contiguous_across_flush(self):
+        stream = AudioPipeline(AudioSettings())
+        chunks = []
+        for frame in range(123):
+            result, _, _ = stream.process(np.zeros(480, np.int16), 1_000_000 + frame * 10_000_000)
+            if result is not None:
+                chunks.append(result)
+        tail, latency = stream.finish()
+        self.assertEqual(latency["frames"], 23)
+        chunks.append(tail)
+        cursor = 0
+        for chunk in chunks:
+            self.assertEqual((chunk.sample_rate, chunk.start_sample, chunk.origin_arrival_ns),
+                             (16000, cursor, 1_000_000))
+            self.assertEqual(chunk.samples.dtype, np.int16)
+            self.assertFalse(chunk.samples.flags.writeable)
+            cursor += chunk.samples.size
+        self.assertEqual(cursor, 123 * 160)
+        self.assertEqual(stream.finish(), (None, None))
+
+    def test_bypass_preserves_original_pcm(self):
+        stream = AudioPipeline(AudioSettings(resample=False))
+        pcm = np.arange(480, dtype=np.int16)
+        chunk, levels, latency = stream.process(pcm, 123)
+        self.assertTrue(np.shares_memory(chunk.samples, pcm))
+        self.assertEqual((chunk.sample_rate, chunk.start_sample, chunk.origin_arrival_ns), (48000, 0, 123))
+        self.assertIsNone(levels)
+        self.assertIsNone(latency)
+        self.assertIsNone(stream.finish()[0])

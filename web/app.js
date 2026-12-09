@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -122,6 +122,12 @@ function initialize() {
       autoGainControl: ui.agc.checked,
     });
     status('Waiting for microphone permission…');
+    const requested = {
+      noise_mode: noiseMode,
+      echo_cancellation: capture.echoCancellation,
+      auto_gain_control: capture.autoGainControl,
+      resample: ui.resample.checked,
+    };
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
     const room = new Room();
     const session = { room };
@@ -139,10 +145,12 @@ function initialize() {
         throw new Error('RNNoise requires the browser to report noise suppression off.');
       }
       status('Connecting…');
-      const response = await fetch(`/token?noise_mode=${encodeURIComponent(noiseMode)}`, { method: 'POST' });
+      const response = await fetch(`/token?${new URLSearchParams(requested)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
-      const { url, token, session: id, noise_mode: confirmedMode } = await response.json();
-      if (confirmedMode !== noiseMode) throw new Error('Server did not confirm the selected noise suppression mode.');
+      const { url, token, session: id, audio } = await response.json();
+      if (!audio || Object.entries(requested).some(([name, value]) => audio[name] !== value)) {
+        throw new Error('Server did not confirm the selected microphone processing settings.');
+      }
       session.id = id;
       room.on(RoomEvent.TrackSubscribed, track => {
         if (track.kind === Track.Kind.Audio) ui.remote.append(track.attach());
@@ -171,7 +179,8 @@ function initialize() {
       if (current !== session) return;
       const settings = session.mic.mediaStreamTrack.getSettings();
       session.capture = {
-        noise_mode: confirmedMode,
+        noise_mode: audio.noise_mode,
+        backend_output_sample_rate: audio.resample ? 16000 : 48000,
         echo_cancellation_requested: capture.echoCancellation,
         sample_rate: settings.sampleRate,
         channels: settings.channelCount,

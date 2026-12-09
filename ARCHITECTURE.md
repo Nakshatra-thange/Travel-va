@@ -43,3 +43,11 @@ The token endpoint validates and binds a mutually exclusive suppression mode to 
 ## Browser gain control and input diagnostics
 
 Automatic gain control is an independent capture constraint that defaults on. The backend measures approximately one-second windows of the received 48 kHz PCM before optional RNNoise. RMS and peak are normalized to full scale. Clipping counts samples at either PCM16 endpoint, and near-zero indicates RMS at or below 0.001. These diagnostics are amplitude observations. They do not classify voice activity or identify the browser's AGC implementation.
+
+## Backend PCM pipeline
+
+Each subscribed microphone track owns an `AudioPipeline` configured by validated `AudioSettings` at token issuance. The settings select browser AEC and AGC, one suppression mode, and 16 kHz resampling. The browser controls the internal ordering of its native processing stages. The Python worker measures incoming signal levels, runs RNNoise when selected, then runs the continuous PCM16 SoXR stream when enabled. SoXR's LQ preset retains speech-band response with shorter buffering than the tested MQ/HQ presets. Python-SoXR and libsoxr are LGPL-2.1-or-later.
+
+The receiver awaits one worker job per track with an eight-frame SDK receive buffer. There is no additional frame backlog in the application. The SDK does not expose occupancy or overwrite counters through its public audio stream interface. On disconnect or shutdown, the receiver finishes any in-flight job and drains pending SoXR output. A replacement track acquires fresh state.
+
+Future VAD and ASR can supply an async `on_audio(room_name, track_sid, chunk)` to `create_app`. `PcmChunk` contains read-only, mono PCM16, the sample rate, a zero-based start sample within the track, and its initial backend arrival reference. Chunk lengths vary. Use `start_sample / sample_rate` for position within the delivered sample sequence. The reference is local and does not establish capture time or account for an upstream dropout. Keep consumers prompt because delivery is serialized with the worker. The default pipeline discards output after processing and stores only metrics.

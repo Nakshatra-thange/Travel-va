@@ -90,3 +90,15 @@ RNNoise is distributed under the BSD 3-Clause license. [Xiph release](https://gi
 ## Compare browser gain control
 
 Leave AEC and your chosen suppression mode fixed, then reconnect with **Automatic gain control** on and off. Confirm the requested and reported AGC values in **Audio diagnostics**. For each run speak quietly, normally, and loudly at a consistent distance. Compare `audio_input_levels` JSONL summaries for RMS, peak, and percentage of full-scale samples. These summaries describe the signal arriving at Python after browser processing and WebRTC transport.
+
+## Run the full preprocessing pipeline
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+npm ci
+# Optional on Apple Silicon if you want the RNNoise mode
+sh scripts/install-rnnoise-macos.sh
+.venv/bin/python -m transport.server --test-tone
+```
+
+Open `http://127.0.0.1:8080/`. Choose microphone processing before connecting. Defaults are AEC on, WebRTC noise suppression, AGC on, and 16 kHz backend output. Uncheck **16 kHz backend output** to keep the 48 kHz PCM rate. In another terminal, use `tail -F metrics/transport.jsonl` to inspect transport and preprocessing events. Stop the server with Ctrl+C to drain active streams and metrics. See [the downstream PCM interface](ARCHITECTURE.md#backend-pcm-pipeline).
