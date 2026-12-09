@@ -144,3 +144,11 @@ The final regression run passed 22 Python and 5 JavaScript tests, with clean dep
 The pre-change suite passed 22 Python and five JS tests on a clean checkout. A 24-second bidirectional Cloud run with RNNoise observed 2,386 frames at 99.96 frames/s. Interarrival P50/P95/P99/max were 9.99/12.42/18.21/117.43 ms, with 15/1/1 observations above 20/50/100 ms. The long gap recurred without a corresponding loss in callback sample accounting. Root cause is undetermined because the SDK exposes neither per-frame source timestamps nor overwrite counts. All observed input frames accounted for 381,760 output samples.
 
 First callback output was available 20.48 ms after the first observed input. Maximum worker-wait window P95 was 1.06 ms from scheduling the Python job to entry into its worker. This excludes any wait inside LiveKit before Python observes a frame. Compute windows, pending SoXR samples and transport interarrival are separate measurements. End-to-end microphone capture, network delivery, and browser processing delay remain unmeasured. [Transport measurements](../evaluation/results/phase3-transport.json)
+
+## Phase 3 Steps 1–4 — Local detection and Sarvam
+
+Silero v6.2.1 ONNX on native CPU ONNX Runtime 1.24.4 used 512 samples plus 64 samples of left context and recurrent state. Across 1,125 offline windows, inference P50/P95/P99 was 0.096/0.107/0.122 ms, offline wall RTF 0.0038, and process peak RSS 83.77 MiB. These timings exclude 32 ms frame accumulation. The RNNoise clean-speech correlation peak in Step 0 was at 959 samples (19.98 ms at 48 kHz). This is a fixture-specific alignment estimate. SoXR pending-output measurements remain documented above.
+
+The activity policy uses three qualifying 32 ms windows before start by default, ten low-probability windows to confirm an end, and up to 256 ms of nonduplicated pre-roll before estimated onset. Controlled window tests verify those sample offsets. Labeled natural recordings were unavailable for a missed-onset estimate.
+
+The live Sarvam smoke used 5.5 seconds of the public LibriSpeech fixture. The provider returned partial and final transcripts and a billed audio duration. Provider inference time is unavailable. Deepgram was deferred because its API key is unavailable, and no offline Whisper comparison was configured.
