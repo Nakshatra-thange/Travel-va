@@ -1,0 +1,392 @@
+[
+  {
+    "id": "en-01",
+    "language": "en",
+    "reference": "Book a train from Chhatrapati Shivaji Maharaj Terminus for 2 passengers.",
+    "entities": [
+      "rail:CSMT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-01",
+    "language": "hi",
+    "reference": "हज़रत निज़ामुद्दीन से २ टिकट चाहिए।",
+    "entities": [
+      "rail:NZM"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-01",
+    "language": "hinglish",
+    "reference": "Lokmanya Tilak Terminus से 3 berths चाहिए।",
+    "entities": [
+      "rail:LTT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-02",
+    "language": "en",
+    "reference": "Show me flights to Indira Gandhi International Airport under 4500 rupees.",
+    "entities": [
+      "iata:DEL"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-02",
+    "language": "hi",
+    "reference": "अहमदाबाद जंक्शन की ट्रेन का किराया ८५० रुपये है क्या?",
+    "entities": [
+      "rail:ADI"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-02",
+    "language": "hinglish",
+    "reference": "KSR Bengaluru वाली train का fare 1250 rupees है क्या?",
+    "entities": [
+      "rail:SBC"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-03",
+    "language": "en",
+    "reference": "Does the train stop at Nizamabad before Hazrat Nizamuddin?",
+    "entities": [
+      "rail:NZM"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-03",
+    "language": "hi",
+    "reference": "इंदिरा गांधी अंतरराष्ट्रीय हवाई अड्डे की पहली उड़ान दिखाओ।",
+    "entities": [
+      "iata:DEL"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-03",
+    "language": "hinglish",
+    "reference": "Ahmedabad Junction से 2 tickets book करना।",
+    "entities": [
+      "rail:ADI"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-04",
+    "language": "en",
+    "reference": "Find an early train from KSR Bengaluru to Ahmedabad Junction.",
+    "entities": [
+      "rail:SBC",
+      "rail:ADI"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-04",
+    "language": "hi",
+    "reference": "के एस आर बेंगलुरु के लिए कल सुबह की ट्रेन बताइए।",
+    "entities": [
+      "rail:SBC"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-04",
+    "language": "hinglish",
+    "reference": "Hazrat Nizamuddin तक overnight train चाहिए।",
+    "entities": [
+      "rail:NZM"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-05",
+    "language": "en",
+    "reference": "I need 3 seats to Lokmanya Tilak Terminus.",
+    "entities": [
+      "rail:LTT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-05",
+    "language": "hi",
+    "reference": "छत्रपति शिवाजी महाराज टर्मिनस तक ३ सीटें चाहिए।",
+    "entities": [
+      "rail:CSMT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-05",
+    "language": "hinglish",
+    "reference": "Indira Gandhi International Airport का terminal बता दो।",
+    "entities": [
+      "iata:DEL"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-06",
+    "language": "en",
+    "reference": "Is Shivaji Nagar a different stop?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-06",
+    "language": "hi",
+    "reference": "लोकमान्य तिलक टर्मिनस से अगली ट्रेन कब है?",
+    "entities": [
+      "rail:LTT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-06",
+    "language": "hinglish",
+    "reference": "Chhatrapati Shivaji Maharaj Terminus पर platform change हुआ?",
+    "entities": [
+      "rail:CSMT"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-07",
+    "language": "en",
+    "reference": "How do I get to Kempegowda International Airport?",
+    "entities": [
+      "iata:BLR"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-07",
+    "language": "hi",
+    "reference": "क्या यह ट्रेन निज़ामाबाद जाती है?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-07",
+    "language": "hinglish",
+    "reference": "Shivaji Nagar वाला bus stop दिखाओ।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-08",
+    "language": "en",
+    "reference": "My budget is 12000 rupees for 2 passengers.",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-08",
+    "language": "hi",
+    "reference": "मुंबई से दिल्ली का किराया बताइए।",
+    "entities": [
+      "city:mumbai",
+      "city:delhi"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-08",
+    "language": "hinglish",
+    "reference": "Delhi से Bengaluru की morning flight चाहिए।",
+    "entities": [
+      "city:delhi",
+      "city:bengaluru"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-09",
+    "language": "en",
+    "reference": "What platform does the next train leave from?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-09",
+    "language": "hi",
+    "reference": "मुझे १२ अप्रैल को सुबह जाना है।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-09",
+    "language": "hinglish",
+    "reference": "Uh, मेरा PNR status check कर दो।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-10",
+    "language": "en",
+    "reference": "Can I change my booking to 15 March?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-10",
+    "language": "hi",
+    "reference": "अच्छा, सबसे सस्ती उड़ान दिखाओ।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-10",
+    "language": "hinglish",
+    "reference": "Budget 6000 rupees है, direct flight दिखाओ।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-11",
+    "language": "en",
+    "reference": "Um, check the waitlist and tell me the PNR status.",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-11",
+    "language": "hi",
+    "reference": "तत्काल में ४ सीटें मिलेंगी क्या?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-11",
+    "language": "hinglish",
+    "reference": "15 March के लिए ticket reschedule करो।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-12",
+    "language": "en",
+    "reference": "Find the morning flight from Delhi to Bengaluru.",
+    "entities": [
+      "city:delhi",
+      "city:bengaluru"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-12",
+    "language": "hi",
+    "reference": "क्या प्लेटफॉर्म बदल गया है?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-12",
+    "language": "hinglish",
+    "reference": "Kempegowda International Airport का drop location बताओ।",
+    "entities": [
+      "iata:BLR"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-13",
+    "language": "en",
+    "reference": "A late train to Ahmedabad Junction, please.",
+    "entities": [
+      "rail:ADI"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-13",
+    "language": "hi",
+    "reference": "मेरे पास ३००० रुपये का बजट है।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-13",
+    "language": "hinglish",
+    "reference": "Tilak Nagar metro के पास taxi चाहिए।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-14",
+    "language": "en",
+    "reference": "What is the fare for 4 adults and 1 child?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-14",
+    "language": "hi",
+    "reference": "केम्पेगौड़ा अंतरराष्ट्रीय हवाई अड्डे कैसे जाएँ?",
+    "entities": [
+      "iata:BLR"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-14",
+    "language": "hinglish",
+    "reference": "Waitlist में 7 लोग हैं क्या?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-15",
+    "language": "en",
+    "reference": "I need a round trip with a short layover.",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-15",
+    "language": "hi",
+    "reference": "मुझे एक बच्चा और दो वयस्कों के टिकट चाहिए।",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-15",
+    "language": "hinglish",
+    "reference": "Mumbai तक sleeper class की 4 seats चाहिए।",
+    "entities": [
+      "city:mumbai"
+    ],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "en-16",
+    "language": "en",
+    "reference": "Does Tilak Nagar have a metro station?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hi-16",
+    "language": "hi",
+    "reference": "शिवाजी नगर का बस स्टॉप कहाँ है?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  },
+  {
+    "id": "hinglish-16",
+    "language": "hinglish",
+    "reference": "Boarding pass अभी download हो सकता है?",
+    "entities": [],
+    "provenance": "synthetic_espeak_ng"
+  }
+]
