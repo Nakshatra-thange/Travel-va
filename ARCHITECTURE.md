@@ -39,3 +39,7 @@ Browser capture interface. [MediaTrackConstraints.noiseSuppression](https://deve
 ## Optional RNNoise
 
 The token endpoint validates and binds a mutually exclusive suppression mode to each room session. The browser only enables its native suppression in WebRTC mode and requires the browser to report suppression off before requesting RNNoise. RNNoise processes one 480-sample, 48 kHz mono PCM16 frame at a time via the Xiph C API. A worker serializes frames per stream, and a lock protects native cleanup during cancellation. The SDK receive queue is capped at eight frames.
+
+## Browser gain control and input diagnostics
+
+Automatic gain control is an independent capture constraint that defaults on. The backend measures approximately one-second windows of the received 48 kHz PCM before optional RNNoise. RMS and peak are normalized to full scale. Clipping counts samples at either PCM16 endpoint, and near-zero indicates RMS at or below 0.001. These diagnostics are amplitude observations. They do not classify voice activity or identify the browser's AGC implementation.

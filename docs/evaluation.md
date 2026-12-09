@@ -89,3 +89,9 @@ The synthetic input verified capture settings and transport. It was not a contro
 The pinned MacPorts build of Xiph RNNoise 0.2 loaded as a native ARM64 dylib. Its only linked system dependency is libSystem. Four new tests covered PCM size and format, sample scaling and saturation, silence, clean and noisy speech, stream isolation, and cleanup. An early standalone timing run processed 3,424 frames of a development speech fixture with P50/P95/P99 of 0.079/0.088/0.102 ms and RTF 0.0082. This tight offline loop used about one core while active and reached 40.83 MiB peak RSS. The final benchmark below uses the shared LibriSpeech fixtures.
 
 RNNoise Cloud smoke passed with 628 PCM frames, Opus, and a decoded return tone. The median rate was 100.02 frames/s and median interarrival was 9.87 ms. All 10 Python and 4 JavaScript tests passed.
+
+## Phase 2 Step 4 — Browser AGC and PCM levels
+
+All 12 Python and 5 JavaScript tests passed (previously 10 and 4). Isolated Chrome reported AGC matching the requested value in both modes, with AEC and WebRTC NS on. Each run published Opus, played remote audio, and passed mute/unmute. The first browser attempt missed a backend frame-window threshold with AGC off. The retry passed the same threshold in both modes and produced at least 12 input-level summaries in each, with 1,372 frames at 100.01 frames/s median when on and 1,309 at 99.98 when off. Median interarrival was 9.90/9.97 ms respectively. One 105.35 ms interarrival gap was observed with AGC off, so the run does not establish gap-free network delivery or identify its cause.
+
+Level-calculation tests cover silence, quiet samples, full-scale clipping and known RMS/peak. Chrome verified configuration and transport. Physical quiet/loud gain behavior was not measured, and AGC2 was not identified.

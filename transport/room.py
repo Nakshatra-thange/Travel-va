@@ -7,7 +7,7 @@ from google.protobuf.json_format import MessageToDict
 from livekit import rtc
 import numpy as np
 
-from .preprocessing import INPUT_RATE, NoiseMode, RNNoise
+from .preprocessing import INPUT_RATE, NoiseMode, RNNoise, SignalLevels
 
 
 async def consume(stream, emit, track_sid, on_frame=None):
@@ -99,9 +99,19 @@ class Session:
         # LiveKit's decoded PCM output contract. Browser publishes mono.
         denoiser = None
         stats = None
-        async def denoise(frame, _arrival_ns):
+        levels = SignalLevels()
+
+        def observe(pcm):
+            report = levels.add(pcm)
+            if denoiser:
+                denoiser.process(pcm)
+            return report
+
+        async def preprocess(frame, _arrival_ns):
             pcm = np.frombuffer(frame.data, dtype=np.int16)
-            await asyncio.to_thread(denoiser.process, pcm)
+            report = await asyncio.to_thread(observe, pcm)
+            if report:
+                self.emit("audio_input_levels", track_sid=track.sid, **report)
 
         try:
             if self.noise_mode is NoiseMode.RNNOISE:
@@ -110,7 +120,7 @@ class Session:
                                                capacity=8, frame_size_ms=10 if denoiser else None)
             stats = asyncio.create_task(self.track_stats(track))
             self.emit("preprocessing_mode", track_sid=track.sid, noise_mode=self.noise_mode)
-            await consume(stream, self.emit, track.sid, denoise if denoiser else None)
+            await consume(stream, self.emit, track.sid, preprocess)
         except Exception as error:
             self.emit("audio_error", error_type=type(error).__name__)
         finally:

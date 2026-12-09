@@ -12,15 +12,15 @@ export function microphoneError(error) {
   }
 }
 
-export function captureOptions({ echoCancellation = true, noiseMode = 'webrtc' } = {}) {
-  return { channelCount: 1, echoCancellation, noiseSuppression: noiseMode === 'webrtc', autoGainControl: true };
+export function captureOptions({ echoCancellation = true, noiseMode = 'webrtc', autoGainControl = true } = {}) {
+  return { channelCount: 1, echoCancellation, noiseSuppression: noiseMode === 'webrtc', autoGainControl };
 }
 
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -119,6 +119,7 @@ function initialize() {
     const capture = captureOptions({
       echoCancellation: ui.aec.checked,
       noiseMode,
+      autoGainControl: ui.agc.checked,
     });
     status('Waiting for microphone permission…');
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
@@ -177,7 +178,8 @@ function initialize() {
         echo_cancellation: settings.echoCancellation ?? null,
         noise_suppression_requested: capture.noiseSuppression,
         noise_suppression: settings.noiseSuppression ?? null,
-        auto_gain_control: settings.autoGainControl,
+        auto_gain_control_requested: capture.autoGainControl,
+        auto_gain_control: settings.autoGainControl ?? null,
       };
       report(session, 'capture', session.capture);
       ui.diagnostics.textContent = JSON.stringify({ capture: session.capture }, null, 2);

@@ -65,3 +65,38 @@ class RNNoise:
             if self.state:
                 self.native.rnnoise_destroy(self.state)
                 self.state = None
+
+
+class SignalLevels:
+    """One-second PCM windows with amplitude normalized to full scale."""
+
+    def __init__(self, window_samples=INPUT_RATE):
+        self.window_samples = window_samples
+        self.reset()
+
+    def reset(self):
+        self.count = 0
+        self.energy = 0.0
+        self.peak = 0.0
+        self.clipped = 0
+
+    def add(self, pcm):
+        if not pcm.size:
+            return None
+        scaled = pcm.astype(np.float32) / 32768
+        self.count += len(pcm)
+        self.energy += float(np.dot(scaled, scaled))
+        self.peak = max(self.peak, float(np.max(np.abs(scaled))))
+        self.clipped += int(np.count_nonzero((pcm == -32768) | (pcm == 32767)))
+        if self.count < self.window_samples:
+            return None
+        rms = (self.energy / self.count) ** 0.5
+        report = {
+            "samples": self.count,
+            "rms": rms,
+            "peak": self.peak,
+            "clipped_percent": 100 * self.clipped / self.count,
+            "near_zero": rms <= 0.001,
+        }
+        self.reset()
+        return report

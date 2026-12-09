@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from transport.preprocessing import FRAME_SAMPLES, RNNOISE_PATH, RNNoise, RNNoiseLibrary
+from transport.preprocessing import FRAME_SAMPLES, RNNOISE_PATH, RNNoise, RNNoiseLibrary, SignalLevels
 
 
 def speech():
@@ -73,3 +73,22 @@ class RNNoiseTests(unittest.TestCase):
             outputs.append(output)
         self.assertGreater(np.max(np.abs(np.concatenate(outputs).astype(np.int32))), 100)
         self.assertFalse(np.array_equal(outputs[-1], self.stream().process(clean_chunk)))
+
+
+class SignalLevelTests(unittest.TestCase):
+    def test_silence_and_quiet_signal(self):
+        levels = SignalLevels(window_samples=4)
+        self.assertIsNone(levels.add(np.zeros(2, np.int16)))
+        self.assertTrue(levels.add(np.zeros(2, np.int16))["near_zero"])
+        quiet = levels.add(np.full(4, 16, np.int16))
+        self.assertTrue(quiet["near_zero"])
+        self.assertAlmostEqual(quiet["rms"], 16 / 32768)
+        self.assertEqual(quiet["clipped_percent"], 0)
+
+    def test_peak_rms_and_clipping(self):
+        levels = SignalLevels(window_samples=4)
+        report = levels.add(np.array([-32768, 32767, 0, -16384], np.int16))
+        self.assertEqual(report["peak"], 1.0)
+        self.assertAlmostEqual(report["rms"], ((1 + (32767 / 32768)**2 + .25) / 4)**.5)
+        self.assertEqual(report["clipped_percent"], 50)
+        self.assertFalse(report["near_zero"])

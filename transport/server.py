@@ -20,7 +20,8 @@ CLIENT_NUMBERS = {
 }
 CLIENT_FLAGS = {
     "echo_cancellation_requested", "echo_cancellation",
-    "noise_suppression_requested", "noise_suppression", "auto_gain_control",
+    "noise_suppression_requested", "noise_suppression",
+    "auto_gain_control_requested", "auto_gain_control",
 }
 CLIENT_EVENTS = {"connected", "reconnecting", "reconnected", "disconnected", "capture", "webrtc"}
 

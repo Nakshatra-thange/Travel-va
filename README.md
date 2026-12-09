@@ -86,3 +86,7 @@ This checks capture and transport. For a subjective audio comparison, monitor th
 Install the pinned Xiph RNNoise 0.2 ARM64 library locally with `sh scripts/install-rnnoise-macos.sh`, then restart the server. The installer downloads a published MacPorts binary archive, verifies its SHA-256, and extracts the dylib and license into the ignored `.native/` directory. Select **RNNoise** before connecting. **WebRTC** remains the default and **Off** disables noise suppression. RNNoise requires the browser to report its own noise suppression off, preventing stacked suppression. The server returns an explicit error if RNNoise was selected and the native library could not be loaded.
 
 RNNoise is distributed under the BSD 3-Clause license. [Xiph release](https://github.com/xiph/rnnoise/releases/tag/v0.2) · [MacPorts package](https://packages.macports.org/rnnoise/)
+
+## Compare browser gain control
+
+Leave AEC and your chosen suppression mode fixed, then reconnect with **Automatic gain control** on and off. Confirm the requested and reported AGC values in **Audio diagnostics**. For each run speak quietly, normally, and loudly at a consistent distance. Compare `audio_input_levels` JSONL summaries for RMS, peak, and percentage of full-scale samples. These summaries describe the signal arriving at Python after browser processing and WebRTC transport.

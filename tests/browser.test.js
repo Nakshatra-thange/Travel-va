@@ -37,3 +37,11 @@ test('noise suppression defaults on and can be changed independently of AEC and 
     }
   }
 });
+
+test('AGC defaults on and can be toggled while AEC and suppression stay on', () => {
+  for (const autoGainControl of [true, false]) {
+    assert.deepEqual(captureOptions({ autoGainControl }), {
+      channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl,
+    });
+  }
+});
