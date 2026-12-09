@@ -12,6 +12,12 @@
     <h1>Travel Voice Transport</h1>
     <p id="status" role="status">Disconnected</p>
     <p id="error" role="alert" hidden></p>
+    <fieldset id="capture-controls" aria-describedby="capture-help">
+      <legend>Microphone processing</legend>
+      <label><input id="aec" type="checkbox" checked> Echo cancellation</label>
+      <label><input id="ns" type="checkbox" checked> Noise suppression</label>
+      <p id="capture-help">Disconnect to change these settings.</p>
+    </fieldset>
     <button id="connect" type="button">Connect</button>
     <button id="disconnect" type="button" disabled>Disconnect</button>
     <button id="mute" type="button" disabled>Mute</button>

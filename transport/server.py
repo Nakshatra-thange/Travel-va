@@ -17,7 +17,10 @@ CLIENT_NUMBERS = {
     "elapsed_ms", "rtt_seconds", "jitter_seconds", "packets_lost", "packets_sent",
     "sample_rate", "channels", "codec_clock_rate", "codec_channels",
 }
-CLIENT_FLAGS = {"echo_cancellation", "noise_suppression", "auto_gain_control"}
+CLIENT_FLAGS = {
+    "echo_cancellation_requested", "echo_cancellation",
+    "noise_suppression_requested", "noise_suppression", "auto_gain_control",
+}
 CLIENT_EVENTS = {"connected", "reconnecting", "reconnected", "disconnected", "capture", "webrtc"}
 
 

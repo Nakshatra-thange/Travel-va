@@ -46,3 +46,37 @@ tail -F metrics/transport.jsonl
 6. Stop the server with Ctrl+C. Startup without the test tone uses `.venv/bin/python -m transport.server`.
 
 See [architecture](ARCHITECTURE.md) and [metric definitions](docs/evaluation.md).
+
+## Compare browser echo cancellation on and off
+
+Start the server with `.venv/bin/python -m transport.server --test-tone` and open `http://127.0.0.1:8080/`. If a server from before the change is already running, restart it to include the requested setting in server metrics. The page defaults to echo cancellation enabled. Use **Disconnect** before changing the checkbox, then **Connect** to apply it to a new microphone track.
+
+Open **Audio diagnostics** and compare `echo_cancellation_requested` with `echo_cancellation`. A reported `null` means the browser did not provide a setting. Keep **Noise suppression** checked for this comparison and verify that `noise_suppression` and `auto_gain_control` report on in both modes.
+
+For a qualitative comparison, use speakers with the same volume, microphone position, room, and browser across trials.
+
+1. **Echo-only:** Stay silent while the remote tone plays. Observe whether the microphone meter reacts to the tone with echo cancellation on and off.
+2. **Double-talk:** Reconnect for each setting and speak the same phrase continuously as the tone plays. Observe whether the meter still responds to speech during playback.
+3. Check for new `first_frame` and `frame` events for each connected room. The meter and logs verify microphone activity and frame delivery. Listening verifies that the tone played. These observations cannot quantify residual echo, speech distortion, or ERLE.
+
+
+## Compare browser noise suppression on and off
+
+From `voice-a`, stop any older server with Ctrl+C and run:
+
+```sh
+.venv/bin/python -m transport.server --test-tone
+```
+
+In a second terminal from the same directory:
+
+```sh
+open http://127.0.0.1:8080/
+tail -F metrics/transport.jsonl
+```
+
+1. Leave **Echo cancellation** checked. Connect with **Noise suppression** checked, then inspect `noise_suppression_requested` and `noise_suppression` in **Audio diagnostics**. The reported value can be `null` when unavailable. Confirm AEC and AGC both report on.
+2. In turn, run a fan, tap the same keys at a steady pace, and play background speech from a separate device. For each source, use a short noise-only interval and then speak the same phrase over the noise. Keep the room, noise level, and microphone position fixed.
+3. Disconnect, uncheck **Noise suppression**, and reconnect. Verify that the browser reports suppression off and still reports AEC and AGC on. Repeat the same noises and phrases. Check the microphone meter, backend frame logs, mute and unmute, and return tone in both modes.
+
+This checks capture and transport. For a subjective audio comparison, monitor the transmitted microphone track on a separate receiver with headphones. The local meter combines speech and noise, and the return tone checks the reverse path. Neither yields an acoustic quality score.

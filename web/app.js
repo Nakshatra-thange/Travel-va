@@ -12,11 +12,15 @@ export function microphoneError(error) {
   }
 }
 
+export function captureOptions({ echoCancellation = true, noiseSuppression = true } = {}) {
+  return { channelCount: 1, echoCancellation, noiseSuppression, autoGainControl: true };
+}
+
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -51,6 +55,7 @@ function initialize() {
       ui.remote.replaceChildren();
       ui.level.value = 0;
       ui.connect.disabled = false;
+      ui['capture-controls'].disabled = false;
       ui.disconnect.disabled = true;
       ui.mute.disabled = true;
       ui.mute.textContent = 'Mute';
@@ -109,6 +114,11 @@ function initialize() {
     }
     error('');
     ui.connect.disabled = true;
+    ui['capture-controls'].disabled = true;
+    const capture = captureOptions({
+      echoCancellation: ui.aec.checked,
+      noiseSuppression: ui.ns.checked,
+    });
     status('Waiting for microphone permission…');
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
     const room = new Room();
@@ -119,9 +129,7 @@ function initialize() {
       session.context.resume().catch(() => {});
       room.startAudio().catch(() => {});
       try {
-        session.mic = await createLocalAudioTrack({
-          channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true,
-        });
+        session.mic = await createLocalAudioTrack(capture);
       } catch (cause) {
         throw new Error(microphoneError(cause));
       }
@@ -157,10 +165,12 @@ function initialize() {
       if (current !== session) return;
       const settings = session.mic.mediaStreamTrack.getSettings();
       session.capture = {
+        echo_cancellation_requested: capture.echoCancellation,
         sample_rate: settings.sampleRate,
         channels: settings.channelCount,
-        echo_cancellation: settings.echoCancellation,
-        noise_suppression: settings.noiseSuppression,
+        echo_cancellation: settings.echoCancellation ?? null,
+        noise_suppression_requested: capture.noiseSuppression,
+        noise_suppression: settings.noiseSuppression ?? null,
         auto_gain_control: settings.autoGainControl,
       };
       report(session, 'capture', session.capture);

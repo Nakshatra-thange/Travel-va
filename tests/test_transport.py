@@ -128,10 +128,16 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(response.headers["Cache-Control"], "no-store")
                     self.assertNotIn(CONFIG.secret, json.dumps(result))
                 async with client.post("/metrics/" + result["session"], headers=HEADERS,
-                                       json={"event": "capture", "channels": 1, "extra": "ignore"}) as response:
+                                       json={"event": "capture", "channels": 1, "extra": "ignore",
+                                             "echo_cancellation_requested": False, "echo_cancellation": True,
+                                             "noise_suppression_requested": False, "noise_suppression": True}) as response:
                     self.assertEqual(response.status, 204)
             self.assertTrue(closed.is_set())
             row = json.loads(path.read_text().splitlines()[0])
             self.assertEqual(row["event"], "browser_capture")
             self.assertEqual(row["channels"], 1)
+            self.assertIs(row["echo_cancellation_requested"], False)
+            self.assertIs(row["echo_cancellation"], True)
+            self.assertIs(row["noise_suppression_requested"], False)
+            self.assertIs(row["noise_suppression"], True)
             self.assertNotIn("extra", row)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { microphoneError } from '../web/app.js';
+import { captureOptions, microphoneError } from '../web/app.js';
 
 test('microphone permission denial explains how to retry', () => {
   for (const name of ['NotAllowedError', 'PermissionDeniedError']) {
@@ -11,4 +11,29 @@ test('microphone permission denial explains how to retry', () => {
 test('missing and busy microphones have distinct messages', () => {
   assert.match(microphoneError({ name: 'NotFoundError' }), /no microphone/i);
   assert.match(microphoneError({ name: 'NotReadableError' }), /system settings/i);
+});
+
+
+test('AEC can be toggled independently of channel count, noise suppression and gain control', () => {
+  for (const enabled of [true, false]) {
+    assert.deepEqual(captureOptions({ echoCancellation: enabled }), {
+      channelCount: 1,
+      echoCancellation: enabled,
+      noiseSuppression: true,
+      autoGainControl: true,
+    });
+  }
+});
+
+test('noise suppression defaults on and can be changed independently of AEC and AGC', () => {
+  assert.deepEqual(captureOptions(), {
+    channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true,
+  });
+  for (const echoCancellation of [true, false]) {
+    for (const noiseSuppression of [true, false]) {
+      assert.deepEqual(captureOptions({ echoCancellation, noiseSuppression }), {
+        channelCount: 1, echoCancellation, noiseSuppression, autoGainControl: true,
+      });
+    }
+  }
 });

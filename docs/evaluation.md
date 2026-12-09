@@ -8,7 +8,7 @@ The server appends JSONL to `metrics/transport.jsonl`. Rows include a UTC timest
 | `first_frame` | Local elapsed backend time from the start of the frame consumer to its first decoded frame. |
 | `frame` | Backend frame observation time, actual PCM sample rate, channels, samples per channel, duration, and time since the previous observed frame. |
 | `frame_rate` | Frames per second over successive local windows of roughly one second. |
-| `browser_capture` | Settings reported by the browser for capture rate, channels, echo cancellation, noise suppression, and automatic gain control. Unsupported settings are omitted. |
+| `browser_capture` | Requested echo cancellation and noise suppression, plus reported capture rate, channels, echo cancellation, noise suppression, and automatic gain control. Missing settings are omitted from telemetry. |
 | `browser_webrtc` | Outbound codec MIME type, RTP clock rate and channels, and transport or RTCP statistics when reported. RTT comes from the remote-inbound RTP report when present, otherwise from the selected ICE pair. |
 | `backend_webrtc` | SDK codec, inbound RTP, remote-outbound RTP, and candidate-pair statistics where available. Fields and counters come from the SDK report. |
 | Reconnect and disconnect events | Browser and backend SDK notifications. |
@@ -22,7 +22,7 @@ The receive queue can drop old buffered frames under load. WebRTC packet counter
 
 Reference: [LiveKit WebRTC transport statistics](https://docs.livekit.io/robotics/media/performance/stats/).
 
-## Phase 1 baseline verified on December 9, 2026
+## Phase 1 browser-default enhanced audio baseline (December 9, 2026)
 
 Phase 2 Step 0 used native ARM64 Python 3.12.12 in the existing virtual environment. All six Python and two JavaScript tests passed. The dependency check found no conflicts, and the installed JavaScript SDK was LiveKit 2.26.2. No transport code changed.
 
@@ -40,3 +40,46 @@ The initial synthetic check timed out while waiting for the return tone. A separ
 In the browser session, the browser reported 48 kHz mono capture, with echo cancellation, noise suppression, and automatic gain control enabled. It reported Opus, zero packets lost at the observed snapshot, 0.333 ms jitter, and 59.082 ms RTT. The backend recorded microphone PCM and logged successful tone transmission. Process-only rows with `room: null` had preceded this session and represented periodic server sampling. No one-way latency was measured.
 
 The user verified the physical microphone meter and audible one-second return tone. Blocking the site's microphone permission produced the expected denial message on manual retry. An isolated headless Chrome profile also reproduced the denial message and confirmed the page returned to Disconnected with Connect enabled.
+
+## Phase 2 Step 1 — Browser echo cancellation
+
+On December 9, 2026, an isolated Chrome profile using a synthetic microphone connected and published Opus in both modes. Remote HTML audio reported a playback event in each test. Capture was reported as 48 kHz mono in both sessions. This exercised browser capture configuration and media transport without a physical speaker-to-microphone path.
+
+| AEC requested | AEC reported | Noise suppression reported | AGC reported | Packets sent at observed snapshot |
+| --- | --- | --- | --- | ---: |
+| On | On | On | On | 230 |
+| Off | Off | On | On | 250 |
+
+All six Python tests and three JavaScript tests passed. The Python dependency check passed. The browser check exercised the edited frontend with the already-running Phase 1 test-tone server. A separate HTTP regression test on the updated backend verified that it preserves the requested and reported AEC settings independently.
+
+Three additional synthetic Cloud round trips used fresh rooms and decoded a non-silent return tone on every run. The browser was outside this separate transport-only test. Each run observed Opus and 48 kHz mono PCM with 10 ms frames. The prior baseline timeout remains recorded above.
+
+| Run | Frames | Median interarrival | Backend connect | Subscription to first frame | CPU sample | Peak RSS | Return tone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 632 | 9.99 ms | 775.66 ms | 7.81 ms | 30.13% | 90.14 MiB | Decoded |
+| 2 | 626 | 9.99 ms | 619.65 ms | 10.27 ms | 31.02% | 98.50 MiB | Decoded |
+| 3 | 631 | 10.03 ms | 575.38 ms | 0.89 ms | 28.17% | 100.17 MiB | Decoded |
+
+The Cloud harness hosted the publisher and receiver in one Python process per run. Its CPU and peak RSS cover both participants and provide no estimate of browser AEC cost. Three successful runs did not establish a long-run timeout rate.
+
+The speaker comparison in the README is qualitative. The browser meter measures the combined captured signal during double-talk. Quantitative residual echo and ERLE require aligned playback and microphone signals, an echo-only interval, and comparable acoustic conditions. No such reference recording was available, so neither was measured. The underlying browser algorithm was unverified.
+
+Physical echo-only and double-talk results were still pending at the end of this verification run. The prior Phase 1 listening check confirmed the physical playback path with the browser enhancements enabled.
+
+## Phase 2 Step 2 — Browser noise suppression
+
+On December 9, 2026, the unchanged suite passed before editing (six Python and three JavaScript tests). After the change, all six Python and four JavaScript tests passed, and the Python dependency check passed. The HTTP integration test verified that requested and reported noise suppression are logged as independent fields.
+
+An isolated Chrome profile used the same synthetic microphone for two successive sessions against the updated backend. AEC and AGC were requested and reported on throughout. The app started remote audio playback and restored the microphone meter after mute/unmute in both modes. Both sessions negotiated Opus and produced 48 kHz mono PCM in 10 ms frames. Each uninterrupted analysis window contained 1,200 frames, and each of the first 12 rate windows exceeded 90 frames/s. Network and scheduling gaps remain visible in interarrival timing.
+
+| Browser session | NS requested / reported | Total PCM frames | Median frames/s | Median frame interarrival | Maximum frame interarrival | Backend CPU | Peak backend RSS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 1 physical microphone baseline | On / On | 4,152 | 99.97 | 9.92 ms | — | 17.27% | 66.42 MiB |
+| Step 2 synthetic microphone, NS on | On / On | 1,326 | 99.99 | 9.94 ms | 47.99 ms | 14.15% | 69.06 MiB |
+| Step 2 synthetic microphone, NS off | Off / Off | 1,323 | 100.00 | 9.90 ms | 56.80 ms | 13.09% | 69.69 MiB |
+
+Phase 1 CPU is the median of eight samples. Step 2 used one complete five-second sample per mode inside the steady frame window, with the browser in a separate process. Peak RSS is cumulative for the Python process across the two Step 2 sessions. These values characterize the test backend and cannot isolate browser noise suppression cost. The last sampled browser RTCP feedback showed cumulative packet loss counters of 102 with suppression on and 6 with suppression off. The short sessions used different network trajectories, so those counters do not establish a causal effect of suppression. RTP packet counters and decoded PCM cadence describe different parts of the transport.
+
+A separate synthetic Cloud round trip decoded the return tone and delivered 631 Opus-backed PCM frames at 100.03 frames/s median and 9.97 ms median interarrival. The comparable Phase 1 synthetic retry delivered 631 frames at 100.02 frames/s and 9.98 ms. The joint publisher/receiver process sampled 32.36% CPU and 88.94 MiB peak RSS in Step 2, compared with 26.15% and 87.38 MiB in Phase 1. No transport errors or dropped telemetry were logged in the Step 2 checks. These short observations are insufficient to characterize resource changes reliably.
+
+The synthetic input verified capture settings and transport. It was not a controlled noisy-speech fixture, and the physical fan, keyboard, and background-speech checks were not run. SNR, SI-SDR, audible noise reduction, and speech distortion remain unmeasured. Physical echo-only and double-talk verification from Step 1 also remains pending. Downstream WER and entity recognition comparisons are deferred until those components exist. See the README for the local listening procedure.
