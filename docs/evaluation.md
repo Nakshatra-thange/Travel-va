@@ -95,3 +95,9 @@ RNNoise Cloud smoke passed with 628 PCM frames, Opus, and a decoded return tone.
 All 12 Python and 5 JavaScript tests passed (previously 10 and 4). Isolated Chrome reported AGC matching the requested value in both modes, with AEC and WebRTC NS on. Each run published Opus, played remote audio, and passed mute/unmute. The first browser attempt missed a backend frame-window threshold with AGC off. The retry passed the same threshold in both modes and produced at least 12 input-level summaries in each, with 1,372 frames at 100.01 frames/s median when on and 1,309 at 99.98 when off. Median interarrival was 9.90/9.97 ms respectively. One 105.35 ms interarrival gap was observed with AGC off, so the run does not establish gap-free network delivery or identify its cause.
 
 Level-calculation tests cover silence, quiet samples, full-scale clipping and known RMS/peak. Chrome verified configuration and transport. Physical quiet/loud gain behavior was not measured, and AGC2 was not identified.
+
+## Phase 2 Step 5 — Streaming SoXR
+
+All 17 Python and 5 JavaScript tests passed (previously 12 and 5). The native Python-SoXR 1.2.0 wheel reported libsoxr 0.1.3-28-g88eeb1a. The LQ preset preserved 440 Hz and 3 kHz test-tone amplitude and rejected the 10 kHz test tone to below 0.003 of input RMS. Chunked speech matched continuous conversion within two PCM16 quantization units. A two-minute test verified sample accounting and stream reset.
+
+A separate 100-second speech smoke yielded exactly 1,600,000 samples at 16 kHz, including 100 final samples flushed at EOF. Call timing P50/P95/P99 was 0.0033/0.0045/0.0053 ms, with processing-only RTF 0.00032. First PCM appeared on the third 10 ms input frame. The reported internally pending output corresponded to 11.25 ms median and 20 ms maximum at the sampled frame boundaries. The impulse peak aligned to the expected output sample after draining. Availability delay, filter alignment and CPU call duration are distinct.

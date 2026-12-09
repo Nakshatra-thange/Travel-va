@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from transport.preprocessing import FRAME_SAMPLES, RNNOISE_PATH, RNNoise, RNNoiseLibrary, SignalLevels
+from transport.resampling import StreamingResampler
 
 
 def speech():
@@ -92,3 +93,60 @@ class SignalLevelTests(unittest.TestCase):
         self.assertAlmostEqual(report["rms"], ((1 + (32767 / 32768)**2 + .25) / 4)**.5)
         self.assertEqual(report["clipped_percent"], 50)
         self.assertFalse(report["near_zero"])
+
+
+class ResamplingTests(unittest.TestCase):
+    def test_silence_sample_count_and_finish(self):
+        resampler = StreamingResampler()
+        first = resampler.process(np.zeros(480, np.int16))
+        self.assertLess(first.size, 160)
+        self.assertGreater(resampler.pending_samples, 0)
+        tail = resampler.finish()
+        self.assertEqual((first.size + tail.size, resampler.input_samples, resampler.output_samples),
+                         (160, 480, 160))
+        self.assertLessEqual(np.max(np.abs(tail)), 1)
+        self.assertEqual(resampler.pending_samples, 0)
+        self.assertEqual(resampler.finish().size, 0)
+        with self.assertRaises(RuntimeError):
+            resampler.process(np.zeros(1, np.int16))
+
+    def test_passband_and_alias_rejection(self):
+        t = np.arange(48000) / 48000
+        for frequency in (440, 3000, 10000):
+            with self.subTest(frequency=frequency):
+                x = np.rint(12000 * np.sin(2 * np.pi * frequency * t)).astype(np.int16)
+                resampler = StreamingResampler()
+                y = np.concatenate((resampler.process(x), resampler.finish()))[200:-200]
+                rms = np.sqrt(np.mean(y.astype(np.float64)**2))
+                if frequency < 8000:
+                    self.assertAlmostEqual(rms / (12000 / np.sqrt(2)), 1, delta=.02)
+                else:
+                    self.assertLess(rms / (12000 / np.sqrt(2)), .003)
+
+    def test_chunk_boundaries_match_continuous_conversion(self):
+        x = speech()
+        full, chunks = StreamingResampler(), StreamingResampler()
+        expected = np.concatenate((full.process(x), full.finish()))
+        actual = np.concatenate([chunks.process(x[i:i+137]) for i in range(0, len(x), 137)]
+                                + [chunks.finish()])
+        self.assertEqual(len(actual), (len(x) + 1) // 3)
+        self.assertLessEqual(np.max(np.abs(actual.astype(np.int32) - expected)), 2)
+
+    def test_long_stream_sample_accounting_and_reset(self):
+        resampler = StreamingResampler()
+        x = np.zeros(480, np.int16)
+        for _ in range(12_000):
+            resampler.process(x)
+        resampler.finish()
+        self.assertEqual(resampler.output_samples, 1_920_000)
+        resampler.reset()
+        self.assertEqual((resampler.input_samples, resampler.output_samples), (0, 0))
+        resampler.process(x)
+        self.assertEqual(resampler.finish().size, 160)
+
+    def test_invalid_format(self):
+        resampler = StreamingResampler()
+        for pcm in (np.zeros(480, np.float32), np.zeros((480, 2), np.int16)):
+            with self.subTest(shape=pcm.shape, dtype=pcm.dtype), self.assertRaises(ValueError):
+                resampler.process(pcm)
+        self.assertEqual(resampler.finish().size, 0)
