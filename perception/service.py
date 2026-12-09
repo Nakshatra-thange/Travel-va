@@ -4,6 +4,7 @@ from collections import deque
 from dataclasses import asdict
 
 from .asr import AsrStream
+from .normalize import normalize
 
 
 class TranscriptFeed:
@@ -15,9 +16,9 @@ class TranscriptFeed:
 
     def publish(self, event):
         if event.kind == "partial":
-            self.partial = asdict(event)
+            self.partial = {**asdict(event), "normalized": normalize(event.raw)}
         elif event.kind == "final":
-            self.finals.append(asdict(event))
+            self.finals.append({**asdict(event), "normalized": normalize(event.raw)})
             self.partial = None
         elif event.kind == "error":
             self.error = event.raw
