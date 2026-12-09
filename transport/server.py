@@ -9,9 +9,11 @@ from urllib.parse import urlsplit
 from aiohttp import web
 from dotenv import dotenv_values
 
+from perception.activity import ActivitySettings
 from perception.sarvam import SarvamProvider
 from perception.service import SpeechService
 from perception.travel import keyterms
+from perception.vad import load_model
 
 from .config import ROOT, Config
 from .metrics import Metrics
@@ -109,7 +111,7 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None and speech.provider is not None},
             headers={"Cache-Control": "no-store"},
         )
 
@@ -178,15 +180,27 @@ def main():
     parser.add_argument("--asr-provider", choices=("off", "sarvam"), default="off",
                         help="Enable optional live transcription (default off)")
     parser.add_argument("--travel-keyterms", action="store_true", help="Enable Sarvam travel keyterms")
+    parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
+    parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
+    if not 0 <= args.vad_threshold <= 1:
+        parser.error("--vad-threshold must be between zero and one")
     if args.travel_keyterms and args.asr_provider != "sarvam":
         parser.error("--travel-keyterms requires --asr-provider sarvam")
-    speech = None
+    speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
         if not key:
             parser.error("SARVAM_API_KEY is missing")
-        speech = SpeechService(SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else ()))
+        provider = SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else ())
+    if args.vad or provider is not None:
+        try:
+            model = load_model()
+        except (OSError, ValueError, ImportError):
+            parser.error("Silero is unavailable. Install requirements and run sh scripts/install-silero.sh")
+        speech = SpeechService(provider, model, ActivitySettings(
+            start_threshold=args.vad_threshold, stop_threshold=min(.35, args.vad_threshold),
+        ))
     try:
         config = Config.load()
     except ValueError as error:

@@ -1,9 +1,12 @@
 """Room-scoped transcript snapshots and audio consumer lifecycle."""
 
+import asyncio
 from collections import deque
 from dataclasses import asdict
 
+from .activity import ActivitySettings
 from .asr import AsrStream
+from .detection import DetectionStream
 from .normalize import normalize
 
 
@@ -34,8 +37,11 @@ class TranscriptFeed:
 
 
 class SpeechService:
-    def __init__(self, provider):
+    def __init__(self, provider=None, vad_model=None, activity=ActivitySettings()):
         self.provider = provider
+        self.vad_model = vad_model
+        self.activity = activity
+        self.detectors = {}
         self.feeds = {}
         self.streams = {}
 
@@ -52,16 +58,24 @@ class SpeechService:
     async def __call__(self, room, track, chunk):
         feed, emit = self.feeds[room]
         key = (room, track)
-        if key not in self.streams:
-            self.streams[key] = AsrStream(self.provider, feed.publish, lambda event, **fields: emit(
-                event, track_sid=track, **fields,
-            ))
-        self.streams[key].push(chunk)
+
+        def metric(event, **fields):
+            emit(event, track_sid=track, **fields)
+
+        if self.provider is not None:
+            if key not in self.streams:
+                self.streams[key] = AsrStream(self.provider, feed.publish, metric)
+            # The provider sees contiguous PCM before the independent VAD queue.
+            self.streams[key].push(chunk)
+        if self.vad_model is not None:
+            if key not in self.detectors:
+                self.detectors[key] = DetectionStream(self.vad_model, self.activity, metric)
+            self.detectors[key].push(chunk)
 
     async def track_end(self, room, track):
         stream = self.streams.pop((room, track), None)
-        if stream:
-            await stream.close()
-            entry = self.feeds.get(room)
-            if entry and not stream.failure:
-                entry[0].status = "finished"
+        detector = self.detectors.pop((room, track), None)
+        await asyncio.gather(*(item.close() for item in (stream, detector) if item is not None))
+        entry = self.feeds.get(room)
+        if entry and stream and not stream.failure:
+            entry[0].status = "finished"

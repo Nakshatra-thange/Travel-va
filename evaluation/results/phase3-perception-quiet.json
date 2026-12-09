@@ -1,0 +1,113 @@
+{
+  "model": "saaras:v4",
+  "mode": "codemix",
+  "provenance": "synthetic_espeak_ng",
+  "script_policy": "NFKC, preserve script, fold case, normalize digits",
+  "noise_seed": 319,
+  "noisy_snr_db_before_quantization": 10,
+  "process_cpu_percent": 3.6248812454866743,
+  "peak_rss_bytes": 103940096,
+  "summary": {
+    "quiet": {
+      "cases": 3,
+      "language_counts": {
+        "en": 1,
+        "hi": 1,
+        "hinglish": 1
+      },
+      "finals": 3,
+      "errors": 0,
+      "wer": 0.5416666666666666,
+      "cer": 0.36,
+      "critical_entity_miss_rate": 1.0,
+      "written_numeric_accuracy": 0.3333333333333333,
+      "unexpected_critical_entity_count": 0,
+      "first_partial_median_ms": 1074.877667,
+      "provider_end_to_final_median_ms": 89.003916,
+      "vad_misses_at_point5": 0,
+      "vad_from_fixture_boundary_median_ms": 64.0,
+      "local_processing_rtf_median": 0.007655641155351679,
+      "billed_seconds": 16.580000000000002
+    }
+  },
+  "records": [
+    {
+      "word_errors": 2,
+      "words": 11,
+      "char_errors": 0,
+      "chars": 61,
+      "entity_errors": 1,
+      "entities": 1,
+      "unexpected_critical_entities": [],
+      "numeric_correct": 1,
+      "numeric_expected": 1,
+      "numeric_exact_utterance": true,
+      "id": "en-01",
+      "language": "en",
+      "profile": "quiet",
+      "cached": false,
+      "raw": "Book a train from Ch. Hatrapati Shivaji Maharaj Terminus for 2 passengers.",
+      "has_final": true,
+      "local_processing_rtf": 0.006118857450709867,
+      "vad_from_inserted_speech_boundary_ms": 64.0,
+      "provider_errors": [],
+      "first_partial_ms": 1074.877667,
+      "provider_end_to_final_ms": [
+        89.003916
+      ],
+      "billed_seconds": 6.98
+    },
+    {
+      "word_errors": 6,
+      "words": 6,
+      "char_errors": 29,
+      "chars": 29,
+      "entity_errors": 1,
+      "entities": 1,
+      "unexpected_critical_entities": [],
+      "numeric_correct": 0,
+      "numeric_expected": 1,
+      "numeric_exact_utterance": false,
+      "id": "hi-01",
+      "language": "hi",
+      "profile": "quiet",
+      "cached": false,
+      "raw": "Hello, din se vote cut chage.",
+      "has_final": true,
+      "local_processing_rtf": 0.00843141881745977,
+      "vad_from_inserted_speech_boundary_ms": 96.0,
+      "provider_errors": [],
+      "first_partial_ms": 1074.607542,
+      "provider_end_to_final_ms": [
+        69.483625
+      ],
+      "billed_seconds": 4.57
+    },
+    {
+      "word_errors": 5,
+      "words": 7,
+      "char_errors": 16,
+      "chars": 35,
+      "entity_errors": 1,
+      "entities": 1,
+      "unexpected_critical_entities": [],
+      "numeric_correct": 0,
+      "numeric_expected": 1,
+      "numeric_exact_utterance": false,
+      "id": "hinglish-01",
+      "language": "hinglish",
+      "profile": "quiet",
+      "cached": false,
+      "raw": "Lakmanyo tilak Terminus se din burst chage.",
+      "has_final": true,
+      "local_processing_rtf": 0.007655641155351679,
+      "vad_from_inserted_speech_boundary_ms": 64.0,
+      "provider_errors": [],
+      "first_partial_ms": 1088.554208,
+      "provider_end_to_final_ms": [
+        154.514167
+      ],
+      "billed_seconds": 5.03
+    }
+  ]
+}

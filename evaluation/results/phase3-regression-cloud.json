@@ -1,0 +1,39 @@
+{
+  "kind": "live_cloud_python_synthetic",
+  "noise_mode": "webrtc",
+  "frames": 630,
+  "formats": [
+    [
+      48000,
+      1,
+      10.0
+    ]
+  ],
+  "codecs": [
+    "audio/opus"
+  ],
+  "return_tone_decoded": true,
+  "backend_connect_ms": 601.3802920060698,
+  "first_frame_ms": 6.442333,
+  "interarrival_median_ms": 9.99575,
+  "interarrival_p95_ms": 11.493521000000001,
+  "interarrival_p99_ms": 15.931779600000002,
+  "interarrival_max_ms": 18.606875,
+  "gaps": {
+    "20": 0,
+    "50": 0,
+    "100": 0
+  },
+  "first_pcm_output_ms": 20.08425,
+  "worker_wait_window_max_p95_ms": 0.40893575,
+  "fps_median": 100.02292168289583,
+  "output_samples": 100800,
+  "output_rate": 16000,
+  "process_samples": [
+    {
+      "cpu_percent": 38.15344579853181,
+      "peak_rss_bytes": 108150784
+    }
+  ],
+  "errors": []
+}

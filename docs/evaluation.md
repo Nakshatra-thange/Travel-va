@@ -152,3 +152,44 @@ Silero v6.2.1 ONNX on native CPU ONNX Runtime 1.24.4 used 512 samples plus 64 sa
 The activity policy uses three qualifying 32 ms windows before start by default, ten low-probability windows to confirm an end, and up to 256 ms of nonduplicated pre-roll before estimated onset. Controlled window tests verify those sample offsets. Labeled natural recordings were unavailable for a missed-onset estimate.
 
 The live Sarvam smoke used 5.5 seconds of the public LibriSpeech fixture. The provider returned partial and final transcripts and a billed audio duration. Provider inference time is unavailable. Deepgram was deferred because its API key is unavailable, and no offline Whisper comparison was configured.
+
+## Phase 3 transcript and benchmark measurement policy
+
+- ASR connect time uses the client monotonic clock from immediately before the WebSocket handshake to successful handshake return.
+- First partial uses arrival of the first nonempty, distinct partial minus receipt of the first PCM chunk by the ASR stream. It includes startup, packet assembly, buffering, network, provider endpointing and response time. Partial update interval is the gap between accepted revisions. Empty and duplicate hypotheses are excluded.
+- ASR queue wait starts when a complete packet enters the send queue and ends just before its WebSocket send. The packet assembly time is outside this measure. The normal packet is 1,600 samples, or 100 ms.
+- Finalization uses receipt of the provider's speech-end event to receipt of that utterance's final transcript. The metric is absent when no provider speech-end event was observed. Provider timestamps are relative to audio sent on that WebSocket connection and are translated to track sample offsets when supplied.
+- For WER/CER, fold Unicode compatibility forms and case, preserve Hindi script and word order, fold decimal digit glyphs, and ignore configured punctuation. CER omits spaces and counts Unicode code points. Neither side is transliterated or translated. Spelled-out numbers remain words. Written numeric accuracy measures exact normalized numeric tokens, so a correct number rendered in words can score as a miss. Critical entity error rate is the missing expected-ID rate using an exact alias list. Unexpected station and airport matches are reported separately.
+- The 48 travel fixtures are original text rendered offline with eSpeak NG. English uses its Indian English voice. Hindi and Hinglish use the Hindi voice. They measure synthetic fixture recognition only. The public, single-speaker LibriSpeech clip is used separately in provider and VAD smokes. The benchmark's 10 dB noisy variants share identical audio and deterministic Gaussian noise before optional RNNoise. The same WebRTC suppression acoustic comparison still requires browser-path recordings.
+- Fixture-relative VAD onset is the first positive window end minus the inserted leading-silence boundary. It includes window accumulation, any internal leading silence in the synthetic clip, and inference-independent signal transformations. It is not a natural-speaker labeling study.
+
+## Phase 3 Step 7 — Synthetic travel benchmark results
+
+The clean run completed 48 distinct cases, with 16 each in English, Hindi and Hinglish. All returned a final without provider errors. Clean WER was **38.21%**, CER **33.49%**, critical entity miss rate **37.93%**, and exact written numeric accuracy **66.67%**. Median first partial was **1,105 ms** from first input, and median provider speech-end to final was **100 ms**. The local 0.5 Silero threshold produced at least one positive window for all 48 cases. Median fixture-relative onset was 64 ms. No natural-speaker onset or missed-onset result is available.
+
+The same nine clips were also evaluated in four matched conditions. Each condition returned nine finals without provider errors.
+
+| Condition | WER | CER | Critical entity misses | Written numeric accuracy | Unexpected critical IDs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clean | 47.50% | 37.44% | 44.44% | 57.14% | 0 |
+| 10 dB noisy | 48.75% | 34.24% | 88.89% | 57.14% | 0 |
+| 10 dB noisy, keyterms | 75.00% | 77.59% | 55.56% | 14.29% | 5 |
+| 10 dB noisy, RNNoise | 57.50% | 37.93% | 77.78% | 57.14% | 0 |
+
+The keyterm run recovered some expected station and airport IDs while worsening overall error and producing unexpected IDs. This is evidence of over-biasing in this short synthetic sample, so the setting defaults off. The fixed noisy comparisons bypassed browser audio processing. Local preprocessing plus first-hit VAD wall RTF was 0.0047 median for all 48 clean cases and 0.0146 median for the nine RNNoise cases. These values exclude provider time.
+
+The two benchmark runs added 403.13 billed seconds, excluding the nine cached clean reruns and separate smoke tests. This is about ₹3.29 at the published ₹0.49/minute pay-as-you-go rate, before account-specific credits or pricing. [Sarvam rates](https://docs.sarvam.ai/api/getting-started/pricing) · [Matched pilot JSON](../evaluation/results/phase3-perception-pilot.json) · [48-case clean JSON](../evaluation/results/phase3-perception-clean.json)
+
+## Phase 3 Step 8 — Integrated browser and Cloud regression
+
+The final browser run sent a looped public speech fixture through a Chrome MediaStream to LiveKit Cloud with browser enhancements off. It displayed live partials and four finals before disconnect, played the return tone, and received the provider's session-end acknowledgment. The 2,496 received 48 kHz frames yielded exactly 399,360 samples at 16 kHz, all sent to Sarvam and accounted for by 780 complete Silero windows. Both ASR and VAD queue high-water marks were one observed item. There were no recorded sample discontinuities, queue overflows, or provider errors on that run.
+
+LiveKit connect took 628 ms. The Sarvam WebSocket connected in 157 ms, the first displayed-path partial arrived 573 ms after first backend PCM input to ASR, and median observed provider speech-end to final was 83 ms (five observations). Live Silero P95 inference was 0.986 ms. The Python process, which included the browser smoke controller, used 19.91% median CPU relative to one core and 122.84 MiB peak RSS. The short run cannot establish long-session memory behavior. Sarvam reported 24.96 billed seconds. [Live browser measurements](../evaluation/results/phase3-browser.json)
+
+Earlier headless Chrome fake-file trials delivered near-silence, so the test now injects decoded PCM through a test-only MediaStream and leaves the production capture path untouched. One live test disconnected mid-utterance and the provider missed the first five-second drain deadline. The client now has a ten-second finalization deadline and reports a specific timeout. Mock tests cover timeout cleanup. The successful live test disconnected after a completed utterance and verified the provider acknowledgment and local drain. Mid-utterance final delivery is still dependent on the provider.
+
+The separate final transport smoke decoded the return tone, received 630 frames, emitted 100,800 output samples, and had 10.00 ms median interarrival and 100.02 frames/s median. The Phase 2 synthetic regression had 628 frames and 9.99 ms median interarrival. The browser Phase 2 RNNoise run peaked at 89.97 MiB. The Phase 3 browser run with Silero and Sarvam peaked at 122.84 MiB with a different capture fixture and backend suppression mode. A direct resource delta is not attributable to a single component. [Final Cloud regression](../evaluation/results/phase3-regression-cloud.json)
+
+A supplemental quiet trial attenuated the first three travel clips by 24 dB. All three returned a final. WER was 54.17%, CER 36.00%, all three expected IDs were missed, and one of three written numeric targets was correct. It added 16.58 billed seconds. The 48-case clean run, matched pilot, and quiet trial together added 419.71 billed seconds, around ₹3.43 at the published pay-as-you-go rate. [Quiet trial](../evaluation/results/phase3-perception-quiet.json)
+
+Python/JavaScript regression counts progressed from 22/5 (baseline and instrumentation) to 24/5 (Silero), 26/5 (activity), 30/5 (Sarvam), 31/5 (keyterms), 33/5 (normalization), 34/5 (benchmark), and **36/5** (final integration and timeout coverage). Dependency checks passed on native ARM64 Python 3.12.12.

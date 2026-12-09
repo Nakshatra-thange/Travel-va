@@ -1,0 +1,92 @@
+{
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": true,
+    "finals_visible": 4,
+    "error": ""
+  },
+  "events": {
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 5,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 2496,
+    "first_pcm_output": 1,
+    "vad_probability": 780,
+    "asr_connected": 1,
+    "asr_audio_send": 250,
+    "speech_start": 9,
+    "speech_activity": 442,
+    "asr_transcript": 132,
+    "worker_wait": 25,
+    "audio_input_levels": 24,
+    "preprocessing_latency": 25,
+    "frame_rate": 24,
+    "delivery_gaps": 25,
+    "test_tone_sent": 1,
+    "speech_end": 8,
+    "process": 7,
+    "backend_webrtc": 15,
+    "browser_disconnected": 1,
+    "vad_track_end": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 399360,
+  "vad_windows": 780,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 1,
+  "latency": {
+    "first_partial_since_input_ms": [
+      572.638
+    ],
+    "since_provider_speech_end_ms": [
+      115.77725,
+      82.865083,
+      534.107708,
+      0.042375,
+      83.159084
+    ]
+  },
+  "backend_connect_ms": [
+    628.1551670108456
+  ],
+  "asr_connect_ms": [
+    157.48220898967702
+  ],
+  "vad_live_p95_ms": 0.9860940499999999,
+  "process": [
+    {
+      "cpu_percent": 19.60795231203766,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 23.50271244029045,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 19.914144208056847,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 20.154755393825404,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 22.319257504977823,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 12.985090626956726,
+      "peak_rss_bytes": 128811008
+    },
+    {
+      "cpu_percent": 2.4015533135388636,
+      "peak_rss_bytes": 128811008
+    }
+  ],
+  "billed_seconds": 24.96
+}

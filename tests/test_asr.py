@@ -133,3 +133,70 @@ class AsrTests(unittest.IsolatedAsyncioTestCase):
         await stream.close()
         self.assertEqual([index for index, _ in sent], [0, 1])
         self.assertEqual([e.raw for e in events], ["listening", "reconnecting", "listening"])
+
+    async def test_service_runs_detection_without_delaying_provider_pcm(self):
+        from perception.service import SpeechService
+
+        entered = asyncio.Event()
+        sent = []
+        finished = asyncio.Event()
+
+        class Connection:
+            async def send_audio(self, pcm):
+                sent.append(pcm)
+                entered.set()
+
+            async def end(self):
+                finished.set()
+
+            async def events(self):
+                await finished.wait()
+                yield {"kind": "final", "text": "Delhi।"}
+                yield {"kind": "end", "audio_seconds": .1}
+
+        class Provider:
+            @asynccontextmanager
+            async def connect(self):
+                yield Connection()
+
+        class SlowVad:
+            def run(self, _outputs, inputs):
+                # Synchronous model wrapper used from the detection worker only.
+                import time
+                time.sleep(.05)
+                return np.array([[.7]], dtype=np.float32), inputs["state"]
+
+        events = []
+        service = SpeechService(Provider(), SlowVad())
+        service.open_room("room", lambda name, **fields: events.append((name, fields)))
+        await service("room", "track", PcmChunk(np.zeros(1600, np.int16), 16000, 0, 0))
+        await asyncio.wait_for(entered.wait(), 1)
+        self.assertEqual(len(sent[0]), 3200)
+        self.assertFalse(any(name == "vad_probability" for name, _ in events))
+        await service.track_end("room", "track")
+        self.assertFalse(service.streams or service.detectors)
+        self.assertEqual(service.snapshot("room")["finals"][0]["normalized"], "delhi")
+        summary = next(fields for name, fields in events if name == "asr_audio_accounting")
+        self.assertEqual(summary["input_samples"], summary["locally_sent_samples"])
+        self.assertEqual(sum(name == "vad_probability" for name, _ in events), 3)
+
+    async def test_provider_finalization_timeout_has_specific_status(self):
+        class Connection:
+            async def end(self):
+                pass
+
+            async def events(self):
+                await asyncio.Future()
+                yield {"kind": "end"}
+
+        class Provider:
+            @asynccontextmanager
+            async def connect(self):
+                yield Connection()
+
+        events = []
+        stream = AsrStream(Provider(), events.append, lambda *a, **k: None)
+        stream.FINAL_DRAIN_SECONDS = .02
+        await stream.close()
+        self.assertEqual(events[-1].raw, "provider_finalization_timeout")
+        self.assertTrue(stream.task.done())

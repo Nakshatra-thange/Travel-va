@@ -1,0 +1,217 @@
+"""Live Chrome, LiveKit and Sarvam integration using the public speech fixture."""
+
+import argparse
+import asyncio
+import contextlib
+import json
+import logging
+import os
+import statistics
+import subprocess
+import tempfile
+import wave
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from aiohttp import ClientSession, web
+from dotenv import dotenv_values
+
+from evaluation.benchmark import fixtures
+from perception.sarvam import SarvamProvider
+from perception.service import SpeechService
+from perception.vad import load_model
+from transport import server
+from transport.config import Config, ROOT
+
+
+async def chrome_check(profile, origin, seconds):
+    devtools = Path(profile) / "DevToolsActivePort"
+    for _ in range(100):
+        if devtools.exists():
+            break
+        await asyncio.sleep(.1)
+    port = devtools.read_text().splitlines()[0]
+    async with ClientSession() as client:
+        async with client.get(f"http://127.0.0.1:{port}/json/list") as response:
+            page = next(tab for tab in await response.json() if tab["type"] == "page")
+        async with client.ws_connect(page["webSocketDebuggerUrl"]) as ws:
+            number = 0
+
+            async def command(method, **params):
+                nonlocal number
+                number += 1
+                await ws.send_json({"id": number, "method": method, "params": params})
+                while True:
+                    message = await ws.receive_json(timeout=10)
+                    if message.get("id") == number:
+                        assert "error" not in message
+                        return message.get("result", {})
+
+            async def js(expression):
+                result = await command("Runtime.evaluate", expression=expression, awaitPromise=True,
+                                       returnByValue=True, userGesture=True)
+                assert "exceptionDetails" not in result, result.get("exceptionDetails")
+                return result["result"].get("value")
+
+            async def wait_for(expression, timeout=15):
+                async with asyncio.timeout(timeout):
+                    while not await js(expression):
+                        await asyncio.sleep(.1)
+
+            await command("Browser.setPermission", origin=origin,
+                          permission={"name": "microphone"}, setting="granted")
+            await command("Page.navigate", url=origin + "/")
+            await wait_for("document.readyState === 'complete' && Boolean(window.LivekitClient)")
+            await js("""(() => {
+              Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+                configurable: true, value: async () => {
+                  const context = new AudioContext();
+                  await context.resume();
+                  const audio = await fetch('/__fixture.wav');
+                  if (!audio.ok) throw new Error('Missing smoke fixture');
+                  const buffer = await context.decodeAudioData(await audio.arrayBuffer());
+                  const source = context.createBufferSource();
+                  const destination = context.createMediaStreamDestination();
+                  source.buffer = buffer;
+                  source.loop = true;
+                  source.connect(destination);
+                  source.start();
+                  window.fixtureAudio = context;
+                  return destination.stream;
+                },
+              });
+              window.heard = false;
+              window.hadPartial = false;
+              document.addEventListener('playing', event => {
+                  if (event.target.closest('#remote')) window.heard = true;
+              }, true);
+              const partial = document.querySelector('#transcript-partial');
+              new MutationObserver(() => {
+                  if (partial.textContent.trim()) window.hadPartial = true;
+              }).observe(partial, {childList: true, characterData: true, subtree: true});
+              document.querySelector('#aec').checked = false;
+              document.querySelector('#ns').value = 'off';
+              document.querySelector('#agc').checked = false;
+              document.querySelector('#connect').click();
+            })()""")
+            await wait_for("document.querySelector('#status').textContent === 'Connected'", 20)
+            await wait_for("window.heard", 10)
+            try:
+                await wait_for("window.hadPartial && document.querySelector('#transcript-final li') !== null", 25)
+            except TimeoutError as error:
+                observed = await js("""({
+                  status: document.querySelector('#transcript-status').textContent,
+                  hidden: document.querySelector('#transcript').hidden, partial: window.hadPartial,
+                  finals: document.querySelectorAll('#transcript-final li').length,
+                  meter: document.querySelector('#level').value
+                })""")
+                raise AssertionError(f"Transcript display timed out: {observed}") from error
+            await asyncio.sleep(seconds)
+            finals_before = await js("document.querySelectorAll('#transcript-final li').length")
+            # Disconnect in a natural fixture silence interval after a completed utterance.
+            await wait_for(f"document.querySelectorAll('#transcript-final li').length > {finals_before}", 12)
+            result = await js("""({
+              partial_seen: window.hadPartial, remote_playing: window.heard,
+              finals_visible: document.querySelectorAll('#transcript-final li').length,
+              error: document.querySelector('#error').textContent
+            })""")
+            assert result["finals_visible"] >= 2 and not result["error"]
+            await js("document.querySelector('#disconnect').click()")
+            await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
+            await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
+            return result
+
+
+async def run(tmp, seconds):
+    key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
+    if not key:
+        raise SystemExit("SARVAM_API_KEY is missing")
+    voice = SpeechService(SarvamProvider(key), load_model())
+    audio = Path(tmp) / "speech.wav"
+    speech = np.pad(fixtures()["clean"], (12000, 72000))
+    with wave.open(str(audio), "wb") as wav:
+        wav.setparams((1, 2, 48000, 0, "NONE", "not compressed"))
+        wav.writeframes(speech.astype("<i2", copy=False).tobytes())
+
+    @web.middleware
+    async def loopback(request, handler):
+        if request.host != origin.removeprefix("http://"):
+            raise web.HTTPForbidden()
+        if request.method == "POST" and request.headers.get("Origin") != origin:
+            raise web.HTTPForbidden()
+        return await handler(request)
+
+    server.local_only = loopback
+    metrics_path = Path(tmp) / "runtime.jsonl"
+    app = server.create_app(Config.load(), tone=True, speech=voice, metrics_path=metrics_path)
+    async def fixture_file(_request):
+        return web.FileResponse(audio)
+
+    app.router.add_get("/__fixture.wav", fixture_file)
+    runner = web.AppRunner(app, access_log=None)
+    await runner.setup()
+    await web.TCPSite(runner, "127.0.0.1", 0).start()
+    origin = f"http://127.0.0.1:{runner.addresses[0][1]}"
+    profile = Path(tmp) / "chrome"
+    chrome_args = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless",
+        "--no-first-run", "--no-default-browser-check", "--use-fake-device-for-media-stream",
+        "--remote-debugging-port=0",
+        f"--user-data-dir={profile}", "about:blank",
+    ]
+    with subprocess.Popen(chrome_args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as chrome:
+        try:
+            browser = await chrome_check(profile, origin, seconds)
+        except Exception:
+            rows = [json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
+            print(json.dumps({"events": dict(Counter(r["event"] for r in rows)),
+                              "errors": [(r["event"], r.get("reason") or r.get("error_type"))
+                                         for r in rows if r["event"].endswith("_error")],
+                              "max_rms": max((r["rms"] for r in rows if r["event"] == "audio_input_levels"), default=0)}))
+            raise
+        finally:
+            chrome.terminate()
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                chrome.wait(timeout=5)
+            if chrome.poll() is None:
+                chrome.kill()
+            await runner.cleanup()
+
+    rows = [json.loads(line) for line in metrics_path.read_text().splitlines()]
+    events = Counter(row["event"] for row in rows)
+    assert all(events[name] >= 1 for name in ("speech_start", "speech_end", "test_tone_sent", "browser_disconnected"))
+    errors = [r for r in rows if r["event"].endswith("_error") or r["event"] in
+              ("vad_queue_overflow", "metrics_dropped", "sample_discontinuity")]
+    assert not errors, errors
+    prep, = (r for r in rows if r["event"] == "preprocessing_end")
+    vad, = (r for r in rows if r["event"] == "vad_track_end")
+    asr, = (r for r in rows if r["event"] == "asr_audio_accounting")
+    assert prep["output_samples"] == asr["input_samples"] == asr["locally_sent_samples"]
+    assert vad["windows"] * 512 + vad["trailing_samples"] == asr["input_samples"]
+    measures = ("first_partial_since_input_ms", "since_provider_speech_end_ms")
+    return {
+        "browser": browser, "events": dict(events), "samples_16k": asr["input_samples"],
+        "vad_windows": vad["windows"], "vad_queue_highwater": vad["queue_highwater"],
+        "asr_queue_highwater": asr["queue_highwater"],
+        "latency": {name: [r[name] for r in rows if name in r] for name in measures},
+        "backend_connect_ms": [r["elapsed_ms"] for r in rows if r["event"] == "backend_connected"],
+        "asr_connect_ms": [r["elapsed_ms"] for r in rows if r["event"] == "asr_connected"],
+        "vad_live_p95_ms": statistics.quantiles(
+            [r["inference_ms"] for r in rows if r["event"] == "vad_probability"], n=100)[94],
+        "process": [{k: r[k] for k in ("cpu_percent", "peak_rss_bytes")} for r in rows if r["event"] == "process"],
+        "billed_seconds": sum(r.get("billed_audio_seconds") or 0 for r in rows if r["event"] == "asr_session_end"),
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seconds", type=int, default=20)
+    parser.add_argument("--output", type=Path, required=True)
+    options = parser.parse_args()
+    logging.getLogger("livekit").setLevel(logging.CRITICAL)
+    with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds), options.seconds + 70))
+    options.output.parent.mkdir(parents=True, exist_ok=True)
+    options.output.write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result))

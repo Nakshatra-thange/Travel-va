@@ -116,3 +116,30 @@ node --test tests/browser.test.js
 ```
 
 The browser smoke uses installed Google Chrome in an isolated headless profile with a synthetic microphone. It runs on an ephemeral local port. The two live smokes use the existing LiveKit Cloud credentials. Browser mode C is skipped when RNNoise is absent. Offline fixtures and browser capture results serve different purposes. See [the evaluation notes](docs/evaluation.md).
+
+## Run speech perception
+
+```sh
+cd /Users/nakshatravijaythange/Downloads/travel/voice-a
+.venv/bin/python -m pip install -r requirements.txt
+npm ci
+sh scripts/install-silero.sh
+.venv/bin/python -m transport.server --asr-provider sarvam
+```
+
+Add `SARVAM_API_KEY` to `.env` before starting this mode. The browser publishes microphone audio through LiveKit Cloud and the Python receiver sends continuous 16 kHz PCM to Sarvam for transcription. Omitting `--asr-provider sarvam` keeps paid ASR off. Use `--vad` for local Silero detection only. Deepgram remains deferred while its key is unavailable.
+
+Open `http://127.0.0.1:8080/`, leave **16 kHz backend output** checked, and select **Connect**. Try “Find a train to Hazrat Nizamuddin,” “अहमदाबाद जंक्शन के लिए दो टिकट चाहिए,” and “KSR Bengaluru वाली train का fare बताओ.” Pause for a couple of seconds after each to see the interim revision turn into a final transcript. Sarvam can output English words and Devanagari in the same final. To test return audio at the same time, add `--test-tone`. To run a separate biasing trial, restart with `--travel-keyterms`. The matched pilot found over-biasing, so hints default off.
+
+Inspect timing and sample accounting in `metrics/transport.jsonl`. Raw live transcript text is retained only in the room's bounded browser feed. The feed provides a separate normalized field while the page displays raw provider text.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+node --test tests/browser.test.js
+.venv/bin/python -m evaluation.perception_benchmark --generate-only
+.venv/bin/python -m evaluation.perception_benchmark --limit 9 --profiles clean noisy biased-noisy rnnoise-noisy
+.venv/bin/python -m evaluation.perception_benchmark --limit 48 --profiles clean
+.venv/bin/python -m evaluation.perception_integration --output metrics/perception-integration.json
+```
+
+The fixture generator requires eSpeak NG. The benchmark and integration commands make live Sarvam calls for uncached audio. The integration smoke also requires installed Chrome and injects a public speech fixture into an isolated browser MediaStream. [Evaluation provenance, scoring and results](docs/evaluation.md#phase-3-transcript-and-benchmark-measurement-policy)

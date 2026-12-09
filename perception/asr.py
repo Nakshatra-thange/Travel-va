@@ -49,6 +49,7 @@ class AsrProvider(Protocol):
 
 class AsrStream:
     PACKET_BYTES = 3200
+    FINAL_DRAIN_SECONDS = 10
 
     def __init__(self, provider, on_event, metric, capacity=40):
         self.provider = provider
@@ -64,6 +65,7 @@ class AsrStream:
         self.first_partial = False
         self.previous_partial = None
         self.first_input_ns = None
+        self.input_samples = self.sent_samples = 0
         self.task = asyncio.create_task(self.run())
 
     def enqueue(self, pcm, start):
@@ -84,6 +86,7 @@ class AsrStream:
             self.task.cancel()
 
     def push(self, chunk):
+        self.input_samples += len(chunk.samples)
         if self.closed or self.failure:
             return
         if chunk.sample_rate != 16000 or chunk.samples.dtype != np.int16 or chunk.samples.ndim != 1:
@@ -114,7 +117,7 @@ class AsrStream:
                 self.enqueue(bytes(self.pending), self.pending_start)
                 self.pending.clear()
         try:
-            await asyncio.wait_for(asyncio.shield(self.task), 10)
+            await asyncio.wait_for(asyncio.shield(self.task), self.FINAL_DRAIN_SECONDS + 5)
         except TimeoutError:
             self.fail("drain_timeout", self.next_sample)
             await asyncio.gather(self.task, return_exceptions=True)
@@ -124,6 +127,10 @@ class AsrStream:
                 self.task.cancel()
                 await asyncio.gather(self.task, return_exceptions=True)
                 raise
+        finally:
+            self.metric("asr_audio_accounting", input_samples=self.input_samples,
+                        locally_sent_samples=self.sent_samples, queue_highwater=self.highwater,
+                        queued_packets=self.queue.qsize(), failure=self.failure)
 
     async def run(self):
         for attempt in range(2):
@@ -138,7 +145,7 @@ class AsrStream:
                 if retry and not self.closed and attempt == 0:
                     self.metric("asr_reconnect", reason=reason)
                     self.on_event(Transcript("status", "reconnecting"))
-                    await asyncio.sleep(.25)
+                    await asyncio.sleep(1 if reason.endswith("_429") else .25)
                 else:
                     self.failure = reason
                     self.on_event(Transcript("error", reason))
@@ -183,6 +190,7 @@ class AsrStream:
                                 end_sample=packet.end_sample)
                     raise
                 sent_end = packet.end_sample
+                self.sent_samples += len(packet.pcm) // 2
 
         async def receive(connection):
             nonlocal provider_speech_end, previous_partial_text, segment
@@ -223,6 +231,7 @@ class AsrStream:
                         self.previous_partial = now
                     elif provider_speech_end is not None:
                         timings["since_provider_speech_end_ms"] = (now - provider_speech_end) / 1e6
+                        provider_speech_end = None
                     self.metric("asr_transcript", kind=kind, start_sample=start, end_sample=end, **timings)
                     self.on_event(Transcript(kind, raw, message.get("language"), start, end, event_id))
                 elif kind == "end":
@@ -245,7 +254,10 @@ class AsrStream:
                     for task in done:
                         task.result()
                     if sender in done:
-                        await asyncio.wait_for(receiver, 5)
+                        try:
+                            await asyncio.wait_for(receiver, self.FINAL_DRAIN_SECONDS)
+                        except TimeoutError:
+                            raise AsrError("provider_finalization_timeout") from None
                 finally:
                     for task in (sender, receiver):
                         if not task.done():

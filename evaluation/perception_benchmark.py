@@ -29,7 +29,7 @@ from transport.pipeline import AudioPipeline, AudioSettings, PcmChunk
 from transport.preprocessing import NoiseMode, RNNoiseLibrary
 
 MANIFEST = Path(__file__).with_name("perception") / "travel.json"
-PROFILES = ("clean", "noisy", "biased-noisy", "rnnoise-noisy")
+PROFILES = ("clean", "noisy", "biased-noisy", "rnnoise-noisy", "quiet")
 NUMBERS = re.compile(r"(?<!\w)[+-]?\d+(?:[.,:/-]\d+)*(?!\w)")
 LEADING_SAMPLES = 5120
 SEED = 319
@@ -99,7 +99,9 @@ def prepare(case, source, profile, library):
         rate = f.getframerate()
         speech = np.frombuffer(f.readframes(f.getnframes()), "<i2")
     audio = soxr.resample(speech, rate, 48000)
-    if profile != "clean":
+    if profile == "quiet":
+        audio = np.rint(audio.astype(np.float64) * 10**(-24 / 20)).astype(np.int16)
+    elif profile != "clean":
         seed = SEED + int(case["id"].split("-")[1])
         noise = np.random.default_rng(seed).standard_normal(len(audio))
         rms = np.linalg.norm(audio.astype(np.float64)) / np.linalg.norm(noise)
@@ -215,7 +217,7 @@ def main():
     parser.add_argument("--generate-only", action="store_true")
     parser.add_argument("--limit", type=int, default=9)
     parser.add_argument("--concurrency", type=int, choices=(1, 2, 3), default=2)
-    parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES))
+    parser.add_argument("--profiles", nargs="+", choices=PROFILES, default=list(PROFILES[:-1]))
     parser.add_argument("--output", type=Path, default=ROOT / "metrics/speech-benchmark.json")
     options = parser.parse_args()
     cases = json.loads(MANIFEST.read_text())
