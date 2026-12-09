@@ -2,10 +2,15 @@ import argparse
 import asyncio
 import logging
 import math
+import os
 import uuid
 from urllib.parse import urlsplit
 
 from aiohttp import web
+from dotenv import dotenv_values
+
+from perception.sarvam import SarvamProvider
+from perception.service import SpeechService
 
 from .config import ROOT, Config
 from .metrics import Metrics
@@ -37,7 +42,9 @@ async def local_only(request, handler):
 
 
 def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
-               session_factory=Session, on_audio=None):
+               session_factory=Session, on_audio=None, speech=None):
+    if speech is not None and on_audio is not None:
+        raise ValueError("Provide one audio consumer")
     app = web.Application(middlewares=[local_only], client_max_size=4096)
     metrics = Metrics(metrics_path)
     active = {}
@@ -77,25 +84,31 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
                 await session.close()
             finally:
                 active.pop(session.name, None)
+                if speech is not None:
+                    speech.close_room(session.name)
 
     async def issue(request):
         try:
             settings = AudioSettings.from_query(request.query)
         except ValueError:
             raise web.HTTPBadRequest(text="Invalid audio preprocessing settings.") from None
+        if speech is not None and not settings.resample:
+            raise web.HTTPBadRequest(text="Speech perception requires 16 kHz backend output.")
         if settings.noise_mode is NoiseMode.RNNOISE and rnnoise_library is None:
             raise web.HTTPServiceUnavailable(text="RNNoise is unavailable on the server. Select another mode.")
         if len(active) >= MAX_SESSIONS:
             raise web.HTTPTooManyRequests(text="All local session slots are in use.")
         name = "phase1-" + uuid.uuid4().hex
         identity = "browser-" + uuid.uuid4().hex
-        session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=on_audio)
+        session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=speech if speech is not None else on_audio)
+        if speech is not None:
+            speech.open_room(name, session.emit)
         ready = asyncio.get_running_loop().create_future()
         active[name] = asyncio.create_task(own(session, ready))
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict()},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None},
             headers={"Cache-Control": "no-store"},
         )
 
@@ -142,11 +155,18 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
     async def sdk(_request):
         return web.FileResponse(ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js")
 
+    async def transcripts(request):
+        snapshot = speech.snapshot(request.match_info["session"]) if speech is not None else None
+        if snapshot is None:
+            raise web.HTTPNotFound()
+        return web.json_response(snapshot, headers={"Cache-Control": "no-store"})
+
     app.cleanup_ctx.append(lifecycle)
     app.router.add_get("/", index)
     app.router.add_get("/app.js", javascript)
     app.router.add_get("/livekit.js", sdk)
     app.router.add_post("/token", issue)
+    app.router.add_get("/transcripts/{session}", transcripts)
     app.router.add_post("/metrics/{session}", ingest)
     return app
 
@@ -154,7 +174,15 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
+    parser.add_argument("--asr-provider", choices=("off", "sarvam"), default="off",
+                        help="Enable optional live transcription (default off)")
     args = parser.parse_args()
+    speech = None
+    if args.asr_provider == "sarvam":
+        key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
+        if not key:
+            parser.error("SARVAM_API_KEY is missing")
+        speech = SpeechService(SarvamProvider(key))
     try:
         config = Config.load()
     except ValueError as error:
@@ -162,7 +190,7 @@ def main():
     if not (ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js").is_file():
         parser.exit(2, "Browser SDK missing. Run npm ci first.\n")
     logging.getLogger("livekit").setLevel(logging.ERROR)
-    web.run_app(create_app(config, tone=args.test_tone), host="127.0.0.1", port=8080,
+    web.run_app(create_app(config, tone=args.test_tone, speech=speech), host="127.0.0.1", port=8080,
                 access_log=None, shutdown_timeout=5)
 
 

@@ -20,11 +20,44 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
   let current;
+  let transcriptSession;
+
+  async function pollTranscript(session) {
+    if (transcriptSession !== session) return;
+    try {
+      const response = await fetch(`/transcripts/${session.id}`, { cache: 'no-store' });
+      if (transcriptSession !== session || response.status === 404) return;
+      if (response.ok) {
+        const feed = await response.json();
+        if (transcriptSession !== session) return;
+        const status = feed.error ? `Transcription unavailable (${feed.error}).` : ({
+          waiting: 'Waiting for audio…', listening: 'Listening', reconnecting: 'Reconnecting transcription…',
+          finished: 'Transcription finished',
+        })[feed.status];
+        if (ui['transcript-status'].textContent !== status) ui['transcript-status'].textContent = status;
+        const lines = JSON.stringify(feed.finals);
+        if (lines !== session.transcriptLines) {
+          session.transcriptLines = lines;
+          ui['transcript-final'].replaceChildren(...feed.finals.map(event => {
+            const item = document.createElement('li');
+            item.textContent = event.raw;
+            item.dir = 'auto';
+            return item;
+          }));
+        }
+        ui['transcript-partial'].textContent = feed.partial?.raw ?? '';
+        if (feed.status === 'finished' || feed.status === 'error') return;
+      }
+    } catch {
+      // The next poll can recover from a temporary local HTTP error.
+    }
+    if (transcriptSession === session) setTimeout(() => pollTranscript(session), 300);
+  }
 
   function error(message) {
     ui.error.textContent = message;
@@ -128,6 +161,10 @@ function initialize() {
       auto_gain_control: capture.autoGainControl,
       resample: ui.resample.checked,
     };
+    transcriptSession = undefined;
+    ui.transcript.hidden = true;
+    ui['transcript-final'].replaceChildren();
+    ui['transcript-partial'].textContent = '';
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
     const room = new Room();
     const session = { room };
@@ -147,11 +184,16 @@ function initialize() {
       status('Connecting…');
       const response = await fetch(`/token?${new URLSearchParams(requested)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
-      const { url, token, session: id, audio } = await response.json();
+      const { url, token, session: id, audio, transcription } = await response.json();
       if (!audio || Object.entries(requested).some(([name, value]) => audio[name] !== value)) {
         throw new Error('Server did not confirm the selected microphone processing settings.');
       }
       session.id = id;
+      if (transcription) {
+        transcriptSession = session;
+        ui.transcript.hidden = false;
+        pollTranscript(session);
+      }
       room.on(RoomEvent.TrackSubscribed, track => {
         if (track.kind === Track.Kind.Audio) ui.remote.append(track.attach());
       });

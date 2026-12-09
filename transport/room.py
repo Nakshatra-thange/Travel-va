@@ -201,6 +201,9 @@ class Session:
                 except Exception as error:
                     self.emit("preprocessing_cleanup_error", error_type=type(error).__name__)
                 finally:
+                    track_end = getattr(self.on_audio, "track_end", None)
+                    if track_end is not None:
+                        await track_end(self.name, track.sid)
                     report_wait()
                     self.emit("preprocessing_end", track_sid=track.sid, input_samples=pipeline.input_samples,
                               output_samples=pipeline.output_samples, output_rate=pipeline.output_rate)
