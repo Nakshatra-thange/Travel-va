@@ -12,8 +12,8 @@ export function microphoneError(error) {
   }
 }
 
-export function captureOptions({ echoCancellation = true, noiseSuppression = true } = {}) {
-  return { channelCount: 1, echoCancellation, noiseSuppression, autoGainControl: true };
+export function captureOptions({ echoCancellation = true, noiseMode = 'webrtc' } = {}) {
+  return { channelCount: 1, echoCancellation, noiseSuppression: noiseMode === 'webrtc', autoGainControl: true };
 }
 
 if (typeof document !== 'undefined') initialize();
@@ -115,9 +115,10 @@ function initialize() {
     error('');
     ui.connect.disabled = true;
     ui['capture-controls'].disabled = true;
+    const noiseMode = ui.ns.value;
     const capture = captureOptions({
       echoCancellation: ui.aec.checked,
-      noiseSuppression: ui.ns.checked,
+      noiseMode,
     });
     status('Waiting for microphone permission…');
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
@@ -133,10 +134,14 @@ function initialize() {
       } catch (cause) {
         throw new Error(microphoneError(cause));
       }
+      if (noiseMode === 'rnnoise' && session.mic.mediaStreamTrack.getSettings().noiseSuppression !== false) {
+        throw new Error('RNNoise requires the browser to report noise suppression off.');
+      }
       status('Connecting…');
-      const response = await fetch('/token', { method: 'POST' });
+      const response = await fetch(`/token?noise_mode=${encodeURIComponent(noiseMode)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
-      const { url, token, session: id } = await response.json();
+      const { url, token, session: id, noise_mode: confirmedMode } = await response.json();
+      if (confirmedMode !== noiseMode) throw new Error('Server did not confirm the selected noise suppression mode.');
       session.id = id;
       room.on(RoomEvent.TrackSubscribed, track => {
         if (track.kind === Track.Kind.Audio) ui.remote.append(track.attach());
@@ -165,6 +170,7 @@ function initialize() {
       if (current !== session) return;
       const settings = session.mic.mediaStreamTrack.getSettings();
       session.capture = {
+        noise_mode: confirmedMode,
         echo_cancellation_requested: capture.echoCancellation,
         sample_rate: settings.sampleRate,
         channels: settings.channelCount,

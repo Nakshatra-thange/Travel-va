@@ -15,7 +15,12 @@
     <fieldset id="capture-controls" aria-describedby="capture-help">
       <legend>Microphone processing</legend>
       <label><input id="aec" type="checkbox" checked> Echo cancellation</label>
-      <label><input id="ns" type="checkbox" checked> Noise suppression</label>
+      <label for="ns">Noise suppression</label>
+      <select id="ns">
+        <option value="webrtc" selected>WebRTC</option>
+        <option value="off">Off</option>
+        <option value="rnnoise">RNNoise</option>
+      </select>
       <p id="capture-help">Disconnect to change these settings.</p>
     </fieldset>
     <button id="connect" type="button">Connect</button>

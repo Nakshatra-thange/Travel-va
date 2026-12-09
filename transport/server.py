@@ -9,6 +9,7 @@ from aiohttp import web
 
 from .config import ROOT, Config
 from .metrics import Metrics
+from .preprocessing import NoiseMode, RNNoiseLibrary
 from .room import Session
 
 ORIGIN = "http://127.0.0.1:8080"
@@ -38,6 +39,11 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
     app = web.Application(middlewares=[local_only], client_max_size=4096)
     metrics = Metrics(metrics_path)
     active = {}
+    rnnoise_library = None
+    try:
+        rnnoise_library = RNNoiseLibrary()
+    except (OSError, AttributeError, RuntimeError):
+        pass
 
     async def lifecycle(_app):
         writer = asyncio.create_task(metrics.run())
@@ -70,18 +76,24 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
             finally:
                 active.pop(session.name, None)
 
-    async def issue(_request):
+    async def issue(request):
+        try:
+            mode = NoiseMode(request.query.get("noise_mode", NoiseMode.WEBRTC))
+        except ValueError:
+            raise web.HTTPBadRequest(text="Invalid noise suppression mode.") from None
+        if mode is NoiseMode.RNNOISE and rnnoise_library is None:
+            raise web.HTTPServiceUnavailable(text="RNNoise is unavailable on the server. Select another mode.")
         if len(active) >= MAX_SESSIONS:
             raise web.HTTPTooManyRequests(text="All local session slots are in use.")
         name = "phase1-" + uuid.uuid4().hex
         identity = "browser-" + uuid.uuid4().hex
-        session = session_factory(config, metrics, name, identity, tone)
+        session = session_factory(config, metrics, name, identity, tone, mode, rnnoise_library)
         ready = asyncio.get_running_loop().create_future()
         active[name] = asyncio.create_task(own(session, ready))
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": mode},
             headers={"Cache-Control": "no-store"},
         )
 

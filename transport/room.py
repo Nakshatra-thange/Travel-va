@@ -5,6 +5,9 @@ from array import array
 
 from google.protobuf.json_format import MessageToDict
 from livekit import rtc
+import numpy as np
+
+from .preprocessing import INPUT_RATE, NoiseMode, RNNoise
 
 
 async def consume(stream, emit, track_sid, on_frame=None):
@@ -34,12 +37,14 @@ async def consume(stream, emit, track_sid, on_frame=None):
 
 
 class Session:
-    def __init__(self, config, metrics, name, identity, tone=False):
+    def __init__(self, config, metrics, name, identity, tone=False, noise_mode=NoiseMode.WEBRTC, rnnoise_library=None):
         self.config = config
         self.metrics = metrics
         self.name = name
         self.identity = identity
         self.tone_enabled = tone
+        self.noise_mode = noise_mode
+        self.rnnoise_library = rnnoise_library
         self.room = rtc.Room()
         self.joined = asyncio.Event()
         self.finished = asyncio.Event()
@@ -92,17 +97,30 @@ class Session:
 
     async def receive(self, track):
         # LiveKit's decoded PCM output contract. Browser publishes mono.
-        stream = rtc.AudioStream.from_track(track=track, sample_rate=48000, num_channels=1, capacity=8)
-        stats = asyncio.create_task(self.track_stats(track))
+        denoiser = None
+        stats = None
+        async def denoise(frame, _arrival_ns):
+            pcm = np.frombuffer(frame.data, dtype=np.int16)
+            await asyncio.to_thread(denoiser.process, pcm)
+
         try:
-            await consume(stream, self.emit, track.sid)
+            if self.noise_mode is NoiseMode.RNNOISE:
+                denoiser = RNNoise(self.rnnoise_library)
+            stream = rtc.AudioStream.from_track(track=track, sample_rate=INPUT_RATE, num_channels=1,
+                                               capacity=8, frame_size_ms=10 if denoiser else None)
+            stats = asyncio.create_task(self.track_stats(track))
+            self.emit("preprocessing_mode", track_sid=track.sid, noise_mode=self.noise_mode)
+            await consume(stream, self.emit, track.sid, denoise if denoiser else None)
         except Exception as error:
             self.emit("audio_error", error_type=type(error).__name__)
         finally:
             if self.tracks.get(track.sid) is asyncio.current_task():
                 self.tracks.pop(track.sid)
-            stats.cancel()
-            await asyncio.gather(stats, return_exceptions=True)
+            if stats:
+                stats.cancel()
+                await asyncio.gather(stats, return_exceptions=True)
+            if denoiser:
+                await asyncio.to_thread(denoiser.close)
 
     async def track_stats(self, track):
         while True:

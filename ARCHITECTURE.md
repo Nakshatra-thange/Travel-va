@@ -35,3 +35,7 @@ Browser capture interfaces: [MediaTrackConstraints.echoCancellation](https://dev
 The capture options builder maps the checkbox to the LiveKit `noiseSuppression` Boolean constraint independently of `echoCancellation`. It is applied when acquiring a microphone track, with no added server-side processing or audio buffering. Audio diagnostics show the request and the setting returned by `getSettings()`. The browser can omit a setting or report a different value. A future backend noise suppression mode can request browser suppression off at the same capture options boundary.
 
 Browser capture interface. [MediaTrackConstraints.noiseSuppression](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/noiseSuppression)
+
+## Optional RNNoise
+
+The token endpoint validates and binds a mutually exclusive suppression mode to each room session. The browser only enables its native suppression in WebRTC mode and requires the browser to report suppression off before requesting RNNoise. RNNoise processes one 480-sample, 48 kHz mono PCM16 frame at a time via the Xiph C API. A worker serializes frames per stream, and a lock protects native cleanup during cancellation. The SDK receive queue is capped at eight frames.

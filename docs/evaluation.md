@@ -83,3 +83,9 @@ Phase 1 CPU is the median of eight samples. Step 2 used one complete five-second
 A separate synthetic Cloud round trip decoded the return tone and delivered 631 Opus-backed PCM frames at 100.03 frames/s median and 9.97 ms median interarrival. The comparable Phase 1 synthetic retry delivered 631 frames at 100.02 frames/s and 9.98 ms. The joint publisher/receiver process sampled 32.36% CPU and 88.94 MiB peak RSS in Step 2, compared with 26.15% and 87.38 MiB in Phase 1. No transport errors or dropped telemetry were logged in the Step 2 checks. These short observations are insufficient to characterize resource changes reliably.
 
 The synthetic input verified capture settings and transport. It was not a controlled noisy-speech fixture, and the physical fan, keyboard, and background-speech checks were not run. SNR, SI-SDR, audible noise reduction, and speech distortion remain unmeasured. Physical echo-only and double-talk verification from Step 1 also remains pending. Downstream WER and entity recognition comparisons are deferred until those components exist. See the README for the local listening procedure.
+
+## Phase 2 Step 3 — RNNoise
+
+The pinned MacPorts build of Xiph RNNoise 0.2 loaded as a native ARM64 dylib. Its only linked system dependency is libSystem. Four new tests covered PCM size and format, sample scaling and saturation, silence, clean and noisy speech, stream isolation, and cleanup. An early standalone timing run processed 3,424 frames of a development speech fixture with P50/P95/P99 of 0.079/0.088/0.102 ms and RTF 0.0082. This tight offline loop used about one core while active and reached 40.83 MiB peak RSS. The final benchmark below uses the shared LibriSpeech fixtures.
+
+RNNoise Cloud smoke passed with 628 PCM frames, Opus, and a decoded return tone. The median rate was 100.02 frames/s and median interarrival was 9.87 ms. All 10 Python and 4 JavaScript tests passed.

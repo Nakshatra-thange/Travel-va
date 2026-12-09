@@ -30,9 +30,9 @@ test('noise suppression defaults on and can be changed independently of AEC and 
     channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true,
   });
   for (const echoCancellation of [true, false]) {
-    for (const noiseSuppression of [true, false]) {
-      assert.deepEqual(captureOptions({ echoCancellation, noiseSuppression }), {
-        channelCount: 1, echoCancellation, noiseSuppression, autoGainControl: true,
+    for (const noiseMode of ['webrtc', 'off', 'rnnoise']) {
+      assert.deepEqual(captureOptions({ echoCancellation, noiseMode }), {
+        channelCount: 1, echoCancellation, noiseSuppression: noiseMode === 'webrtc', autoGainControl: true,
       });
     }
   }

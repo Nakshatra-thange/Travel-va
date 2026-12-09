@@ -105,7 +105,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         closed = asyncio.Event()
 
         class FakeSession:
-            def __init__(self, config, metrics, name, identity, tone):
+            def __init__(self, config, metrics, name, identity, tone, mode, library):
                 self.name = name
 
             async def connect(self):
@@ -122,9 +122,12 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
             async with TestClient(TestServer(create_app(CONFIG, metrics_path=path, session_factory=FakeSession))) as client:
                 async with client.post("/token", headers={"Host": HEADERS["Host"]}) as response:
                     self.assertEqual(response.status, 403)
-                async with client.post("/token", headers=HEADERS) as response:
+                async with client.post("/token?noise_mode=unknown", headers=HEADERS) as response:
+                    self.assertEqual(response.status, 400)
+                async with client.post("/token?noise_mode=off", headers=HEADERS) as response:
                     self.assertEqual(response.status, 200)
                     result = await response.json()
+                    self.assertEqual(result["noise_mode"], "off")
                     self.assertEqual(response.headers["Cache-Control"], "no-store")
                     self.assertNotIn(CONFIG.secret, json.dumps(result))
                 async with client.post("/metrics/" + result["session"], headers=HEADERS,
