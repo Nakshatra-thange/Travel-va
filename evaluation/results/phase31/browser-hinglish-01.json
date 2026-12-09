@@ -1,0 +1,67 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "hinglish-01",
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": true,
+    "finals_visible": 1,
+    "raw": "Lakmanjya Tilak Terminus Se Din Berch Chake.",
+    "error": ""
+  },
+  "events": {
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 619,
+    "first_pcm_output": 1,
+    "vad_probability": 193,
+    "asr_connected": 1,
+    "asr_audio_send": 62,
+    "speech_start": 1,
+    "speech_activity": 96,
+    "worker_wait": 7,
+    "audio_input_levels": 6,
+    "preprocessing_latency": 7,
+    "frame_rate": 6,
+    "delivery_gaps": 7,
+    "asr_transcript": 21,
+    "test_tone_sent": 1,
+    "process": 1,
+    "speech_end": 1,
+    "backend_webrtc": 4,
+    "browser_disconnected": 1,
+    "vad_track_end": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 99040,
+  "vad_windows": 193,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 3,
+  "latency": {
+    "first_partial_since_input_ms": [
+      1240.693708
+    ],
+    "since_provider_speech_end_ms": [
+      105.338458
+    ]
+  },
+  "backend_connect_ms": [
+    626.0182080004597
+  ],
+  "asr_connect_ms": [
+    361.27016600221395
+  ],
+  "vad_live_p95_ms": 1.0685957,
+  "process": [
+    {
+      "cpu_percent": 20.680559283249192,
+      "peak_rss_bytes": 115965952
+    }
+  ],
+  "billed_seconds": 6.19
+}

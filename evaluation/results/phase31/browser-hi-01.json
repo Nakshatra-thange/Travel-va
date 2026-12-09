@@ -1,0 +1,67 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "hi-01",
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": true,
+    "finals_visible": 1,
+    "raw": "Hazrat Nizamuddin se do ticket chake.",
+    "error": ""
+  },
+  "events": {
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 572,
+    "first_pcm_output": 1,
+    "vad_probability": 178,
+    "asr_connected": 1,
+    "asr_audio_send": 58,
+    "speech_start": 1,
+    "speech_activity": 82,
+    "worker_wait": 6,
+    "audio_input_levels": 5,
+    "preprocessing_latency": 6,
+    "frame_rate": 5,
+    "delivery_gaps": 6,
+    "asr_transcript": 14,
+    "process": 1,
+    "test_tone_sent": 1,
+    "speech_end": 1,
+    "backend_webrtc": 3,
+    "vad_track_end": 1,
+    "browser_disconnected": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 91520,
+  "vad_windows": 178,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 1,
+  "latency": {
+    "first_partial_since_input_ms": [
+      1238.952792
+    ],
+    "since_provider_speech_end_ms": [
+      118.536333
+    ]
+  },
+  "backend_connect_ms": [
+    814.5600419957191
+  ],
+  "asr_connect_ms": [
+    114.4767500081798
+  ],
+  "vad_live_p95_ms": 1.01104935,
+  "process": [
+    {
+      "cpu_percent": 17.256713314500004,
+      "peak_rss_bytes": 116736000
+    }
+  ],
+  "billed_seconds": 5.72
+}

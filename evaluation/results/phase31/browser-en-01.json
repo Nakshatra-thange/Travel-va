@@ -1,0 +1,79 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "en-01",
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": true,
+    "finals_visible": 1,
+    "raw": "Vajimatharaj Terminus for 2 passengers.",
+    "error": ""
+  },
+  "events": {
+    "process": 4,
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "test_tone_sent": 1,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 673,
+    "first_pcm_output": 1,
+    "vad_probability": 210,
+    "speech_start": 1,
+    "speech_activity": 80,
+    "worker_wait": 7,
+    "audio_input_levels": 6,
+    "preprocessing_latency": 7,
+    "frame_rate": 6,
+    "delivery_gaps": 7,
+    "asr_connected": 1,
+    "asr_audio_send": 68,
+    "asr_transcript": 11,
+    "speech_end": 1,
+    "backend_webrtc": 3,
+    "browser_disconnected": 1,
+    "vad_track_end": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 107680,
+  "vad_windows": 210,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 22,
+  "latency": {
+    "first_partial_since_input_ms": [
+      2339.7465
+    ],
+    "since_provider_speech_end_ms": [
+      166.800916
+    ]
+  },
+  "backend_connect_ms": [
+    1470.309249998536
+  ],
+  "asr_connect_ms": [
+    2204.269000008935
+  ],
+  "vad_live_p95_ms": 1.26105015,
+  "process": [
+    {
+      "cpu_percent": 5.583627429860057,
+      "peak_rss_bytes": 98992128
+    },
+    {
+      "cpu_percent": 7.789724249490945,
+      "peak_rss_bytes": 98992128
+    },
+    {
+      "cpu_percent": 15.284861982788257,
+      "peak_rss_bytes": 101548032
+    },
+    {
+      "cpu_percent": 18.11780676924064,
+      "peak_rss_bytes": 101548032
+    }
+  ],
+  "billed_seconds": 6.73
+}

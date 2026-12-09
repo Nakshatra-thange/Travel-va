@@ -51,7 +51,10 @@ class AsrStream:
     PACKET_BYTES = 3200
     FINAL_DRAIN_SECONDS = 10
 
-    def __init__(self, provider, on_event, metric, capacity=40):
+    def __init__(self, provider, on_event, metric, capacity=40, packet_ms=100):
+        if not isinstance(packet_ms, int) or not 20 <= packet_ms <= 100:
+            raise ValueError("ASR packet duration must be an integer between 20 and 100 ms")
+        self.packet_bytes = packet_ms * 32
         self.provider = provider
         self.on_event, self.metric = on_event, metric
         self.queue = asyncio.Queue(maxsize=capacity)
@@ -101,14 +104,14 @@ class AsrStream:
         self.next_sample += chunk.samples.size
         data = memoryview(chunk.samples.astype("<i2", copy=False)).cast("B")
         while data:
-            take = min(len(data), self.PACKET_BYTES - len(self.pending))
+            take = min(len(data), self.packet_bytes - len(self.pending))
             self.pending.extend(data[:take])
             data = data[take:]
-            if len(self.pending) == self.PACKET_BYTES:
+            if len(self.pending) == self.packet_bytes:
                 if not self.enqueue(bytes(self.pending), self.pending_start):
                     return
                 self.pending.clear()
-                self.pending_start += self.PACKET_BYTES // 2
+                self.pending_start += self.packet_bytes // 2
 
     async def close(self):
         if not self.closed and not self.failure:

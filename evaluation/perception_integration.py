@@ -25,7 +25,7 @@ from transport import server
 from transport.config import Config, ROOT
 
 
-async def chrome_check(profile, origin, seconds):
+async def chrome_check(profile, origin, seconds, one_shot=False):
     devtools = Path(profile) / "DevToolsActivePort"
     for _ in range(100):
         if devtools.exists():
@@ -63,6 +63,7 @@ async def chrome_check(profile, origin, seconds):
                           permission={"name": "microphone"}, setting="granted")
             await command("Page.navigate", url=origin + "/")
             await wait_for("document.readyState === 'complete' && Boolean(window.LivekitClient)")
+            await js(f"window.oneShot = {json.dumps(one_shot)}")
             await js("""(() => {
               Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
                 configurable: true, value: async () => {
@@ -74,9 +75,18 @@ async def chrome_check(profile, origin, seconds):
                   const source = context.createBufferSource();
                   const destination = context.createMediaStreamDestination();
                   source.buffer = buffer;
-                  source.loop = true;
+                  source.loop = !window.oneShot;
                   source.connect(destination);
-                  source.start();
+                  if (window.oneShot) {
+                    const status = document.querySelector('#status');
+                    const observer = new MutationObserver(() => {
+                      if (status.textContent === 'Connected') {
+                        observer.disconnect();
+                        source.start();
+                      }
+                    });
+                    observer.observe(status, {childList: true});
+                  } else source.start();
                   window.fixtureAudio = context;
                   return destination.stream;
                 },
@@ -108,28 +118,42 @@ async def chrome_check(profile, origin, seconds):
                 })""")
                 raise AssertionError(f"Transcript display timed out: {observed}") from error
             await asyncio.sleep(seconds)
-            finals_before = await js("document.querySelectorAll('#transcript-final li').length")
-            # Disconnect in a natural fixture silence interval after a completed utterance.
-            await wait_for(f"document.querySelectorAll('#transcript-final li').length > {finals_before}", 12)
+            if not one_shot:
+                finals_before = await js("document.querySelectorAll('#transcript-final li').length")
+                # Disconnect in a natural fixture silence interval after a completed utterance.
+                await wait_for(f"document.querySelectorAll('#transcript-final li').length > {finals_before}", 12)
             result = await js("""({
               partial_seen: window.hadPartial, remote_playing: window.heard,
               finals_visible: document.querySelectorAll('#transcript-final li').length,
+              raw: window.oneShot ? [...document.querySelectorAll('#transcript-final li')].map(e=>e.textContent).join(' ') : undefined,
               error: document.querySelector('#error').textContent
             })""")
-            assert result["finals_visible"] >= 2 and not result["error"]
+            assert result["finals_visible"] >= (1 if one_shot else 2) and not result["error"]
             await js("document.querySelector('#disconnect').click()")
             await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
             await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
             return result
 
 
-async def run(tmp, seconds):
-    key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
-    if not key:
-        raise SystemExit("SARVAM_API_KEY is missing")
-    voice = SpeechService(SarvamProvider(key), load_model())
+async def run(tmp, seconds, fixture_id=None, provider_name="sarvam"):
+    env = {**dotenv_values(ROOT / ".env"), **os.environ}
+    if provider_name == "assemblyai":
+        from perception.assemblyai import AssemblyAIProvider
+        provider = AssemblyAIProvider(env.get("ASSEMBLYAI_API_KEY") or env.get("ASSEMBLY_API_KEY"))
+    else:
+        provider = SarvamProvider(env.get("SARVAM_API_KEY"))
+    voice = SpeechService(provider, load_model())
     audio = Path(tmp) / "speech.wav"
-    speech = np.pad(fixtures()["clean"], (12000, 72000))
+    if fixture_id is None:
+        speech = np.pad(fixtures()["clean"], (12000, 72000))
+    else:
+        import soxr
+        from evaluation.asr_accuracy import AUDIO
+        from evaluation.perception_benchmark import MANIFEST
+        assert fixture_id in {case["id"] for case in json.loads(MANIFEST.read_text())}
+        with wave.open(str(AUDIO / (fixture_id + ".wav"))) as source:
+            pcm = np.frombuffer(source.readframes(source.getnframes()), dtype="<i2")
+            speech = np.pad(soxr.resample(pcm, source.getframerate(), 48000), (15360, 57600))
     with wave.open(str(audio), "wb") as wav:
         wav.setparams((1, 2, 48000, 0, "NONE", "not compressed"))
         wav.writeframes(speech.astype("<i2", copy=False).tobytes())
@@ -162,7 +186,7 @@ async def run(tmp, seconds):
     ]
     with subprocess.Popen(chrome_args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as chrome:
         try:
-            browser = await chrome_check(profile, origin, seconds)
+            browser = await chrome_check(profile, origin, seconds, one_shot=fixture_id is not None)
         except Exception:
             rows = [json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
             print(json.dumps({"events": dict(Counter(r["event"] for r in rows)),
@@ -180,7 +204,10 @@ async def run(tmp, seconds):
 
     rows = [json.loads(line) for line in metrics_path.read_text().splitlines()]
     events = Counter(row["event"] for row in rows)
-    assert all(events[name] >= 1 for name in ("speech_start", "speech_end", "test_tone_sent", "browser_disconnected"))
+    expected = ("test_tone_sent", "browser_disconnected") if fixture_id else (
+        "speech_start", "speech_end", "test_tone_sent", "browser_disconnected",
+    )
+    assert all(events[name] >= 1 for name in expected)
     errors = [r for r in rows if r["event"].endswith("_error") or r["event"] in
               ("vad_queue_overflow", "metrics_dropped", "sample_discontinuity")]
     assert not errors, errors
@@ -191,7 +218,7 @@ async def run(tmp, seconds):
     assert vad["windows"] * 512 + vad["trailing_samples"] == asr["input_samples"]
     measures = ("first_partial_since_input_ms", "since_provider_speech_end_ms")
     return {
-        "browser": browser, "events": dict(events), "samples_16k": asr["input_samples"],
+        "provider": provider_name, "fixture_id": fixture_id, "browser": browser, "events": dict(events), "samples_16k": asr["input_samples"],
         "vad_windows": vad["windows"], "vad_queue_highwater": vad["queue_highwater"],
         "asr_queue_highwater": asr["queue_highwater"],
         "latency": {name: [r[name] for r in rows if name in r] for name in measures},
@@ -208,10 +235,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seconds", type=int, default=20)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--fixture-id")
+    parser.add_argument("--provider", choices=("sarvam", "assemblyai"), default="sarvam")
     options = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
-        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds), options.seconds + 70))
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider), options.seconds + 70))
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

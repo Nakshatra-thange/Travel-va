@@ -14,15 +14,17 @@ ENDPOINT = "wss://api.sarvam.ai/speech-to-text-realtime/ws"
 
 
 class SarvamProvider:
-    def __init__(self, key, language="auto", mode="codemix", keyterms=(), endpoint=ENDPOINT):
+    def __init__(self, key, language="auto", mode="codemix", keyterms=(), endpoint=ENDPOINT, stream_type="fast"):
         if not key:
             raise ValueError("SARVAM_API_KEY is required for Sarvam ASR")
         if mode not in ("codemix", "transcribe", "translit", "verbatim"):
             raise ValueError("Unsupported Sarvam transcript mode")
+        if stream_type not in ("fast", "balanced"):
+            raise ValueError("Unsupported Sarvam partial stream type")
         self.key, self.endpoint = key, endpoint
         self.query = {
             "model": "saaras:v4", "language_code": language, "mode": mode,
-            "stream_type": "fast", "sample_rate": "16000", "encoding": "linear16",
+            "stream_type": stream_type, "sample_rate": "16000", "encoding": "linear16",
             "return_timestamps": "true", "endpointing": "vad",
         }
         if keyterms:
