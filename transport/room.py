@@ -1,0 +1,176 @@
+import asyncio
+import math
+import time
+from array import array
+
+from google.protobuf.json_format import MessageToDict
+from livekit import rtc
+
+
+async def consume(stream, emit, track_sid, on_frame=None):
+    started = time.monotonic_ns()
+    previous = None
+    window = started
+    count = 0
+    try:
+        async for event in stream:
+            now = time.monotonic_ns()
+            frame = event.frame
+            if previous is None:
+                emit("first_frame", track_sid=track_sid, since_subscription_ms=(now - started) / 1e6)
+            emit("frame", track_sid=track_sid, arrival_ns=now, sample_rate=frame.sample_rate,
+                 channels=frame.num_channels, samples_per_channel=frame.samples_per_channel,
+                 duration_ms=1000 * frame.samples_per_channel / frame.sample_rate,
+                 interarrival_ms=None if previous is None else (now - previous) / 1e6)
+            previous = now
+            count += 1
+            if now - window >= 1_000_000_000:
+                emit("frame_rate", track_sid=track_sid, frames_per_second=count * 1e9 / (now - window))
+                window, count = now, 0
+            if on_frame is not None:
+                await on_frame(frame, now)
+    finally:
+        await stream.aclose()
+
+
+class Session:
+    def __init__(self, config, metrics, name, identity, tone=False):
+        self.config = config
+        self.metrics = metrics
+        self.name = name
+        self.identity = identity
+        self.tone_enabled = tone
+        self.room = rtc.Room()
+        self.joined = asyncio.Event()
+        self.finished = asyncio.Event()
+        self.tracks = {}
+        self.readers = set()
+        self.closing = False
+        self.leave_timer = None
+        self.room.on("track_subscribed", self.subscribed)
+        self.room.on("track_unsubscribed", self.unsubscribed)
+        self.room.on("participant_connected", self.participant_connected)
+        self.room.on("participant_disconnected", self.participant_disconnected)
+        self.room.on("reconnecting", lambda: self.emit("backend_reconnecting"))
+        self.room.on("reconnected", lambda: self.emit("backend_reconnected"))
+        self.room.on("disconnected", self.disconnected)
+
+    def emit(self, event, **fields):
+        self.metrics.emit(event, self.name, **fields)
+
+    def participant_connected(self, participant):
+        if participant.identity == self.identity:
+            if self.leave_timer is not None:
+                self.leave_timer.cancel()
+                self.leave_timer = None
+            self.joined.set()
+
+    def participant_disconnected(self, participant):
+        if participant.identity == self.identity:
+            if self.leave_timer is not None:
+                self.leave_timer.cancel()
+            self.leave_timer = asyncio.get_running_loop().call_later(12, self.finished.set)
+
+    def disconnected(self, reason):
+        self.emit("backend_disconnected", reason=str(reason))
+        self.finished.set()
+
+    def subscribed(self, track, publication, participant):
+        if (self.closing or participant.identity != self.identity or track.kind != rtc.TrackKind.KIND_AUDIO
+                or publication.source != rtc.TrackSource.SOURCE_MICROPHONE
+                or track.sid in self.tracks):
+            return
+        task = asyncio.create_task(self.receive(track))
+        self.tracks[track.sid] = task
+        self.readers.add(task)
+        task.add_done_callback(self.readers.discard)
+
+    def unsubscribed(self, track, publication, participant):
+        task = self.tracks.pop(track.sid, None)
+        if task:
+            task.cancel()
+
+    async def receive(self, track):
+        # LiveKit's decoded PCM output contract. Browser publishes mono.
+        stream = rtc.AudioStream.from_track(track=track, sample_rate=48000, num_channels=1, capacity=8)
+        stats = asyncio.create_task(self.track_stats(track))
+        try:
+            await consume(stream, self.emit, track.sid)
+        except Exception as error:
+            self.emit("audio_error", error_type=type(error).__name__)
+        finally:
+            if self.tracks.get(track.sid) is asyncio.current_task():
+                self.tracks.pop(track.sid)
+            stats.cancel()
+            await asyncio.gather(stats, return_exceptions=True)
+
+    async def track_stats(self, track):
+        while True:
+            await asyncio.sleep(5)
+            try:
+                report = await asyncio.wait_for(track.get_stats(), 3)
+                for item in report:
+                    row = MessageToDict(item)
+                    for key in ("inboundRtp", "codec", "candidatePair", "remoteOutboundRtp"):
+                        if key in row:
+                            self.emit("backend_webrtc", track_sid=track.sid, kind=key, stats=row[key])
+            except Exception as error:
+                self.emit("stats_error", error_type=type(error).__name__)
+
+    async def connect(self):
+        started = time.monotonic()
+        token = self.config.token(self.name, "receiver-" + self.name, publish=self.tone_enabled)
+        await asyncio.wait_for(self.room.connect(self.config.url, token), 15)
+        self.emit("backend_connected", elapsed_ms=(time.monotonic() - started) * 1000)
+
+    async def wait(self):
+        joined = asyncio.create_task(self.joined.wait())
+        finished = asyncio.create_task(self.finished.wait())
+        tone = None
+        try:
+            await asyncio.wait((joined, finished), timeout=45, return_when=asyncio.FIRST_COMPLETED)
+            if self.joined.is_set() and not self.finished.is_set():
+                if self.tone_enabled:
+                    tone = asyncio.create_task(self.play_tone())
+                await finished
+        finally:
+            for task in (joined, finished, tone):
+                if task is not None and not task.done():
+                    task.cancel()
+            await asyncio.gather(*(task for task in (joined, finished, tone) if task is not None),
+                                 return_exceptions=True)
+
+    async def play_tone(self):
+        source = rtc.AudioSource(48000, 1, queue_size_ms=40)
+        publication = None
+        try:
+            track = rtc.LocalAudioTrack.create_audio_track("smoke-test-tone", source)
+            publication = await self.room.local_participant.publish_track(
+                track, rtc.TrackPublishOptions(source=rtc.TrackSource.SOURCE_MICROPHONE))
+            await asyncio.sleep(1)
+            for offset in range(0, 48000, 480):
+                data = array("h", (int(1800 * math.sin(2 * math.pi * 440 * i / 48000))
+                                   for i in range(offset, offset + 480)))
+                await source.capture_frame(rtc.AudioFrame(data.tobytes(), 48000, 1, 480))
+            await source.wait_for_playout()
+            await asyncio.sleep(0.3)
+            self.emit("test_tone_sent")
+        except Exception as error:
+            self.emit("test_tone_error", error_type=type(error).__name__)
+        finally:
+            try:
+                if publication:
+                    await self.room.local_participant.unpublish_track(publication.sid)
+            finally:
+                await source.aclose()
+
+    async def close(self):
+        self.closing = True
+        if self.leave_timer is not None:
+            self.leave_timer.cancel()
+        readers = tuple(self.readers)
+        for task in readers:
+            if not task.cancelling():
+                task.cancel()
+        await asyncio.gather(*readers, return_exceptions=True)
+        await self.room.disconnect()

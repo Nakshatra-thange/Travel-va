@@ -1,0 +1,153 @@
+import argparse
+import asyncio
+import logging
+import math
+import uuid
+from urllib.parse import urlsplit
+
+from aiohttp import web
+
+from .config import ROOT, Config
+from .metrics import Metrics
+from .room import Session
+
+ORIGIN = "http://127.0.0.1:8080"
+MAX_SESSIONS = 4
+CLIENT_NUMBERS = {
+    "elapsed_ms", "rtt_seconds", "jitter_seconds", "packets_lost", "packets_sent",
+    "sample_rate", "channels", "codec_clock_rate", "codec_channels",
+}
+CLIENT_FLAGS = {"echo_cancellation", "noise_suppression", "auto_gain_control"}
+CLIENT_EVENTS = {"connected", "reconnecting", "reconnected", "disconnected", "capture", "webrtc"}
+
+
+@web.middleware
+async def local_only(request, handler):
+    if request.host != "127.0.0.1:8080":
+        raise web.HTTPForbidden()
+    if request.method == "POST" and request.headers.get("Origin") != ORIGIN:
+        raise web.HTTPForbidden()
+    return await handler(request)
+
+
+def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
+               session_factory=Session):
+    app = web.Application(middlewares=[local_only], client_max_size=4096)
+    metrics = Metrics(metrics_path)
+    active = {}
+
+    async def lifecycle(_app):
+        writer = asyncio.create_task(metrics.run())
+        process = asyncio.create_task(metrics.sample_process())
+        try:
+            yield
+        finally:
+            tasks = tuple(active.values())
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            process.cancel()
+            await asyncio.gather(process, return_exceptions=True)
+            await metrics.queue.put(None)
+            await writer
+
+    async def own(session, ready):
+        try:
+            await session.connect()
+            if not ready.done():
+                ready.set_result(True)
+            await session.wait()
+        except Exception as error:
+            metrics.emit("session_error", session.name, error_type=type(error).__name__)
+        finally:
+            if not ready.done():
+                ready.set_result(False)
+            try:
+                await session.close()
+            finally:
+                active.pop(session.name, None)
+
+    async def issue(_request):
+        if len(active) >= MAX_SESSIONS:
+            raise web.HTTPTooManyRequests(text="All local session slots are in use.")
+        name = "phase1-" + uuid.uuid4().hex
+        identity = "browser-" + uuid.uuid4().hex
+        session = session_factory(config, metrics, name, identity, tone)
+        ready = asyncio.get_running_loop().create_future()
+        active[name] = asyncio.create_task(own(session, ready))
+        if not await ready:
+            raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
+        return web.json_response(
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name},
+            headers={"Cache-Control": "no-store"},
+        )
+
+    async def ingest(request):
+        if request.match_info["session"] not in active:
+            raise web.HTTPNotFound()
+        try:
+            row = await request.json()
+        except ValueError:
+            raise web.HTTPBadRequest() from None
+        if not isinstance(row, dict) or not isinstance(row.get("event"), str) or row["event"] not in CLIENT_EVENTS:
+            raise web.HTTPBadRequest()
+        fields = {}
+        for name in CLIENT_NUMBERS:
+            value = row.get(name)
+            if type(value) in (int, float) and -1e15 <= value <= 1e15 and math.isfinite(value):
+                fields[name] = value
+        for name in CLIENT_FLAGS:
+            if isinstance(row.get(name), bool):
+                fields[name] = row[name]
+        codec = row.get("codec")
+        if isinstance(codec, str) and len(codec) <= 40 and codec.startswith("audio/") and codec[6:].isalnum():
+            fields["codec"] = codec
+        metrics.emit("browser_" + row["event"], request.match_info["session"], **fields)
+        return web.Response(status=204)
+
+    cloud = urlsplit(config.url).hostname
+    cloud_origins = ""
+    if cloud and cloud.endswith((".livekit.cloud", ".livekit.run")):
+        cloud_origins = " wss://*.livekit.cloud https://*.livekit.cloud wss://*.livekit.run https://*.livekit.run"
+    signal_origin = config.url.rstrip("/")
+    connect_sources = f"'self' {signal_origin} https://{signal_origin[6:]}{cloud_origins}"
+
+    async def index(_request):
+        return web.FileResponse(ROOT / "web" / "index.html", headers={
+            "Content-Security-Policy": f"default-src 'self'; connect-src {connect_sources}; "
+                "media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'",
+            "Permissions-Policy": "microphone=(self), camera=()",
+        })
+
+    async def javascript(_request):
+        return web.FileResponse(ROOT / "web" / "app.js")
+
+    async def sdk(_request):
+        return web.FileResponse(ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js")
+
+    app.cleanup_ctx.append(lifecycle)
+    app.router.add_get("/", index)
+    app.router.add_get("/app.js", javascript)
+    app.router.add_get("/livekit.js", sdk)
+    app.router.add_post("/token", issue)
+    app.router.add_post("/metrics/{session}", ingest)
+    return app
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
+    args = parser.parse_args()
+    try:
+        config = Config.load()
+    except ValueError as error:
+        parser.exit(2, f"{error}\n")
+    if not (ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js").is_file():
+        parser.exit(2, "Browser SDK missing. Run npm ci first.\n")
+    logging.getLogger("livekit").setLevel(logging.ERROR)
+    web.run_app(create_app(config, tone=args.test_tone), host="127.0.0.1", port=8080,
+                access_log=None, shutdown_timeout=5)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Voice Transport</title>
+  <script defer src="/livekit.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Travel Voice Transport</h1>
+    <p id="status" role="status">Disconnected</p>
+    <p id="error" role="alert" hidden></p>
+    <button id="connect" type="button">Connect</button>
+    <button id="disconnect" type="button" disabled>Disconnect</button>
+    <button id="mute" type="button" disabled>Mute</button>
+    <button id="play" type="button" hidden>Enable remote audio</button>
+    <p><label for="level">Microphone level</label>
+      <meter id="level" min="0" max="1" value="0"></meter></p>
+    <details>
+      <summary>Audio diagnostics</summary>
+      <pre id="diagnostics">Connect to inspect capture and codec settings.</pre>
+    </details>
+    <div id="remote"></div>
+  </main>
+</body>
+</html>

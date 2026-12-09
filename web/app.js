@@ -1,0 +1,217 @@
+export function microphoneError(error) {
+  switch (error.name) {
+    case 'NotAllowedError':
+    case 'PermissionDeniedError':
+      return 'Microphone access was denied. Allow it in your browser settings, then reconnect.';
+    case 'NotFoundError':
+      return 'No microphone was found.';
+    case 'NotReadableError':
+      return 'The microphone could not be opened. Check your system settings.';
+    default:
+      return 'The microphone could not be started.';
+  }
+}
+
+if (typeof document !== 'undefined') initialize();
+
+function initialize() {
+  const ui = Object.fromEntries(
+    ['status', 'error', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote']
+      .map(id => [id, document.getElementById(id)]),
+  );
+  const sdk = window.LivekitClient;
+  let current;
+
+  function error(message) {
+    ui.error.textContent = message;
+    ui.error.hidden = !message;
+  }
+
+  function status(message) {
+    ui.status.textContent = message;
+  }
+
+  function report(session, event, fields = {}) {
+    if (!session.id) return;
+    fetch(`/metrics/${session.id}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event, ...fields }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+
+  function release(session) {
+    clearInterval(session.timer);
+    if (session.animation) cancelAnimationFrame(session.animation);
+    session.mic?.stop();
+    session.context?.close().catch(() => {});
+    if (current === session) {
+      current = undefined;
+      ui.remote.replaceChildren();
+      ui.level.value = 0;
+      ui.connect.disabled = false;
+      ui.disconnect.disabled = true;
+      ui.mute.disabled = true;
+      ui.mute.textContent = 'Mute';
+      ui.play.hidden = true;
+      status('Disconnected');
+    }
+  }
+
+  async function collectStats(session) {
+    if (session.sampling) return;
+    session.sampling = true;
+    try {
+      const stats = await session.mic.getRTCStatsReport();
+      if (!stats || current !== session) return;
+      const outbound = [...stats.values()].find(row => row.type === 'outbound-rtp' && row.kind === 'audio');
+      if (!outbound) return;
+      const codec = stats.get(outbound.codecId);
+      const receiver = stats.get(outbound.remoteId);
+      const pair = stats.get(stats.get(outbound.transportId)?.selectedCandidatePairId);
+      const network = {
+        codec: codec?.mimeType,
+        codec_clock_rate: codec?.clockRate,
+        codec_channels: codec?.channels,
+        packets_sent: outbound.packetsSent,
+        packets_lost: receiver?.packetsLost,
+        jitter_seconds: receiver?.jitter,
+        rtt_seconds: receiver?.roundTripTime ?? pair?.currentRoundTripTime,
+      };
+      ui.diagnostics.textContent = JSON.stringify({ capture: session.capture, webrtc: network }, null, 2);
+      report(session, 'webrtc', network);
+    } catch {
+      // Stats may disappear while the SDK replaces a sender during recovery.
+    } finally {
+      session.sampling = false;
+    }
+  }
+
+  function meter(session) {
+    const analyser = session.context.createAnalyser();
+    const media = new MediaStream([session.mic.mediaStreamTrack]);
+    session.context.createMediaStreamSource(media).connect(analyser);
+    const samples = new Float32Array(analyser.fftSize);
+    function draw() {
+      analyser.getFloatTimeDomainData(samples);
+      ui.level.value = session.mic.isMuted ? 0
+        : Math.sqrt(samples.reduce((sum, sample) => sum + sample * sample, 0) / samples.length);
+      session.animation = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  async function connect() {
+    if (!sdk || !navigator.mediaDevices?.getUserMedia) {
+      error('The LiveKit SDK or microphone capture is unavailable. Open the app using its loopback URL.');
+      return;
+    }
+    error('');
+    ui.connect.disabled = true;
+    status('Waiting for microphone permission…');
+    const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;
+    const room = new Room();
+    const session = { room };
+    current = session;
+    try {
+      session.context = new AudioContext();
+      session.context.resume().catch(() => {});
+      room.startAudio().catch(() => {});
+      try {
+        session.mic = await createLocalAudioTrack({
+          channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true,
+        });
+      } catch (cause) {
+        throw new Error(microphoneError(cause));
+      }
+      status('Connecting…');
+      const response = await fetch('/token', { method: 'POST' });
+      if (!response.ok) throw new Error(await response.text());
+      const { url, token, session: id } = await response.json();
+      session.id = id;
+      room.on(RoomEvent.TrackSubscribed, track => {
+        if (track.kind === Track.Kind.Audio) ui.remote.append(track.attach());
+      });
+      room.on(RoomEvent.TrackUnsubscribed, track => track.detach().forEach(element => element.remove()));
+      room.on(RoomEvent.AudioPlaybackStatusChanged, () => { ui.play.hidden = room.canPlaybackAudio; });
+      room.on(RoomEvent.Reconnecting, () => {
+        status('Reconnecting…');
+        report(session, 'reconnecting');
+      });
+      room.on(RoomEvent.Reconnected, () => {
+        status('Connected');
+        report(session, 'reconnected');
+      });
+      room.on(RoomEvent.Disconnected, () => {
+        report(session, 'disconnected');
+        release(session);
+      });
+      const started = performance.now();
+      await room.connect(url, token);
+      report(session, 'connected', { elapsed_ms: performance.now() - started });
+      await room.localParticipant.publishTrack(session.mic, {
+        source: Track.Source.Microphone,
+        forceStereo: false,
+      });
+      if (current !== session) return;
+      const settings = session.mic.mediaStreamTrack.getSettings();
+      session.capture = {
+        sample_rate: settings.sampleRate,
+        channels: settings.channelCount,
+        echo_cancellation: settings.echoCancellation,
+        noise_suppression: settings.noiseSuppression,
+        auto_gain_control: settings.autoGainControl,
+      };
+      report(session, 'capture', session.capture);
+      ui.diagnostics.textContent = JSON.stringify({ capture: session.capture }, null, 2);
+      meter(session);
+      session.timer = setInterval(() => collectStats(session), 5000);
+      collectStats(session);
+      ui.disconnect.disabled = false;
+      ui.mute.disabled = false;
+      ui.play.hidden = room.canPlaybackAudio;
+      status('Connected');
+    } catch (cause) {
+      if (current === session) error(cause instanceof Error ? cause.message : 'Connection failed.');
+      try {
+        await room.disconnect();
+      } finally {
+        release(session);
+      }
+    }
+  }
+
+  ui.connect.addEventListener('click', connect);
+  ui.disconnect.addEventListener('click', async () => {
+    const session = current;
+    ui.disconnect.disabled = true;
+    ui.mute.disabled = true;
+    try {
+      await session.room.disconnect();
+    } finally {
+      release(session);
+    }
+  });
+  ui.mute.addEventListener('click', async () => {
+    const session = current;
+    ui.mute.disabled = true;
+    try {
+      if (session.mic.isMuted) await session.mic.unmute();
+      else await session.mic.mute();
+      if (current === session) ui.mute.textContent = session.mic.isMuted ? 'Unmute' : 'Mute';
+    } catch {
+      if (current === session) error('Could not change the microphone mute state.');
+    } finally {
+      if (current === session) ui.mute.disabled = false;
+    }
+  });
+  ui.play.addEventListener('click', async () => {
+    try {
+      await current.room.startAudio();
+      ui.play.hidden = true;
+    } catch {
+      error('Remote audio playback is blocked by the browser.');
+    }
+  });
+}
