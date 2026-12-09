@@ -11,6 +11,7 @@ from dotenv import dotenv_values
 
 from perception.sarvam import SarvamProvider
 from perception.service import SpeechService
+from perception.travel import keyterms
 
 from .config import ROOT, Config
 from .metrics import Metrics
@@ -176,13 +177,16 @@ def main():
     parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
     parser.add_argument("--asr-provider", choices=("off", "sarvam"), default="off",
                         help="Enable optional live transcription (default off)")
+    parser.add_argument("--travel-keyterms", action="store_true", help="Enable Sarvam travel keyterms")
     args = parser.parse_args()
+    if args.travel_keyterms and args.asr_provider != "sarvam":
+        parser.error("--travel-keyterms requires --asr-provider sarvam")
     speech = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
         if not key:
             parser.error("SARVAM_API_KEY is missing")
-        speech = SpeechService(SarvamProvider(key))
+        speech = SpeechService(SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else ()))
     try:
         config = Config.load()
     except ValueError as error:

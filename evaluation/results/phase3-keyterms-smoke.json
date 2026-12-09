@@ -1,0 +1,845 @@
+{
+  "model": "saaras:v4",
+  "keyterms_enabled": true,
+  "input_samples": 88000,
+  "events": [
+    {
+      "kind": "status",
+      "raw": "listening",
+      "language": null,
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white pain",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white pain",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scar",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scarlet",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white pain",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scar",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scarlet",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scarlet smoke",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scarlet smoke fac",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "partial",
+      "raw": "With her white paint and her scarlet smoke",
+      "language": "en-IN",
+      "start_sample": null,
+      "end_sample": null,
+      "event_id": null
+    },
+    {
+      "kind": "final",
+      "raw": "With her white paint and her scarlet smokestack, the Inverness.",
+      "language": "en-IN",
+      "start_sample": 320,
+      "end_sample": 81600,
+      "event_id": null
+    }
+  ],
+  "metrics": [
+    {
+      "event": "asr_connected",
+      "elapsed_ms": 163.17766699648928
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 0,
+      "end_sample": 1600,
+      "queue_wait_ms": 163.33275,
+      "queue_depth": 1
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 1600,
+      "end_sample": 3200,
+      "queue_wait_ms": 62.774334,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 3200,
+      "end_sample": 4800,
+      "queue_wait_ms": 0.077292,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 4800,
+      "end_sample": 6400,
+      "queue_wait_ms": 0.223458,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 6400,
+      "end_sample": 8000,
+      "queue_wait_ms": 0.180958,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 8000,
+      "end_sample": 9600,
+      "queue_wait_ms": 0.232542,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 9600,
+      "end_sample": 11200,
+      "queue_wait_ms": 0.246417,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 11200,
+      "end_sample": 12800,
+      "queue_wait_ms": 0.266375,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 12800,
+      "end_sample": 14400,
+      "queue_wait_ms": 0.220542,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 14400,
+      "end_sample": 16000,
+      "queue_wait_ms": 0.242542,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 16000,
+      "end_sample": 17600,
+      "queue_wait_ms": 0.234041,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "first_partial_since_input_ms": 1078.29775
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 17600,
+      "end_sample": 19200,
+      "queue_wait_ms": 0.373208,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 38.078917
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 19200,
+      "end_sample": 20800,
+      "queue_wait_ms": 0.114667,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 20800,
+      "end_sample": 22400,
+      "queue_wait_ms": 0.095375,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 22400,
+      "end_sample": 24000,
+      "queue_wait_ms": 0.162917,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 24000,
+      "end_sample": 25600,
+      "queue_wait_ms": 0.108917,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 25600,
+      "end_sample": 27200,
+      "queue_wait_ms": 0.273958,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 27200,
+      "end_sample": 28800,
+      "queue_wait_ms": 0.186125,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 28800,
+      "end_sample": 30400,
+      "queue_wait_ms": 0.15775,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 30400,
+      "end_sample": 32000,
+      "queue_wait_ms": 0.146042,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 32000,
+      "end_sample": 33600,
+      "queue_wait_ms": 0.326875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 965.90925
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 9.139583
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 8.646708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 33600,
+      "end_sample": 35200,
+      "queue_wait_ms": 0.043792,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 30.720292
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 25.343292
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 35200,
+      "end_sample": 36800,
+      "queue_wait_ms": 0.137292,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 36800,
+      "end_sample": 38400,
+      "queue_wait_ms": 0.137208,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 38400,
+      "end_sample": 40000,
+      "queue_wait_ms": 0.256875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 40000,
+      "end_sample": 41600,
+      "queue_wait_ms": 0.183875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 432.944333
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 8.796792
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 6.5245
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 16.5235
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 6.932458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 41600,
+      "end_sample": 43200,
+      "queue_wait_ms": 0.155083,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 5.49875
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 9.15775
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 6.595333
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 8.494167
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 43200,
+      "end_sample": 44800,
+      "queue_wait_ms": 0.260959,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 44800,
+      "end_sample": 46400,
+      "queue_wait_ms": 0.35075,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 46400,
+      "end_sample": 48000,
+      "queue_wait_ms": 0.122084,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 48000,
+      "end_sample": 49600,
+      "queue_wait_ms": 0.159833,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 453.20075
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 0.0455
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 4.907667
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 7.934333
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 4.940958
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 4.242667
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 49600,
+      "end_sample": 51200,
+      "queue_wait_ms": 0.120916,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 4.663125
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 4.852833
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 3.754625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 51200,
+      "end_sample": 52800,
+      "queue_wait_ms": 0.25725,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 52800,
+      "end_sample": 54400,
+      "queue_wait_ms": 0.191791,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 54400,
+      "end_sample": 56000,
+      "queue_wait_ms": 0.07975,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 56000,
+      "end_sample": 57600,
+      "queue_wait_ms": 0.23225,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 463.471334
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 57600,
+      "end_sample": 59200,
+      "queue_wait_ms": 0.234333,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 59200,
+      "end_sample": 60800,
+      "queue_wait_ms": 0.259875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 60800,
+      "end_sample": 62400,
+      "queue_wait_ms": 0.146208,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 62400,
+      "end_sample": 64000,
+      "queue_wait_ms": 0.260916,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 64000,
+      "end_sample": 65600,
+      "queue_wait_ms": 0.198166,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 65600,
+      "end_sample": 67200,
+      "queue_wait_ms": 0.368709,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 67200,
+      "end_sample": 68800,
+      "queue_wait_ms": 0.112625,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 68800,
+      "end_sample": 70400,
+      "queue_wait_ms": 0.232042,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 70400,
+      "end_sample": 72000,
+      "queue_wait_ms": 0.157292,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 72000,
+      "end_sample": 73600,
+      "queue_wait_ms": 0.213875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 1026.286708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 73600,
+      "end_sample": 75200,
+      "queue_wait_ms": 0.200083,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 75200,
+      "end_sample": 76800,
+      "queue_wait_ms": 0.296958,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 76800,
+      "end_sample": 78400,
+      "queue_wait_ms": 0.179458,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 78400,
+      "end_sample": 80000,
+      "queue_wait_ms": 0.253958,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 80000,
+      "end_sample": 81600,
+      "queue_wait_ms": 0.168875,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "partial",
+      "start_sample": null,
+      "end_sample": null,
+      "partial_interval_ms": 501.200292
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 81600,
+      "end_sample": 83200,
+      "queue_wait_ms": 0.206958,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "final",
+      "start_sample": 320,
+      "end_sample": 81600,
+      "since_provider_speech_end_ms": 93.569
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 83200,
+      "end_sample": 84800,
+      "queue_wait_ms": 0.18025,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 84800,
+      "end_sample": 86400,
+      "queue_wait_ms": 0.284083,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 86400,
+      "end_sample": 88000,
+      "queue_wait_ms": 0.166042,
+      "queue_depth": 0
+    },
+    {
+      "event": "asr_session_end",
+      "billed_audio_seconds": 5.5
+    }
+  ]
+}
