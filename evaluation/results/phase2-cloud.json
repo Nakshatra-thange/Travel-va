@@ -1,0 +1,29 @@
+{
+  "kind": "live_cloud_python_synthetic",
+  "noise_mode": "webrtc",
+  "frames": 628,
+  "formats": [
+    [
+      48000,
+      1,
+      10.0
+    ]
+  ],
+  "codecs": [
+    "audio/opus"
+  ],
+  "return_tone_decoded": true,
+  "backend_connect_ms": 740.1569170033326,
+  "first_frame_ms": 4.075292,
+  "interarrival_median_ms": 9.987667,
+  "fps_median": 99.9981480443233,
+  "output_samples": 100480,
+  "output_rate": 16000,
+  "process_samples": [
+    {
+      "cpu_percent": 34.135508149833285,
+      "peak_rss_bytes": 100794368
+    }
+  ],
+  "errors": []
+}

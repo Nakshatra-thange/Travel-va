@@ -107,3 +107,34 @@ A separate 100-second speech smoke yielded exactly 1,600,000 samples at 16 kHz, 
 All 21 Python and 5 JavaScript tests passed (previously 17 and 5). A synthetic Cloud call decoded the return tone and fed the callback 100,960 contiguous 16 kHz samples from 631 incoming 10 ms PCM frames, including the final drain. The callback sample count matched the pipeline shutdown event. Median frame rate and interarrival were 100.03 frames/s and 9.99 ms. No transport or preprocessing errors were logged.
 
 New preprocessing events report input signal levels, selected settings and output rate, windowed P50/P95/P99 worker compute time by stage, SoXR pending output, and final input/output sample counts. Worker compute excludes thread dispatch and downstream callback time. The eight-frame SDK buffer has no public occupancy or overwrite counters. The application admits at most one in-flight job per track and has no frame job queue. Whole-session sample accounting detects processing losses among frames handed to the pipeline, and cannot identify every upstream frame loss.
+
+## Phase 2 final regression and benchmark
+
+The offline benchmark reuses nine deterministic LibriSpeech-derived fixtures for all configurations. Each mode processed 10,800 frames (108 seconds) and delivered exactly 1,728,000 samples at 16 kHz after draining. Configurations A and D bypass noise suppression. Configuration B requests browser suppression, which is outside this offline test. Configuration C runs native RNNoise. The browser was tested separately through LiveKit Cloud.
+
+| Configuration | Backend P50 / P95 / P99 (ms) | Wall RTF |
+| --- | ---: | ---: |
+| A · AEC and AGC on, NS off | 0.0093 / 0.0114 / 0.0222 | 0.00121 |
+| B · AEC and AGC on, WebRTC NS | 0.0093 / 0.0110 / 0.0171 | 0.00096 |
+| C · AEC and AGC on, RNNoise | 0.0947 / 0.1077 / 0.1388 | 0.00992 |
+| D · AEC, AGC and NS off | 0.0088 / 0.0101 / 0.0150 | 0.00089 |
+
+C's RNNoise-only P50/P95/P99 was 0.0854/0.0960/0.1184 ms. Across configurations, resampler P95 was 0.0046–0.0054 ms and offline peak RSS was 54.2–56.0 MiB. This was an unpaced benchmark, so actively running one core is expected. The RTF divides elapsed wall time by audio duration. Browser processing overhead is outside these measurements.
+
+The first final browser matrix uncovered a faulty browser-side test assumption in D. Chrome's fake microphone reported 44.1 kHz stereo with native enhancements off. The test now distinguishes browser capture from both the Opus RTP clock and the strict 48 kHz mono backend PCM contract. The standalone D rerun passed, including the pinned SDK's signaling-reconnect simulation. The MacPorts origin mirror's TLS validation failed during initial dependency acquisition. The primary MacPorts endpoint supplied the pinned, locally verified ARM64 archive.
+
+All four final Chrome configurations passed capture configuration, Opus, mute/unmute, remote playback, session changes, and output accounting. D also recovered from the LiveKit SDK signaling-reconnect simulation. Browser PCM in D reported 44.1 kHz stereo. Every session delivered decoded 48 kHz mono PCM in 10 ms frames to Python and emitted 16 kHz mono PCM16 from the pipeline.
+
+| Run | Received frames | Median frames/s | Median / max interarrival (ms) | Median CPU (% of one core) | Peak RSS (MiB) | Output samples |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phase 1 physical enhanced baseline | 4,152 | 99.97 | 9.92 / — | 17.27 | 66.42 | — |
+| A | 1,326 | 99.95 | 9.99 / 30.96 | 13.91 | 89.97 | 212,160 |
+| B | 1,336 | 99.99 | 9.94 / 18.21 | 14.16 | 89.97 | 213,760 |
+| C | 6,399 | 99.99 | 9.97 / 107.93 | 16.95 | 89.97 | 1,023,840 |
+| D | 2,054 | 99.98 | 9.96 / 26.15 | 18.57 | 89.97 | 328,640 |
+
+C sustained 64 seconds of media and the backend process high-water RSS stayed at 89.97 MiB over its sampled window. RSS is the high-water mark of a single Python server and test controller across configurations. The bounded application handoff produced every expected sample from observed input frames, including at shutdown. Browser RTP diagnostics reported loss in some sessions and C had a 107.93 ms maximum delivery gap. SDK queue depth and drop counts are unavailable, so this result does not establish lossless network delivery or rule out long-duration leaks. The worst observed preprocessing-window P95 was 1.452 ms. The application limits in-flight processing to one frame per track.
+
+The final independent Python-to-Python Cloud smoke decoded the tone, received 628 frames, emitted 100,480 samples, and had 9.99 ms median interarrival. The original Phase 1 synthetic retry had 631 frames and 9.98 ms median interarrival. The final synthetic process sampled 34.14% of one core and 96.12 MiB peak RSS, versus 26.15% and 87.38 MiB in the Phase 1 synthetic retry. These single resource samples describe both Python participants in each run. They cannot isolate the cost of browser capture processing. The first Phase 1 timeout remains in the baseline above.
+
+The final regression run passed 22 Python and 5 JavaScript tests, with clean dependency checks. The machine-readable reports are [offline](../evaluation/results/phase2-offline.json), [Chrome](../evaluation/results/phase2-browser.json), and [Cloud](../evaluation/results/phase2-cloud.json). Physical AEC echo-only and double-talk, physical noise and gain trials, residual echo, ERLE, and comparative acoustic scores remain unevaluated. AEC3 and AGC2 were not identified. No WER, entity recognition, or conversational latency claims were evaluated.

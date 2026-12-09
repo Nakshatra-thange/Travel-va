@@ -51,7 +51,7 @@ See [architecture](ARCHITECTURE.md) and [metric definitions](docs/evaluation.md)
 
 Start the server with `.venv/bin/python -m transport.server --test-tone` and open `http://127.0.0.1:8080/`. If a server from before the change is already running, restart it to include the requested setting in server metrics. The page defaults to echo cancellation enabled. Use **Disconnect** before changing the checkbox, then **Connect** to apply it to a new microphone track.
 
-Open **Audio diagnostics** and compare `echo_cancellation_requested` with `echo_cancellation`. A reported `null` means the browser did not provide a setting. Keep **Noise suppression** set to WebRTC for this comparison and verify that `noise_suppression` and `auto_gain_control` report on in both modes.
+Open **Audio diagnostics** and compare `echo_cancellation_requested` with `echo_cancellation`. A reported `null` means the browser did not provide a setting. Keep **Noise suppression** set to WebRTC and **Automatic gain control** checked for this comparison and verify that `noise_suppression` and `auto_gain_control` report on in both modes.
 
 For a qualitative comparison, use speakers with the same volume, microphone position, room, and browser across trials.
 
@@ -75,7 +75,7 @@ open http://127.0.0.1:8080/
 tail -F metrics/transport.jsonl
 ```
 
-1. Leave **Echo cancellation** checked. Connect with **Noise suppression** set to WebRTC, then inspect `noise_suppression_requested` and `noise_suppression` in **Audio diagnostics**. The reported value can be `null` when unavailable. Confirm AEC and AGC both report on.
+1. Leave **Echo cancellation** and **Automatic gain control** checked. Connect with **Noise suppression** set to WebRTC, then inspect `noise_suppression_requested` and `noise_suppression` in **Audio diagnostics**. The reported value can be `null` when unavailable. Confirm AEC and AGC both report on.
 2. In turn, run a fan, tap the same keys at a steady pace, and play background speech from a separate device. For each source, use a short noise-only interval and then speak the same phrase over the noise. Keep the room, noise level, and microphone position fixed.
 3. Disconnect, set **Noise suppression** to Off, and reconnect. Verify that the browser reports suppression off and still reports AEC and AGC on. Repeat the same noises and phrases. Check the microphone meter, backend frame logs, mute and unmute, and return tone in both modes.
 
@@ -83,7 +83,7 @@ This checks capture and transport. For a subjective audio comparison, monitor th
 
 ## Optional native RNNoise on Apple Silicon
 
-Install the pinned Xiph RNNoise 0.2 ARM64 library locally with `sh scripts/install-rnnoise-macos.sh`, then restart the server. The installer downloads a published MacPorts binary archive, verifies its SHA-256, and extracts the dylib and license into the ignored `.native/` directory. Select **RNNoise** before connecting. **WebRTC** remains the default and **Off** disables noise suppression. RNNoise requires the browser to report its own noise suppression off, preventing stacked suppression. The server returns an explicit error if RNNoise was selected and the native library could not be loaded.
+On Apple Silicon macOS 15 or later, install the pinned Xiph RNNoise 0.2 ARM64 library locally with `sh scripts/install-rnnoise-macos.sh`, then restart the server. The installer downloads a published MacPorts binary archive, verifies its SHA-256, and extracts the dylib and license into the ignored `.native/` directory. Select **RNNoise** before connecting. **WebRTC** remains the default and **Off** disables noise suppression. RNNoise requires the browser to report its own noise suppression off, preventing stacked suppression. The server returns an explicit error if RNNoise was selected and the native library could not be loaded.
 
 RNNoise is distributed under the BSD 3-Clause license. [Xiph release](https://github.com/xiph/rnnoise/releases/tag/v0.2) · [MacPorts package](https://packages.macports.org/rnnoise/)
 
@@ -102,3 +102,17 @@ sh scripts/install-rnnoise-macos.sh
 ```
 
 Open `http://127.0.0.1:8080/`. Choose microphone processing before connecting. Defaults are AEC on, WebRTC noise suppression, AGC on, and 16 kHz backend output. Uncheck **16 kHz backend output** to keep the 48 kHz PCM rate. In another terminal, use `tail -F metrics/transport.jsonl` to inspect transport and preprocessing events. Stop the server with Ctrl+C to drain active streams and metrics. See [the downstream PCM interface](ARCHITECTURE.md#backend-pcm-pipeline).
+
+## Reproduce Phase 2 checks
+
+From `voice-a` with the prerequisites above:
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+node --test tests/browser.test.js
+.venv/bin/python -m evaluation.benchmark --write-fixtures metrics/fixtures --output metrics/offline.json
+.venv/bin/python -m evaluation.browser_smoke --output metrics/browser.json
+.venv/bin/python -m evaluation.cloud_smoke --output metrics/cloud.json
+```
+
+The browser smoke uses installed Google Chrome in an isolated headless profile with a synthetic microphone. It runs on an ephemeral local port. The two live smokes use the existing LiveKit Cloud credentials. Browser mode C is skipped when RNNoise is absent. Offline fixtures and browser capture results serve different purposes. See [the evaluation notes](docs/evaluation.md).

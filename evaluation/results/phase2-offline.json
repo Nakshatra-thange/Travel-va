@@ -1,0 +1,164 @@
+{
+  "kind": "offline_backend",
+  "architecture": "arm64",
+  "python": "3.12.12",
+  "seed": 42,
+  "fixture_samples": {
+    "clean": 192000,
+    "stationary_10db": 192000,
+    "nonstationary_5db": 192000,
+    "silence": 192000,
+    "quiet_minus24db": 192000,
+    "loud_peak_90pct": 192000,
+    "far_end_reference": 192000,
+    "echo_only": 192000,
+    "double_talk": 192000
+  },
+  "configurations": {
+    "A": {
+      "settings": {
+        "noise_mode": "off",
+        "echo_cancellation": true,
+        "auto_gain_control": true,
+        "resample": true
+      },
+      "frames": 10800,
+      "input_seconds": 108.0,
+      "output_samples": 1728000,
+      "output_seconds": 108.0,
+      "stage_ms": {
+        "total": {
+          "p50": 0.00925,
+          "p95": 0.011417,
+          "p99": 0.02216991000000006
+        },
+        "input_levels": {
+          "p50": 0.005167,
+          "p95": 0.006584,
+          "p99": 0.011875410000000008
+        },
+        "resampling": {
+          "p50": 0.003583,
+          "p95": 0.005041,
+          "p99": 0.006875
+        }
+      },
+      "wall_rtf": 0.0012091986944950703,
+      "cpu_percent_of_one_core": 89.57875906717672,
+      "peak_rss_bytes_process": 56836096,
+      "median_soxr_pending_ms": 11.25,
+      "max_soxr_pending_ms": 20.0,
+      "sample_count_error": 0
+    },
+    "B": {
+      "settings": {
+        "noise_mode": "webrtc",
+        "echo_cancellation": true,
+        "auto_gain_control": true,
+        "resample": true
+      },
+      "frames": 10800,
+      "input_seconds": 108.0,
+      "output_samples": 1728000,
+      "output_seconds": 108.0,
+      "stage_ms": {
+        "total": {
+          "p50": 0.009292,
+          "p95": 0.011042,
+          "p99": 0.01708342000000001
+        },
+        "input_levels": {
+          "p50": 0.005167,
+          "p95": 0.006458,
+          "p99": 0.009334830000000018
+        },
+        "resampling": {
+          "p50": 0.003583,
+          "p95": 0.005,
+          "p99": 0.006167410000000009
+        }
+      },
+      "wall_rtf": 0.0009641523981742837,
+      "cpu_percent_of_one_core": 99.65863414648918,
+      "peak_rss_bytes_process": 56934400,
+      "median_soxr_pending_ms": 11.25,
+      "max_soxr_pending_ms": 20.0,
+      "sample_count_error": 0
+    },
+    "C": {
+      "settings": {
+        "noise_mode": "rnnoise",
+        "echo_cancellation": true,
+        "auto_gain_control": true,
+        "resample": true
+      },
+      "frames": 10800,
+      "input_seconds": 108.0,
+      "output_samples": 1728000,
+      "output_seconds": 108.0,
+      "stage_ms": {
+        "total": {
+          "p50": 0.094708,
+          "p95": 0.107708,
+          "p99": 0.13875292000000006
+        },
+        "input_levels": {
+          "p50": 0.005417,
+          "p95": 0.008,
+          "p99": 0.01458301
+        },
+        "resampling": {
+          "p50": 0.003709,
+          "p95": 0.005417,
+          "p99": 0.011917410000000008
+        },
+        "rnnoise": {
+          "p50": 0.085375,
+          "p95": 0.095959,
+          "p99": 0.11842033000000007
+        }
+      },
+      "wall_rtf": 0.009919881555645218,
+      "cpu_percent_of_one_core": 95.4457147370246,
+      "peak_rss_bytes_process": 58671104,
+      "median_soxr_pending_ms": 11.25,
+      "max_soxr_pending_ms": 20.0,
+      "sample_count_error": 0
+    },
+    "D": {
+      "settings": {
+        "noise_mode": "off",
+        "echo_cancellation": false,
+        "auto_gain_control": false,
+        "resample": true
+      },
+      "frames": 10800,
+      "input_seconds": 108.0,
+      "output_samples": 1728000,
+      "output_seconds": 108.0,
+      "stage_ms": {
+        "total": {
+          "p50": 0.00875,
+          "p95": 0.010125,
+          "p99": 0.01495941000000001
+        },
+        "input_levels": {
+          "p50": 0.004875,
+          "p95": 0.005291049999999999,
+          "p99": 0.008794500000000054
+        },
+        "resampling": {
+          "p50": 0.003375,
+          "p95": 0.004625,
+          "p99": 0.004833
+        }
+      },
+      "wall_rtf": 0.0008860555554511612,
+      "cpu_percent_of_one_core": 100.0020900069752,
+      "peak_rss_bytes_process": 58671104,
+      "median_soxr_pending_ms": 11.25,
+      "max_soxr_pending_ms": 20.0,
+      "sample_count_error": 0
+    }
+  }
+}

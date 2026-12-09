@@ -40,8 +40,9 @@ class PcmChunk:
 
 
 class AudioPipeline:
-    def __init__(self, settings, library=None):
+    def __init__(self, settings, library=None, *, latency_window=100):
         self.settings = settings
+        self.latency_window = latency_window
         self.resampler = StreamingResampler() if settings.resample else None
         self.denoiser = RNNoise(library) if settings.noise_mode is NoiseMode.RNNOISE else None
         self.output_rate = OUTPUT_RATE if self.resampler else INPUT_RATE
@@ -88,7 +89,7 @@ class AudioPipeline:
             self.times["resampling"].append(perf_counter_ns() - now)
         chunk = self.chunk(pcm)
         self.times["total"].append(perf_counter_ns() - start)
-        latency = self.latency_summary() if len(self.times["total"]) >= 100 else None
+        latency = self.latency_summary() if len(self.times["total"]) >= self.latency_window else None
         return chunk, levels, latency
 
     def latency_summary(self):

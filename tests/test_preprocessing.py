@@ -193,3 +193,22 @@ class AudioPipelineTests(unittest.TestCase):
         self.assertIsNone(levels)
         self.assertIsNone(latency)
         self.assertIsNone(stream.finish()[0])
+
+
+class EvaluationFixtureTests(unittest.TestCase):
+    def test_deterministic_fixture_contract_and_snr(self):
+        from evaluation.benchmark import fixtures
+
+        first, second = fixtures(), fixtures()
+        clean = first["clean"].astype(np.float64)
+        self.assertEqual(len(first), 9)
+        for name, clip in first.items():
+            with self.subTest(fixture=name):
+                self.assertEqual((clip.size, clip.dtype), (clean.size, np.dtype("int16")))
+                np.testing.assert_array_equal(clip, second[name])
+        for name, target in (("stationary_10db", 10), ("nonstationary_5db", 5)):
+            residual = first[name] - clean
+            snr = 20 * np.log10(np.linalg.norm(clean) / np.linalg.norm(residual))
+            self.assertAlmostEqual(snr, target, delta=.1)
+        self.assertFalse(first["silence"].any())
+        self.assertFalse(first["echo_only"][:2880].any())
