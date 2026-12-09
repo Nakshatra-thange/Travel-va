@@ -1,0 +1,55 @@
+{
+  "kind": "live_cloud_python_synthetic",
+  "noise_mode": "rnnoise",
+  "frames": 2386,
+  "formats": [
+    [
+      48000,
+      1,
+      10.0
+    ]
+  ],
+  "codecs": [
+    "audio/opus"
+  ],
+  "return_tone_decoded": true,
+  "backend_connect_ms": 1153.5109169926727,
+  "first_frame_ms": 7.702167,
+  "interarrival_median_ms": 9.98975,
+  "interarrival_p95_ms": 12.4161127,
+  "interarrival_p99_ms": 18.211667239999997,
+  "interarrival_max_ms": 117.431458,
+  "gaps": {
+    "20": 15,
+    "50": 1,
+    "100": 1
+  },
+  "first_pcm_output_ms": 20.47575,
+  "worker_wait_window_max_p95_ms": 1.0644190499999995,
+  "fps_median": 99.96234507536369,
+  "output_samples": 381760,
+  "output_rate": 16000,
+  "process_samples": [
+    {
+      "cpu_percent": 28.814546658098585,
+      "peak_rss_bytes": 95748096
+    },
+    {
+      "cpu_percent": 29.267270053477702,
+      "peak_rss_bytes": 95748096
+    },
+    {
+      "cpu_percent": 27.6164287450824,
+      "peak_rss_bytes": 95748096
+    },
+    {
+      "cpu_percent": 19.39246330463983,
+      "peak_rss_bytes": 95748096
+    },
+    {
+      "cpu_percent": 19.4974391911469,
+      "peak_rss_bytes": 95748096
+    }
+  ],
+  "errors": []
+}

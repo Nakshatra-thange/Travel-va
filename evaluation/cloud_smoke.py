@@ -15,7 +15,7 @@ from transport.config import Config
 from transport.server import ORIGIN, create_app
 
 
-async def run(metrics_path, mode):
+async def run(metrics_path, mode, seconds=6.5):
     delivered = 0
     tone = asyncio.Event()
     readers = []
@@ -59,7 +59,7 @@ async def run(metrics_path, mode):
         track = rtc.LocalAudioTrack.create_audio_track("synthetic-smoke", source)
         await room.local_participant.publish_track(track, rtc.TrackPublishOptions(source=rtc.TrackSource.SOURCE_MICROPHONE))
         frame = rtc.AudioFrame(bytes(960), 48000, 1, 480)
-        for _ in range(650):
+        for _ in range(round(seconds * 100)):
             await source.capture_frame(frame)
         await asyncio.wait_for(tone.wait(), 5)
     finally:
@@ -84,12 +84,19 @@ async def run(metrics_path, mode):
     assert not errors and tone.is_set() and events("test_tone_sent")
     end, = events("preprocessing_end")
     assert delivered == end["output_samples"] == end["input_samples"] // 3 == len(frames) * 160
+    gaps = [r["interarrival_ms"] for r in frames if r["interarrival_ms"] is not None]
     return {
         "kind": "live_cloud_python_synthetic", "noise_mode": mode, "frames": len(frames),
         "formats": sorted(formats), "codecs": sorted(codecs), "return_tone_decoded": tone.is_set(),
         "backend_connect_ms": events("backend_connected")[0]["elapsed_ms"],
         "first_frame_ms": events("first_frame")[0]["since_subscription_ms"],
-        "interarrival_median_ms": statistics.median(r["interarrival_ms"] for r in frames[1:]),
+        "interarrival_median_ms": statistics.median(gaps),
+        "interarrival_p95_ms": statistics.quantiles(gaps, n=100)[94],
+        "interarrival_p99_ms": statistics.quantiles(gaps, n=100)[98],
+        "interarrival_max_ms": max(gaps),
+        "gaps": {str(ms): sum(gap > ms for gap in gaps) for ms in (20, 50, 100)},
+        "first_pcm_output_ms": events("first_pcm_output")[0]["since_first_input_ms"],
+        "worker_wait_window_max_p95_ms": max(r["p95_ms"] for r in events("worker_wait")),
         "fps_median": statistics.median(r["frames_per_second"] for r in events("frame_rate")),
         "output_samples": delivered, "output_rate": end["output_rate"],
         "process_samples": [{k: r[k] for k in ("cpu_percent", "peak_rss_bytes")} for r in events("process")],
@@ -101,10 +108,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["off", "webrtc", "rnnoise"], default="webrtc")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--seconds", type=float, default=6.5)
     options = parser.parse_args()
+    if not 6 <= options.seconds <= 90:
+        parser.error("seconds must be between 6 and 90")
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory() as scratch:
-        result = asyncio.run(asyncio.wait_for(run(Path(scratch) / "smoke.jsonl", options.mode), 45))
+        result = asyncio.run(asyncio.wait_for(run(Path(scratch) / "smoke.jsonl", options.mode, options.seconds), options.seconds + 40))
     report = json.dumps(result, indent=2) + "\n"
     if options.output:
         options.output.write_text(report)

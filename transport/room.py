@@ -16,6 +16,16 @@ async def consume(stream, emit, track_sid, on_frame=None):
     previous = None
     window = started
     count = 0
+    gaps = []
+
+    def report_gaps():
+        if gaps:
+            p50, p95, p99 = np.percentile(gaps, [50, 95, 99]).tolist()
+            emit("delivery_gaps", track_sid=track_sid, intervals=len(gaps), p50_ms=p50, p95_ms=p95,
+                 p99_ms=p99, max_ms=max(gaps), **{f"over_{ms}ms": sum(gap > ms for gap in gaps)
+                                              for ms in (20, 50, 100)})
+            gaps.clear()
+
     try:
         async for event in stream:
             now = time.monotonic_ns()
@@ -26,14 +36,18 @@ async def consume(stream, emit, track_sid, on_frame=None):
                  channels=frame.num_channels, samples_per_channel=frame.samples_per_channel,
                  duration_ms=1000 * frame.samples_per_channel / frame.sample_rate,
                  interarrival_ms=None if previous is None else (now - previous) / 1e6)
+            if previous is not None:
+                gaps.append((now - previous) / 1e6)
             previous = now
             count += 1
             if now - window >= 1_000_000_000:
                 emit("frame_rate", track_sid=track_sid, frames_per_second=count * 1e9 / (now - window))
+                report_gaps()
                 window, count = now, 0
             if on_frame is not None:
                 await on_frame(frame, now)
     finally:
+        report_gaps()
         await stream.aclose()
 
 
@@ -101,9 +115,32 @@ class Session:
         pipeline = None
         stats = None
         submitted = None
+        wait_ms = []
+        expected_sample = 0
+
+        def run(pcm, arrival_ns, submitted_ns):
+            waiting = (time.monotonic_ns() - submitted_ns) / 1e6
+            return *pipeline.process(pcm, arrival_ns), waiting
+
+        def report_wait():
+            if wait_ms:
+                p50, p95, p99 = np.percentile(wait_ms, [50, 95, 99]).tolist()
+                self.emit("worker_wait", track_sid=track.sid, frames=len(wait_ms),
+                          p50_ms=p50, p95_ms=p95, p99_ms=p99, max_ms=max(wait_ms))
+                wait_ms.clear()
 
         async def deliver(chunk):
-            if chunk is not None and self.on_audio is not None:
+            nonlocal expected_sample
+            if chunk is None:
+                return
+            if chunk.start_sample != expected_sample:
+                self.emit("sample_discontinuity", track_sid=track.sid, expected=expected_sample,
+                          observed=chunk.start_sample)
+            if expected_sample == 0:
+                self.emit("first_pcm_output", track_sid=track.sid,
+                          since_first_input_ms=(time.monotonic_ns() - chunk.origin_arrival_ns) / 1e6)
+            expected_sample = chunk.start_sample + chunk.samples.size
+            if self.on_audio is not None:
                 await self.on_audio(self.name, track.sid, chunk)
 
         async def preprocess(frame, arrival_ns):
@@ -111,8 +148,11 @@ class Session:
             if frame.sample_rate != INPUT_RATE or frame.num_channels != 1:
                 raise ValueError("Unexpected LiveKit PCM format")
             pcm = np.frombuffer(frame.data, dtype=np.int16)
-            submitted = asyncio.create_task(asyncio.to_thread(pipeline.process, pcm, arrival_ns))
-            chunk, levels, latency = await asyncio.shield(submitted)
+            submitted = asyncio.create_task(asyncio.to_thread(run, pcm, arrival_ns, time.monotonic_ns()))
+            chunk, levels, latency, waiting = await asyncio.shield(submitted)
+            wait_ms.append(waiting)
+            if len(wait_ms) >= 100:
+                report_wait()
             submitted = None
             if levels:
                 self.emit("audio_input_levels", track_sid=track.sid, **levels)
@@ -147,7 +187,8 @@ class Session:
                         if isinstance(result, BaseException):
                             self.emit("audio_error", error_type=type(result).__name__)
                         else:
-                            pending_chunk, levels, latency = result
+                            pending_chunk, levels, latency, waiting = result
+                            wait_ms.append(waiting)
                             if levels:
                                 self.emit("audio_input_levels", track_sid=track.sid, **levels)
                             if latency:
@@ -160,6 +201,7 @@ class Session:
                 except Exception as error:
                     self.emit("preprocessing_cleanup_error", error_type=type(error).__name__)
                 finally:
+                    report_wait()
                     self.emit("preprocessing_end", track_sid=track.sid, input_samples=pipeline.input_samples,
                               output_samples=pipeline.output_samples, output_rate=pipeline.output_rate)
 
