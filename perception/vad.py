@@ -35,6 +35,7 @@ class Probability:
     value: float
     speech: bool
     inference_ms: float
+    samples: np.ndarray
 
 
 class Vad:
@@ -66,7 +67,9 @@ class Vad:
         self.pending = data[stop:].copy()
         results = []
         for offset in range(0, stop, WINDOW):
-            normalized = data[offset:offset + WINDOW].astype(np.float32) / 32768
+            pcm = data[offset:offset + WINDOW].copy()
+            pcm.setflags(write=False)
+            normalized = pcm.astype(np.float32) / 32768
             model_input = np.concatenate((self.context, normalized))[None, :]
             started = perf_counter_ns()
             probability, self.state = self.model.run(None, {
@@ -77,5 +80,5 @@ class Vad:
             score = float(probability.item())
             window_start = start + offset
             results.append(Probability(window_start, window_start + WINDOW, score,
-                                       score >= self.threshold, inference_ms))
+                                       score >= self.threshold, inference_ms, pcm))
         return results
