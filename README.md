@@ -1,8 +1,18 @@
 # Travel Voice
 
-Travel Voice is a multilingual Voice AI research prototype for Indian flight and train searches with live schedules or explicitly simulated inventory. It asks for missing details, applies corrections over multiple turns, validates a typed tool request and speaks a grounded answer while continuing to listen for interruptions. Live results include published timetables and supported flight tracking. The app cannot book tickets or verify live fares and seats.
+**A multilingual, real-time Voice AI prototype for Indian flight and train discovery.**
 
-The engineering problem is keeping a continuous audio conversation responsive while preventing unstable transcripts from becoming unsupported travel claims. The prototype supports English, Hindi and Hinglish and treats unresolved routes, missing fields and uncertain audio as reasons to clarify.
+Travel Voice supports conversations in **English, Hindi and Hinglish**: search a route, answer a clarification, switch between flights and trains, correct details mid-conversation, and interrupt the agent while it speaks.
+
+**[Watch the Loom demo](https://www.loom.com/share/018f9dcf9465483c8c86ba8aa7d1df13)** · [Evaluation dashboard](#setup--demo) · [Engineering lessons & limitations](docs/PROBLEMS_AND_LIMITATIONS.md)
+
+## 1. The problem
+
+A travel voice agent must do more than transcribe speech. It needs to handle changing ASR hypotheses, Indian place names, incomplete requests, multi-turn corrections and real-time interruptions—**without losing journey context or inventing availability**.
+
+Travel Voice connects streaming audio to a stateful travel dialogue, validates tool requests, and grounds spoken answers in returned data. **Live mode** shows supported published flight information and train schedules; **mock mode** is explicitly simulated. **It does not book tickets or verify fares or seat availability.**
+
+## 2. Architecture
 
 ```mermaid
 flowchart LR
@@ -18,74 +28,75 @@ flowchart LR
     TTS --> RTC
 ```
 
-The stack uses Python and aiohttp, the LiveKit browser and server SDKs, SoXR and Silero, Sarvam Saaras v4 and Bulbul v4 Flash, RapidFuzz and Pydantic, and a vanilla HTML, CSS and JavaScript interface. Gemini 2.5 Flash-Lite via OpenRouter is optional for general travel questions. eSpeak NG provides local synthesis fallback.
+[Architecture and implementation details](ARCHITECTURE.md)
 
-## Setup and demo
+## 3. Tech stack
 
-Use native Python 3.11 or 3.12, Node.js 22 or newer, and Chrome for the synthetic Cloud benchmark. On macOS, install `espeak-ng` for the fallback voice and benchmark fixtures.
+| Layer | Technologies |
+| --- | --- |
+| Real-time transport | **LiveKit**, WebRTC, Opus, Python **aiohttp** |
+| Audio preprocessing | Browser AEC/NS/AGC, **SoXR**, optional RNNoise |
+| Voice activity & ASR | **Silero VAD** (ONNX), **Sarvam Saaras v4** streaming |
+| Turn-taking | Custom endpointing, transcript stabilization, barge-in cancellation |
+| Travel intelligence | Intent/slot parsing, **RapidFuzz**, dialogue state, **Pydantic** validation |
+| Tool integrations | **RailRadar** schedules, **Aviationstack** tracking/schedules, labeled mock tools |
+| Response & speech | Grounded rendering, **Sarvam Bulbul v4 Flash**, optional Gemini via OpenRouter |
+| Interface | HTML, CSS, JavaScript; live journey cards and diagnostics |
 
-```sh
+## 4. Setup & demo
+
+Requirements: **Python 3.11/3.12**, **Node.js 22+**, Chrome, and hosted-service credentials.
+
+```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm ci
 sh scripts/install-silero.sh
 ```
 
-Populate `.env` with `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `SARVAM_API_KEY`. Set `OPENROUTER_API_KEY` only if using the optional planner. `ASSEMBLYAI_API_KEY` is for the experimental recognizer and historical comparisons. [Environment template](.env.example)
+Configure `.env` using [`.env.example`](.env.example): `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `SARVAM_API_KEY`. For live provider results, also configure `AVIATIONSTACK_API_KEY` and `RAIL_RADAR_API_KEY`.
 
-```sh
-.venv/bin/python -m evaluation.final_evaluation --probe
+```bash
+# Reliable, explicitly simulated demo
 .venv/bin/python -m transport.server --voice-agent --travel-provider mock
-```
 
-Open [the live demo](http://127.0.0.1:8080/) and [the evaluation dashboard](http://127.0.0.1:8080/evaluation). Connect, grant microphone permission, and wait for **Listening**. Ask for a Pune-to-Delhi flight tomorrow, then change the party to three passengers. Start a fresh session and omit the origin to trigger clarification. For barge-in, speak the correction while the agent is still speaking. Expand **Engineering diagnostics** to show capture settings, ASR finals, generation, tool output and timings.
-
-If hosted services are unavailable, use `.venv/bin/python -m transport.server --replay` on a free port 8080. It serves saved, labeled Cloud events and the dashboard without LiveKit or Sarvam credentials. Replay has no live inference, microphone capture or audio. [Repeatable demo and physical verification](docs/final_evaluation.md#demo-checklist)
-
-## Evaluation
-
-The five prior suites cover 422 heterogeneous cases. Phase 8 adds 68 frozen text cases and 10 synthetic Cloud scenarios, bringing the tracked suite inventory to 500 cases. There is no pooled accuracy score. Phase 8 passed 21/30 new requests, 13/20 conversations and 16/18 challenge cases. The live synthetic holdout passed 2/10 scenarios end to end. All 12 turns returned decoded browser audio. The archived Phase 6 latency median was 2.45 seconds; the two successful Phase 8 scenarios measured a 2.71-second median.
-
-Independent normalized WER was 5.59% for human English, 20.30% for human Hindi, 48.02% for human Hinglish and 12.13% for synthetic travel. The frozen grounding suite passed 42/42 and preserved 17/17 labeled numeric expressions. These are separate evaluations. [Final report](docs/final_evaluation.md) · [Historical evaluation](docs/evaluation.md)
-
-```sh
-.venv/bin/python -m unittest discover -s tests
-node --test
-.venv/bin/python -m evaluation.final_evaluation --output /tmp/voice-a-final-text.json
-.venv/bin/python -m evaluation.final_evaluation --cloud --output /tmp/voice-a-final-cloud.json
-.venv/bin/python -m evaluation.latency_benchmark --output /tmp/voice-a-latency.json
-```
-
-The Cloud command sends synthetic speech through headless Chrome, LiveKit and paid providers. It probes availability once and retains failed observations. [Frozen labels](evaluation/final/holdout-v1.json) · [Local results](evaluation/results/phase8-text.json) · [Cloud results](evaluation/results/phase8-cloud.json)
-
-## Repository map
-
-| Directory | Responsibility |
-| --- | --- |
-| `web/` | Live voice interface, offline trace replay and evaluation dashboard |
-| `transport/` | Loopback session server, LiveKit tracks, PCM processing and playback |
-| `perception/` | VAD, ASR adapters, transcript accumulation and turn policy |
-| `travel_intelligence/` | Intent and slots, entity registry, dialogue state and validated tools |
-| `voice_agent/` | Grounded text, speech normalization, planner and synthesis |
-| `evaluation/` | Frozen cases, benchmark runners and machine-readable outputs |
-| `docs/` | Research findings and interview walkthrough |
-
-## Limits and next steps
-
-Late or incomplete ASR finals can trigger a repeat request even when the audio path is healthy. Code switching, accented place names and ambiguous station aliases remain the hardest inputs. Mock mode uses simulated inventory and tool responses. The cancellation test measures server queue clearance separately from audible speaker cutoff. The next evaluation should focus on consented conversational Hinglish, spoken station names and physical barge-in under echo and background speech. A real inventory integration would also require authentication, privacy controls, operational monitoring and provider-budget limits.
-
-[Architecture and sequence diagrams](ARCHITECTURE.md) · [Latency experiments](docs/latency_optimization.md) · [Interview guide](docs/interview_guide.md)
-
-## Live provider mode
-
-The app can display Aviationstack tracking and published schedules and RailRadar train schedules. The current provider checks did not establish ticket pricing or booking availability. The explicit mock run still uses labeled simulation.
-
-```sh
+# Published schedule / flight-data mode
 .venv/bin/python -m transport.server --voice-agent --travel-provider live
-.venv/bin/python -m transport.server --voice-agent --travel-provider mock
-.venv/bin/python -m transport.server --replay
 ```
 
-Set `AVIATIONSTACK_API_KEY` and `RAIL_RADAR_API_KEY` in the local environment for live mode. eSpeak is opt-in with `--local-tts-fallback`. If hosted speech fails, the reply stays visible as text. [Capabilities and verification commands](docs/real_travel_integration.md)
+Open **http://127.0.0.1:8080/**, connect the mic and wait for **Listening**. Try: *“Find trains from Pune to Bhopal on December 15”*, then *“Make it three passengers”* or *“What about flights?”* Results show their source and whether they are simulated.
 
-The redesigned demo shows a journey summary, dialogue and expandable results. Say or type “Can you also check trains?” to switch modes and keep the cities, date, travellers and budget. Choose a specific station if asked. [Product verification and screenshots](docs/product_polish.md)
+For a credential-free **recorded trace** (not live speech inference): `.venv/bin/python -m transport.server --replay`. Evaluation dashboard: **http://127.0.0.1:8080/evaluation**.
+
+## 5. Evaluation
+
+Results come from **different, separately scored suites**, not one pooled accuracy number. The original evaluation inventory contains **500 heterogeneous cases**, not 500 live voice conversations.
+
+| Evaluation | Result | Scope |
+| --- | --- | --- |
+| ASR — human English | **5.59% WER** | 20 independent recordings |
+| ASR — human Hindi | **20.30% WER** | 20 independent recordings |
+| ASR — human Hinglish | **48.02% WER** | 20 code-switched lecture recordings |
+| ASR — synthetic travel | **12.13% WER** | 40 frozen utterances |
+| Turn-taking | **1/23 false HOLD cutoffs**, **91.7% EOT F1** | Fixed 600 ms policy, human Hindi replay |
+| Place-name resolution | **92.3% top-1**, **100% recall@5** | Contextual reranking, frozen entity set |
+| Grounded responses | **42/42**; numeric speech **17/17** | Frozen deterministic tests |
+| Multi-turn dialogue | **115/115** labeled slot transitions | Updated text replay; **LLM disabled** |
+| End-to-end voice — initial holdout | **2/10** tasks | Synthetic browser → LiveKit → providers |
+| End-to-end voice — new rescue cohort | **4/6** tasks; **2.23 s** median successful audio onset | Small, separate synthetic Cloud cohort |
+
+**Important:** The last figures are **not** physical-microphone reliability or a demonstrated 1.5-second latency target. Some dialogue/grounding tests evaluate the same cases after fixes. [Full evaluations](docs/evaluation.md) · [ASR validation](docs/asr_investigation.md) · [Cloud reliability follow-up](docs/reliability_rescue.md) · [Latency study](docs/latency_optimization.md).
+
+## 6. Repository map
+
+| Path | What it contains |
+| --- | --- |
+| `web/` | Voice interface, result cards, replay and dashboard |
+| `transport/` | LiveKit sessions, PCM processing and playback |
+| `perception/` | Silero, ASR adapters and turn manager |
+| `travel_intelligence/` | Places, slots, dialogue state and tool validation |
+| `voice_agent/` | Grounded responses and TTS |
+| `evaluation/` | Frozen datasets, tests and result artifacts |
+| `docs/` | Experiments, debugging notes and known limits |
+
+**Read next:** [Problems solved and remaining limitations](docs/PROBLEMS_AND_LIMITATIONS.md) · [Live provider capabilities](docs/real_travel_integration.md) · [Final evaluation](docs/final_evaluation.md).
