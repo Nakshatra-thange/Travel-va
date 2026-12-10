@@ -54,7 +54,10 @@ async function render() {
     await Promise.all(['phase3-perception-clean', 'phase32/clean', 'phase32/assemblyai', 'phase32/noise',
       'phase32/numeric-review', 'phase4-turns', 'phase5-travel', 'phase6-grounding', 'phase6-cloud-summary',
       'phase7-cloud-summary', 'phase7-local', 'phase7-tts', 'phase8-text', 'phase8-delivery'].map(data));
-  const final = await data('phase8-cloud').catch(() => null);
+  const [final, rescue] = await Promise.all([
+    data('phase8-cloud').catch(() => null),
+    data('phase81-summary').catch(() => null),
+  ]);
   const o = section('overview', 'Overview',
     'Browser audio processing → WebRTC and LiveKit → SoXR → Silero and Sarvam → turn manager → travel tools → grounded text → Bulbul TTS → LiveKit playback.');
   table(o, 'Case inventory', ['Suite', 'Cases', 'Conditions'], delivery.suites);
@@ -103,6 +106,12 @@ async function render() {
   ]);
   table(tr, 'Phase 8 first-pass text holdout', ['Category', 'Passed', 'Cases'],
     Object.entries(finalText.groups).map(([key, row]) => [key, row.passed, row.cases]));
+  if (rescue) {
+    table(tr, 'Phase 8.1 post-fix text replay · same prompts', ['Category', 'Historical first pass', 'Post-fix replay'],
+      Object.entries(rescue.text_replay).map(([group, row]) => [
+        group, ratio(rescue.historical_text[group].passed, row.cases), ratio(row.passed, row.cases),
+      ]));
+  }
   const g = section('grounding', 'Response grounding', 'Deterministic rendering handles validated searches, clarifications, PNR and tool failures. The hosted planner is optional and limited to eligible general questions.');
   table(g, 'Frozen grounding cases', ['Group', 'Passed', 'Cases'],
     Object.entries(ground.summary).map(([key, row]) => [label(key), row.passed, row.cases]));
@@ -138,6 +147,22 @@ async function render() {
     Object.entries(clouds.arms).filter(([, row]) => row.latency_ms.server_queue_clear).map(([name, row]) =>
       [label(name), ms(row.latency_ms.barge_confirmation?.p50), row.latency_ms.server_queue_clear.p50.toFixed(3) + ' ms']));
   table(r, 'Final Cloud labeled checks', ['Measure', 'Correct'], Object.entries(final?.labeled_checks ?? {}).map(([name, counts]) => [label(name), ratio(...counts)]));
+  if (rescue) {
+    table(r, 'Phase 8.1 · first incorrect stage in historical scenarios', ['Stage', 'Scenarios'],
+      Object.entries(rescue.first_failure_counts));
+    table(r, 'Phase 8.1 · local reference and committed transcript replay', ['Transcript input', 'Before fixes', 'After fixes'],
+      Object.entries(rescue.before).map(([input, row]) => [
+        input === 'oracle' ? 'Correct reference' : 'Historical committed ASR',
+        ratio(row.passed, row.evaluated), ratio(rescue.after[input].passed, rescue.after[input].evaluated),
+      ]));
+    table(r, 'Phase 8.1 · Cloud replay and new synthetic scenarios',
+      ['Run', 'Task success', 'Correct clarifications', 'Incorrect dispatches', 'Successful browser P50'],
+      Object.entries(rescue.cloud).map(([run, row]) => [
+        ({ replay: 'Post-fix replay of failed cases', unseen: 'New frozen scenarios', demo: 'Post-fix live demo replay' })[run],
+        row.attempted ? ratio(row.passed, row.attempted) : 'Unavailable',
+        ratio(...(row.labeled_checks?.clarification ?? [])), row.incorrect_dispatches, ms(row.success_latency_ms?.p50),
+      ]));
+  }
   if (final?.grounding_screen) {
     r.append(node('p', `Visible grounding screen · ${ratio(final.grounding_screen.passed, final.grounding_screen.checked)}.`));
   }

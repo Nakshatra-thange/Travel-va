@@ -156,6 +156,26 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(self.book.state, State.LISTENING)
         self.assertEqual(self.book.last_decision.reason, "timeout_without_usable_transcript")
 
+    def test_travel_final_grace_admits_late_final_and_remains_bounded(self):
+        self.book.settings = TurnSettings("fixed", recover_transcript=True)
+        self.frames(12, .95)
+        end = self.book.sample
+        self.book.accept("mic", Transcript("partial", "Find flights from"))
+        self.frames(60, .0)
+        self.assertEqual(self.committed, [])
+        self.assertEqual(self.book.last_decision.reason, "awaiting_final_grace")
+        self.final("Find flights from Chennai to Delhi", "first", end)
+        self.assertEqual(self.committed[0].transcript, "Find flights from Chennai to Delhi")
+        self.assertFalse(self.committed[0].used_partial)
+        self.assertEqual([event.raw for event in self.committed[0].raw_history],
+                         ["Find flights from", "Find flights from Chennai to Delhi"])
+
+        self.frames(12, .95)
+        self.book.accept("mic", Transcript("partial", "Actually tomorrow", end_sample=self.book.sample))
+        self.frames(68, .0)
+        self.assertEqual(len(self.committed), 2)
+        self.assertTrue(self.committed[1].used_partial)
+
     def test_travel_recovery_commits_once_without_usable_transcript(self):
         self.book.settings = TurnSettings("fixed", recover_transcript=True)
         self.frames(12, .95)

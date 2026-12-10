@@ -174,7 +174,7 @@ def numbers(text):
 
 
 DATE_PAT = re.compile(
-    r"\b(?:today|tomorrow|day after tomorrow|kal|parso|aaj)\b|आज|कल|परसों|"
+    r"\b(?:today|tomorrow|day after tomorrow|yesterday|kal|parso|aaj)\b|आज|कल|परसों|"
     r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)|"
     r"(?<!\d)\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{4})?(?!\d)|"
     r"(?<!\w)\d{1,2}(?:st|nd|rd|th)?\s+(?:" + "|".join(MONTH_INDEX) + r")(?!\w)(?:\s+\d{4})?|"
@@ -185,6 +185,8 @@ DATE_PAT = re.compile(
 
 def date_value(raw, today):
     token = raw.casefold()
+    if token == "yesterday":
+        return today - timedelta(days=1)
     if token in ("today", "aaj", "आज", "tomorrow", "kal", "कल", "day after tomorrow", "parso", "परसों"):
         days = 0 if token in ("today", "aaj", "आज") else 2 if token in ("day after tomorrow", "parso", "परसों") else 1
         return today + timedelta(days=days)
@@ -206,16 +208,20 @@ def date_value(raw, today):
     return chosen.replace(year=year+1) if len(fields) == 2 and chosen < today else chosen
 
 
-TAIL = r"\b(?:today|tomorrow|kal|aaj|parso|next|agle|on|budget|under|for|at|in the|morning|evening|tonight|return|after|before|instead|please|chahiye|jaana|jana|jane|jaani|chale|travel|ticket[s]?|passenger[s]?)\b|कल|आज|बजट|जाना|चाहिए|सुबह|शाम"
+TAIL = r"\b(?:today|tomorrow|yesterday|kal|aaj|parso|next|agle|on|budget|under|for|at|in the|morning|evening|tonight|return|after|before|instead|please|chahiye|jaana|jana|jane|jaani|chale|travel|ticket[s]?|passenger[s]?)\b|कल|आज|बजट|जाना|चाहिए|सुबह|शाम"
 WORD_AFTER_ROUTE = re.compile(TAIL, re.I)
+ROUTE_SUFFIX = re.compile(
+    r"(?:^|\s+)(?:the day after tomorrow|ke liye|के लिए|jaane wali|जाने वाली|"
+    r"(?:(?:ki|की|ka|का)\s+)?(?:trains?|flights?|ट्रेन|फ्लाइट|उड़ान))"
+    r"(?=\s|[,;.!?।]|$)", re.I,
+)
 
 
 def route_text(raw):
     # Constrain fuzzy retrieval to a route phrase, never the entire transcript.
-    head = WORD_AFTER_ROUTE.split(raw, 1)[0]
+    head = WORD_AFTER_ROUTE.split(ROUTE_SUFFIX.split(raw, maxsplit=1)[0], 1)[0]
     head = re.split(r"[,;!?।]|\s+(?=\d)", head, maxsplit=1)[0]
-    head = re.sub(r"\s+(?:ट्रेन|फ्लाइट|उड़ान|flights?|trains?)$", "", head.strip(), flags=re.I)
-    return re.sub(r"\b(?:station|airport)\s+ke liye$", "", head, flags=re.I).strip(" .:-")
+    return head.strip(" .:-")
 
 
 def routes(text, registry, correction):

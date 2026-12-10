@@ -70,12 +70,22 @@ class DevTools:
 INJECT = """
 (() => {
   const baseFetch = window.fetch;
-  window.test = { room: null, decoded: [], injections: [], turns: {}, travel: {}, progress: [] };
+  window.test = { room: null, decoded: [], injections: [], turns: {}, travel: {}, progress: [], recognition: [] };
+  const seen = new Set();
   window.fetch = async (...args) => {
     const response = await baseFetch(...args);
     if (String(args[0]).startsWith('/token') && response.ok) {
       const {session} = await response.clone().json();
       window.test.room = session;
+    }
+    if (String(args[0]).startsWith('/transcripts/') && response.ok) {
+      const feed = await response.clone().json();
+      for (const event of [...feed.finals, feed.partial].filter(Boolean)) {
+        const key = JSON.stringify(event);
+        if (seen.has(key) || seen.size >= 512) continue;
+        seen.add(key);
+        window.test.recognition.push({ observed_ms: performance.now(), ...event });
+      }
     }
     return response;
   };

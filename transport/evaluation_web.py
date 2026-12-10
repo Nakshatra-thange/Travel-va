@@ -15,7 +15,7 @@ RESULTS = frozenset((
     "phase3-perception-clean", "phase32/clean", "phase32/assemblyai", "phase32/noise",
     "phase32/numeric-review", "phase4-turns", "phase4-cloud", "phase5-travel", "phase6-grounding",
     "phase6-cloud", "phase6-cloud-summary", "phase7-cloud-summary", "phase7-local", "phase7-tts",
-    "phase8-text", "phase8-cloud", "phase8-delivery",
+    "phase8-text", "phase8-cloud", "phase8-delivery", "phase81-summary",
 ))
 POLICY = "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
 

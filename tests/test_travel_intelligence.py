@@ -252,3 +252,20 @@ class MockToolsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.error, "stale_generation")
         self.assertEqual(len(attempts), 2)
         self.assertIsNone(result.detail)
+
+
+class RouteBoundaryTests(unittest.TestCase):
+    def test_route_does_not_swallow_multilingual_requests_or_relative_date(self):
+        registry = Registry()
+        now = REFERENCE
+        for text, destination in (
+            ("कल दिल्ली एयरपोर्ट से बेंगलुरु एयरपोर्ट के लिए फ्लाइट दिखाओ", "बेंगलुरु एयरपोर्ट"),
+            ("Kal Hyderabad Airport se Chennai Airport ki flight batao", "Chennai Airport"),
+            ("Pune Junction se Mumbai Central train dikhao", "Mumbai Central"),
+            ("Find flights from Pune Airport to Chennai Airport the day after tomorrow", "Chennai Airport"),
+            ("Find trains from Pune Junction to Mumbai Central yesterday", "Mumbai Central"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(extract(text, registry, now).slots.destination, destination)
+        self.assertIsNone(extract("कल मुंबई से ट्रेन दिखाओ", registry, now).slots.destination)
+        self.assertIn("travel_date", extract("Find flights from Pune to Delhi yesterday", registry, now).issues)

@@ -1,0 +1,315 @@
+{
+  "historical_cloud": {
+    "passed": 2,
+    "attempted": 10
+  },
+  "historical_first_failures": {
+    "flight-evening": "ASR finalization",
+    "hindi-delhi": "Slot extraction",
+    "hinglish-kolkata": "Slot extraction",
+    "train-jaipur": "ASR recognition",
+    "missing-date": "ASR finalization",
+    "invalid-pnr": "ASR finalization",
+    "repair-mumbai": "ASR recognition",
+    "interrupt-pune": "ASR finalization"
+  },
+  "first_failure_counts": {
+    "ASR finalization": 4,
+    "Slot extraction": 2,
+    "ASR recognition": 2
+  },
+  "before": {
+    "oracle": {
+      "passed": 8,
+      "evaluated": 10,
+      "incorrect_dispatches": 0,
+      "clarification_correct": 3
+    },
+    "committed": {
+      "passed": 2,
+      "evaluated": 10,
+      "incorrect_dispatches": 0,
+      "clarification_correct": 1
+    }
+  },
+  "after": {
+    "oracle": {
+      "passed": 9,
+      "evaluated": 10,
+      "incorrect_dispatches": 0,
+      "clarification_correct": 3
+    },
+    "committed": {
+      "passed": 4,
+      "evaluated": 10,
+      "incorrect_dispatches": 0,
+      "clarification_correct": 1
+    }
+  },
+  "historical_text": {
+    "request": {
+      "cases": 30,
+      "passed": 21
+    },
+    "dialogue": {
+      "cases": 20,
+      "passed": 13
+    },
+    "challenge": {
+      "cases": 18,
+      "passed": 16
+    }
+  },
+  "text_replay": {
+    "request": {
+      "cases": 30,
+      "passed": 30
+    },
+    "dialogue": {
+      "cases": 20,
+      "passed": 19
+    },
+    "challenge": {
+      "cases": 18,
+      "passed": 17
+    }
+  },
+  "unseen_oracle": {
+    "passed": 6,
+    "attempted": 6
+  },
+  "cloud": {
+    "replay": {
+      "providers": {
+        "asr": "verified",
+        "tts": "verified"
+      },
+      "passed": 4,
+      "attempted": 8,
+      "labeled_checks": {
+        "intent": [
+          8,
+          10
+        ],
+        "slot_origin": [
+          8,
+          9
+        ],
+        "slot_destination": [
+          8,
+          9
+        ],
+        "slot_departure_time": [
+          1,
+          1
+        ],
+        "tool": [
+          8,
+          10
+        ],
+        "inventory": [
+          6,
+          8
+        ],
+        "response": [
+          10,
+          10
+        ],
+        "tts": [
+          8,
+          10
+        ],
+        "decoded": [
+          9,
+          10
+        ],
+        "slot_passengers": [
+          2,
+          3
+        ],
+        "clarification": [
+          1,
+          2
+        ],
+        "interrupt": [
+          1,
+          1
+        ]
+      },
+      "incorrect_dispatches": 0,
+      "success_latency_ms": {
+        "p50": 2229.28750000149,
+        "p95": 2406.3554166632393,
+        "p99": 2430.6944166635967
+      },
+      "failure_audio_latency_ms": {
+        "p50": 2341.2125000059605,
+        "p95": 4999.041666657726,
+        "p99": 5431.334999988675
+      },
+      "successful_turns": 4,
+      "end_to_end_outcomes": {
+        "search": [
+          3,
+          6
+        ],
+        "clarification": [
+          1,
+          2
+        ]
+      }
+    },
+    "unseen": {
+      "providers": {
+        "asr": "verified",
+        "tts": "verified"
+      },
+      "passed": 4,
+      "attempted": 6,
+      "labeled_checks": {
+        "intent": [
+          6,
+          7
+        ],
+        "slot_origin": [
+          5,
+          6
+        ],
+        "slot_destination": [
+          6,
+          7
+        ],
+        "tool": [
+          6,
+          7
+        ],
+        "inventory": [
+          5,
+          6
+        ],
+        "response": [
+          7,
+          7
+        ],
+        "tts": [
+          6,
+          7
+        ],
+        "decoded": [
+          7,
+          7
+        ],
+        "slot_passengers": [
+          2,
+          2
+        ],
+        "clarification": [
+          1,
+          1
+        ],
+        "slot_departure_time": [
+          0,
+          1
+        ]
+      },
+      "incorrect_dispatches": 0,
+      "success_latency_ms": {
+        "p50": 2234.46249999851,
+        "p95": 2338.99916667218,
+        "p99": 2347.7531666725376
+      },
+      "failure_audio_latency_ms": {
+        "p50": 3783.3125,
+        "p95": 7111.092500002683,
+        "p99": 7406.8951666695875
+      },
+      "successful_turns": 4,
+      "end_to_end_outcomes": {
+        "search": [
+          3,
+          5
+        ],
+        "clarification": [
+          1,
+          1
+        ]
+      }
+    },
+    "demo": {
+      "providers": {
+        "asr": "verified",
+        "tts": "verified"
+      },
+      "passed": 1,
+      "attempted": 3,
+      "labeled_checks": {
+        "intent": [
+          5,
+          5
+        ],
+        "slot_origin": [
+          4,
+          4
+        ],
+        "slot_destination": [
+          5,
+          5
+        ],
+        "tool": [
+          4,
+          5
+        ],
+        "inventory": [
+          3,
+          4
+        ],
+        "response": [
+          5,
+          5
+        ],
+        "tts": [
+          4,
+          5
+        ],
+        "decoded": [
+          5,
+          5
+        ],
+        "slot_passengers": [
+          1,
+          2
+        ],
+        "clarification": [
+          1,
+          1
+        ],
+        "interrupt": [
+          1,
+          1
+        ]
+      },
+      "incorrect_dispatches": 0,
+      "success_latency_ms": {
+        "p50": 2147.5333333363137,
+        "p95": 2147.5333333363137,
+        "p99": 2147.5333333363137
+      },
+      "failure_audio_latency_ms": {
+        "p50": 2210.56875000149,
+        "p95": 7041.75020833512,
+        "p99": 7721.76670833369
+      },
+      "successful_turns": 1,
+      "end_to_end_outcomes": {
+        "search": [
+          0,
+          2
+        ],
+        "clarification": [
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

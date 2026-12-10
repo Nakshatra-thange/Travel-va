@@ -1,0 +1,2588 @@
+{
+  "cases": [
+    {
+      "id": "unseen-rail-hindi",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-rail-hindi",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "कल पुणे जंक्शन से मुंबई सेंट्रल के लिए ट्रेन बताइए।",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_trains",
+              "alternatives": [],
+              "evidence": [
+                "ट्रेन"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_trains",
+            "extraction": {
+              "intent": {
+                "name": "search_trains",
+                "alternatives": [],
+                "evidence": [
+                  "ट्रेन"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": "पुणे जंक्शन",
+                "destination": "मुंबई सेंट्रल",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "origin": "पुणे जंक्शन",
+                "destination": "मुंबई सेंट्रल",
+                "travel_date": "कल"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "rail:PA",
+              "destination": "rail:MMCT",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": null,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "origin": [
+                {
+                  "id": "rail:PA",
+                  "name": "Pune Junction",
+                  "kind": "station",
+                  "alias": "पुणे जंक्शन",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ],
+              "destination": [
+                {
+                  "id": "rail:MMCT",
+                  "name": "Mumbai Central",
+                  "kind": "station",
+                  "alias": "मुंबई सेंट्रल",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "origin": "rail:PA",
+              "destination": "rail:MMCT"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-rail-hindi",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_trains",
+              "mode": "rail",
+              "confirmed": {
+                "origin": "rail:PA",
+                "destination": "rail:MMCT",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "पुणे जंक्शन",
+                "destination": "मुंबई सेंट्रल",
+                "travel_date": "कल"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_trains",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-40615add4edc",
+                    "service_number": "98460",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T06:00:00+05:30",
+                    "arrival": "2026-12-11T19:20:00+05:30",
+                    "duration_minutes": 800,
+                    "travel_class": "sleeper",
+                    "seats_available": 45,
+                    "passengers": 1,
+                    "fare_paise": 37000,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-828ab0faa2a4",
+                    "service_number": "23380",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T09:00:00+05:30",
+                    "arrival": "2026-12-11T19:00:00+05:30",
+                    "duration_minutes": 600,
+                    "travel_class": "3ac",
+                    "seats_available": 40,
+                    "passengers": 1,
+                    "fare_paise": 49500,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-78ac1908ed29",
+                    "service_number": "33433",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T12:15:00+05:30",
+                    "arrival": "2026-12-11T21:48:00+05:30",
+                    "duration_minutes": 573,
+                    "travel_class": "2ac",
+                    "seats_available": 8,
+                    "passengers": 1,
+                    "fare_paise": 55300,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-5fe7c932465d",
+                    "service_number": "29325",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T15:15:00+05:30",
+                    "arrival": "2026-12-12T04:20:00+05:30",
+                    "duration_minutes": 785,
+                    "travel_class": "sleeper",
+                    "seats_available": 5,
+                    "passengers": 1,
+                    "fare_paise": 61000,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-bd77bf7063d3",
+                    "service_number": "41731",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T18:45:00+05:30",
+                    "arrival": "2026-12-11T22:36:00+05:30",
+                    "duration_minutes": 231,
+                    "travel_class": "3ac",
+                    "seats_available": 1,
+                    "passengers": 1,
+                    "fare_paise": 74100,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-5292e43dbdf9",
+                    "service_number": "54425",
+                    "origin": "rail:PA",
+                    "destination": "rail:MMCT",
+                    "departure": "2026-12-11T21:15:00+05:30",
+                    "arrival": "2026-12-12T08:40:00+05:30",
+                    "duration_minutes": 685,
+                    "travel_class": "2ac",
+                    "seats_available": 25,
+                    "passengers": 1,
+                    "fare_paise": 80000,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 1
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:MMCT",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "passengers": 1,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "rail",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_trains",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-40615add4edc",
+                  "service_number": "98460",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T06:00:00+05:30",
+                  "arrival": "2026-12-11T19:20:00+05:30",
+                  "duration_minutes": 800,
+                  "travel_class": "sleeper",
+                  "seats_available": 45,
+                  "passengers": 1,
+                  "fare_paise": 37000,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-828ab0faa2a4",
+                  "service_number": "23380",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T09:00:00+05:30",
+                  "arrival": "2026-12-11T19:00:00+05:30",
+                  "duration_minutes": 600,
+                  "travel_class": "3ac",
+                  "seats_available": 40,
+                  "passengers": 1,
+                  "fare_paise": 49500,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-78ac1908ed29",
+                  "service_number": "33433",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T12:15:00+05:30",
+                  "arrival": "2026-12-11T21:48:00+05:30",
+                  "duration_minutes": 573,
+                  "travel_class": "2ac",
+                  "seats_available": 8,
+                  "passengers": 1,
+                  "fare_paise": 55300,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-5fe7c932465d",
+                  "service_number": "29325",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T15:15:00+05:30",
+                  "arrival": "2026-12-12T04:20:00+05:30",
+                  "duration_minutes": 785,
+                  "travel_class": "sleeper",
+                  "seats_available": 5,
+                  "passengers": 1,
+                  "fare_paise": 61000,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-bd77bf7063d3",
+                  "service_number": "41731",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T18:45:00+05:30",
+                  "arrival": "2026-12-11T22:36:00+05:30",
+                  "duration_minutes": 231,
+                  "travel_class": "3ac",
+                  "seats_available": 1,
+                  "passengers": 1,
+                  "fare_paise": 74100,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-5292e43dbdf9",
+                  "service_number": "54425",
+                  "origin": "rail:PA",
+                  "destination": "rail:MMCT",
+                  "departure": "2026-12-11T21:15:00+05:30",
+                  "arrival": "2026-12-12T08:40:00+05:30",
+                  "duration_minutes": 685,
+                  "travel_class": "2ac",
+                  "seats_available": 25,
+                  "passengers": 1,
+                  "fare_paise": 80000,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 4.286834,
+              "entity_resolution": 0.023251,
+              "dialogue": 0.27779099999999995,
+              "tool": 0.197833
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587640111833,
+              "extraction_complete": 123587644400333,
+              "dialogue_start": 123587644401000,
+              "entity_origin_start": 123587644598083,
+              "entity_origin_complete": 123587644612583,
+              "entity_destination_start": 123587644622875,
+              "entity_destination_complete": 123587644632250,
+              "dialogue_complete": 123587644700833,
+              "tool_start": 123587644730916,
+              "tool_complete": 123587644907166
+            }
+          },
+          "backend_calls": [
+            "search_trains"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unseen-hinglish",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "slot_passengers": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-hinglish",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "Kal Hyderabad Airport se Chennai Airport ki flight batao, do passengers.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_flights",
+              "alternatives": [],
+              "evidence": [
+                "airport"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "search_flights",
+                "alternatives": [],
+                "evidence": [
+                  "airport"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": "Hyderabad Airport",
+                "destination": "Chennai Airport",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": 2,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "origin": "Hyderabad Airport",
+                "destination": "Chennai Airport",
+                "travel_date": "Kal",
+                "passengers": "do"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "iata:HYD",
+              "destination": "iata:MAA",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": 2,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "origin": [
+                {
+                  "id": "iata:HYD",
+                  "name": "Rajiv Gandhi International Airport",
+                  "kind": "airport",
+                  "alias": "hyderabad airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ],
+              "destination": [
+                {
+                  "id": "iata:MAA",
+                  "name": "Chennai International Airport",
+                  "kind": "airport",
+                  "alias": "chennai airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "origin": "iata:HYD",
+              "destination": "iata:MAA"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-hinglish",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": "iata:HYD",
+                "destination": "iata:MAA",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": 2,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "Hyderabad Airport",
+                "destination": "Chennai Airport",
+                "travel_date": "Kal",
+                "passengers": "do"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_flights",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-02e054178d64",
+                    "service_number": "SIM9524",
+                    "origin": "iata:HYD",
+                    "destination": "iata:MAA",
+                    "departure": "2026-12-11T06:00:00+05:30",
+                    "arrival": "2026-12-11T07:14:00+05:30",
+                    "duration_minutes": 74,
+                    "travel_class": "economy",
+                    "seats_available": 24,
+                    "passengers": 2,
+                    "fare_paise": 560800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-b93028dce746",
+                    "service_number": "SIM9534",
+                    "origin": "iata:HYD",
+                    "destination": "iata:MAA",
+                    "departure": "2026-12-11T09:30:00+05:30",
+                    "arrival": "2026-12-11T11:18:00+05:30",
+                    "duration_minutes": 108,
+                    "travel_class": "business",
+                    "seats_available": 9,
+                    "passengers": 2,
+                    "fare_paise": 579800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-a0f96b6d17cb",
+                    "service_number": "SIM1491",
+                    "origin": "iata:HYD",
+                    "destination": "iata:MAA",
+                    "departure": "2026-12-11T12:45:00+05:30",
+                    "arrival": "2026-12-11T14:06:00+05:30",
+                    "duration_minutes": 81,
+                    "travel_class": "economy",
+                    "seats_available": 51,
+                    "passengers": 2,
+                    "fare_paise": 596200,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-4c2478304381",
+                    "service_number": "SIM6561",
+                    "origin": "iata:HYD",
+                    "destination": "iata:MAA",
+                    "departure": "2026-12-11T15:15:00+05:30",
+                    "arrival": "2026-12-11T17:30:00+05:30",
+                    "duration_minutes": 135,
+                    "travel_class": "business",
+                    "seats_available": 31,
+                    "passengers": 2,
+                    "fare_paise": 619200,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 1
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_flights",
+              "origin": "iata:HYD",
+              "destination": "iata:MAA",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "passengers": 2,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "air",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_flights",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-02e054178d64",
+                  "service_number": "SIM9524",
+                  "origin": "iata:HYD",
+                  "destination": "iata:MAA",
+                  "departure": "2026-12-11T06:00:00+05:30",
+                  "arrival": "2026-12-11T07:14:00+05:30",
+                  "duration_minutes": 74,
+                  "travel_class": "economy",
+                  "seats_available": 24,
+                  "passengers": 2,
+                  "fare_paise": 560800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-b93028dce746",
+                  "service_number": "SIM9534",
+                  "origin": "iata:HYD",
+                  "destination": "iata:MAA",
+                  "departure": "2026-12-11T09:30:00+05:30",
+                  "arrival": "2026-12-11T11:18:00+05:30",
+                  "duration_minutes": 108,
+                  "travel_class": "business",
+                  "seats_available": 9,
+                  "passengers": 2,
+                  "fare_paise": 579800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-a0f96b6d17cb",
+                  "service_number": "SIM1491",
+                  "origin": "iata:HYD",
+                  "destination": "iata:MAA",
+                  "departure": "2026-12-11T12:45:00+05:30",
+                  "arrival": "2026-12-11T14:06:00+05:30",
+                  "duration_minutes": 81,
+                  "travel_class": "economy",
+                  "seats_available": 51,
+                  "passengers": 2,
+                  "fare_paise": 596200,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-4c2478304381",
+                  "service_number": "SIM6561",
+                  "origin": "iata:HYD",
+                  "destination": "iata:MAA",
+                  "departure": "2026-12-11T15:15:00+05:30",
+                  "arrival": "2026-12-11T17:30:00+05:30",
+                  "duration_minutes": 135,
+                  "travel_class": "business",
+                  "seats_available": 31,
+                  "passengers": 2,
+                  "fare_paise": 619200,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.709875,
+              "entity_resolution": 0.014,
+              "dialogue": 0.132209,
+              "tool": 0.083375
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587645169791,
+              "extraction_complete": 123587645880250,
+              "dialogue_start": 123587645880625,
+              "entity_origin_start": 123587645954958,
+              "entity_origin_complete": 123587645963958,
+              "entity_destination_start": 123587645969333,
+              "entity_destination_complete": 123587645974708,
+              "dialogue_complete": 123587646025916,
+              "tool_start": 123587646040500,
+              "tool_complete": 123587646112166
+            }
+          },
+          "backend_calls": [
+            "search_flights"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unseen-origin",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_destination": true,
+            "tool": true,
+            "clarification": true
+          },
+          "actual": {
+            "session_id": "unseen-origin",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "Show me flights to Hyderabad Airport tomorrow.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_flights",
+              "alternatives": [],
+              "evidence": [
+                "flights"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "search_flights",
+                "alternatives": [],
+                "evidence": [
+                  "flights"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": null,
+                "destination": "Hyderabad Airport",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "destination": "Hyderabad Airport",
+                "travel_date": "tomorrow"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": null,
+              "destination": "iata:HYD",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": null,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "destination": [
+                {
+                  "id": "iata:HYD",
+                  "name": "Rajiv Gandhi International Airport",
+                  "kind": "airport",
+                  "alias": "hyderabad airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "destination": "iata:HYD"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-origin",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": null,
+                "destination": "iata:HYD",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "destination": "Hyderabad Airport",
+                "travel_date": "tomorrow"
+              },
+              "missing_required": [
+                "origin"
+              ],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": {
+                "slot": "origin",
+                "question": "Where are you leaving from?",
+                "options": []
+              },
+              "last_tool_result": null,
+              "last_tool_generation_id": null
+            },
+            "clarification": {
+              "slot": "origin",
+              "question": "Where are you leaving from?",
+              "options": []
+            },
+            "tool_arguments": null,
+            "tool_result": null,
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.616917,
+              "entity_resolution": 0.006209,
+              "dialogue": 0.10108299999999999,
+              "tool": 0.0
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587646289583,
+              "extraction_complete": 123587646906833,
+              "dialogue_start": 123587646907166,
+              "entity_destination_start": 123587646962291,
+              "entity_destination_complete": 123587646968666,
+              "dialogue_complete": 123587647013750
+            }
+          },
+          "backend_calls": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unseen-afternoon",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "slot_departure_time": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-afternoon",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "Find flights from Delhi Airport to Kolkata Airport tomorrow afternoon.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_flights",
+              "alternatives": [],
+              "evidence": [
+                "flights"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "search_flights",
+                "alternatives": [],
+                "evidence": [
+                  "flights"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": "Delhi Airport",
+                "destination": "Kolkata Airport",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": "afternoon",
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "origin": "Delhi Airport",
+                "destination": "Kolkata Airport",
+                "travel_date": "tomorrow",
+                "departure_time": "afternoon"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "iata:DEL",
+              "destination": "iata:CCU",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": "afternoon",
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": null,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "origin": [
+                {
+                  "id": "iata:DEL",
+                  "name": "Indira Gandhi International Airport",
+                  "kind": "airport",
+                  "alias": "delhi airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ],
+              "destination": [
+                {
+                  "id": "iata:CCU",
+                  "name": "Netaji Subhas Chandra Bose International Airport",
+                  "kind": "airport",
+                  "alias": "kolkata airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "origin": "iata:DEL",
+              "destination": "iata:CCU"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-afternoon",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": "iata:DEL",
+                "destination": "iata:CCU",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": "afternoon",
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "Delhi Airport",
+                "destination": "Kolkata Airport",
+                "travel_date": "tomorrow",
+                "departure_time": "afternoon"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_flights",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-917c5c52dab1",
+                    "service_number": "SIM8033",
+                    "origin": "iata:DEL",
+                    "destination": "iata:CCU",
+                    "departure": "2026-12-11T12:15:00+05:30",
+                    "arrival": "2026-12-11T14:14:00+05:30",
+                    "duration_minutes": 119,
+                    "travel_class": "economy",
+                    "seats_available": 8,
+                    "passengers": 1,
+                    "fare_paise": 304300,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-2ff2491bccb9",
+                    "service_number": "SIM8753",
+                    "origin": "iata:DEL",
+                    "destination": "iata:CCU",
+                    "departure": "2026-12-11T15:15:00+05:30",
+                    "arrival": "2026-12-11T16:50:00+05:30",
+                    "duration_minutes": 95,
+                    "travel_class": "business",
+                    "seats_available": 33,
+                    "passengers": 1,
+                    "fare_paise": 312800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 1
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_flights",
+              "origin": "iata:DEL",
+              "destination": "iata:CCU",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "passengers": 1,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": "afternoon",
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "air",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_flights",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-917c5c52dab1",
+                  "service_number": "SIM8033",
+                  "origin": "iata:DEL",
+                  "destination": "iata:CCU",
+                  "departure": "2026-12-11T12:15:00+05:30",
+                  "arrival": "2026-12-11T14:14:00+05:30",
+                  "duration_minutes": 119,
+                  "travel_class": "economy",
+                  "seats_available": 8,
+                  "passengers": 1,
+                  "fare_paise": 304300,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-2ff2491bccb9",
+                  "service_number": "SIM8753",
+                  "origin": "iata:DEL",
+                  "destination": "iata:CCU",
+                  "departure": "2026-12-11T15:15:00+05:30",
+                  "arrival": "2026-12-11T16:50:00+05:30",
+                  "duration_minutes": 95,
+                  "travel_class": "business",
+                  "seats_available": 33,
+                  "passengers": 1,
+                  "fare_paise": 312800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.292125,
+              "entity_resolution": 0.010957999999999999,
+              "dialogue": 0.097375,
+              "tool": 0.058
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587647094541,
+              "extraction_complete": 123587647386958,
+              "dialogue_start": 123587647387166,
+              "entity_origin_start": 123587647440875,
+              "entity_origin_complete": 123587647447125,
+              "entity_destination_start": 123587647450791,
+              "entity_destination_complete": 123587647455666,
+              "dialogue_complete": 123587647495083,
+              "tool_start": 123587647504791,
+              "tool_complete": 123587647554583
+            }
+          },
+          "backend_calls": [
+            "search_flights"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unseen-day-after",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-day-after",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "Find flights from Chennai Airport to Jaipur Airport the day after tomorrow.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_flights",
+              "alternatives": [],
+              "evidence": [
+                "flights"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "search_flights",
+                "alternatives": [],
+                "evidence": [
+                  "flights"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": "Chennai Airport",
+                "destination": "Jaipur Airport",
+                "travel_date": "2026-12-12",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "origin": "Chennai Airport",
+                "destination": "Jaipur Airport",
+                "travel_date": "day after tomorrow"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "iata:MAA",
+              "destination": "iata:JAI",
+              "travel_date": "2026-12-12",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": null,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "origin": [
+                {
+                  "id": "iata:MAA",
+                  "name": "Chennai International Airport",
+                  "kind": "airport",
+                  "alias": "chennai airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ],
+              "destination": [
+                {
+                  "id": "iata:JAI",
+                  "name": "Jaipur International Airport",
+                  "kind": "airport",
+                  "alias": "jaipur airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "origin": "iata:MAA",
+              "destination": "iata:JAI"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-day-after",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": "iata:MAA",
+                "destination": "iata:JAI",
+                "travel_date": "2026-12-12",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "Chennai Airport",
+                "destination": "Jaipur Airport",
+                "travel_date": "day after tomorrow"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_flights",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-9666c0cf5b8d",
+                    "service_number": "SIM2453",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T06:15:00+05:30",
+                    "arrival": "2026-12-12T07:38:00+05:30",
+                    "duration_minutes": 83,
+                    "travel_class": "economy",
+                    "seats_available": 33,
+                    "passengers": 1,
+                    "fare_paise": 281300,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-621319bb497a",
+                    "service_number": "SIM3114",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T09:30:00+05:30",
+                    "arrival": "2026-12-12T11:06:00+05:30",
+                    "duration_minutes": 96,
+                    "travel_class": "business",
+                    "seats_available": 24,
+                    "passengers": 1,
+                    "fare_paise": 295900,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-156bb9c59f9f",
+                    "service_number": "SIM5383",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T12:45:00+05:30",
+                    "arrival": "2026-12-12T14:58:00+05:30",
+                    "duration_minutes": 133,
+                    "travel_class": "economy",
+                    "seats_available": 43,
+                    "passengers": 1,
+                    "fare_paise": 303300,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-3c5f90091026",
+                    "service_number": "SIM8742",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T15:30:00+05:30",
+                    "arrival": "2026-12-12T17:18:00+05:30",
+                    "duration_minutes": 108,
+                    "travel_class": "business",
+                    "seats_available": 7,
+                    "passengers": 1,
+                    "fare_paise": 311700,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-586a3d5d33cb",
+                    "service_number": "SIM7947",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T18:45:00+05:30",
+                    "arrival": "2026-12-12T20:06:00+05:30",
+                    "duration_minutes": 81,
+                    "travel_class": "economy",
+                    "seats_available": 52,
+                    "passengers": 1,
+                    "fare_paise": 324700,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-730d580605f0",
+                    "service_number": "SIM2832",
+                    "origin": "iata:MAA",
+                    "destination": "iata:JAI",
+                    "departure": "2026-12-12T21:00:00+05:30",
+                    "arrival": "2026-12-12T23:30:00+05:30",
+                    "duration_minutes": 150,
+                    "travel_class": "business",
+                    "seats_available": 47,
+                    "passengers": 1,
+                    "fare_paise": 325700,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 1
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_flights",
+              "origin": "iata:MAA",
+              "destination": "iata:JAI",
+              "travel_date": "2026-12-12",
+              "return_date": null,
+              "passengers": 1,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "air",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_flights",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-9666c0cf5b8d",
+                  "service_number": "SIM2453",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T06:15:00+05:30",
+                  "arrival": "2026-12-12T07:38:00+05:30",
+                  "duration_minutes": 83,
+                  "travel_class": "economy",
+                  "seats_available": 33,
+                  "passengers": 1,
+                  "fare_paise": 281300,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-621319bb497a",
+                  "service_number": "SIM3114",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T09:30:00+05:30",
+                  "arrival": "2026-12-12T11:06:00+05:30",
+                  "duration_minutes": 96,
+                  "travel_class": "business",
+                  "seats_available": 24,
+                  "passengers": 1,
+                  "fare_paise": 295900,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-156bb9c59f9f",
+                  "service_number": "SIM5383",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T12:45:00+05:30",
+                  "arrival": "2026-12-12T14:58:00+05:30",
+                  "duration_minutes": 133,
+                  "travel_class": "economy",
+                  "seats_available": 43,
+                  "passengers": 1,
+                  "fare_paise": 303300,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-3c5f90091026",
+                  "service_number": "SIM8742",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T15:30:00+05:30",
+                  "arrival": "2026-12-12T17:18:00+05:30",
+                  "duration_minutes": 108,
+                  "travel_class": "business",
+                  "seats_available": 7,
+                  "passengers": 1,
+                  "fare_paise": 311700,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-586a3d5d33cb",
+                  "service_number": "SIM7947",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T18:45:00+05:30",
+                  "arrival": "2026-12-12T20:06:00+05:30",
+                  "duration_minutes": 81,
+                  "travel_class": "economy",
+                  "seats_available": 52,
+                  "passengers": 1,
+                  "fare_paise": 324700,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-730d580605f0",
+                  "service_number": "SIM2832",
+                  "origin": "iata:MAA",
+                  "destination": "iata:JAI",
+                  "departure": "2026-12-12T21:00:00+05:30",
+                  "arrival": "2026-12-12T23:30:00+05:30",
+                  "duration_minutes": 150,
+                  "travel_class": "business",
+                  "seats_available": 47,
+                  "passengers": 1,
+                  "fare_paise": 325700,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.192458,
+              "entity_resolution": 0.010124000000000001,
+              "dialogue": 0.10591800000000001,
+              "tool": 0.0985
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587647680416,
+              "extraction_complete": 123587647873291,
+              "dialogue_start": 123587647873583,
+              "entity_origin_start": 123587647930625,
+              "entity_origin_complete": 123587647936250,
+              "entity_destination_start": 123587647939833,
+              "entity_destination_complete": 123587647944416,
+              "dialogue_complete": 123587647989041,
+              "tool_start": 123587647997833,
+              "tool_complete": 123587648089291
+            }
+          },
+          "backend_calls": [
+            "search_flights"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "unseen-correction",
+      "group": "unseen",
+      "turns": [
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-correction",
+            "turn_id": 1,
+            "generation_id": 1,
+            "committed_transcript": "Find flights from Chennai Airport to Pune Airport tomorrow.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "search_flights",
+              "alternatives": [],
+              "evidence": [
+                "flights"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "search_flights",
+                "alternatives": [],
+                "evidence": [
+                  "flights"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": "Chennai Airport",
+                "destination": "Pune Airport",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "origin": "Chennai Airport",
+                "destination": "Pune Airport",
+                "travel_date": "tomorrow"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": null,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {
+              "origin": [
+                {
+                  "id": "iata:MAA",
+                  "name": "Chennai International Airport",
+                  "kind": "airport",
+                  "alias": "chennai airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ],
+              "destination": [
+                {
+                  "id": "iata:PNQ",
+                  "name": "Pune Airport",
+                  "kind": "airport",
+                  "alias": "pune airport",
+                  "lexical": 100.0,
+                  "phonetic": null,
+                  "context": 4,
+                  "score": 100,
+                  "evidence": "alias"
+                }
+              ]
+            },
+            "canonical_entities": {
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-correction",
+              "turn_id": 1,
+              "generation_id": 1,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": "iata:MAA",
+                "destination": "iata:PNQ",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": null,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "Chennai Airport",
+                "destination": "Pune Airport",
+                "travel_date": "tomorrow"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_flights",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-a3c4284a48cc",
+                    "service_number": "SIM3444",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T06:00:00+05:30",
+                    "arrival": "2026-12-11T07:54:00+05:30",
+                    "duration_minutes": 114,
+                    "travel_class": "economy",
+                    "seats_available": 44,
+                    "passengers": 1,
+                    "fare_paise": 284400,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-38008ca077ef",
+                    "service_number": "SIM4159",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T09:45:00+05:30",
+                    "arrival": "2026-12-11T11:10:00+05:30",
+                    "duration_minutes": 85,
+                    "travel_class": "business",
+                    "seats_available": 9,
+                    "passengers": 1,
+                    "fare_paise": 292400,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-0d8b4b013026",
+                    "service_number": "SIM9294",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T12:30:00+05:30",
+                    "arrival": "2026-12-11T14:18:00+05:30",
+                    "duration_minutes": 108,
+                    "travel_class": "economy",
+                    "seats_available": 24,
+                    "passengers": 1,
+                    "fare_paise": 298400,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-4f4a79655de0",
+                    "service_number": "SIM7512",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T15:00:00+05:30",
+                    "arrival": "2026-12-11T16:42:00+05:30",
+                    "duration_minutes": 102,
+                    "travel_class": "business",
+                    "seats_available": 27,
+                    "passengers": 1,
+                    "fare_paise": 308700,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-690a9eaa626b",
+                    "service_number": "SIM3883",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T18:45:00+05:30",
+                    "arrival": "2026-12-11T21:10:00+05:30",
+                    "duration_minutes": 145,
+                    "travel_class": "economy",
+                    "seats_available": 28,
+                    "passengers": 1,
+                    "fare_paise": 314300,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-35918dbd7317",
+                    "service_number": "SIM9271",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T21:45:00+05:30",
+                    "arrival": "2026-12-12T00:22:00+05:30",
+                    "duration_minutes": 157,
+                    "travel_class": "business",
+                    "seats_available": 41,
+                    "passengers": 1,
+                    "fare_paise": 333600,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 1
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_flights",
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "passengers": 1,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "air",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_flights",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-a3c4284a48cc",
+                  "service_number": "SIM3444",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T06:00:00+05:30",
+                  "arrival": "2026-12-11T07:54:00+05:30",
+                  "duration_minutes": 114,
+                  "travel_class": "economy",
+                  "seats_available": 44,
+                  "passengers": 1,
+                  "fare_paise": 284400,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-38008ca077ef",
+                  "service_number": "SIM4159",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T09:45:00+05:30",
+                  "arrival": "2026-12-11T11:10:00+05:30",
+                  "duration_minutes": 85,
+                  "travel_class": "business",
+                  "seats_available": 9,
+                  "passengers": 1,
+                  "fare_paise": 292400,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-0d8b4b013026",
+                  "service_number": "SIM9294",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T12:30:00+05:30",
+                  "arrival": "2026-12-11T14:18:00+05:30",
+                  "duration_minutes": 108,
+                  "travel_class": "economy",
+                  "seats_available": 24,
+                  "passengers": 1,
+                  "fare_paise": 298400,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-4f4a79655de0",
+                  "service_number": "SIM7512",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T15:00:00+05:30",
+                  "arrival": "2026-12-11T16:42:00+05:30",
+                  "duration_minutes": 102,
+                  "travel_class": "business",
+                  "seats_available": 27,
+                  "passengers": 1,
+                  "fare_paise": 308700,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-690a9eaa626b",
+                  "service_number": "SIM3883",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T18:45:00+05:30",
+                  "arrival": "2026-12-11T21:10:00+05:30",
+                  "duration_minutes": 145,
+                  "travel_class": "economy",
+                  "seats_available": 28,
+                  "passengers": 1,
+                  "fare_paise": 314300,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-35918dbd7317",
+                  "service_number": "SIM9271",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T21:45:00+05:30",
+                  "arrival": "2026-12-12T00:22:00+05:30",
+                  "duration_minutes": 157,
+                  "travel_class": "business",
+                  "seats_available": 41,
+                  "passengers": 1,
+                  "fare_paise": 333600,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.188333,
+              "entity_resolution": 0.013750000000000002,
+              "dialogue": 0.118375,
+              "tool": 0.087333
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587648297333,
+              "extraction_complete": 123587648486291,
+              "dialogue_start": 123587648486625,
+              "entity_origin_start": 123587648548625,
+              "entity_origin_complete": 123587648556791,
+              "entity_destination_start": 123587648561916,
+              "entity_destination_complete": 123587648567708,
+              "dialogue_complete": 123587648618083,
+              "tool_start": 123587648629458,
+              "tool_complete": 123587648707666
+            }
+          },
+          "backend_calls": [
+            "search_flights"
+          ]
+        },
+        {
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "slot_passengers": true,
+            "tool": true,
+            "inventory": true
+          },
+          "actual": {
+            "session_id": "unseen-correction",
+            "turn_id": 2,
+            "generation_id": 2,
+            "committed_transcript": "Actually, two passengers please.",
+            "reference_time": "2026-12-10T11:00:00+05:30",
+            "intent": {
+              "name": "modify_preferences",
+              "alternatives": [],
+              "evidence": [
+                "actually"
+              ],
+              "confidence": "rule_match",
+              "clarification_required": false
+            },
+            "effective_intent": "search_flights",
+            "extraction": {
+              "intent": {
+                "name": "modify_preferences",
+                "alternatives": [],
+                "evidence": [
+                  "actually"
+                ],
+                "confidence": "rule_match",
+                "clarification_required": false
+              },
+              "slots": {
+                "origin": null,
+                "destination": null,
+                "travel_date": null,
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": 2,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "evidence": {
+                "passengers": "two"
+              },
+              "issues": {},
+              "reset": false
+            },
+            "validated_slots": {
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "passengers": 2,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "currency": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null
+            },
+            "entity_candidates": {},
+            "canonical_entities": {
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ"
+            },
+            "dialogue_state": {
+              "session_id": "unseen-correction",
+              "turn_id": 2,
+              "generation_id": 2,
+              "intent": "search_flights",
+              "mode": "air",
+              "confirmed": {
+                "origin": "iata:MAA",
+                "destination": "iata:PNQ",
+                "travel_date": "2026-12-11",
+                "return_date": null,
+                "departure_time": null,
+                "arrival_time": null,
+                "departure_relation": null,
+                "arrival_relation": null,
+                "passengers": 2,
+                "adults": null,
+                "children": null,
+                "budget_paise": null,
+                "currency": null,
+                "travel_class": null,
+                "seat": null,
+                "train_number": null,
+                "flight_number": null,
+                "pnr": null
+              },
+              "provisional": {},
+              "evidence": {
+                "origin": "Chennai Airport",
+                "destination": "Pune Airport",
+                "travel_date": "tomorrow",
+                "passengers": "two"
+              },
+              "missing_required": [],
+              "ambiguous_entities": {},
+              "pending_issues": {},
+              "incomplete_fields": [],
+              "previous_turns": [
+                1
+              ],
+              "pending_clarification": null,
+              "last_tool_result": {
+                "tool": "search_flights",
+                "simulated": true,
+                "offers": [
+                  {
+                    "id": "mock-a3c4284a48cc",
+                    "service_number": "SIM3444",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T06:00:00+05:30",
+                    "arrival": "2026-12-11T07:54:00+05:30",
+                    "duration_minutes": 114,
+                    "travel_class": "economy",
+                    "seats_available": 44,
+                    "passengers": 2,
+                    "fare_paise": 568800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-38008ca077ef",
+                    "service_number": "SIM4159",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T09:45:00+05:30",
+                    "arrival": "2026-12-11T11:10:00+05:30",
+                    "duration_minutes": 85,
+                    "travel_class": "business",
+                    "seats_available": 9,
+                    "passengers": 2,
+                    "fare_paise": 584800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-0d8b4b013026",
+                    "service_number": "SIM9294",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T12:30:00+05:30",
+                    "arrival": "2026-12-11T14:18:00+05:30",
+                    "duration_minutes": 108,
+                    "travel_class": "economy",
+                    "seats_available": 24,
+                    "passengers": 2,
+                    "fare_paise": 596800,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-4f4a79655de0",
+                    "service_number": "SIM7512",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T15:00:00+05:30",
+                    "arrival": "2026-12-11T16:42:00+05:30",
+                    "duration_minutes": 102,
+                    "travel_class": "business",
+                    "seats_available": 27,
+                    "passengers": 2,
+                    "fare_paise": 617400,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-690a9eaa626b",
+                    "service_number": "SIM3883",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T18:45:00+05:30",
+                    "arrival": "2026-12-11T21:10:00+05:30",
+                    "duration_minutes": 145,
+                    "travel_class": "economy",
+                    "seats_available": 28,
+                    "passengers": 2,
+                    "fare_paise": 628600,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  },
+                  {
+                    "id": "mock-35918dbd7317",
+                    "service_number": "SIM9271",
+                    "origin": "iata:MAA",
+                    "destination": "iata:PNQ",
+                    "departure": "2026-12-11T21:45:00+05:30",
+                    "arrival": "2026-12-12T00:22:00+05:30",
+                    "duration_minutes": 157,
+                    "travel_class": "business",
+                    "seats_available": 41,
+                    "passengers": 2,
+                    "fare_paise": 667200,
+                    "currency": "INR",
+                    "quoted_at": "2026-12-10T11:00:00+05:30",
+                    "expires_at": "2026-12-10T11:10:00+05:30",
+                    "leg": "outbound",
+                    "paired_offer_ids": []
+                  }
+                ],
+                "detail": null,
+                "error": null,
+                "attempts": 1
+              },
+              "last_tool_generation_id": 2
+            },
+            "clarification": null,
+            "tool_arguments": {
+              "tool": "search_flights",
+              "origin": "iata:MAA",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-11",
+              "return_date": null,
+              "passengers": 2,
+              "adults": null,
+              "children": null,
+              "budget_paise": null,
+              "departure_time": null,
+              "arrival_time": null,
+              "departure_relation": null,
+              "arrival_relation": null,
+              "travel_class": null,
+              "seat": null,
+              "train_number": null,
+              "flight_number": null,
+              "pnr": null,
+              "mode": "air",
+              "quote_expires_at": null
+            },
+            "tool_result": {
+              "tool": "search_flights",
+              "simulated": true,
+              "offers": [
+                {
+                  "id": "mock-a3c4284a48cc",
+                  "service_number": "SIM3444",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T06:00:00+05:30",
+                  "arrival": "2026-12-11T07:54:00+05:30",
+                  "duration_minutes": 114,
+                  "travel_class": "economy",
+                  "seats_available": 44,
+                  "passengers": 2,
+                  "fare_paise": 568800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-38008ca077ef",
+                  "service_number": "SIM4159",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T09:45:00+05:30",
+                  "arrival": "2026-12-11T11:10:00+05:30",
+                  "duration_minutes": 85,
+                  "travel_class": "business",
+                  "seats_available": 9,
+                  "passengers": 2,
+                  "fare_paise": 584800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-0d8b4b013026",
+                  "service_number": "SIM9294",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T12:30:00+05:30",
+                  "arrival": "2026-12-11T14:18:00+05:30",
+                  "duration_minutes": 108,
+                  "travel_class": "economy",
+                  "seats_available": 24,
+                  "passengers": 2,
+                  "fare_paise": 596800,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-4f4a79655de0",
+                  "service_number": "SIM7512",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T15:00:00+05:30",
+                  "arrival": "2026-12-11T16:42:00+05:30",
+                  "duration_minutes": 102,
+                  "travel_class": "business",
+                  "seats_available": 27,
+                  "passengers": 2,
+                  "fare_paise": 617400,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-690a9eaa626b",
+                  "service_number": "SIM3883",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T18:45:00+05:30",
+                  "arrival": "2026-12-11T21:10:00+05:30",
+                  "duration_minutes": 145,
+                  "travel_class": "economy",
+                  "seats_available": 28,
+                  "passengers": 2,
+                  "fare_paise": 628600,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                },
+                {
+                  "id": "mock-35918dbd7317",
+                  "service_number": "SIM9271",
+                  "origin": "iata:MAA",
+                  "destination": "iata:PNQ",
+                  "departure": "2026-12-11T21:45:00+05:30",
+                  "arrival": "2026-12-12T00:22:00+05:30",
+                  "duration_minutes": 157,
+                  "travel_class": "business",
+                  "seats_available": 41,
+                  "passengers": 2,
+                  "fare_paise": 667200,
+                  "currency": "INR",
+                  "quoted_at": "2026-12-10T11:00:00+05:30",
+                  "expires_at": "2026-12-10T11:10:00+05:30",
+                  "leg": "outbound",
+                  "paired_offer_ids": []
+                }
+              ],
+              "detail": null,
+              "error": null,
+              "attempts": 1
+            },
+            "error": null,
+            "latency_ms": {
+              "extraction": 0.34675,
+              "entity_resolution": 0.0,
+              "dialogue": 0.173792,
+              "tool": 0.118958
+            },
+            "stage_clock_ns": {
+              "extraction_start": 123587648958916,
+              "extraction_complete": 123587649305958,
+              "dialogue_start": 123587649306250,
+              "dialogue_complete": 123587649479458,
+              "tool_start": 123587649489416,
+              "tool_complete": 123587649600166
+            }
+          },
+          "backend_calls": [
+            "search_flights"
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "attempted": 6
+}

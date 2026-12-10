@@ -1,0 +1,4467 @@
+{
+  "mode": "historical failed-case Cloud replay",
+  "exit_code": 143,
+  "failure": "livekit_ffi_panic",
+  "detail": "Timed out waiting for ReadyForRoomEventRequest after ConnectCallback",
+  "retained_events": [
+    {
+      "event": "asr_audio_send",
+      "start_sample": 0,
+      "end_sample": 1600,
+      "queue_wait_ms": 51.905541,
+      "queue_depth": 0,
+      "submission_ms": 0.154,
+      "room_clock_ms": 5263.891416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 1600,
+      "end_sample": 3200,
+      "queue_wait_ms": 0.045667,
+      "queue_depth": 0,
+      "submission_ms": 0.114958,
+      "room_clock_ms": 5300.054333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 3200,
+      "end_sample": 4800,
+      "queue_wait_ms": 0.049625,
+      "queue_depth": 0,
+      "submission_ms": 0.206417,
+      "room_clock_ms": 5399.526916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 4800,
+      "end_sample": 6400,
+      "queue_wait_ms": 0.05725,
+      "queue_depth": 0,
+      "submission_ms": 0.187917,
+      "room_clock_ms": 5510.013416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 6400,
+      "end_sample": 8000,
+      "queue_wait_ms": 0.144,
+      "queue_depth": 0,
+      "submission_ms": 0.308083,
+      "room_clock_ms": 5600.749208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 8000,
+      "end_sample": 9600,
+      "queue_wait_ms": 0.047459,
+      "queue_depth": 0,
+      "submission_ms": 0.201833,
+      "room_clock_ms": 5699.335458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 9600,
+      "end_sample": 11200,
+      "queue_wait_ms": 0.12425,
+      "queue_depth": 0,
+      "submission_ms": 0.404875,
+      "room_clock_ms": 5810.608375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 11200,
+      "end_sample": 12800,
+      "queue_wait_ms": 0.094166,
+      "queue_depth": 0,
+      "submission_ms": 0.428,
+      "room_clock_ms": 5901.51
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 12800,
+      "end_sample": 14400,
+      "queue_wait_ms": 0.081875,
+      "queue_depth": 0,
+      "submission_ms": 0.633667,
+      "room_clock_ms": 6001.259666
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1185625,
+      "p95_ms": 0.24839434999999993,
+      "p99_ms": 0.3800101700000031,
+      "max_ms": 0.970958,
+      "room_clock_ms": 6108.707041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 14400,
+      "end_sample": 16000,
+      "queue_wait_ms": 0.076584,
+      "queue_depth": 0,
+      "submission_ms": 0.17325,
+      "room_clock_ms": 6110.124041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 16000,
+      "end_sample": 17600,
+      "queue_wait_ms": 0.057458,
+      "queue_depth": 0,
+      "submission_ms": 0.215584,
+      "room_clock_ms": 6200.398541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 17600,
+      "end_sample": 19200,
+      "queue_wait_ms": 0.0815,
+      "queue_depth": 0,
+      "submission_ms": 0.424125,
+      "room_clock_ms": 6300.925083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 19200,
+      "end_sample": 20800,
+      "queue_wait_ms": 0.052375,
+      "queue_depth": 0,
+      "submission_ms": 0.205167,
+      "room_clock_ms": 6409.112625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 20800,
+      "end_sample": 22400,
+      "queue_wait_ms": 0.083958,
+      "queue_depth": 0,
+      "submission_ms": 0.192667,
+      "room_clock_ms": 6500.824916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 22400,
+      "end_sample": 24000,
+      "queue_wait_ms": 0.1305,
+      "queue_depth": 0,
+      "submission_ms": 0.868541,
+      "room_clock_ms": 6601.407208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 24000,
+      "end_sample": 25600,
+      "queue_wait_ms": 0.143083,
+      "queue_depth": 0,
+      "submission_ms": 0.356834,
+      "room_clock_ms": 6711.2455
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 25600,
+      "end_sample": 27200,
+      "queue_wait_ms": 0.244042,
+      "queue_depth": 0,
+      "submission_ms": 0.516833,
+      "room_clock_ms": 6800.930875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 27200,
+      "end_sample": 28800,
+      "queue_wait_ms": 4.692833,
+      "queue_depth": 0,
+      "submission_ms": 4.904917,
+      "room_clock_ms": 6912.094416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 28800,
+      "end_sample": 30400,
+      "queue_wait_ms": 0.065625,
+      "queue_depth": 0,
+      "submission_ms": 0.420542,
+      "room_clock_ms": 7011.815083
+    },
+    {
+      "event": "turn_stable_partial",
+      "generation_id": 1,
+      "sample": 31744,
+      "revision_sample": 28160,
+      "speech_end_candidate_sample": 31744,
+      "room_clock_ms": 7079.125041
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.144125,
+      "p95_ms": 1.05720415,
+      "p99_ms": 5.211054830000003,
+      "max_ms": 5.851667,
+      "room_clock_ms": 7090.041541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 30400,
+      "end_sample": 32000,
+      "queue_wait_ms": 0.043917,
+      "queue_depth": 0,
+      "submission_ms": 0.118875,
+      "room_clock_ms": 7099.925
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 32000,
+      "end_sample": 33600,
+      "queue_wait_ms": 0.07775,
+      "queue_depth": 0,
+      "submission_ms": 0.200208,
+      "room_clock_ms": 7200.074916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 33600,
+      "end_sample": 35200,
+      "queue_wait_ms": 0.296041,
+      "queue_depth": 0,
+      "submission_ms": 0.344875,
+      "room_clock_ms": 7313.755208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 35200,
+      "end_sample": 36800,
+      "queue_wait_ms": 0.046875,
+      "queue_depth": 0,
+      "submission_ms": 0.190375,
+      "room_clock_ms": 7400.490583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 36800,
+      "end_sample": 38400,
+      "queue_wait_ms": 0.098708,
+      "queue_depth": 0,
+      "submission_ms": 0.363959,
+      "room_clock_ms": 7503.11375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 38400,
+      "end_sample": 40000,
+      "queue_wait_ms": 0.062625,
+      "queue_depth": 0,
+      "submission_ms": 0.2265,
+      "room_clock_ms": 7610.988833
+    },
+    {
+      "event": "turn_stable_partial",
+      "generation_id": 1,
+      "sample": 39936,
+      "revision_sample": 36352,
+      "speech_end_candidate_sample": 39936,
+      "room_clock_ms": 7611.775
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 40000,
+      "end_sample": 41600,
+      "queue_wait_ms": 0.09125,
+      "queue_depth": 0,
+      "submission_ms": 0.232292,
+      "room_clock_ms": 7700.623041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 41600,
+      "end_sample": 43200,
+      "queue_wait_ms": 0.053334,
+      "queue_depth": 0,
+      "submission_ms": 0.195166,
+      "room_clock_ms": 7800.263291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 43200,
+      "end_sample": 44800,
+      "queue_wait_ms": 0.048458,
+      "queue_depth": 0,
+      "submission_ms": 0.208667,
+      "room_clock_ms": 7910.767291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 44800,
+      "end_sample": 46400,
+      "queue_wait_ms": 0.061541,
+      "queue_depth": 0,
+      "submission_ms": 0.199959,
+      "room_clock_ms": 8000.374958
+    },
+    {
+      "event": "turn_stable_partial",
+      "generation_id": 1,
+      "sample": 47616,
+      "revision_sample": 44032,
+      "speech_end_candidate_sample": 47616,
+      "room_clock_ms": 8081.88725
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1193335,
+      "p95_ms": 0.2929020999999998,
+      "p99_ms": 1.60417458,
+      "max_ms": 1.633833,
+      "room_clock_ms": 8091.226
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 46400,
+      "end_sample": 48000,
+      "queue_wait_ms": 0.0965,
+      "queue_depth": 0,
+      "submission_ms": 0.414375,
+      "room_clock_ms": 8102.299458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 48000,
+      "end_sample": 49600,
+      "queue_wait_ms": 0.030209,
+      "queue_depth": 0,
+      "submission_ms": 0.105791,
+      "room_clock_ms": 8209.242833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 49600,
+      "end_sample": 51200,
+      "queue_wait_ms": 0.025708,
+      "queue_depth": 0,
+      "submission_ms": 0.118,
+      "room_clock_ms": 8298.905083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 51200,
+      "end_sample": 52800,
+      "queue_wait_ms": 0.0415,
+      "queue_depth": 0,
+      "submission_ms": 0.097958,
+      "room_clock_ms": 8399.669166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 52800,
+      "end_sample": 54400,
+      "queue_wait_ms": 0.048625,
+      "queue_depth": 0,
+      "submission_ms": 0.146084,
+      "room_clock_ms": 8509.247875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 54400,
+      "end_sample": 56000,
+      "queue_wait_ms": 0.073625,
+      "queue_depth": 0,
+      "submission_ms": 0.177083,
+      "room_clock_ms": 8599.391416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 56000,
+      "end_sample": 57600,
+      "queue_wait_ms": 0.154958,
+      "queue_depth": 0,
+      "submission_ms": 0.155125,
+      "room_clock_ms": 8699.773375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 57600,
+      "end_sample": 59200,
+      "queue_wait_ms": 0.135167,
+      "queue_depth": 0,
+      "submission_ms": 0.267083,
+      "room_clock_ms": 8811.151291
+    },
+    {
+      "event": "turn_stable_partial",
+      "generation_id": 1,
+      "sample": 60416,
+      "revision_sample": 56832,
+      "speech_end_candidate_sample": 60416,
+      "room_clock_ms": 8881.2825
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 59200,
+      "end_sample": 60800,
+      "queue_wait_ms": 0.131125,
+      "queue_depth": 0,
+      "submission_ms": 0.17525,
+      "room_clock_ms": 8899.350583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 60800,
+      "end_sample": 62400,
+      "queue_wait_ms": 0.139667,
+      "queue_depth": 0,
+      "submission_ms": 0.578333,
+      "room_clock_ms": 8999.818791
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.115,
+      "p95_ms": 0.18548605,
+      "p99_ms": 0.23074742000000176,
+      "max_ms": 0.572834,
+      "room_clock_ms": 9091.507
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 62400,
+      "end_sample": 64000,
+      "queue_wait_ms": 0.077333,
+      "queue_depth": 0,
+      "submission_ms": 0.33475,
+      "room_clock_ms": 9111.128916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 64000,
+      "end_sample": 65600,
+      "queue_wait_ms": 0.293,
+      "queue_depth": 0,
+      "submission_ms": 0.272542,
+      "room_clock_ms": 9200.548375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 65600,
+      "end_sample": 67200,
+      "queue_wait_ms": 0.540875,
+      "queue_depth": 0,
+      "submission_ms": 0.280541,
+      "room_clock_ms": 9300.534166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 67200,
+      "end_sample": 68800,
+      "queue_wait_ms": 0.078333,
+      "queue_depth": 0,
+      "submission_ms": 0.211542,
+      "room_clock_ms": 9409.840375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 68800,
+      "end_sample": 70400,
+      "queue_wait_ms": 0.204667,
+      "queue_depth": 0,
+      "submission_ms": 0.331458,
+      "room_clock_ms": 9501.119041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 70400,
+      "end_sample": 72000,
+      "queue_wait_ms": 0.075708,
+      "queue_depth": 0,
+      "submission_ms": 0.244583,
+      "room_clock_ms": 9600.464166
+    },
+    {
+      "event": "turn_vad_speech_end",
+      "generation_id": 1,
+      "sample": 73216,
+      "speech_end_sample": 72704,
+      "room_clock_ms": 9691.876458
+    },
+    {
+      "event": "turn_decision",
+      "turn_id": 1,
+      "generation_id": 1,
+      "action": "HOLD",
+      "reason": "fixed_silence",
+      "sample": 73216,
+      "speech_end_sample": 72704,
+      "delay_ms": 32.0,
+      "room_clock_ms": 9692.096291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 72000,
+      "end_sample": 73600,
+      "queue_wait_ms": 0.164209,
+      "queue_depth": 0,
+      "submission_ms": 0.287333,
+      "room_clock_ms": 9710.579041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 73600,
+      "end_sample": 75200,
+      "queue_wait_ms": 0.145208,
+      "queue_depth": 0,
+      "submission_ms": 0.17,
+      "room_clock_ms": 9801.672791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 75200,
+      "end_sample": 76800,
+      "queue_wait_ms": 0.1385,
+      "queue_depth": 0,
+      "submission_ms": 0.180875,
+      "room_clock_ms": 9899.798458
+    },
+    {
+      "event": "speech_end",
+      "sample": 72704,
+      "decision_sample": 77824,
+      "preroll_start": null,
+      "preroll_samples": 0,
+      "room_clock_ms": 9972.997333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 76800,
+      "end_sample": 78400,
+      "queue_wait_ms": 0.08975,
+      "queue_depth": 0,
+      "submission_ms": 0.296667,
+      "room_clock_ms": 10011.824583
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.179,
+      "p95_ms": 0.5836892999999996,
+      "p99_ms": 1.0815216600000004,
+      "max_ms": 1.157916,
+      "room_clock_ms": 10093.093041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 78400,
+      "end_sample": 80000,
+      "queue_wait_ms": 0.072917,
+      "queue_depth": 0,
+      "submission_ms": 0.199083,
+      "room_clock_ms": 10099.548041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 80000,
+      "end_sample": 81600,
+      "queue_wait_ms": 0.087125,
+      "queue_depth": 0,
+      "submission_ms": 0.309208,
+      "room_clock_ms": 10199.5065
+    },
+    {
+      "event": "turn_decision",
+      "turn_id": 1,
+      "generation_id": 1,
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 82432,
+      "speech_end_sample": 72704,
+      "delay_ms": 608.0,
+      "room_clock_ms": 10251.642833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 81600,
+      "end_sample": 83200,
+      "queue_wait_ms": 0.039583,
+      "queue_depth": 0,
+      "submission_ms": 0.099375,
+      "room_clock_ms": 10310.693875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 83200,
+      "end_sample": 84800,
+      "queue_wait_ms": 0.037084,
+      "queue_depth": 0,
+      "submission_ms": 0.100583,
+      "room_clock_ms": 10403.125458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 84800,
+      "end_sample": 86400,
+      "queue_wait_ms": 0.086958,
+      "queue_depth": 0,
+      "submission_ms": 0.284917,
+      "room_clock_ms": 10500.483666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 86400,
+      "end_sample": 88000,
+      "queue_wait_ms": 0.056292,
+      "queue_depth": 0,
+      "submission_ms": 0.125,
+      "room_clock_ms": 10608.709708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 88000,
+      "end_sample": 89600,
+      "queue_wait_ms": 0.075875,
+      "queue_depth": 0,
+      "submission_ms": 0.17075,
+      "room_clock_ms": 10699.916916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 89600,
+      "end_sample": 91200,
+      "queue_wait_ms": 0.076166,
+      "queue_depth": 0,
+      "submission_ms": 0.268834,
+      "room_clock_ms": 10799.525458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 91200,
+      "end_sample": 92800,
+      "queue_wait_ms": 0.283375,
+      "queue_depth": 0,
+      "submission_ms": 0.2125,
+      "room_clock_ms": 10977.886
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 92800,
+      "end_sample": 94400,
+      "queue_wait_ms": 0.064333,
+      "queue_depth": 0,
+      "submission_ms": 0.236375,
+      "room_clock_ms": 11001.058666
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.16268749999999998,
+      "p95_ms": 0.6633127999999997,
+      "p99_ms": 1.3459579100001413,
+      "max_ms": 28.702916,
+      "room_clock_ms": 11092.122541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 94400,
+      "end_sample": 96000,
+      "queue_wait_ms": 0.154166,
+      "queue_depth": 0,
+      "submission_ms": 0.143,
+      "room_clock_ms": 11100.104208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 96000,
+      "end_sample": 97600,
+      "queue_wait_ms": 0.168583,
+      "queue_depth": 0,
+      "submission_ms": 0.175208,
+      "room_clock_ms": 11215.298041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 97600,
+      "end_sample": 99200,
+      "queue_wait_ms": 0.074292,
+      "queue_depth": 0,
+      "submission_ms": 0.101292,
+      "room_clock_ms": 11300.215541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 99200,
+      "end_sample": 100800,
+      "queue_wait_ms": 0.038292,
+      "queue_depth": 0,
+      "submission_ms": 0.146833,
+      "room_clock_ms": 11401.195208
+    },
+    {
+      "event": "turn_decision",
+      "turn_id": 1,
+      "generation_id": 1,
+      "action": "HOLD",
+      "reason": "awaiting_final_grace",
+      "sample": 101888,
+      "speech_end_sample": 72704,
+      "delay_ms": 1824.0,
+      "room_clock_ms": 11471.865916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 100800,
+      "end_sample": 102400,
+      "queue_wait_ms": 0.046959,
+      "queue_depth": 0,
+      "submission_ms": 0.105958,
+      "room_clock_ms": 11511.941541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 102400,
+      "end_sample": 104000,
+      "queue_wait_ms": 0.034792,
+      "queue_depth": 0,
+      "submission_ms": 0.1375,
+      "room_clock_ms": 11601.854583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 104000,
+      "end_sample": 105600,
+      "queue_wait_ms": 0.939667,
+      "queue_depth": 0,
+      "submission_ms": 0.226083,
+      "room_clock_ms": 11809.662166
+    },
+    {
+      "event": "turn_decision",
+      "turn_id": 1,
+      "generation_id": 1,
+      "action": "EOT",
+      "reason": "transcript_timeout",
+      "sample": 107008,
+      "speech_end_sample": 72704,
+      "delay_ms": 2144.0,
+      "room_clock_ms": 11833.677208
+    },
+    {
+      "event": "turn_committed",
+      "turn_id": 1,
+      "generation_id": 1,
+      "used_partial": true,
+      "repairs": 0,
+      "history_truncated": false,
+      "room_clock_ms": 11833.757375
+    },
+    {
+      "event": "voice_response_started",
+      "turn_id": 1,
+      "generation_id": 1,
+      "travel_latency_ms": {
+        "extraction": 13.641417,
+        "entity_resolution": 0.0,
+        "dialogue": 3.522959,
+        "tool": 0.0
+      },
+      "speech_end_sample": 72704,
+      "decision_sample": 107008,
+      "room_clock_ms": 11851.834291,
+      "travel_stage_room_clock_ms": {
+        "extraction_start": 11834.430791,
+        "extraction_complete": 11848.07725,
+        "dialogue_start": 11848.078625,
+        "dialogue_complete": 11851.598958
+      }
+    },
+    {
+      "event": "voice_text_ready",
+      "turn_id": 1,
+      "generation_id": 1,
+      "language": "en",
+      "kind": "clarification",
+      "characters": 38,
+      "duration_ms": 0.49229199066758156,
+      "room_clock_ms": 11852.387833
+    },
+    {
+      "event": "voice_tts_request",
+      "turn_id": 1,
+      "generation_id": 1,
+      "room_clock_ms": 11852.425625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 105600,
+      "end_sample": 107200,
+      "queue_wait_ms": 0.127209,
+      "queue_depth": 0,
+      "submission_ms": 0.198,
+      "room_clock_ms": 11854.488875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 107200,
+      "end_sample": 108800,
+      "queue_wait_ms": 0.056625,
+      "queue_depth": 0,
+      "submission_ms": 0.141834,
+      "room_clock_ms": 11944.171875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 108800,
+      "end_sample": 110400,
+      "queue_wait_ms": 0.031625,
+      "queue_depth": 0,
+      "submission_ms": 0.07275,
+      "room_clock_ms": 12041.295666
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.12022949999999999,
+      "p95_ms": 0.8115680999999985,
+      "p99_ms": 2.9468765800003327,
+      "max_ms": 67.342375,
+      "room_clock_ms": 12131.374625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 110400,
+      "end_sample": 112000,
+      "queue_wait_ms": 0.024041,
+      "queue_depth": 0,
+      "submission_ms": 0.067625,
+      "room_clock_ms": 12148.7565
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 112000,
+      "end_sample": 113600,
+      "queue_wait_ms": 0.115084,
+      "queue_depth": 0,
+      "submission_ms": 0.168083,
+      "room_clock_ms": 12242.245375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 113600,
+      "end_sample": 115200,
+      "queue_wait_ms": 0.093291,
+      "queue_depth": 0,
+      "submission_ms": 0.292834,
+      "room_clock_ms": 12339.542125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 115200,
+      "end_sample": 116800,
+      "queue_wait_ms": 0.101125,
+      "queue_depth": 0,
+      "submission_ms": 0.170625,
+      "room_clock_ms": 12451.713791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 116800,
+      "end_sample": 118400,
+      "queue_wait_ms": 0.139375,
+      "queue_depth": 0,
+      "submission_ms": 0.238542,
+      "room_clock_ms": 12541.224458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 118400,
+      "end_sample": 120000,
+      "queue_wait_ms": 0.143583,
+      "queue_depth": 0,
+      "submission_ms": 0.247167,
+      "room_clock_ms": 12642.481
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 120000,
+      "end_sample": 121600,
+      "queue_wait_ms": 0.071583,
+      "queue_depth": 0,
+      "submission_ms": 0.232375,
+      "room_clock_ms": 12749.686208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 121600,
+      "end_sample": 123200,
+      "queue_wait_ms": 0.0695,
+      "queue_depth": 0,
+      "submission_ms": 0.22975,
+      "room_clock_ms": 12840.692666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 123200,
+      "end_sample": 124800,
+      "queue_wait_ms": 0.119792,
+      "queue_depth": 0,
+      "submission_ms": 0.203625,
+      "room_clock_ms": 12942.774
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 124800,
+      "end_sample": 126400,
+      "queue_wait_ms": 0.055041,
+      "queue_depth": 0,
+      "submission_ms": 0.140042,
+      "room_clock_ms": 13050.09625
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1635625,
+      "p95_ms": 0.27041905,
+      "p99_ms": 0.3680356600000007,
+      "max_ms": 0.499375,
+      "room_clock_ms": 13133.156375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 126400,
+      "end_sample": 128000,
+      "queue_wait_ms": 0.110041,
+      "queue_depth": 0,
+      "submission_ms": 0.370375,
+      "room_clock_ms": 13141.118875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 128000,
+      "end_sample": 129600,
+      "queue_wait_ms": 0.101834,
+      "queue_depth": 0,
+      "submission_ms": 0.270875,
+      "room_clock_ms": 13239.720333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 129600,
+      "end_sample": 131200,
+      "queue_wait_ms": 0.214333,
+      "queue_depth": 0,
+      "submission_ms": 0.213042,
+      "room_clock_ms": 13351.92275
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 131200,
+      "end_sample": 132800,
+      "queue_wait_ms": 0.037458,
+      "queue_depth": 0,
+      "submission_ms": 0.102875,
+      "room_clock_ms": 13438.810125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 132800,
+      "end_sample": 134400,
+      "queue_wait_ms": 0.072042,
+      "queue_depth": 0,
+      "submission_ms": 0.203041,
+      "room_clock_ms": 13540.677375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 134400,
+      "end_sample": 136000,
+      "queue_wait_ms": 0.09275,
+      "queue_depth": 0,
+      "submission_ms": 0.313791,
+      "room_clock_ms": 13650.641083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 136000,
+      "end_sample": 137600,
+      "queue_wait_ms": 0.104291,
+      "queue_depth": 0,
+      "submission_ms": 0.133667,
+      "room_clock_ms": 13739.847208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 137600,
+      "end_sample": 139200,
+      "queue_wait_ms": 0.049,
+      "queue_depth": 0,
+      "submission_ms": 0.144917,
+      "room_clock_ms": 13841.303833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 139200,
+      "end_sample": 140800,
+      "queue_wait_ms": 0.243125,
+      "queue_depth": 0,
+      "submission_ms": 0.335666,
+      "room_clock_ms": 13950.297125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 140800,
+      "end_sample": 142400,
+      "queue_wait_ms": 0.080541,
+      "queue_depth": 0,
+      "submission_ms": 0.226459,
+      "room_clock_ms": 14039.67225
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1572085,
+      "p95_ms": 0.2886475999999997,
+      "p99_ms": 0.7271417600000001,
+      "max_ms": 0.732959,
+      "room_clock_ms": 14130.043666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 142400,
+      "end_sample": 144000,
+      "queue_wait_ms": 0.121166,
+      "queue_depth": 0,
+      "submission_ms": 0.18925,
+      "room_clock_ms": 14141.264708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 144000,
+      "end_sample": 145600,
+      "queue_wait_ms": 0.121166,
+      "queue_depth": 0,
+      "submission_ms": 0.206459,
+      "room_clock_ms": 14253.547833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 145600,
+      "end_sample": 147200,
+      "queue_wait_ms": 0.073291,
+      "queue_depth": 0,
+      "submission_ms": 0.232792,
+      "room_clock_ms": 14340.010333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 147200,
+      "end_sample": 148800,
+      "queue_wait_ms": 0.115583,
+      "queue_depth": 0,
+      "submission_ms": 0.390042,
+      "room_clock_ms": 14440.068791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 148800,
+      "end_sample": 150400,
+      "queue_wait_ms": 0.119416,
+      "queue_depth": 0,
+      "submission_ms": 0.4015,
+      "room_clock_ms": 14551.583875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 150400,
+      "end_sample": 152000,
+      "queue_wait_ms": 0.1325,
+      "queue_depth": 0,
+      "submission_ms": 0.100833,
+      "room_clock_ms": 14639.481375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 152000,
+      "end_sample": 153600,
+      "queue_wait_ms": 0.020416,
+      "queue_depth": 0,
+      "submission_ms": 0.062417,
+      "room_clock_ms": 14741.980291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 153600,
+      "end_sample": 155200,
+      "queue_wait_ms": 0.030458,
+      "queue_depth": 0,
+      "submission_ms": 0.0635,
+      "room_clock_ms": 14850.31225
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 155200,
+      "end_sample": 156800,
+      "queue_wait_ms": 0.04025,
+      "queue_depth": 0,
+      "submission_ms": 0.065958,
+      "room_clock_ms": 14941.246416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 156800,
+      "end_sample": 158400,
+      "queue_wait_ms": 0.054084,
+      "queue_depth": 0,
+      "submission_ms": 0.122375,
+      "room_clock_ms": 15039.413208
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1392915,
+      "p95_ms": 0.25348329999999997,
+      "p99_ms": 0.570869260000007,
+      "max_ms": 1.948084,
+      "room_clock_ms": 15129.628291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 158400,
+      "end_sample": 160000,
+      "queue_wait_ms": 0.062583,
+      "queue_depth": 0,
+      "submission_ms": 0.172167,
+      "room_clock_ms": 15149.311
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 160000,
+      "end_sample": 161600,
+      "queue_wait_ms": 0.066791,
+      "queue_depth": 0,
+      "submission_ms": 0.244417,
+      "room_clock_ms": 15239.311833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 161600,
+      "end_sample": 163200,
+      "queue_wait_ms": 0.122541,
+      "queue_depth": 0,
+      "submission_ms": 0.300334,
+      "room_clock_ms": 15342.0955
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 163200,
+      "end_sample": 164800,
+      "queue_wait_ms": 0.149208,
+      "queue_depth": 0,
+      "submission_ms": 0.27475,
+      "room_clock_ms": 15453.231375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 164800,
+      "end_sample": 166400,
+      "queue_wait_ms": 0.180833,
+      "queue_depth": 0,
+      "submission_ms": 0.260625,
+      "room_clock_ms": 15542.865333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 166400,
+      "end_sample": 168000,
+      "queue_wait_ms": 0.056708,
+      "queue_depth": 0,
+      "submission_ms": 0.188542,
+      "room_clock_ms": 15642.997916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 168000,
+      "end_sample": 169600,
+      "queue_wait_ms": 0.187334,
+      "queue_depth": 0,
+      "submission_ms": 0.367916,
+      "room_clock_ms": 15752.365125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 169600,
+      "end_sample": 171200,
+      "queue_wait_ms": 0.07525,
+      "queue_depth": 0,
+      "submission_ms": 0.193875,
+      "room_clock_ms": 15840.557166
+    },
+    {
+      "event": "voice_response_error",
+      "turn_id": 1,
+      "generation_id": 1,
+      "reason": "response_timeout",
+      "room_clock_ms": 15853.577
+    },
+    {
+      "event": "voice_response_retired",
+      "turn_id": 1,
+      "generation_id": 1,
+      "status": "error",
+      "frame_count": 0,
+      "room_clock_ms": 15853.699125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 171200,
+      "end_sample": 172800,
+      "queue_wait_ms": 0.086958,
+      "queue_depth": 0,
+      "submission_ms": 0.226375,
+      "room_clock_ms": 15942.340208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 172800,
+      "end_sample": 174400,
+      "queue_wait_ms": 0.093708,
+      "queue_depth": 0,
+      "submission_ms": 0.257375,
+      "room_clock_ms": 16050.440708
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.16356199999999999,
+      "p95_ms": 0.2593806,
+      "p99_ms": 0.4717150900000001,
+      "max_ms": 0.497167,
+      "room_clock_ms": 16131.903208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 174400,
+      "end_sample": 176000,
+      "queue_wait_ms": 0.059875,
+      "queue_depth": 0,
+      "submission_ms": 0.266125,
+      "room_clock_ms": 16141.787958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 176000,
+      "end_sample": 177600,
+      "queue_wait_ms": 0.113292,
+      "queue_depth": 0,
+      "submission_ms": 0.290333,
+      "room_clock_ms": 16243.126
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 177600,
+      "end_sample": 179200,
+      "queue_wait_ms": 0.10575,
+      "queue_depth": 0,
+      "submission_ms": 0.33775,
+      "room_clock_ms": 16349.558166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 179200,
+      "end_sample": 180800,
+      "queue_wait_ms": 0.246041,
+      "queue_depth": 0,
+      "submission_ms": 0.325792,
+      "room_clock_ms": 16443.05925
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 180800,
+      "end_sample": 182400,
+      "queue_wait_ms": 0.064083,
+      "queue_depth": 0,
+      "submission_ms": 0.189334,
+      "room_clock_ms": 16540.572208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 182400,
+      "end_sample": 184000,
+      "queue_wait_ms": 0.062459,
+      "queue_depth": 0,
+      "submission_ms": 0.161916,
+      "room_clock_ms": 16649.960916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 184000,
+      "end_sample": 185600,
+      "queue_wait_ms": 0.038625,
+      "queue_depth": 0,
+      "submission_ms": 0.106375,
+      "room_clock_ms": 16742.165625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 185600,
+      "end_sample": 187200,
+      "queue_wait_ms": 0.1005,
+      "queue_depth": 0,
+      "submission_ms": 0.225709,
+      "room_clock_ms": 16842.093416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 187200,
+      "end_sample": 188800,
+      "queue_wait_ms": 0.064458,
+      "queue_depth": 0,
+      "submission_ms": 0.142792,
+      "room_clock_ms": 16951.2085
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 188800,
+      "end_sample": 190400,
+      "queue_wait_ms": 0.070208,
+      "queue_depth": 0,
+      "submission_ms": 0.197167,
+      "room_clock_ms": 17042.057375
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.165813,
+      "p95_ms": 0.4739354,
+      "p99_ms": 0.8248918400000114,
+      "max_ms": 3.037625,
+      "room_clock_ms": 17134.561666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 190400,
+      "end_sample": 192000,
+      "queue_wait_ms": 0.033458,
+      "queue_depth": 0,
+      "submission_ms": 0.112834,
+      "room_clock_ms": 17141.127708
+    },
+    {
+      "event": "asr_provider_speech_end",
+      "last_packet_end_sample": 192000,
+      "room_clock_ms": 17223.516333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 192000,
+      "end_sample": 193600,
+      "queue_wait_ms": 0.030584,
+      "queue_depth": 0,
+      "submission_ms": 0.061416,
+      "room_clock_ms": 17250.544625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 193600,
+      "end_sample": 195200,
+      "queue_wait_ms": 0.039458,
+      "queue_depth": 0,
+      "submission_ms": 0.065,
+      "room_clock_ms": 17339.697958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 195200,
+      "end_sample": 196800,
+      "queue_wait_ms": 0.065125,
+      "queue_depth": 0,
+      "submission_ms": 0.083333,
+      "room_clock_ms": 17439.06525
+    },
+    {
+      "event": "asr_transcript",
+      "kind": "final",
+      "start_sample": 9536,
+      "end_sample": 91200,
+      "last_packet_end_sample": 196800,
+      "final_since_input_ms": 12339.680708,
+      "since_provider_speech_end_ms": 235.109375,
+      "room_clock_ms": 17458.616333
+    },
+    {
+      "event": "turn_transcript_late",
+      "end_sample": 91200,
+      "floor_sample": 107008,
+      "room_clock_ms": 17458.731125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 196800,
+      "end_sample": 198400,
+      "queue_wait_ms": 0.153125,
+      "queue_depth": 0,
+      "submission_ms": 0.318916,
+      "room_clock_ms": 17553.1405
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 198400,
+      "end_sample": 200000,
+      "queue_wait_ms": 0.102375,
+      "queue_depth": 0,
+      "submission_ms": 0.314167,
+      "room_clock_ms": 17640.117416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 200000,
+      "end_sample": 201600,
+      "queue_wait_ms": 0.063875,
+      "queue_depth": 0,
+      "submission_ms": 0.174917,
+      "room_clock_ms": 17738.944583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 201600,
+      "end_sample": 203200,
+      "queue_wait_ms": 0.108333,
+      "queue_depth": 0,
+      "submission_ms": 0.343959,
+      "room_clock_ms": 17852.264708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 203200,
+      "end_sample": 204800,
+      "queue_wait_ms": 0.120959,
+      "queue_depth": 0,
+      "submission_ms": 0.440875,
+      "room_clock_ms": 17943.032208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 204800,
+      "end_sample": 206400,
+      "queue_wait_ms": 0.085875,
+      "queue_depth": 0,
+      "submission_ms": 0.268417,
+      "room_clock_ms": 18041.92375
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.14797949999999999,
+      "p95_ms": 0.28974374999999997,
+      "p99_ms": 0.7205271700000003,
+      "max_ms": 0.776875,
+      "room_clock_ms": 18133.770333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 206400,
+      "end_sample": 208000,
+      "queue_wait_ms": 0.061042,
+      "queue_depth": 0,
+      "submission_ms": 0.246375,
+      "room_clock_ms": 18150.850375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 208000,
+      "end_sample": 209600,
+      "queue_wait_ms": 0.079542,
+      "queue_depth": 0,
+      "submission_ms": 0.610791,
+      "room_clock_ms": 18241.251
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 209600,
+      "end_sample": 211200,
+      "queue_wait_ms": 0.0545,
+      "queue_depth": 0,
+      "submission_ms": 0.219625,
+      "room_clock_ms": 18343.105666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 211200,
+      "end_sample": 212800,
+      "queue_wait_ms": 0.115,
+      "queue_depth": 0,
+      "submission_ms": 0.242834,
+      "room_clock_ms": 18448.947541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 212800,
+      "end_sample": 214400,
+      "queue_wait_ms": 0.105333,
+      "queue_depth": 0,
+      "submission_ms": 0.324417,
+      "room_clock_ms": 18541.624708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 214400,
+      "end_sample": 216000,
+      "queue_wait_ms": 0.11225,
+      "queue_depth": 0,
+      "submission_ms": 0.455125,
+      "room_clock_ms": 18643.614833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 216000,
+      "end_sample": 217600,
+      "queue_wait_ms": 0.072875,
+      "queue_depth": 0,
+      "submission_ms": 0.241334,
+      "room_clock_ms": 18749.313208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 217600,
+      "end_sample": 219200,
+      "queue_wait_ms": 0.148083,
+      "queue_depth": 0,
+      "submission_ms": 0.273292,
+      "room_clock_ms": 18839.722125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 219200,
+      "end_sample": 220800,
+      "queue_wait_ms": 0.193417,
+      "queue_depth": 0,
+      "submission_ms": 0.295292,
+      "room_clock_ms": 18940.627958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 220800,
+      "end_sample": 222400,
+      "queue_wait_ms": 0.077,
+      "queue_depth": 0,
+      "submission_ms": 0.304375,
+      "room_clock_ms": 19049.056291
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1801875,
+      "p95_ms": 0.66441395,
+      "p99_ms": 1.2002090800000018,
+      "max_ms": 1.588,
+      "room_clock_ms": 19132.017708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 222400,
+      "end_sample": 224000,
+      "queue_wait_ms": 0.072375,
+      "queue_depth": 0,
+      "submission_ms": 0.207875,
+      "room_clock_ms": 19139.381583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 224000,
+      "end_sample": 225600,
+      "queue_wait_ms": 0.104333,
+      "queue_depth": 0,
+      "submission_ms": 0.165667,
+      "room_clock_ms": 19240.980875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 225600,
+      "end_sample": 227200,
+      "queue_wait_ms": 0.049791,
+      "queue_depth": 0,
+      "submission_ms": 0.225709,
+      "room_clock_ms": 19352.960916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 227200,
+      "end_sample": 228800,
+      "queue_wait_ms": 0.055541,
+      "queue_depth": 0,
+      "submission_ms": 0.148917,
+      "room_clock_ms": 19441.682916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 228800,
+      "end_sample": 230400,
+      "queue_wait_ms": 0.072,
+      "queue_depth": 0,
+      "submission_ms": 0.275542,
+      "room_clock_ms": 19539.084333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 230400,
+      "end_sample": 232000,
+      "queue_wait_ms": 0.064417,
+      "queue_depth": 0,
+      "submission_ms": 0.132375,
+      "room_clock_ms": 19650.808791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 232000,
+      "end_sample": 233600,
+      "queue_wait_ms": 0.114042,
+      "queue_depth": 0,
+      "submission_ms": 0.236375,
+      "room_clock_ms": 19743.684208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 233600,
+      "end_sample": 235200,
+      "queue_wait_ms": 0.245291,
+      "queue_depth": 0,
+      "submission_ms": 0.211042,
+      "room_clock_ms": 19840.541416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 235200,
+      "end_sample": 236800,
+      "queue_wait_ms": 0.117666,
+      "queue_depth": 0,
+      "submission_ms": 0.256709,
+      "room_clock_ms": 19949.738125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 236800,
+      "end_sample": 238400,
+      "queue_wait_ms": 0.083083,
+      "queue_depth": 0,
+      "submission_ms": 0.152,
+      "room_clock_ms": 20040.284458
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1809165,
+      "p95_ms": 0.35559729999999995,
+      "p99_ms": 0.38768509000000245,
+      "max_ms": 0.855667,
+      "room_clock_ms": 20132.486958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 238400,
+      "end_sample": 240000,
+      "queue_wait_ms": 0.055667,
+      "queue_depth": 0,
+      "submission_ms": 0.225167,
+      "room_clock_ms": 20141.029708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 240000,
+      "end_sample": 241600,
+      "queue_wait_ms": 0.223708,
+      "queue_depth": 0,
+      "submission_ms": 0.369959,
+      "room_clock_ms": 20252.067791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 241600,
+      "end_sample": 243200,
+      "queue_wait_ms": 0.09475,
+      "queue_depth": 0,
+      "submission_ms": 0.14775,
+      "room_clock_ms": 20345.515291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 243200,
+      "end_sample": 244800,
+      "queue_wait_ms": 0.212292,
+      "queue_depth": 0,
+      "submission_ms": 0.257917,
+      "room_clock_ms": 20442.3935
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 244800,
+      "end_sample": 246400,
+      "queue_wait_ms": 0.179584,
+      "queue_depth": 0,
+      "submission_ms": 0.267958,
+      "room_clock_ms": 20552.345125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 246400,
+      "end_sample": 248000,
+      "queue_wait_ms": 0.105834,
+      "queue_depth": 0,
+      "submission_ms": 0.386583,
+      "room_clock_ms": 20640.124583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 248000,
+      "end_sample": 249600,
+      "queue_wait_ms": 0.074459,
+      "queue_depth": 0,
+      "submission_ms": 0.276125,
+      "room_clock_ms": 20739.637083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 249600,
+      "end_sample": 251200,
+      "queue_wait_ms": 0.090083,
+      "queue_depth": 0,
+      "submission_ms": 0.303792,
+      "room_clock_ms": 20852.647833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 251200,
+      "end_sample": 252800,
+      "queue_wait_ms": 0.11125,
+      "queue_depth": 0,
+      "submission_ms": 0.2445,
+      "room_clock_ms": 20943.791375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 252800,
+      "end_sample": 254400,
+      "queue_wait_ms": 0.136708,
+      "queue_depth": 0,
+      "submission_ms": 0.269333,
+      "room_clock_ms": 21041.537791
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1840005,
+      "p95_ms": 0.57400065,
+      "p99_ms": 1.1471854100000243,
+      "max_ms": 5.843291,
+      "room_clock_ms": 21134.831458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 254400,
+      "end_sample": 256000,
+      "queue_wait_ms": 0.070042,
+      "queue_depth": 0,
+      "submission_ms": 0.248167,
+      "room_clock_ms": 21150.617166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 256000,
+      "end_sample": 257600,
+      "queue_wait_ms": 0.083958,
+      "queue_depth": 0,
+      "submission_ms": 0.3515,
+      "room_clock_ms": 21239.245333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 257600,
+      "end_sample": 259200,
+      "queue_wait_ms": 0.028584,
+      "queue_depth": 0,
+      "submission_ms": 0.123041,
+      "room_clock_ms": 21338.790541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 259200,
+      "end_sample": 260800,
+      "queue_wait_ms": 0.124875,
+      "queue_depth": 0,
+      "submission_ms": 0.205375,
+      "room_clock_ms": 21452.497041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 260800,
+      "end_sample": 262400,
+      "queue_wait_ms": 0.056125,
+      "queue_depth": 0,
+      "submission_ms": 0.081958,
+      "room_clock_ms": 21542.003416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 262400,
+      "end_sample": 264000,
+      "queue_wait_ms": 0.037833,
+      "queue_depth": 0,
+      "submission_ms": 0.070542,
+      "room_clock_ms": 21640.023541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 264000,
+      "end_sample": 265600,
+      "queue_wait_ms": 0.028,
+      "queue_depth": 0,
+      "submission_ms": 0.07175,
+      "room_clock_ms": 21749.426083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 265600,
+      "end_sample": 267200,
+      "queue_wait_ms": 0.173,
+      "queue_depth": 0,
+      "submission_ms": 0.201833,
+      "room_clock_ms": 21842.398791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 267200,
+      "end_sample": 268800,
+      "queue_wait_ms": 0.090875,
+      "queue_depth": 0,
+      "submission_ms": 0.313375,
+      "room_clock_ms": 21941.569958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 268800,
+      "end_sample": 270400,
+      "queue_wait_ms": 0.03,
+      "queue_depth": 0,
+      "submission_ms": 0.084,
+      "room_clock_ms": 22049.225291
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1321875,
+      "p95_ms": 0.28005865,
+      "p99_ms": 0.46479667000000163,
+      "max_ms": 0.778792,
+      "room_clock_ms": 22129.032083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 270400,
+      "end_sample": 272000,
+      "queue_wait_ms": 0.159416,
+      "queue_depth": 0,
+      "submission_ms": 0.132084,
+      "room_clock_ms": 22140.831291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 272000,
+      "end_sample": 273600,
+      "queue_wait_ms": 0.045917,
+      "queue_depth": 0,
+      "submission_ms": 0.136458,
+      "room_clock_ms": 22240.2745
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 273600,
+      "end_sample": 275200,
+      "queue_wait_ms": 0.084083,
+      "queue_depth": 0,
+      "submission_ms": 0.235417,
+      "room_clock_ms": 22352.401291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 275200,
+      "end_sample": 276800,
+      "queue_wait_ms": 0.023583,
+      "queue_depth": 0,
+      "submission_ms": 0.072,
+      "room_clock_ms": 22438.706875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 276800,
+      "end_sample": 278400,
+      "queue_wait_ms": 0.035167,
+      "queue_depth": 0,
+      "submission_ms": 0.065375,
+      "room_clock_ms": 22541.326208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 278400,
+      "end_sample": 280000,
+      "queue_wait_ms": 0.020584,
+      "queue_depth": 0,
+      "submission_ms": 0.069166,
+      "room_clock_ms": 22650.37875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 280000,
+      "end_sample": 281600,
+      "queue_wait_ms": 0.041916,
+      "queue_depth": 0,
+      "submission_ms": 0.076,
+      "room_clock_ms": 22740.033
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 281600,
+      "end_sample": 283200,
+      "queue_wait_ms": 0.032208,
+      "queue_depth": 0,
+      "submission_ms": 0.078,
+      "room_clock_ms": 22839.996416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 283200,
+      "end_sample": 284800,
+      "queue_wait_ms": 0.04575,
+      "queue_depth": 0,
+      "submission_ms": 0.102917,
+      "room_clock_ms": 22952.151625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 284800,
+      "end_sample": 286400,
+      "queue_wait_ms": 0.03475,
+      "queue_depth": 0,
+      "submission_ms": 0.092375,
+      "room_clock_ms": 23039.120416
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.06725,
+      "p95_ms": 0.1889247,
+      "p99_ms": 0.29330884000000007,
+      "max_ms": 0.303292,
+      "room_clock_ms": 23131.322958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 286400,
+      "end_sample": 288000,
+      "queue_wait_ms": 0.034709,
+      "queue_depth": 0,
+      "submission_ms": 0.096916,
+      "room_clock_ms": 23138.733166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 288000,
+      "end_sample": 289600,
+      "queue_wait_ms": 0.024917,
+      "queue_depth": 0,
+      "submission_ms": 0.1,
+      "room_clock_ms": 23250.849541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 289600,
+      "end_sample": 291200,
+      "queue_wait_ms": 0.073209,
+      "queue_depth": 0,
+      "submission_ms": 0.103,
+      "room_clock_ms": 23339.865541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 291200,
+      "end_sample": 292800,
+      "queue_wait_ms": 0.026292,
+      "queue_depth": 0,
+      "submission_ms": 0.087791,
+      "room_clock_ms": 23438.65275
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 292800,
+      "end_sample": 294400,
+      "queue_wait_ms": 0.025334,
+      "queue_depth": 0,
+      "submission_ms": 0.069541,
+      "room_clock_ms": 23549.788416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 294400,
+      "end_sample": 296000,
+      "queue_wait_ms": 0.036334,
+      "queue_depth": 0,
+      "submission_ms": 0.099041,
+      "room_clock_ms": 23640.709583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 296000,
+      "end_sample": 297600,
+      "queue_wait_ms": 0.033167,
+      "queue_depth": 0,
+      "submission_ms": 0.092667,
+      "room_clock_ms": 23741.883666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 297600,
+      "end_sample": 299200,
+      "queue_wait_ms": 0.044875,
+      "queue_depth": 0,
+      "submission_ms": 0.220875,
+      "room_clock_ms": 23851.487791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 299200,
+      "end_sample": 300800,
+      "queue_wait_ms": 0.146,
+      "queue_depth": 0,
+      "submission_ms": 0.333542,
+      "room_clock_ms": 23941.70275
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 300800,
+      "end_sample": 302400,
+      "queue_wait_ms": 0.078,
+      "queue_depth": 0,
+      "submission_ms": 0.249625,
+      "room_clock_ms": 24041.55125
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.065875,
+      "p95_ms": 0.2142952,
+      "p99_ms": 0.2560237500000001,
+      "max_ms": 0.283125,
+      "room_clock_ms": 24136.451208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 302400,
+      "end_sample": 304000,
+      "queue_wait_ms": 0.071041,
+      "queue_depth": 0,
+      "submission_ms": 0.220292,
+      "room_clock_ms": 24150.250458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 304000,
+      "end_sample": 305600,
+      "queue_wait_ms": 0.090334,
+      "queue_depth": 0,
+      "submission_ms": 0.269041,
+      "room_clock_ms": 24241.156583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 305600,
+      "end_sample": 307200,
+      "queue_wait_ms": 0.077083,
+      "queue_depth": 0,
+      "submission_ms": 0.398792,
+      "room_clock_ms": 24342.565458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 307200,
+      "end_sample": 308800,
+      "queue_wait_ms": 0.119042,
+      "queue_depth": 0,
+      "submission_ms": 0.302542,
+      "room_clock_ms": 24450.145875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 308800,
+      "end_sample": 310400,
+      "queue_wait_ms": 0.105042,
+      "queue_depth": 0,
+      "submission_ms": 0.361,
+      "room_clock_ms": 24541.548208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 310400,
+      "end_sample": 312000,
+      "queue_wait_ms": 1.627958,
+      "queue_depth": 0,
+      "submission_ms": 0.268625,
+      "room_clock_ms": 24643.721375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 312000,
+      "end_sample": 313600,
+      "queue_wait_ms": 0.054208,
+      "queue_depth": 0,
+      "submission_ms": 0.139208,
+      "room_clock_ms": 24748.71975
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 313600,
+      "end_sample": 315200,
+      "queue_wait_ms": 0.057834,
+      "queue_depth": 0,
+      "submission_ms": 0.165041,
+      "room_clock_ms": 24842.368916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 315200,
+      "end_sample": 316800,
+      "queue_wait_ms": 0.061,
+      "queue_depth": 0,
+      "submission_ms": 0.226833,
+      "room_clock_ms": 24941.899458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 316800,
+      "end_sample": 318400,
+      "queue_wait_ms": 0.127834,
+      "queue_depth": 0,
+      "submission_ms": 0.280666,
+      "room_clock_ms": 25050.899583
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.166458,
+      "p95_ms": 0.6785850999999997,
+      "p99_ms": 0.998151750000001,
+      "max_ms": 1.190583,
+      "room_clock_ms": 25132.215708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 318400,
+      "end_sample": 320000,
+      "queue_wait_ms": 0.086042,
+      "queue_depth": 0,
+      "submission_ms": 0.342292,
+      "room_clock_ms": 25142.486
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 320000,
+      "end_sample": 321600,
+      "queue_wait_ms": 0.107708,
+      "queue_depth": 0,
+      "submission_ms": 0.482042,
+      "room_clock_ms": 25239.677416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 321600,
+      "end_sample": 323200,
+      "queue_wait_ms": 0.061458,
+      "queue_depth": 0,
+      "submission_ms": 0.218833,
+      "room_clock_ms": 25351.208583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 323200,
+      "end_sample": 324800,
+      "queue_wait_ms": 0.055041,
+      "queue_depth": 0,
+      "submission_ms": 0.180542,
+      "room_clock_ms": 25439.312
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 324800,
+      "end_sample": 326400,
+      "queue_wait_ms": 0.115459,
+      "queue_depth": 0,
+      "submission_ms": 0.191833,
+      "room_clock_ms": 25539.243333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 326400,
+      "end_sample": 328000,
+      "queue_wait_ms": 0.19475,
+      "queue_depth": 0,
+      "submission_ms": 0.430209,
+      "room_clock_ms": 25651.201583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 328000,
+      "end_sample": 329600,
+      "queue_wait_ms": 0.119,
+      "queue_depth": 0,
+      "submission_ms": 0.574708,
+      "room_clock_ms": 25741.671708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 329600,
+      "end_sample": 331200,
+      "queue_wait_ms": 0.078625,
+      "queue_depth": 0,
+      "submission_ms": 0.236417,
+      "room_clock_ms": 25839.375541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 331200,
+      "end_sample": 332800,
+      "queue_wait_ms": 0.084292,
+      "queue_depth": 0,
+      "submission_ms": 0.257458,
+      "room_clock_ms": 25952.068458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 332800,
+      "end_sample": 334400,
+      "queue_wait_ms": 0.039625,
+      "queue_depth": 0,
+      "submission_ms": 0.071625,
+      "room_clock_ms": 26039.484291
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1559165,
+      "p95_ms": 0.29984584999999986,
+      "p99_ms": 0.4315550000000002,
+      "max_ms": 0.46175,
+      "room_clock_ms": 26130.34625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 334400,
+      "end_sample": 336000,
+      "queue_wait_ms": 0.067,
+      "queue_depth": 0,
+      "submission_ms": 0.20575,
+      "room_clock_ms": 26142.120208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 336000,
+      "end_sample": 337600,
+      "queue_wait_ms": 0.037458,
+      "queue_depth": 0,
+      "submission_ms": 0.097875,
+      "room_clock_ms": 26249.583833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 337600,
+      "end_sample": 339200,
+      "queue_wait_ms": 0.082583,
+      "queue_depth": 0,
+      "submission_ms": 0.23025,
+      "room_clock_ms": 26340.785708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 339200,
+      "end_sample": 340800,
+      "queue_wait_ms": 0.045084,
+      "queue_depth": 0,
+      "submission_ms": 0.134458,
+      "room_clock_ms": 26440.234125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 340800,
+      "end_sample": 342400,
+      "queue_wait_ms": 0.049625,
+      "queue_depth": 0,
+      "submission_ms": 0.133375,
+      "room_clock_ms": 26552.1415
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 342400,
+      "end_sample": 344000,
+      "queue_wait_ms": 0.069458,
+      "queue_depth": 0,
+      "submission_ms": 0.316917,
+      "room_clock_ms": 26639.494125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 344000,
+      "end_sample": 345600,
+      "queue_wait_ms": 0.050542,
+      "queue_depth": 0,
+      "submission_ms": 0.115375,
+      "room_clock_ms": 26740.442916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 345600,
+      "end_sample": 347200,
+      "queue_wait_ms": 0.092375,
+      "queue_depth": 0,
+      "submission_ms": 0.155375,
+      "room_clock_ms": 26852.316375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 347200,
+      "end_sample": 348800,
+      "queue_wait_ms": 0.035542,
+      "queue_depth": 0,
+      "submission_ms": 0.099958,
+      "room_clock_ms": 26939.872625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 348800,
+      "end_sample": 350400,
+      "queue_wait_ms": 0.063292,
+      "queue_depth": 0,
+      "submission_ms": 0.19725,
+      "room_clock_ms": 27042.337625
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.10141700000000001,
+      "p95_ms": 0.25547949999999997,
+      "p99_ms": 0.2824530000000002,
+      "max_ms": 0.319083,
+      "room_clock_ms": 27134.112041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 350400,
+      "end_sample": 352000,
+      "queue_wait_ms": 0.095042,
+      "queue_depth": 0,
+      "submission_ms": 0.237708,
+      "room_clock_ms": 27153.756333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 352000,
+      "end_sample": 353600,
+      "queue_wait_ms": 0.073417,
+      "queue_depth": 0,
+      "submission_ms": 0.228875,
+      "room_clock_ms": 27239.663666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 353600,
+      "end_sample": 355200,
+      "queue_wait_ms": 0.037,
+      "queue_depth": 0,
+      "submission_ms": 0.065042,
+      "room_clock_ms": 27338.350666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 355200,
+      "end_sample": 356800,
+      "queue_wait_ms": 0.025583,
+      "queue_depth": 0,
+      "submission_ms": 0.108709,
+      "room_clock_ms": 27451.788125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 356800,
+      "end_sample": 358400,
+      "queue_wait_ms": 0.03275,
+      "queue_depth": 0,
+      "submission_ms": 0.083458,
+      "room_clock_ms": 27538.153333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 358400,
+      "end_sample": 360000,
+      "queue_wait_ms": 0.030834,
+      "queue_depth": 0,
+      "submission_ms": 0.096083,
+      "room_clock_ms": 27641.164625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 360000,
+      "end_sample": 361600,
+      "queue_wait_ms": 0.082958,
+      "queue_depth": 0,
+      "submission_ms": 0.268167,
+      "room_clock_ms": 27751.942791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 361600,
+      "end_sample": 363200,
+      "queue_wait_ms": 0.115875,
+      "queue_depth": 0,
+      "submission_ms": 0.208291,
+      "room_clock_ms": 27840.870458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 363200,
+      "end_sample": 364800,
+      "queue_wait_ms": 0.062625,
+      "queue_depth": 0,
+      "submission_ms": 0.08025,
+      "room_clock_ms": 27938.502666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 364800,
+      "end_sample": 366400,
+      "queue_wait_ms": 0.072792,
+      "queue_depth": 0,
+      "submission_ms": 0.175833,
+      "room_clock_ms": 28052.178208
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.09127099999999999,
+      "p95_ms": 0.3156979,
+      "p99_ms": 0.6926867600000025,
+      "max_ms": 1.185584,
+      "room_clock_ms": 28131.393458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 366400,
+      "end_sample": 368000,
+      "queue_wait_ms": 0.040708,
+      "queue_depth": 0,
+      "submission_ms": 0.098459,
+      "room_clock_ms": 28138.932625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 368000,
+      "end_sample": 369600,
+      "queue_wait_ms": 0.0515,
+      "queue_depth": 0,
+      "submission_ms": 0.102625,
+      "room_clock_ms": 28242.320291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 369600,
+      "end_sample": 371200,
+      "queue_wait_ms": 0.149833,
+      "queue_depth": 0,
+      "submission_ms": 0.362958,
+      "room_clock_ms": 28353.804333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 371200,
+      "end_sample": 372800,
+      "queue_wait_ms": 0.077333,
+      "queue_depth": 0,
+      "submission_ms": 0.234958,
+      "room_clock_ms": 28439.783208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 372800,
+      "end_sample": 374400,
+      "queue_wait_ms": 0.109959,
+      "queue_depth": 0,
+      "submission_ms": 0.331666,
+      "room_clock_ms": 28539.5965
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 374400,
+      "end_sample": 376000,
+      "queue_wait_ms": 0.278334,
+      "queue_depth": 0,
+      "submission_ms": 0.3415,
+      "room_clock_ms": 28653.451916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 376000,
+      "end_sample": 377600,
+      "queue_wait_ms": 0.1775,
+      "queue_depth": 0,
+      "submission_ms": 0.324375,
+      "room_clock_ms": 28742.593333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 377600,
+      "end_sample": 379200,
+      "queue_wait_ms": 0.157958,
+      "queue_depth": 0,
+      "submission_ms": 0.374458,
+      "room_clock_ms": 28841.689791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 379200,
+      "end_sample": 380800,
+      "queue_wait_ms": 0.098417,
+      "queue_depth": 0,
+      "submission_ms": 0.346041,
+      "room_clock_ms": 28950.2475
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 380800,
+      "end_sample": 382400,
+      "queue_wait_ms": 0.115,
+      "queue_depth": 0,
+      "submission_ms": 0.4295,
+      "room_clock_ms": 29039.93375
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1639375,
+      "p95_ms": 0.3576294999999998,
+      "p99_ms": 0.6431560800000024,
+      "max_ms": 1.108167,
+      "room_clock_ms": 29132.464916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 382400,
+      "end_sample": 384000,
+      "queue_wait_ms": 0.152666,
+      "queue_depth": 0,
+      "submission_ms": 0.180625,
+      "room_clock_ms": 29142.61225
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 384000,
+      "end_sample": 385600,
+      "queue_wait_ms": 0.095333,
+      "queue_depth": 0,
+      "submission_ms": 0.317167,
+      "room_clock_ms": 29251.738
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 385600,
+      "end_sample": 387200,
+      "queue_wait_ms": 0.097833,
+      "queue_depth": 0,
+      "submission_ms": 0.24375,
+      "room_clock_ms": 29343.2225
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 387200,
+      "end_sample": 388800,
+      "queue_wait_ms": 0.065083,
+      "queue_depth": 0,
+      "submission_ms": 0.162792,
+      "room_clock_ms": 29441.901958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 388800,
+      "end_sample": 390400,
+      "queue_wait_ms": 0.073375,
+      "queue_depth": 0,
+      "submission_ms": 0.20625,
+      "room_clock_ms": 29549.885333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 390400,
+      "end_sample": 392000,
+      "queue_wait_ms": 0.075959,
+      "queue_depth": 0,
+      "submission_ms": 0.253041,
+      "room_clock_ms": 29640.473291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 392000,
+      "end_sample": 393600,
+      "queue_wait_ms": 0.367916,
+      "queue_depth": 0,
+      "submission_ms": 0.40775,
+      "room_clock_ms": 29740.731416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 393600,
+      "end_sample": 395200,
+      "queue_wait_ms": 0.040833,
+      "queue_depth": 0,
+      "submission_ms": 0.249,
+      "room_clock_ms": 29852.669208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 395200,
+      "end_sample": 396800,
+      "queue_wait_ms": 0.043709,
+      "queue_depth": 0,
+      "submission_ms": 0.091833,
+      "room_clock_ms": 29939.714875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 396800,
+      "end_sample": 398400,
+      "queue_wait_ms": 0.045125,
+      "queue_depth": 0,
+      "submission_ms": 0.12025,
+      "room_clock_ms": 30041.002166
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.15616649999999999,
+      "p95_ms": 0.4876785,
+      "p99_ms": 1.1143534200000034,
+      "max_ms": 1.7475,
+      "room_clock_ms": 30131.762416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 398400,
+      "end_sample": 400000,
+      "queue_wait_ms": 0.143583,
+      "queue_depth": 0,
+      "submission_ms": 0.32775,
+      "room_clock_ms": 30150.952041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 400000,
+      "end_sample": 401600,
+      "queue_wait_ms": 0.042791,
+      "queue_depth": 0,
+      "submission_ms": 0.103875,
+      "room_clock_ms": 30239.108958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 401600,
+      "end_sample": 403200,
+      "queue_wait_ms": 0.030375,
+      "queue_depth": 0,
+      "submission_ms": 0.059292,
+      "room_clock_ms": 30338.356375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 403200,
+      "end_sample": 404800,
+      "queue_wait_ms": 0.022375,
+      "queue_depth": 0,
+      "submission_ms": 0.075166,
+      "room_clock_ms": 30450.369041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 404800,
+      "end_sample": 406400,
+      "queue_wait_ms": 0.04,
+      "queue_depth": 0,
+      "submission_ms": 0.082625,
+      "room_clock_ms": 30538.791291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 406400,
+      "end_sample": 408000,
+      "queue_wait_ms": 0.041083,
+      "queue_depth": 0,
+      "submission_ms": 0.127,
+      "room_clock_ms": 30638.5705
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 408000,
+      "end_sample": 409600,
+      "queue_wait_ms": 0.12475,
+      "queue_depth": 0,
+      "submission_ms": 0.316792,
+      "room_clock_ms": 30751.537166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 409600,
+      "end_sample": 411200,
+      "queue_wait_ms": 0.088541,
+      "queue_depth": 0,
+      "submission_ms": 0.214084,
+      "room_clock_ms": 30839.032458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 411200,
+      "end_sample": 412800,
+      "queue_wait_ms": 0.103625,
+      "queue_depth": 0,
+      "submission_ms": 0.319458,
+      "room_clock_ms": 30941.788333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 412800,
+      "end_sample": 414400,
+      "queue_wait_ms": 0.036375,
+      "queue_depth": 0,
+      "submission_ms": 0.099167,
+      "room_clock_ms": 31051.471208
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.08608299999999999,
+      "p95_ms": 0.26498575,
+      "p99_ms": 0.40753075000000016,
+      "max_ms": 0.443542,
+      "room_clock_ms": 31128.40075
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 414400,
+      "end_sample": 416000,
+      "queue_wait_ms": 0.040959,
+      "queue_depth": 0,
+      "submission_ms": 0.069583,
+      "room_clock_ms": 31141.299625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 416000,
+      "end_sample": 417600,
+      "queue_wait_ms": 0.060792,
+      "queue_depth": 0,
+      "submission_ms": 0.1075,
+      "room_clock_ms": 31239.440833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 417600,
+      "end_sample": 419200,
+      "queue_wait_ms": 0.111458,
+      "queue_depth": 0,
+      "submission_ms": 0.254125,
+      "room_clock_ms": 31351.422
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 419200,
+      "end_sample": 420800,
+      "queue_wait_ms": 0.038917,
+      "queue_depth": 0,
+      "submission_ms": 0.130333,
+      "room_clock_ms": 31439.493583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 420800,
+      "end_sample": 422400,
+      "queue_wait_ms": 0.031875,
+      "queue_depth": 0,
+      "submission_ms": 0.082292,
+      "room_clock_ms": 31541.426333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 422400,
+      "end_sample": 424000,
+      "queue_wait_ms": 0.052708,
+      "queue_depth": 0,
+      "submission_ms": 0.142917,
+      "room_clock_ms": 31648.956291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 424000,
+      "end_sample": 425600,
+      "queue_wait_ms": 0.083083,
+      "queue_depth": 0,
+      "submission_ms": 0.302542,
+      "room_clock_ms": 31741.818791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 425600,
+      "end_sample": 427200,
+      "queue_wait_ms": 0.081625,
+      "queue_depth": 0,
+      "submission_ms": 0.251,
+      "room_clock_ms": 31841.158416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 427200,
+      "end_sample": 428800,
+      "queue_wait_ms": 0.060875,
+      "queue_depth": 0,
+      "submission_ms": 0.22275,
+      "room_clock_ms": 31950.887166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 428800,
+      "end_sample": 430400,
+      "queue_wait_ms": 0.081959,
+      "queue_depth": 0,
+      "submission_ms": 0.245291,
+      "room_clock_ms": 32039.841083
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.135354,
+      "p95_ms": 0.2604944,
+      "p99_ms": 0.28452425000000003,
+      "max_ms": 0.291083,
+      "room_clock_ms": 32129.853166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 430400,
+      "end_sample": 432000,
+      "queue_wait_ms": 0.057417,
+      "queue_depth": 0,
+      "submission_ms": 0.147958,
+      "room_clock_ms": 32142.922333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 432000,
+      "end_sample": 433600,
+      "queue_wait_ms": 0.089417,
+      "queue_depth": 0,
+      "submission_ms": 0.281916,
+      "room_clock_ms": 32253.385708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 433600,
+      "end_sample": 435200,
+      "queue_wait_ms": 0.099833,
+      "queue_depth": 0,
+      "submission_ms": 0.359792,
+      "room_clock_ms": 32342.162125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 435200,
+      "end_sample": 436800,
+      "queue_wait_ms": 0.088167,
+      "queue_depth": 0,
+      "submission_ms": 0.404875,
+      "room_clock_ms": 32441.7415
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 436800,
+      "end_sample": 438400,
+      "queue_wait_ms": 0.114834,
+      "queue_depth": 0,
+      "submission_ms": 0.295833,
+      "room_clock_ms": 32550.327916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 438400,
+      "end_sample": 440000,
+      "queue_wait_ms": 0.11075,
+      "queue_depth": 0,
+      "submission_ms": 0.379333,
+      "room_clock_ms": 32642.746375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 440000,
+      "end_sample": 441600,
+      "queue_wait_ms": 0.16725,
+      "queue_depth": 0,
+      "submission_ms": 0.317625,
+      "room_clock_ms": 32742.212833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 441600,
+      "end_sample": 443200,
+      "queue_wait_ms": 0.102417,
+      "queue_depth": 0,
+      "submission_ms": 0.372666,
+      "room_clock_ms": 32849.962791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 443200,
+      "end_sample": 444800,
+      "queue_wait_ms": 0.06475,
+      "queue_depth": 0,
+      "submission_ms": 0.119708,
+      "room_clock_ms": 32939.242333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 444800,
+      "end_sample": 446400,
+      "queue_wait_ms": 0.069125,
+      "queue_depth": 0,
+      "submission_ms": 0.198666,
+      "room_clock_ms": 33040.430208
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.164625,
+      "p95_ms": 0.316475,
+      "p99_ms": 0.39419625,
+      "max_ms": 0.40125,
+      "room_clock_ms": 33129.229875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 446400,
+      "end_sample": 448000,
+      "queue_wait_ms": 0.141792,
+      "queue_depth": 0,
+      "submission_ms": 0.230583,
+      "room_clock_ms": 33150.022166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 448000,
+      "end_sample": 449600,
+      "queue_wait_ms": 0.056042,
+      "queue_depth": 0,
+      "submission_ms": 0.163083,
+      "room_clock_ms": 33241.197791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 449600,
+      "end_sample": 451200,
+      "queue_wait_ms": 0.091667,
+      "queue_depth": 0,
+      "submission_ms": 0.343458,
+      "room_clock_ms": 33342.208083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 451200,
+      "end_sample": 452800,
+      "queue_wait_ms": 0.235625,
+      "queue_depth": 0,
+      "submission_ms": 0.397209,
+      "room_clock_ms": 33451.013375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 452800,
+      "end_sample": 454400,
+      "queue_wait_ms": 0.080667,
+      "queue_depth": 0,
+      "submission_ms": 0.282167,
+      "room_clock_ms": 33543.396916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 454400,
+      "end_sample": 456000,
+      "queue_wait_ms": 0.1345,
+      "queue_depth": 0,
+      "submission_ms": 0.434083,
+      "room_clock_ms": 33642.991708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 456000,
+      "end_sample": 457600,
+      "queue_wait_ms": 0.226209,
+      "queue_depth": 0,
+      "submission_ms": 0.350458,
+      "room_clock_ms": 33753.578541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 457600,
+      "end_sample": 459200,
+      "queue_wait_ms": 0.215208,
+      "queue_depth": 0,
+      "submission_ms": 0.343958,
+      "room_clock_ms": 33842.332208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 459200,
+      "end_sample": 460800,
+      "queue_wait_ms": 0.097834,
+      "queue_depth": 0,
+      "submission_ms": 0.331958,
+      "room_clock_ms": 33940.8225
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 460800,
+      "end_sample": 462400,
+      "queue_wait_ms": 0.115792,
+      "queue_depth": 0,
+      "submission_ms": 0.422875,
+      "room_clock_ms": 34052.625125
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.182896,
+      "p95_ms": 0.33001489999999994,
+      "p99_ms": 0.47744241000000825,
+      "max_ms": 2.076333,
+      "room_clock_ms": 34132.139583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 462400,
+      "end_sample": 464000,
+      "queue_wait_ms": 0.104125,
+      "queue_depth": 0,
+      "submission_ms": 0.332375,
+      "room_clock_ms": 34141.886875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 464000,
+      "end_sample": 465600,
+      "queue_wait_ms": 0.099292,
+      "queue_depth": 0,
+      "submission_ms": 0.350916,
+      "room_clock_ms": 34240.490541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 465600,
+      "end_sample": 467200,
+      "queue_wait_ms": 0.077208,
+      "queue_depth": 0,
+      "submission_ms": 0.290542,
+      "room_clock_ms": 34350.152291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 467200,
+      "end_sample": 468800,
+      "queue_wait_ms": 0.105167,
+      "queue_depth": 0,
+      "submission_ms": 0.332625,
+      "room_clock_ms": 34443.173875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 468800,
+      "end_sample": 470400,
+      "queue_wait_ms": 0.105334,
+      "queue_depth": 0,
+      "submission_ms": 0.552458,
+      "room_clock_ms": 34539.684
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 470400,
+      "end_sample": 472000,
+      "queue_wait_ms": 0.086875,
+      "queue_depth": 0,
+      "submission_ms": 0.390333,
+      "room_clock_ms": 34650.508208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 472000,
+      "end_sample": 473600,
+      "queue_wait_ms": 0.126792,
+      "queue_depth": 0,
+      "submission_ms": 0.619,
+      "room_clock_ms": 34741.578541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 473600,
+      "end_sample": 475200,
+      "queue_wait_ms": 0.096791,
+      "queue_depth": 0,
+      "submission_ms": 0.394917,
+      "room_clock_ms": 34841.665833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 475200,
+      "end_sample": 476800,
+      "queue_wait_ms": 0.094625,
+      "queue_depth": 0,
+      "submission_ms": 0.373584,
+      "room_clock_ms": 34952.289541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 476800,
+      "end_sample": 478400,
+      "queue_wait_ms": 0.082167,
+      "queue_depth": 0,
+      "submission_ms": 0.252125,
+      "room_clock_ms": 35043.241083
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.18183300000000002,
+      "p95_ms": 0.26174555,
+      "p99_ms": 0.2993557400000002,
+      "max_ms": 0.342791,
+      "room_clock_ms": 35133.482125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 478400,
+      "end_sample": 480000,
+      "queue_wait_ms": 0.087292,
+      "queue_depth": 0,
+      "submission_ms": 0.230792,
+      "room_clock_ms": 35140.751125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 480000,
+      "end_sample": 481600,
+      "queue_wait_ms": 0.069875,
+      "queue_depth": 0,
+      "submission_ms": 0.2285,
+      "room_clock_ms": 35250.703375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 481600,
+      "end_sample": 483200,
+      "queue_wait_ms": 0.061917,
+      "queue_depth": 0,
+      "submission_ms": 0.190375,
+      "room_clock_ms": 35341.829833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 483200,
+      "end_sample": 484800,
+      "queue_wait_ms": 0.089083,
+      "queue_depth": 0,
+      "submission_ms": 0.254417,
+      "room_clock_ms": 35440.908125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 484800,
+      "end_sample": 486400,
+      "queue_wait_ms": 0.039083,
+      "queue_depth": 0,
+      "submission_ms": 0.11775,
+      "room_clock_ms": 35549.281208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 486400,
+      "end_sample": 488000,
+      "queue_wait_ms": 0.05875,
+      "queue_depth": 0,
+      "submission_ms": 0.131167,
+      "room_clock_ms": 35640.286041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 488000,
+      "end_sample": 489600,
+      "queue_wait_ms": 0.022542,
+      "queue_depth": 0,
+      "submission_ms": 0.066375,
+      "room_clock_ms": 35741.065
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 489600,
+      "end_sample": 491200,
+      "queue_wait_ms": 0.024167,
+      "queue_depth": 0,
+      "submission_ms": 0.052916,
+      "room_clock_ms": 35851.356666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 491200,
+      "end_sample": 492800,
+      "queue_wait_ms": 0.027083,
+      "queue_depth": 0,
+      "submission_ms": 0.086708,
+      "room_clock_ms": 35938.496916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 492800,
+      "end_sample": 494400,
+      "queue_wait_ms": 0.037375,
+      "queue_depth": 0,
+      "submission_ms": 0.093625,
+      "room_clock_ms": 36040.139833
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.12287499999999998,
+      "p95_ms": 0.35002324999999995,
+      "p99_ms": 0.6875154200000284,
+      "max_ms": 6.183542,
+      "room_clock_ms": 36133.55875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 494400,
+      "end_sample": 496000,
+      "queue_wait_ms": 0.079042,
+      "queue_depth": 0,
+      "submission_ms": 0.239708,
+      "room_clock_ms": 36150.554416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 496000,
+      "end_sample": 497600,
+      "queue_wait_ms": 0.105458,
+      "queue_depth": 0,
+      "submission_ms": 0.3095,
+      "room_clock_ms": 36242.634916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 497600,
+      "end_sample": 499200,
+      "queue_wait_ms": 0.117916,
+      "queue_depth": 0,
+      "submission_ms": 0.30375,
+      "room_clock_ms": 36340.549166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 499200,
+      "end_sample": 500800,
+      "queue_wait_ms": 0.081166,
+      "queue_depth": 0,
+      "submission_ms": 0.24275,
+      "room_clock_ms": 36449.2115
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 500800,
+      "end_sample": 502400,
+      "queue_wait_ms": 0.069625,
+      "queue_depth": 0,
+      "submission_ms": 0.2055,
+      "room_clock_ms": 36542.369583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 502400,
+      "end_sample": 504000,
+      "queue_wait_ms": 0.133792,
+      "queue_depth": 0,
+      "submission_ms": 0.223167,
+      "room_clock_ms": 36641.9385
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 504000,
+      "end_sample": 505600,
+      "queue_wait_ms": 0.266,
+      "queue_depth": 0,
+      "submission_ms": 0.347208,
+      "room_clock_ms": 36753.554625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 505600,
+      "end_sample": 507200,
+      "queue_wait_ms": 0.085083,
+      "queue_depth": 0,
+      "submission_ms": 0.283708,
+      "room_clock_ms": 36841.659166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 507200,
+      "end_sample": 508800,
+      "queue_wait_ms": 0.146125,
+      "queue_depth": 0,
+      "submission_ms": 0.296917,
+      "room_clock_ms": 36941.704375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 508800,
+      "end_sample": 510400,
+      "queue_wait_ms": 0.041333,
+      "queue_depth": 0,
+      "submission_ms": 0.1315,
+      "room_clock_ms": 37050.459333
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.18277100000000002,
+      "p95_ms": 0.27950769999999997,
+      "p99_ms": 0.6169454200000064,
+      "max_ms": 1.849042,
+      "room_clock_ms": 37129.947291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 510400,
+      "end_sample": 512000,
+      "queue_wait_ms": 0.060209,
+      "queue_depth": 0,
+      "submission_ms": 0.188958,
+      "room_clock_ms": 37138.787625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 512000,
+      "end_sample": 513600,
+      "queue_wait_ms": 0.1,
+      "queue_depth": 0,
+      "submission_ms": 0.337583,
+      "room_clock_ms": 37241.477041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 513600,
+      "end_sample": 515200,
+      "queue_wait_ms": 0.120917,
+      "queue_depth": 0,
+      "submission_ms": 0.209125,
+      "room_clock_ms": 37349.411041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 515200,
+      "end_sample": 516800,
+      "queue_wait_ms": 0.28075,
+      "queue_depth": 0,
+      "submission_ms": 0.324959,
+      "room_clock_ms": 37442.857083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 516800,
+      "end_sample": 518400,
+      "queue_wait_ms": 0.093209,
+      "queue_depth": 0,
+      "submission_ms": 0.232625,
+      "room_clock_ms": 37540.05675
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 518400,
+      "end_sample": 520000,
+      "queue_wait_ms": 0.121917,
+      "queue_depth": 0,
+      "submission_ms": 0.485583,
+      "room_clock_ms": 37652.908916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 520000,
+      "end_sample": 521600,
+      "queue_wait_ms": 0.105542,
+      "queue_depth": 0,
+      "submission_ms": 0.313917,
+      "room_clock_ms": 37742.320916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 521600,
+      "end_sample": 523200,
+      "queue_wait_ms": 0.199666,
+      "queue_depth": 0,
+      "submission_ms": 0.34025,
+      "room_clock_ms": 37840.203416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 523200,
+      "end_sample": 524800,
+      "queue_wait_ms": 0.085834,
+      "queue_depth": 0,
+      "submission_ms": 0.309333,
+      "room_clock_ms": 37950.695541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 524800,
+      "end_sample": 526400,
+      "queue_wait_ms": 0.115916,
+      "queue_depth": 0,
+      "submission_ms": 0.241084,
+      "room_clock_ms": 38042.341125
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1725,
+      "p95_ms": 0.31053539999999996,
+      "p99_ms": 0.37387559000000004,
+      "max_ms": 0.38225,
+      "room_clock_ms": 38132.911291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 526400,
+      "end_sample": 528000,
+      "queue_wait_ms": 0.095625,
+      "queue_depth": 0,
+      "submission_ms": 0.296958,
+      "room_clock_ms": 38140.729166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 528000,
+      "end_sample": 529600,
+      "queue_wait_ms": 0.198417,
+      "queue_depth": 0,
+      "submission_ms": 0.255,
+      "room_clock_ms": 38252.357791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 529600,
+      "end_sample": 531200,
+      "queue_wait_ms": 0.107667,
+      "queue_depth": 0,
+      "submission_ms": 0.158,
+      "room_clock_ms": 38351.448208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 531200,
+      "end_sample": 532800,
+      "queue_wait_ms": 0.07075,
+      "queue_depth": 0,
+      "submission_ms": 0.17675,
+      "room_clock_ms": 38439.062791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 532800,
+      "end_sample": 534400,
+      "queue_wait_ms": 0.095917,
+      "queue_depth": 0,
+      "submission_ms": 0.183916,
+      "room_clock_ms": 38551.860833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 534400,
+      "end_sample": 536000,
+      "queue_wait_ms": 0.2535,
+      "queue_depth": 0,
+      "submission_ms": 0.501125,
+      "room_clock_ms": 38642.324125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 536000,
+      "end_sample": 537600,
+      "queue_wait_ms": 0.127125,
+      "queue_depth": 0,
+      "submission_ms": 0.345458,
+      "room_clock_ms": 38741.836708
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 537600,
+      "end_sample": 539200,
+      "queue_wait_ms": 0.076875,
+      "queue_depth": 0,
+      "submission_ms": 0.354042,
+      "room_clock_ms": 38851.9775
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 539200,
+      "end_sample": 540800,
+      "queue_wait_ms": 0.125416,
+      "queue_depth": 0,
+      "submission_ms": 0.331125,
+      "room_clock_ms": 38941.921916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 540800,
+      "end_sample": 542400,
+      "queue_wait_ms": 0.04075,
+      "queue_depth": 0,
+      "submission_ms": 0.122542,
+      "room_clock_ms": 39041.636083
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1790205,
+      "p95_ms": 0.3183041499999999,
+      "p99_ms": 2.1776675900000253,
+      "max_ms": 7.061792,
+      "room_clock_ms": 39130.985416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 542400,
+      "end_sample": 544000,
+      "queue_wait_ms": 0.024875,
+      "queue_depth": 0,
+      "submission_ms": 0.064917,
+      "room_clock_ms": 39150.178375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 544000,
+      "end_sample": 545600,
+      "queue_wait_ms": 0.036375,
+      "queue_depth": 0,
+      "submission_ms": 0.066375,
+      "room_clock_ms": 39239.803791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 545600,
+      "end_sample": 547200,
+      "queue_wait_ms": 0.044917,
+      "queue_depth": 0,
+      "submission_ms": 0.129833,
+      "room_clock_ms": 39338.416958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 547200,
+      "end_sample": 548800,
+      "queue_wait_ms": 0.13675,
+      "queue_depth": 0,
+      "submission_ms": 0.277667,
+      "room_clock_ms": 39451.0415
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 548800,
+      "end_sample": 550400,
+      "queue_wait_ms": 0.179292,
+      "queue_depth": 0,
+      "submission_ms": 0.343208,
+      "room_clock_ms": 39539.772875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 550400,
+      "end_sample": 552000,
+      "queue_wait_ms": 0.103125,
+      "queue_depth": 0,
+      "submission_ms": 0.339875,
+      "room_clock_ms": 39641.001208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 552000,
+      "end_sample": 553600,
+      "queue_wait_ms": 0.118459,
+      "queue_depth": 0,
+      "submission_ms": 0.333791,
+      "room_clock_ms": 39750.202291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 553600,
+      "end_sample": 555200,
+      "queue_wait_ms": 0.114833,
+      "queue_depth": 0,
+      "submission_ms": 0.361375,
+      "room_clock_ms": 39843.600041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 555200,
+      "end_sample": 556800,
+      "queue_wait_ms": 0.091708,
+      "queue_depth": 0,
+      "submission_ms": 0.240584,
+      "room_clock_ms": 39939.084875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 556800,
+      "end_sample": 558400,
+      "queue_wait_ms": 0.132291,
+      "queue_depth": 0,
+      "submission_ms": 0.320834,
+      "room_clock_ms": 40050.272125
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.166875,
+      "p95_ms": 0.26190175,
+      "p99_ms": 0.30748800000000037,
+      "max_ms": 0.372333,
+      "room_clock_ms": 40133.209833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 558400,
+      "end_sample": 560000,
+      "queue_wait_ms": 0.065667,
+      "queue_depth": 0,
+      "submission_ms": 0.178417,
+      "room_clock_ms": 40139.952416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 560000,
+      "end_sample": 561600,
+      "queue_wait_ms": 0.10075,
+      "queue_depth": 0,
+      "submission_ms": 0.314792,
+      "room_clock_ms": 40243.06325
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 561600,
+      "end_sample": 563200,
+      "queue_wait_ms": 0.087584,
+      "queue_depth": 0,
+      "submission_ms": 0.232083,
+      "room_clock_ms": 40349.58775
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 563200,
+      "end_sample": 564800,
+      "queue_wait_ms": 0.132166,
+      "queue_depth": 0,
+      "submission_ms": 0.362417,
+      "room_clock_ms": 40441.343416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 564800,
+      "end_sample": 566400,
+      "queue_wait_ms": 0.109625,
+      "queue_depth": 0,
+      "submission_ms": 0.38575,
+      "room_clock_ms": 40542.637208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 566400,
+      "end_sample": 568000,
+      "queue_wait_ms": 0.096708,
+      "queue_depth": 0,
+      "submission_ms": 0.292583,
+      "room_clock_ms": 40650.451583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 568000,
+      "end_sample": 569600,
+      "queue_wait_ms": 0.115166,
+      "queue_depth": 0,
+      "submission_ms": 0.314292,
+      "room_clock_ms": 40740.558458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 569600,
+      "end_sample": 571200,
+      "queue_wait_ms": 0.047958,
+      "queue_depth": 0,
+      "submission_ms": 0.095375,
+      "room_clock_ms": 40843.329583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 571200,
+      "end_sample": 572800,
+      "queue_wait_ms": 0.039125,
+      "queue_depth": 0,
+      "submission_ms": 0.092417,
+      "room_clock_ms": 40950.707166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 572800,
+      "end_sample": 574400,
+      "queue_wait_ms": 0.038958,
+      "queue_depth": 0,
+      "submission_ms": 0.133125,
+      "room_clock_ms": 41042.503875
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.174896,
+      "p95_ms": 0.31133364999999996,
+      "p99_ms": 0.5086195800000003,
+      "max_ms": 0.557583,
+      "room_clock_ms": 41133.411583
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 574400,
+      "end_sample": 576000,
+      "queue_wait_ms": 0.118709,
+      "queue_depth": 0,
+      "submission_ms": 0.289625,
+      "room_clock_ms": 41140.828791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 576000,
+      "end_sample": 577600,
+      "queue_wait_ms": 0.066791,
+      "queue_depth": 0,
+      "submission_ms": 0.332625,
+      "room_clock_ms": 41251.39675
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 577600,
+      "end_sample": 579200,
+      "queue_wait_ms": 0.078542,
+      "queue_depth": 0,
+      "submission_ms": 0.142041,
+      "room_clock_ms": 41341.090083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 579200,
+      "end_sample": 580800,
+      "queue_wait_ms": 0.073166,
+      "queue_depth": 0,
+      "submission_ms": 0.182709,
+      "room_clock_ms": 41441.724666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 580800,
+      "end_sample": 582400,
+      "queue_wait_ms": 0.050708,
+      "queue_depth": 0,
+      "submission_ms": 0.07925,
+      "room_clock_ms": 41548.747291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 582400,
+      "end_sample": 584000,
+      "queue_wait_ms": 0.02825,
+      "queue_depth": 0,
+      "submission_ms": 0.093083,
+      "room_clock_ms": 41638.263291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 584000,
+      "end_sample": 585600,
+      "queue_wait_ms": 0.056625,
+      "queue_depth": 0,
+      "submission_ms": 0.17875,
+      "room_clock_ms": 41739.976791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 585600,
+      "end_sample": 587200,
+      "queue_wait_ms": 0.089042,
+      "queue_depth": 0,
+      "submission_ms": 0.349833,
+      "room_clock_ms": 41851.802333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 587200,
+      "end_sample": 588800,
+      "queue_wait_ms": 0.106042,
+      "queue_depth": 0,
+      "submission_ms": 0.368208,
+      "room_clock_ms": 41940.328333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 588800,
+      "end_sample": 590400,
+      "queue_wait_ms": 0.097792,
+      "queue_depth": 0,
+      "submission_ms": 0.366667,
+      "room_clock_ms": 42041.933416
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.15250000000000002,
+      "p95_ms": 0.2911202,
+      "p99_ms": 0.5253873200000013,
+      "max_ms": 0.790541,
+      "room_clock_ms": 42133.636541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 590400,
+      "end_sample": 592000,
+      "queue_wait_ms": 0.102708,
+      "queue_depth": 0,
+      "submission_ms": 0.406917,
+      "room_clock_ms": 42149.632541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 592000,
+      "end_sample": 593600,
+      "queue_wait_ms": 0.192917,
+      "queue_depth": 0,
+      "submission_ms": 0.310833,
+      "room_clock_ms": 42240.587208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 593600,
+      "end_sample": 595200,
+      "queue_wait_ms": 0.125959,
+      "queue_depth": 0,
+      "submission_ms": 0.441041,
+      "room_clock_ms": 42340.876125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 595200,
+      "end_sample": 596800,
+      "queue_wait_ms": 0.089917,
+      "queue_depth": 0,
+      "submission_ms": 0.28825,
+      "room_clock_ms": 42449.607833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 596800,
+      "end_sample": 598400,
+      "queue_wait_ms": 0.120958,
+      "queue_depth": 0,
+      "submission_ms": 0.391042,
+      "room_clock_ms": 42542.464166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 598400,
+      "end_sample": 600000,
+      "queue_wait_ms": 0.191375,
+      "queue_depth": 0,
+      "submission_ms": 0.37375,
+      "room_clock_ms": 42641.839333
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 600000,
+      "end_sample": 601600,
+      "queue_wait_ms": 0.179833,
+      "queue_depth": 0,
+      "submission_ms": 0.368709,
+      "room_clock_ms": 42750.386458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 601600,
+      "end_sample": 603200,
+      "queue_wait_ms": 0.125458,
+      "queue_depth": 0,
+      "submission_ms": 0.41675,
+      "room_clock_ms": 42843.158833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 603200,
+      "end_sample": 604800,
+      "queue_wait_ms": 0.042875,
+      "queue_depth": 0,
+      "submission_ms": 0.137416,
+      "room_clock_ms": 42942.393083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 604800,
+      "end_sample": 606400,
+      "queue_wait_ms": 0.0215,
+      "queue_depth": 0,
+      "submission_ms": 0.067042,
+      "room_clock_ms": 43049.84725
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1689585,
+      "p95_ms": 0.33313094999999987,
+      "p99_ms": 0.7426486600000016,
+      "max_ms": 1.062583,
+      "room_clock_ms": 43131.056416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 606400,
+      "end_sample": 608000,
+      "queue_wait_ms": 0.039416,
+      "queue_depth": 0,
+      "submission_ms": 0.080375,
+      "room_clock_ms": 43141.533541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 608000,
+      "end_sample": 609600,
+      "queue_wait_ms": 0.022167,
+      "queue_depth": 0,
+      "submission_ms": 0.082167,
+      "room_clock_ms": 43239.819666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 609600,
+      "end_sample": 611200,
+      "queue_wait_ms": 0.035417,
+      "queue_depth": 0,
+      "submission_ms": 0.078125,
+      "room_clock_ms": 43351.428666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 611200,
+      "end_sample": 612800,
+      "queue_wait_ms": 0.046416,
+      "queue_depth": 0,
+      "submission_ms": 0.110792,
+      "room_clock_ms": 43441.462625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 612800,
+      "end_sample": 614400,
+      "queue_wait_ms": 0.073416,
+      "queue_depth": 0,
+      "submission_ms": 0.243459,
+      "room_clock_ms": 43542.939291
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 614400,
+      "end_sample": 616000,
+      "queue_wait_ms": 0.047542,
+      "queue_depth": 0,
+      "submission_ms": 0.149958,
+      "room_clock_ms": 43649.461791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 616000,
+      "end_sample": 617600,
+      "queue_wait_ms": 0.108083,
+      "queue_depth": 0,
+      "submission_ms": 0.342458,
+      "room_clock_ms": 43741.426916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 617600,
+      "end_sample": 619200,
+      "queue_wait_ms": 0.102625,
+      "queue_depth": 0,
+      "submission_ms": 0.346916,
+      "room_clock_ms": 43840.273833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 619200,
+      "end_sample": 620800,
+      "queue_wait_ms": 0.19175,
+      "queue_depth": 0,
+      "submission_ms": 0.298584,
+      "room_clock_ms": 43949.652
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 620800,
+      "end_sample": 622400,
+      "queue_wait_ms": 0.076083,
+      "queue_depth": 0,
+      "submission_ms": 0.212833,
+      "room_clock_ms": 44040.675708
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.1214375,
+      "p95_ms": 0.23552499999999998,
+      "p99_ms": 0.26049059,
+      "max_ms": 0.267875,
+      "room_clock_ms": 44128.728666
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 622400,
+      "end_sample": 624000,
+      "queue_wait_ms": 0.041334,
+      "queue_depth": 0,
+      "submission_ms": 0.095708,
+      "room_clock_ms": 44141.512041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 624000,
+      "end_sample": 625600,
+      "queue_wait_ms": 0.041625,
+      "queue_depth": 0,
+      "submission_ms": 0.144958,
+      "room_clock_ms": 44251.095
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 625600,
+      "end_sample": 627200,
+      "queue_wait_ms": 0.047167,
+      "queue_depth": 0,
+      "submission_ms": 0.106208,
+      "room_clock_ms": 44339.404625
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 627200,
+      "end_sample": 628800,
+      "queue_wait_ms": 0.029333,
+      "queue_depth": 0,
+      "submission_ms": 0.089792,
+      "room_clock_ms": 44439.887125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 628800,
+      "end_sample": 630400,
+      "queue_wait_ms": 0.082167,
+      "queue_depth": 0,
+      "submission_ms": 0.209875,
+      "room_clock_ms": 44550.518416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 630400,
+      "end_sample": 632000,
+      "queue_wait_ms": 0.093917,
+      "queue_depth": 0,
+      "submission_ms": 0.231292,
+      "room_clock_ms": 44643.038125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 632000,
+      "end_sample": 633600,
+      "queue_wait_ms": 0.02825,
+      "queue_depth": 0,
+      "submission_ms": 0.072041,
+      "room_clock_ms": 44742.475958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 633600,
+      "end_sample": 635200,
+      "queue_wait_ms": 0.033209,
+      "queue_depth": 0,
+      "submission_ms": 0.074458,
+      "room_clock_ms": 44848.07475
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 635200,
+      "end_sample": 636800,
+      "queue_wait_ms": 0.037791,
+      "queue_depth": 0,
+      "submission_ms": 0.065625,
+      "room_clock_ms": 44938.581208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 636800,
+      "end_sample": 638400,
+      "queue_wait_ms": 0.030958,
+      "queue_depth": 0,
+      "submission_ms": 0.061833,
+      "room_clock_ms": 45038.64225
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.0638125,
+      "p95_ms": 0.2180997,
+      "p99_ms": 0.4352013300000128,
+      "max_ms": 2.909541,
+      "room_clock_ms": 45132.568791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 638400,
+      "end_sample": 640000,
+      "queue_wait_ms": 0.0265,
+      "queue_depth": 0,
+      "submission_ms": 0.070708,
+      "room_clock_ms": 45149.528541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 640000,
+      "end_sample": 641600,
+      "queue_wait_ms": 0.031666,
+      "queue_depth": 0,
+      "submission_ms": 0.059042,
+      "room_clock_ms": 45239.705
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 641600,
+      "end_sample": 643200,
+      "queue_wait_ms": 0.031166,
+      "queue_depth": 0,
+      "submission_ms": 0.095292,
+      "room_clock_ms": 45340.495958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 643200,
+      "end_sample": 644800,
+      "queue_wait_ms": 0.033208,
+      "queue_depth": 0,
+      "submission_ms": 0.095,
+      "room_clock_ms": 45451.201416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 644800,
+      "end_sample": 646400,
+      "queue_wait_ms": 0.021667,
+      "queue_depth": 0,
+      "submission_ms": 0.114041,
+      "room_clock_ms": 45538.439916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 646400,
+      "end_sample": 648000,
+      "queue_wait_ms": 0.036458,
+      "queue_depth": 0,
+      "submission_ms": 0.090542,
+      "room_clock_ms": 45641.359833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 648000,
+      "end_sample": 649600,
+      "queue_wait_ms": 0.049458,
+      "queue_depth": 0,
+      "submission_ms": 0.136125,
+      "room_clock_ms": 45749.630875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 649600,
+      "end_sample": 651200,
+      "queue_wait_ms": 0.063792,
+      "queue_depth": 0,
+      "submission_ms": 0.3055,
+      "room_clock_ms": 45840.591375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 651200,
+      "end_sample": 652800,
+      "queue_wait_ms": 0.115083,
+      "queue_depth": 0,
+      "submission_ms": 0.431334,
+      "room_clock_ms": 45940.857458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 652800,
+      "end_sample": 654400,
+      "queue_wait_ms": 0.135959,
+      "queue_depth": 0,
+      "submission_ms": 0.361875,
+      "room_clock_ms": 46050.476791
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.06575,
+      "p95_ms": 0.31742705,
+      "p99_ms": 0.4209795800000003,
+      "max_ms": 0.480833,
+      "room_clock_ms": 46134.24225
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 654400,
+      "end_sample": 656000,
+      "queue_wait_ms": 0.069458,
+      "queue_depth": 0,
+      "submission_ms": 0.281625,
+      "room_clock_ms": 46139.808958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 656000,
+      "end_sample": 657600,
+      "queue_wait_ms": 0.093417,
+      "queue_depth": 0,
+      "submission_ms": 0.367625,
+      "room_clock_ms": 46241.215208
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 657600,
+      "end_sample": 659200,
+      "queue_wait_ms": 0.17125,
+      "queue_depth": 0,
+      "submission_ms": 0.263041,
+      "room_clock_ms": 46352.164416
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 659200,
+      "end_sample": 660800,
+      "queue_wait_ms": 0.159959,
+      "queue_depth": 0,
+      "submission_ms": 0.258791,
+      "room_clock_ms": 46439.723166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 660800,
+      "end_sample": 662400,
+      "queue_wait_ms": 0.239583,
+      "queue_depth": 0,
+      "submission_ms": 0.297125,
+      "room_clock_ms": 46541.876166
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 662400,
+      "end_sample": 664000,
+      "queue_wait_ms": 0.1095,
+      "queue_depth": 0,
+      "submission_ms": 0.322167,
+      "room_clock_ms": 46652.437458
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 664000,
+      "end_sample": 665600,
+      "queue_wait_ms": 0.217375,
+      "queue_depth": 0,
+      "submission_ms": 0.337416,
+      "room_clock_ms": 46743.362
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 665600,
+      "end_sample": 667200,
+      "queue_wait_ms": 0.104959,
+      "queue_depth": 0,
+      "submission_ms": 0.335,
+      "room_clock_ms": 46839.674833
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 667200,
+      "end_sample": 668800,
+      "queue_wait_ms": 0.071459,
+      "queue_depth": 0,
+      "submission_ms": 0.110333,
+      "room_clock_ms": 46950.768958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 668800,
+      "end_sample": 670400,
+      "queue_wait_ms": 0.073833,
+      "queue_depth": 0,
+      "submission_ms": 0.22375,
+      "room_clock_ms": 47041.237958
+    },
+    {
+      "event": "worker_wait",
+      "frames": 100,
+      "p50_ms": 0.21337499999999998,
+      "p95_ms": 0.3492327,
+      "p99_ms": 1.2870237500000012,
+      "max_ms": 1.561625,
+      "room_clock_ms": 47132.273375
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 670400,
+      "end_sample": 672000,
+      "queue_wait_ms": 0.078958,
+      "queue_depth": 0,
+      "submission_ms": 0.29875,
+      "room_clock_ms": 47142.785875
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 672000,
+      "end_sample": 673600,
+      "queue_wait_ms": 0.097959,
+      "queue_depth": 0,
+      "submission_ms": 0.360583,
+      "room_clock_ms": 47249.587541
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 673600,
+      "end_sample": 675200,
+      "queue_wait_ms": 0.123291,
+      "queue_depth": 0,
+      "submission_ms": 0.377,
+      "room_clock_ms": 47340.827125
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 675200,
+      "end_sample": 676800,
+      "queue_wait_ms": 0.361,
+      "queue_depth": 0,
+      "submission_ms": 0.208792,
+      "room_clock_ms": 47441.470083
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 676800,
+      "end_sample": 678400,
+      "queue_wait_ms": 0.150083,
+      "queue_depth": 0,
+      "submission_ms": 0.266625,
+      "room_clock_ms": 47551.780791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 678400,
+      "end_sample": 680000,
+      "queue_wait_ms": 0.216583,
+      "queue_depth": 0,
+      "submission_ms": 0.266708,
+      "room_clock_ms": 47639.308791
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 680000,
+      "end_sample": 681600,
+      "queue_wait_ms": 0.091166,
+      "queue_depth": 0,
+      "submission_ms": 0.244792,
+      "room_clock_ms": 47742.227
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 681600,
+      "end_sample": 683200,
+      "queue_wait_ms": 0.104458,
+      "queue_depth": 0,
+      "submission_ms": 0.400542,
+      "room_clock_ms": 47850.409916
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 683200,
+      "end_sample": 684800,
+      "queue_wait_ms": 0.144,
+      "queue_depth": 0,
+      "submission_ms": 0.261042,
+      "room_clock_ms": 47941.767958
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 684800,
+      "end_sample": 686400,
+      "queue_wait_ms": 0.063208,
+      "queue_depth": 0,
+      "submission_ms": 0.165208,
+      "room_clock_ms": 48039.939041
+    },
+    {
+      "event": "asr_audio_send",
+      "start_sample": 686400,
+      "end_sample": 686720,
+      "queue_wait_ms": 0.367667,
+      "queue_depth": 0,
+      "submission_ms": 0.159417,
+      "room_clock_ms": 48062.830625
+    },
+    {
+      "event": "asr_finalize_request",
+      "reason": "session_end",
+      "last_packet_end_sample": 686720,
+      "room_clock_ms": 48062.839208
+    },
+    {
+      "event": "vad_track_end",
+      "windows": 1341,
+      "queue_highwater": 1,
+      "dropped_samples": 0,
+      "trailing_samples": 128,
+      "room_clock_ms": 48063.634583
+    },
+    {
+      "event": "asr_session_end",
+      "billed_audio_seconds": 42.92,
+      "billed_session_seconds": null,
+      "room_clock_ms": 52119.082458
+    },
+    {
+      "event": "asr_audio_accounting",
+      "input_samples": 686720,
+      "locally_sent_samples": 686720,
+      "queue_highwater": 1,
+      "queued_packets": 0,
+      "failure": null,
+      "room_clock_ms": 52157.973541
+    },
+    {
+      "event": "worker_wait",
+      "frames": 92,
+      "p50_ms": 0.19172899999999998,
+      "p95_ms": 0.30492690000000017,
+      "p99_ms": 1.433443220000003,
+      "max_ms": 2.211,
+      "room_clock_ms": 52159.510208
+    }
+  ],
+  "coverage": "Partial event trace only. Whole process exited before per-case browser results were written."
+}

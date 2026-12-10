@@ -8,6 +8,7 @@ from .normalize import normalize
 
 SAMPLES_PER_MS = 16
 FIXED_MS = (200, 400, 600, 800)
+FINAL_GRACE_MS = 320
 FILLERS = {"um", "umm", "uh", "hmm", "erm", "अं", "उम्"}
 UNFINISHED = {
     "to", "from", "and", "but", "for", "because", "with", "at", "se", "ko", "ke",
@@ -341,7 +342,13 @@ class TurnManager:
         incomplete_route = self.settings.recover_transcript and pending_partial is False and bool(tokens) and (
             tokens[-1] in {"to", "from", "se", "से", "तक"} and len(tokens) >= 3
         )
-        if silence >= self.settings.timeout_ms:
+        deadline_ms = self.settings.timeout_ms
+        if self.settings.recover_transcript and (pending_partial or incomplete_segment):
+            deadline_ms += FINAL_GRACE_MS
+        if silence >= self.settings.timeout_ms and silence < deadline_ms:
+            self.report("HOLD", "awaiting_final_grace")
+            return
+        if silence >= deadline_ms:
             if tokens and not all(token in FILLERS for token in tokens):
                 reason = "timeout_without_resumed_segment" if incomplete_segment else (
                     "incomplete_transcript" if incomplete_route else "transcript_timeout")
