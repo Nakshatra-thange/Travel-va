@@ -1,0 +1,1458 @@
+{
+  "version": 1,
+  "reference": "2026-12-10T09:00:00+05:30",
+  "entity": [
+    [
+      "Chhatrapati Shivaji Maharaj Terminus",
+      "rail:CSMT",
+      null,
+      null
+    ],
+    [
+      "Mumbai Central",
+      "rail:MMCT",
+      null,
+      null
+    ],
+    [
+      "Lokmanya Tilak Terminus",
+      "rail:LTT",
+      null,
+      null
+    ],
+    [
+      "Bandra Terminus",
+      "rail:BDTS",
+      null,
+      null
+    ],
+    [
+      "New Delhi Railway Station",
+      "rail:NDLS",
+      null,
+      null
+    ],
+    [
+      "Hazrat Nizamuddin",
+      "rail:NZM",
+      null,
+      null
+    ],
+    [
+      "Delhi Junction",
+      "rail:DLI",
+      null,
+      null
+    ],
+    [
+      "KSR Bengaluru",
+      "rail:SBC",
+      null,
+      null
+    ],
+    [
+      "Yesvantpur Junction",
+      "rail:YPR",
+      null,
+      null
+    ],
+    [
+      "Pune Junction",
+      "rail:PA",
+      null,
+      null
+    ],
+    [
+      "Ahmedabad Junction",
+      "rail:ADI",
+      null,
+      null
+    ],
+    [
+      "MGR Chennai Central",
+      "rail:MAS",
+      null,
+      null
+    ],
+    [
+      "Secunderabad Junction",
+      "rail:SC",
+      null,
+      null
+    ],
+    [
+      "Howrah Junction",
+      "rail:HWH",
+      null,
+      null
+    ],
+    [
+      "Ernakulam Junction",
+      "rail:ERS",
+      null,
+      null
+    ],
+    [
+      "Jaipur Junction",
+      "rail:JP",
+      null,
+      null
+    ],
+    [
+      "Chhatrapati Shivaji Maharaj International Airport",
+      "iata:BOM",
+      null,
+      null
+    ],
+    [
+      "Indira Gandhi International Airport",
+      "iata:DEL",
+      null,
+      null
+    ],
+    [
+      "Kempegowda International Airport",
+      "iata:BLR",
+      null,
+      null
+    ],
+    [
+      "Pune Airport",
+      "iata:PNQ",
+      null,
+      null
+    ],
+    [
+      "Sardar Vallabhbhai Patel International Airport",
+      "iata:AMD",
+      null,
+      null
+    ],
+    [
+      "Chennai International Airport",
+      "iata:MAA",
+      null,
+      null
+    ],
+    [
+      "Rajiv Gandhi International Airport",
+      "iata:HYD",
+      null,
+      null
+    ],
+    [
+      "Netaji Subhas Chandra Bose International Airport",
+      "iata:CCU",
+      null,
+      null
+    ],
+    [
+      "Cochin International Airport",
+      "iata:COK",
+      null,
+      null
+    ],
+    [
+      "Jaipur International Airport",
+      "iata:JAI",
+      null,
+      null
+    ],
+    [
+      "rail:ndls",
+      "rail:NDLS",
+      "station",
+      null
+    ],
+    [
+      "iata:COK",
+      "iata:COK",
+      "airport",
+      null
+    ],
+    [
+      "Victoria Terminus",
+      "rail:CSMT",
+      "station",
+      null
+    ],
+    [
+      "New Delhi",
+      "city:delhi",
+      null,
+      null
+    ],
+    [
+      "Bombay",
+      "city:mumbai",
+      null,
+      null
+    ],
+    [
+      "Madras",
+      "city:chennai",
+      null,
+      null
+    ],
+    [
+      "Poona Junction",
+      "rail:PA",
+      null,
+      null
+    ],
+    [
+      "CSTM",
+      "rail:CSMT",
+      "station",
+      null
+    ],
+    [
+      "Hindi दिल्ली एयरपोर्ट",
+      "iata:DEL",
+      "airport",
+      "delhi"
+    ],
+    [
+      "Ahamdabad Juncton",
+      "rail:ADI",
+      "station",
+      null
+    ],
+    [
+      "Nizaamudeen",
+      "rail:NZM",
+      "station",
+      null
+    ],
+    [
+      "Ernakolam Junctiun",
+      "rail:ERS",
+      "station",
+      null
+    ],
+    [
+      "Kempegoda International Airport",
+      "iata:BLR",
+      "airport",
+      null
+    ],
+    [
+      "Bandhra Terminas",
+      "rail:BDTS",
+      "station",
+      "mumbai"
+    ],
+    [
+      "Sikandarabad Junction",
+      "rail:SC",
+      "station",
+      null
+    ],
+    [
+      "Mumbay Centrul",
+      "rail:MMCT",
+      "station",
+      "mumbai"
+    ],
+    [
+      "Chenai Cental",
+      "rail:MAS",
+      "station",
+      null
+    ],
+    [
+      "Kolkata Air Port",
+      "iata:CCU",
+      "airport",
+      null
+    ],
+    [
+      "Ahmadabad Airpot",
+      "iata:AMD",
+      "airport",
+      null
+    ],
+    [
+      "Hazrat Nijamudin",
+      "rail:NZM",
+      "station",
+      "delhi"
+    ],
+    [
+      "Jaipor Airpoort",
+      "iata:JAI",
+      "airport",
+      null
+    ],
+    [
+      "Purani Dilli station",
+      "rail:DLI",
+      "station",
+      "delhi"
+    ],
+    [
+      "Kempegowda अन्तरराष्ट्रीय Airport",
+      "iata:BLR",
+      "airport",
+      null
+    ],
+    [
+      "Pune",
+      "city:pune",
+      "station",
+      null
+    ],
+    [
+      "पुणे",
+      "city:pune",
+      null,
+      null
+    ],
+    [
+      "कैंपेगौड़ा इंटरनेशनल एयरपोर्ट",
+      "iata:BLR",
+      "airport",
+      null
+    ],
+    [
+      "London Heathrow",
+      null,
+      "airport",
+      null
+    ],
+    [
+      "Wakkawakka",
+      null,
+      "station",
+      null
+    ],
+    [
+      "Dome Planet station",
+      null,
+      null,
+      null
+    ],
+    [
+      "HNJY Airport",
+      null,
+      "airport",
+      null
+    ],
+    [
+      "Junction",
+      null,
+      "station",
+      null
+    ],
+    [
+      "International airport",
+      null,
+      "airport",
+      null
+    ],
+    [
+      "LTT",
+      null,
+      "airport",
+      null
+    ],
+    [
+      "rail:ZZZZZ",
+      null,
+      "station",
+      null
+    ]
+  ],
+  "intent_slots": [
+    [
+      "Find trains from Pune Junction to Mumbai Central tomorrow",
+      "search_trains",
+      {
+        "origin": "Pune Junction",
+        "destination": "Mumbai Central",
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "कल हावड़ा जंक्शन से नई दिल्ली ट्रेन",
+      "search_trains",
+      {
+        "origin": "हावड़ा जंक्शन",
+        "destination": "नई दिल्ली",
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "Sleeper train from Pune to Jaipur for 2 passengers",
+      "search_trains",
+      {
+        "origin": "Pune",
+        "destination": "Jaipur",
+        "passengers": 2,
+        "travel_class": "sleeper"
+      }
+    ],
+    [
+      "Find a 3AC train from Ahmedabad Junction to Mumbai Central",
+      "search_trains",
+      {
+        "origin": "Ahmedabad Junction",
+        "destination": "Mumbai Central",
+        "travel_class": "3ac"
+      }
+    ],
+    [
+      "Train from Delhi Junction to Yesvantpur Junction tomorrow evening",
+      "search_trains",
+      {
+        "origin": "Delhi Junction",
+        "destination": "Yesvantpur Junction",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening"
+      }
+    ],
+    [
+      "Show flights from Jaipur Airport to Chennai Airport tomorrow",
+      "search_flights",
+      {
+        "origin": "Jaipur Airport",
+        "destination": "Chennai Airport",
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "कल पुणे एयरपोर्ट से दिल्ली एयरपोर्ट फ्लाइट",
+      "search_flights",
+      {
+        "origin": "पुणे एयरपोर्ट",
+        "destination": "दिल्ली एयरपोर्ट",
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "Fly from Delhi airport to Kochi airport tomorrow for 3 passengers",
+      "search_flights",
+      {
+        "origin": "Delhi airport",
+        "destination": "Kochi airport",
+        "travel_date": "2026-12-11",
+        "passengers": 3
+      }
+    ],
+    [
+      "Economy flights from Mumbai Airport to Delhi Airport under 5000 rupees",
+      "search_flights",
+      {
+        "origin": "Mumbai Airport",
+        "destination": "Delhi Airport",
+        "travel_class": "economy",
+        "budget_paise": 500000,
+        "currency": "INR"
+      }
+    ],
+    [
+      "Please find a flight from Hyderabad Airport to Jaipur Airport at 6 pm",
+      "search_flights",
+      {
+        "origin": "Hyderabad Airport",
+        "destination": "Jaipur Airport",
+        "departure_time": "18:00"
+      }
+    ],
+    [
+      "PNR number 4756998743",
+      "check_pnr_status",
+      {
+        "pnr": "4756998743"
+      }
+    ],
+    [
+      "पीएनआर 4321239876",
+      "check_pnr_status",
+      {
+        "pnr": "4321239876"
+      }
+    ],
+    [
+      "mera PNR 41234 59876 check",
+      "check_pnr_status",
+      {
+        "pnr": "4123459876"
+      }
+    ],
+    [
+      "My PNR status",
+      "check_pnr_status",
+      {}
+    ],
+    [
+      "Running status for train number 12952",
+      "check_train_running_status",
+      {
+        "train_number": "12952"
+      }
+    ],
+    [
+      "Where is train 12002",
+      "check_train_running_status",
+      {
+        "train_number": "12002"
+      }
+    ],
+    [
+      "ट्रेन 12345 की स्थिति",
+      "check_train_running_status",
+      {
+        "train_number": "12345"
+      }
+    ],
+    [
+      "Train running status please",
+      "check_train_running_status",
+      {}
+    ],
+    [
+      "Compare fares for trains from Jaipur Junction to Pune Junction tomorrow",
+      "compare_fares",
+      {
+        "origin": "Jaipur Junction",
+        "destination": "Pune Junction",
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "Compare flight fares from Delhi Airport to Pune Airport",
+      "compare_fares",
+      {
+        "origin": "Delhi Airport",
+        "destination": "Pune Airport"
+      }
+    ],
+    [
+      "Compare fares please",
+      "compare_fares",
+      {}
+    ],
+    [
+      "What is your cancellation policy for flights?",
+      "cancellation_policy",
+      {}
+    ],
+    [
+      "Train cancellation rules",
+      "cancellation_policy",
+      {}
+    ],
+    [
+      "रद्द करने के नियम",
+      "cancellation_policy",
+      {}
+    ],
+    [
+      "Refund for PNR 4321239876",
+      "refund_query",
+      {
+        "pnr": "4321239876"
+      }
+    ],
+    [
+      "Train refund please",
+      "refund_query",
+      {}
+    ],
+    [
+      "Paise wapas kab milenge",
+      "refund_query",
+      {}
+    ],
+    [
+      "Actually change my origin to Pune Junction",
+      "modify_preferences",
+      {
+        "origin": "Pune Junction"
+      }
+    ],
+    [
+      "Morning ki jagah evening",
+      "modify_preferences",
+      {
+        "departure_time": "evening"
+      }
+    ],
+    [
+      "Do tickets nahi, teen tickets",
+      "modify_preferences",
+      {
+        "passengers": 3
+      }
+    ],
+    [
+      "Actually window seat",
+      "modify_preferences",
+      {
+        "seat": "window"
+      }
+    ],
+    [
+      "Travel baggage information",
+      "general_travel_query",
+      {}
+    ],
+    [
+      "What is the luggage limit?",
+      "general_travel_query",
+      {}
+    ],
+    [
+      "सामान के नियम बताइए",
+      "general_travel_query",
+      {}
+    ],
+    [
+      "Writing Python",
+      "unsupported_or_unknown",
+      {}
+    ],
+    [
+      "Weather tomorrow",
+      "unsupported_or_unknown",
+      {
+        "travel_date": "2026-12-11"
+      }
+    ],
+    [
+      "Pay now for flight",
+      "unsupported_or_unknown",
+      {}
+    ],
+    [
+      "Find live crypto price",
+      "unsupported_or_unknown",
+      {}
+    ],
+    [
+      "Cancel my booking",
+      "unsupported_or_unknown",
+      {}
+    ],
+    [
+      "Buy me a laptop",
+      "unsupported_or_unknown",
+      {}
+    ]
+  ],
+  "numeric_dates": [
+    [
+      "budget thirteen thousand",
+      "budget_paise",
+      1300000
+    ],
+    [
+      "budget sixty thousand",
+      "budget_paise",
+      6000000
+    ],
+    [
+      "budget saat hazaar",
+      "budget_paise",
+      700000
+    ],
+    [
+      "budget saadhe do hazaar",
+      "budget_paise",
+      250000
+    ],
+    [
+      "budget dhai hazaar",
+      "budget_paise",
+      250000
+    ],
+    [
+      "budget twenty five thousand",
+      "budget_paise",
+      2500000
+    ],
+    [
+      "budget 1,25,000",
+      "budget_paise",
+      12500000
+    ],
+    [
+      "budget 8,250.50",
+      "budget_paise",
+      825050
+    ],
+    [
+      "करीब छह हज़ार रुपये",
+      "budget_paise",
+      600000
+    ],
+    [
+      "budget चौदह हजार",
+      "budget_paise",
+      1400000
+    ],
+    [
+      "two thousand five hundred rupees",
+      "budget_paise",
+      250000
+    ],
+    [
+      "चार हजार तीन सौ रुपये",
+      "budget_paise",
+      430000
+    ],
+    [
+      "Do adults aur do children",
+      "passengers",
+      4
+    ],
+    [
+      "teen adults aur ek child",
+      "passengers",
+      4
+    ],
+    [
+      "सात यात्री",
+      "passengers",
+      7
+    ],
+    [
+      "nine tickets",
+      "passengers",
+      9
+    ],
+    [
+      "Travel on 23rd February",
+      "travel_date",
+      "2027-02-23"
+    ],
+    [
+      "Travel on 2027-01-09",
+      "travel_date",
+      "2027-01-09"
+    ],
+    [
+      "Train on 12/12/2026",
+      "travel_date",
+      "2026-12-12"
+    ],
+    [
+      "अगले शुक्रवार",
+      "travel_date",
+      "2026-12-11"
+    ],
+    [
+      "Agle Monday",
+      "travel_date",
+      "2026-12-14"
+    ],
+    [
+      "parso shaam",
+      "travel_date",
+      "2026-12-12"
+    ],
+    [
+      "train आज शाम",
+      "travel_date",
+      "2026-12-10"
+    ],
+    [
+      "flight day after tomorrow",
+      "travel_date",
+      "2026-12-12"
+    ],
+    [
+      "flight 16 January 2027",
+      "travel_date",
+      "2027-01-16"
+    ],
+    [
+      "train on 17 December return on 22 December",
+      "return_date",
+      "2026-12-22"
+    ],
+    [
+      "train at 4 pm",
+      "departure_time",
+      "16:00"
+    ],
+    [
+      "flight arrives at 9 am",
+      "arrival_time",
+      "09:00"
+    ],
+    [
+      "रात 9:00 बजे",
+      "departure_time",
+      "21:00"
+    ],
+    [
+      "kal dopahar",
+      "departure_time",
+      "afternoon"
+    ]
+  ],
+  "dialogue": [
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Actually from Ahmedabad Junction"
+      ],
+      "goal": {
+        "origin": "rail:ADI",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Pune nahi, Jaipur Junction se"
+      ],
+      "goal": {
+        "origin": "rail:JP",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Change the origin to Delhi Junction"
+      ],
+      "goal": {
+        "origin": "rail:DLI",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Sorry, from Bandra Terminus"
+      ],
+      "goal": {
+        "origin": "rail:BDTS",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Pune nahi, Howrah Junction se"
+      ],
+      "goal": {
+        "origin": "rail:HWH",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Actually from Ernakulam Junction"
+      ],
+      "goal": {
+        "origin": "rail:ERS",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Actually from Mumbai Airport"
+      ],
+      "goal": {
+        "origin": "iata:BOM",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Change the origin to Bengaluru Airport"
+      ],
+      "goal": {
+        "origin": "iata:BLR",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Sorry, from Jaipur Airport"
+      ],
+      "goal": {
+        "origin": "iata:JAI",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "From Chennai Airport instead"
+      ],
+      "goal": {
+        "origin": "iata:MAA",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+        "Do tickets nahi, teen tickets"
+      ],
+      "goal": {
+        "passengers": 3,
+        "origin": "rail:PA",
+        "destination": "rail:MMCT"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+        "Actually four passengers"
+      ],
+      "goal": {
+        "passengers": 4,
+        "origin": "rail:PA",
+        "destination": "rail:MMCT"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+        "Sorry, seven tickets"
+      ],
+      "goal": {
+        "passengers": 7,
+        "origin": "rail:PA",
+        "destination": "rail:MMCT"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+        "Change to 2 passengers"
+      ],
+      "goal": {
+        "passengers": 2,
+        "origin": "rail:PA",
+        "destination": "rail:MMCT"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+        "Morning ki jagah evening"
+      ],
+      "goal": {
+        "departure_time": "evening"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+        "Actually afternoon"
+      ],
+      "goal": {
+        "departure_time": "afternoon"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+        "Sorry, night"
+      ],
+      "goal": {
+        "departure_time": "night"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+        "Change to evening please"
+      ],
+      "goal": {
+        "departure_time": "evening"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Mumbai to Pune Junction tomorrow"
+      ],
+      "goal": {
+        "destination": "rail:PA"
+      },
+      "question": "origin",
+      "tool": null,
+      "preserve": []
+    },
+    {
+      "turns": [
+        "Find trains from Mumbai to Pune Junction tomorrow",
+        "Mumbai Central"
+      ],
+      "goal": {
+        "origin": "rail:MMCT",
+        "destination": "rail:PA"
+      },
+      "question": null,
+      "tool": "search_trains",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights to Delhi Airport tomorrow"
+      ],
+      "goal": {
+        "destination": "iata:DEL"
+      },
+      "question": "origin",
+      "tool": null,
+      "preserve": []
+    },
+    {
+      "turns": [
+        "Find flights to Delhi Airport tomorrow",
+        "Pune Airport"
+      ],
+      "goal": {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL"
+      },
+      "question": null,
+      "tool": "search_flights",
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Start over"
+      ],
+      "goal": {
+        "origin": null,
+        "destination": null
+      },
+      "question": "intent",
+      "tool": null,
+      "preserve": []
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Check PNR 4321239876"
+      ],
+      "goal": {
+        "origin": null,
+        "pnr": "4321239876"
+      },
+      "question": null,
+      "tool": "get_pnr_status",
+      "preserve": []
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Actually from London Heathrow"
+      ],
+      "goal": {
+        "origin": "rail:PA"
+      },
+      "question": "origin",
+      "tool": null,
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "budget 15000 or 50000"
+      ],
+      "goal": {
+        "origin": "rail:PA"
+      },
+      "question": "budget_paise",
+      "tool": null,
+      "preserve": [
+        "origin",
+        "destination",
+        "travel_date"
+      ]
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Budget 300 USD"
+      ],
+      "goal": {
+        "currency": null
+      },
+      "question": "currency",
+      "tool": null,
+      "preserve": [
+        "origin",
+        "destination"
+      ]
+    },
+    {
+      "turns": [
+        "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "Actually 3 passengers, 2 adults and 2 children"
+      ],
+      "goal": {
+        "passengers": null
+      },
+      "question": "passengers",
+      "tool": null,
+      "preserve": [
+        "origin",
+        "destination"
+      ]
+    },
+    {
+      "turns": [
+        "Train from Pune Junction to Mumbai Central 31 February"
+      ],
+      "goal": {
+        "origin": "rail:PA",
+        "destination": "rail:MMCT"
+      },
+      "question": "travel_date",
+      "tool": null,
+      "preserve": []
+    },
+    {
+      "turns": [
+        "Find flights from Pune Airport to Delhi Airport tomorrow",
+        "Weather tomorrow"
+      ],
+      "goal": {
+        "destination": "iata:DEL"
+      },
+      "question": "intent",
+      "tool": null,
+      "preserve": [
+        "destination",
+        "travel_date"
+      ]
+    }
+  ],
+  "tools": [
+    [
+      "search_trains",
+      {
+        "origin": "rail:PA",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      null
+    ],
+    [
+      "search_flights",
+      {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      null
+    ],
+    [
+      "compare_fares",
+      {
+        "origin": "iata:BOM",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "mode": "air"
+      },
+      null,
+      null
+    ],
+    [
+      "search_trains",
+      {
+        "origin": "rail:PA",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11",
+        "budget_paise": 200
+      },
+      null,
+      "no_availability"
+    ],
+    [
+      "search_flights",
+      {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "passengers": 99
+      },
+      null,
+      "no_availability"
+    ],
+    [
+      "search_trains",
+      {
+        "origin": "rail:BAD",
+        "destination": "rail:MMCT",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      "invalid_location"
+    ],
+    [
+      "search_flights",
+      {
+        "origin": "rail:PA",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      "invalid_location"
+    ],
+    [
+      "search_trains",
+      {
+        "origin": "rail:PA",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      "invalid_request"
+    ],
+    [
+      "search_trains",
+      {
+        "origin": "rail:PA",
+        "destination": "rail:PA",
+        "travel_date": "2026-12-11"
+      },
+      null,
+      "invalid_request"
+    ],
+    [
+      "search_flights",
+      {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "return_date": "2026-12-09"
+      },
+      null,
+      "invalid_request"
+    ],
+    [
+      "get_pnr_status",
+      {
+        "pnr": "4321239876"
+      },
+      null,
+      null
+    ],
+    [
+      "get_pnr_status",
+      {
+        "pnr": "0000123456"
+      },
+      null,
+      "invalid_pnr"
+    ],
+    [
+      "get_pnr_status",
+      {
+        "pnr": "123"
+      },
+      null,
+      "invalid_request"
+    ],
+    [
+      "get_train_running_status",
+      {
+        "train_number": "12952"
+      },
+      null,
+      null
+    ],
+    [
+      "get_cancellation_policy",
+      {
+        "mode": "air"
+      },
+      null,
+      null
+    ],
+    [
+      "calculate_refund",
+      {
+        "pnr": "4432381745"
+      },
+      null,
+      null
+    ],
+    [
+      "calculate_refund",
+      {
+        "pnr": "4432381745",
+        "quote_expires_at": "2026-12-10T08:00:00+05:30"
+      },
+      null,
+      "stale_quote"
+    ],
+    [
+      "get_pnr_status",
+      {
+        "pnr": "4321239876"
+      },
+      "timeout",
+      "timeout"
+    ],
+    [
+      "get_train_running_status",
+      {
+        "train_number": "12952"
+      },
+      "rate_limit_once",
+      null
+    ],
+    [
+      "get_train_running_status",
+      {
+        "train_number": "12952"
+      },
+      "malformed_response",
+      "malformed_response"
+    ]
+  ]
+}
