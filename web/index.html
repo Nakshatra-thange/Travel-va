@@ -5,53 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Travel Voice · Live demo</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/product.css">
   <script defer src="/livekit.js"></script>
   <script type="module" src="/app.js"></script>
 </head>
-<body>
-  <main>
-    <header class="site-header">
-      <a class="wordmark" href="/">Travel Voice</a>
-      <nav aria-label="Project"><a href="/evaluation">Evaluation</a><a href="/replay">Recorded demo</a></nav>
-    </header>
-    <div class="hero">
-      <h1>Plan a trip by voice.</h1>
-      <p>Ask about flights or trains in English, Hindi or Hinglish. Connect to see which travel data is available for this session.</p>
+<body class="product">
+  <header class="product-header">
+    <div class="header-inner">
+      <a class="brand" href="/"><span class="brand-icon"><svg aria-hidden="true"><use href="/travel-icons.svg#mark"/></svg></span><span>Travel Voice</span></a>
+      <div class="header-controls">
+        <span id="provider-mode" class="mode-tag" hidden></span>
+        <span id="status" class="connection-status" role="status">Disconnected</span>
+        <button id="settings-open" class="icon-button" type="button" aria-label="Open settings" aria-expanded="false" aria-controls="engineering">
+          <svg aria-hidden="true"><use href="/travel-icons.svg#settings"/></svg>
+        </button>
+      </div>
     </div>
-    <section class="connection panel" aria-label="Microphone and audio connection">
-    <p id="status" role="status">Disconnected</p>
-    <p id="error" role="alert" hidden></p>
-    <div class="controls">
-    <button id="connect" type="button">Connect</button>
-    <button id="disconnect" type="button" disabled>Disconnect</button>
-    <button id="mute" type="button" disabled>Mute</button>
-    <button id="play" type="button" hidden>Enable remote audio</button>
-    </div>
-    <p class="level"><label for="level">Microphone level</label>
-      <meter id="level" min="0" max="1" value="0"></meter></p>
-    </section>
-    <section id="transcript" class="panel" hidden aria-labelledby="transcript-heading">
-      <h2 id="transcript-heading">Live transcript</h2>
-      <p id="transcript-status" role="status"></p>
-
-      <p id="transcript-partial" dir="auto"></p>
-      <section id="agent" hidden aria-labelledby="agent-heading">
-        <h3 id="agent-heading">Conversation</h3>
-        <p id="agent-state" role="status"></p>
-        <p id="provider-status" class="note"></p>
-        <p id="journey-summary" class="journey-summary" hidden></p>
-        <ol id="agent-history"></ol>
-        <p id="clarification" hidden></p>
-        <ul id="offer-cards"></ul>
+  </header>
+  <main class="product-layout">
+    <aside class="journey-rail" aria-label="Voice and journey">
+      <section class="voice-panel" aria-labelledby="voice-heading">
+        <div class="voice-copy">
+          <h1 id="voice-heading">Where to?</h1>
+          <p>Find flights and trains in English, Hindi or Hinglish.</p>
+        </div>
+        <div class="voice-control">
+          <div id="voice-wave" class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button id="voice-action" class="voice-action" type="button" aria-label="Connect microphone">
+            <svg aria-hidden="true"><use href="/travel-icons.svg#mic"/></svg>
+          </button>
+          <p id="voice-state" class="voice-state" role="status">Microphone off</p>
+        </div>
+        <div class="voice-actions">
+          <button id="connect" class="text-button" type="button">Connect</button>
+          <button id="disconnect" class="text-button" type="button" disabled hidden>Disconnect</button>
+          <button id="mute" class="text-button" type="button" disabled hidden>Mute</button>
+          <button id="play" class="text-button" type="button" hidden>Enable audio</button>
+        </div>
+        <meter id="level" aria-label="Microphone level" min="0" max="1" value="0" class="sr-only"></meter>
       </section>
-      <div class="controls" aria-label="Typed diagnostic input">
-        <label for="text-input">Type the exact travel request</label>
-        <input id="text-input" type="text" maxlength="2000" autocomplete="off">
-        <button id="text-submit" type="button">Send typed turn</button>
+      <section class="journey-panel" aria-labelledby="journey-heading">
+        <h2 id="journey-heading">Your journey</h2>
+        <p id="journey-empty" class="quiet">Your route and travel preferences will appear here.</p>
+        <div id="journey-summary" hidden></div>
+      </section>
+    </aside>
+    <section class="conversation-panel" aria-labelledby="agent-heading">
+      <header class="conversation-header">
+        <div><h2 id="agent-heading">Conversation</h2><p id="provider-status" class="quiet" hidden></p></div>
+      </header>
+      <div class="conversation-scroll" id="conversation-scroll">
+        <p id="error" role="alert" class="product-error" hidden></p>
+        <section id="transcript" hidden aria-label="Live transcript">
+          <p id="transcript-status" class="sr-only" role="status"></p>
+          <p id="transcript-partial" dir="auto"></p>
+        </section>
+        <section id="agent" hidden aria-label="Travel assistant messages">
+          <p id="agent-state" class="sr-only"></p>
+          <ol id="agent-history"></ol>
+          <p id="clarification" hidden></p>
+          <p id="search-loading" class="search-loading" role="status" hidden>Checking schedules…</p>
+          <ul id="offer-cards" hidden></ul>
+        </section>
+        <div id="conversation-empty" class="conversation-empty">
+          <span class="empty-icon"><svg aria-hidden="true"><use href="/travel-icons.svg#airplane"/></svg></span>
+          <h3>Start with a destination</h3>
+          <p>Try “Find trains from Bhopal to Pune tomorrow.”</p>
+        </div>
+      </div>
+      <div class="composer" aria-label="Message composer">
+        <button id="composer-mic" class="icon-button" type="button" aria-label="Connect microphone">
+          <svg aria-hidden="true"><use href="/travel-icons.svg#mic"/></svg>
+        </button>
+        <label for="text-input" class="sr-only">Travel request</label>
+        <input id="text-input" type="text" maxlength="2000" autocomplete="off" placeholder="Ask about a flight or train">
+        <button id="text-submit" class="send-button" type="button" aria-label="Send message">
+          <svg aria-hidden="true"><use href="/travel-icons.svg#send"/></svg>
+        </button>
       </div>
     </section>
-    <details class="panel engineering">
+    <details class="engineering" id="engineering">
       <summary>Engineering diagnostics</summary>
+      <nav aria-label="Project information"><a href="/evaluation">Evaluation</a><a href="/replay">Recorded demo</a></nav>
     <fieldset id="capture-controls" aria-describedby="capture-help">
       <legend>Microphone processing</legend>
       <label><input id="aec" type="checkbox" checked> Echo cancellation</label>

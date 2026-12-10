@@ -296,6 +296,8 @@ class GroundedRenderer:
                 "quota_exhausted": "This travel provider has reached its monthly request limit.",
                 "rate_limit": "This travel provider is busy. Please try again in a minute.",
                 "timeout": "The travel provider took too long to reply. Please try again.",
+                "class_unverified": "I found trains, but couldn’t verify that class. Would you like to see the schedules without a class filter?",
+                "no_matching_class": "None of the matching schedules list that class. Would you like to try another class?",
                 "no_matching_time": "The provider returned no results matching your requested time in the checked data.",
                 "no_availability": "The provider returned no matching records for this route and date.",
             }
@@ -313,15 +315,18 @@ class GroundedRenderer:
                 if tool.source.coverage_limited:
                     display += " The results cover part of the provider data."
                 if result.validated_slots.travel_class:
-                    display += " Class requested. Match and availability are unverified."
+                    if all(card.confirmed_class for card in tool.cards):
+                        display += " The schedules list the requested class. Seat availability is unverified."
+                    else:
+                        display += " Requested class and seat availability are unverified."
                 if result.validated_slots.budget_paise:
                     spoken = pick(language, "I've noted your budget. My provider doesn't include ticket prices for this search.",
                                   "मैंने आपका बजट नोट किया है। इस खोज के लिए टिकट का किराया उपलब्ध नहीं है।",
                                   "Budget note kar liya hai. Is search ke liye ticket price available nahi hai.")
                 else:
-                    spoken = pick(language, f"I found {number(n, language)} {kind}. Details are on your screen. Fares are unavailable.",
-                                  f"{number(n, language)} परिणाम मिले। विवरण स्क्रीन पर हैं। किराया उपलब्ध नहीं है।",
-                                  f"{number(n, language)} {kind} mile. Details screen par hain. Fare available nahi hai.")
+                    spoken = pick(language, f"I found {number(n, language)} {kind}. Fares are unavailable.",
+                                  f"{number(n, language)} परिणाम मिले। किराया उपलब्ध नहीं है।",
+                                  f"{number(n, language)} {kind} mile. Fare available nahi hai.")
                 return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
                              (spoken,), "live_provider")
             if isinstance(tool.detail, RunningStatus):
@@ -348,6 +353,20 @@ class GroundedRenderer:
                 name = (city.name + " Airport") if city and entity.kind == "airport" else entity.name
                 return text((pick(language, f"Do you mean {name}?", f"क्या आपका मतलब {name} है?",
                                   f"Kya aapka matlab {name} hai?"),), "clarification")
+            if concise and len(options) > 1 and slot in ("origin", "destination") and not clarification.exhausted:
+                names = ", ".join(self.name(entity.id, language, True) for entity in options)
+                display = clarification.question + " " + ", ".join(entity.name for entity in options) + "."
+                station = options[0].kind == "station"
+                where = self.registry.entities.get("city:" + options[0].city) if all(
+                    entity.city == options[0].city for entity in options) else None
+                city = " in " + where.name if where else ""
+                kind = "station" if station else "airport"
+                kind_hi = "स्टेशन" if station else "हवाई अड्डा"
+                spoken = pick(language, f"Which {kind}{city} should I use? {names}?",
+                              f"कौन सा {kind_hi} चुनूँ? {names}?",
+                              f"Kaun sa {kind} chahiye? {names}?")
+                return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
+                             (spoken,), "clarification")
             if options and slot in ("origin", "destination") and clarification.candidates_from_evidence:
                 names = [self.name(entity.id, language, True) for entity in options]
                 candidate_note = pick(language, "Supported candidates:", "समर्थित संभावित स्थान:", "Supported candidates:")
@@ -365,14 +384,21 @@ class GroundedRenderer:
             if not grounded(result):
                 raise ValueError("invalid result")
             displayed = " ".join(self.facts(result, language, False))
-            if concise and result.tool_result.offers:
-                offer = min((row for row in result.tool_result.offers if row.leg == "outbound"),
-                            key=lambda row: (row.fare_paise, row.departure))
+            outbound = [row for row in result.tool_result.offers if row.leg == "outbound"]
+            if concise and outbound:
+                offer = min(outbound, key=lambda row: (row.fare_paise, row.departure))
                 price = money(offer.fare_paise, language, True)
-                when = clock(offer.departure, language, True)
-                spoken = pick(language, f"One simulated option leaves at {when}. Its total fare is {price}.",
-                              f"एक सिम्युलेटेड विकल्प {when} पर है। कुल किराया {price} है।",
-                              f"Ek simulated option {when} par hai. Total fare {price} hai.")
+                price_label = money(offer.fare_paise, language, False)
+                count = number(len(outbound), language)
+                option = "option" if len(outbound) == 1 else "options"
+                cabin = {"3ac": " AC 3 Tier", "2ac": " AC 2 Tier", "sleeper": " Sleeper"}.get(
+                    result.validated_slots.travel_class, "")
+                spoken = pick(language, f"I found {count} simulated{cabin} {option}. The lowest total fare is {price}.",
+                              f"{count} सिम्युलेटेड{cabin} विकल्प मिले। सबसे कम कुल किराया {price} है।",
+                              f"{count} simulated{cabin} {option} mile. Sabse kam total fare {price} hai.")
+                displayed = pick(language, f"{len(outbound)} simulated{cabin} {option}. Lowest total fare {price_label}.",
+                                 f"{count} सिम्युलेटेड{cabin} विकल्प। सबसे कम कुल किराया {price_label} है।",
+                                 f"{count} simulated{cabin} {option}. Sabse kam total fare {price_label} hai.")
                 return Reply(result.session_id, result.turn_id, result.generation_id, language, displayed, (spoken,), "grounded")
             return Reply(result.session_id, result.turn_id, result.generation_id, language, displayed,
                          self.facts(result, language, True), "grounded")

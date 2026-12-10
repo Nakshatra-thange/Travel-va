@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <path d="M6 23c6 1 12-1 19-13M15 11l11-3-3 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="7" cy="23" r="2.7" fill="currentColor"/>
+  </symbol>
+  <symbol id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-3 0h6"/>
+  </symbol>
+  <symbol id="mic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M9 9v3a3 3 0 0 0 4 2.8M15 10V6a3 3 0 0 0-5.1-2.1M5.5 10.5a6.5 6.5 0 0 0 10.2 5.3m2.8-5.3a7 7 0 0 1-.7 3M12 17v4m-3 0h6M3 3l18 18"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15m-6-6 6 6-6 6"/>
+  </symbol>
+  <symbol id="send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5m-6 6 6-6 6 6"/>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M3 6h8m4 0h6M3 12h3m4 0h11M3 18h12m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>
+  </symbol>
+  <symbol id="plane-route" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22 12c0-.9-2.2-1.4-3.6-1.5l-4.5-.2-5-6.7H6.7l3.1 6.8-4 .4-2.4-2.5H1.8L3.2 12l-1.4 3.7h1.6l2.4-2.5 4 .4-3.1 6.8h2.2l5-6.7 4.5-.2c1.4-.1 3.6-.6 3.6-1.5Z"/>
+  </symbol>
+  <symbol id="rail-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4m6 4-2-4M9 14h.1m5.8 0h.1"/>
+  </symbol>
+  <symbol id="airplane" viewBox="0 0 48 40" fill="none">
+    <path d="M3 30h40M6 34h34" stroke="#b0c7bc" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="m5 22 8-1 8-11 4 0-4 11 12-1c5-.5 9 1.2 9 3.2 0 1.5-2.7 3.4-7.1 3.7L13 28c-3.8 0-6.5-2.8-8-6Z" fill="#faf8ee" stroke="#286351" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M14 23h19m-4-2 2-2m-22 3-3-5h3l4 4" stroke="#286351" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M22 24l-6 7 7-.5 8-7" fill="#8dbca9" stroke="#286351" stroke-width="1.35" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="coach" viewBox="0 0 48 40" fill="none">
+    <path d="M4 31h40M7 35h34M9 33l-2 3m13-3-2 3m13-3-2 3m13-3-2 3" stroke="#afbbca" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M5 16a5 5 0 0 1 5-5h24l7 6v11H5Z" fill="#455f77" stroke="#314a65" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M5 20h36v4H5" fill="#eee5c8"/>
+    <path d="M10 15h5v4h-5zm8 0h5v4h-5zm8 0h5v4h-5zm8 0 4 3v1h-4z" fill="#dce8e9"/>
+    <circle cx="13" cy="29" r="2.5" fill="#314a65"/><circle cx="34" cy="29" r="2.5" fill="#314a65"/>
+    <path d="M42 23h2" stroke="#314a65" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+</svg>

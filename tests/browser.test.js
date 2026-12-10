@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { duration, inr, overnight, providerAttribution, publicCode, travelClass, travellerCount } from '../web/product.js';
 import { captureOptions, microphoneError } from '../web/app.js';
 
 test('microphone permission denial explains how to retry', () => {
@@ -46,15 +47,20 @@ test('AGC defaults on and can be toggled while AEC and suppression stay on', () 
   }
 });
 
-test('flight tracking and rail schedules show provenance and unavailable fares', async () => {
-  const { travelCardLines } = await import('../web/app.js');
-  const row = { service_number: 'AI123', name: 'Air India', origin: 'Mumbai', destination: 'Delhi', passengers: 3 };
-  const flight = travelCardLines(row, { data_type: 'flight_tracking' });
-  assert.ok(flight.includes('Real-time flight information · Aviationstack'));
-  assert.ok(flight.includes('Fare unavailable.'));
-  assert.equal(flight.some(line => /seats|book/i.test(line)), false);
-  const rail = travelCardLines({...row, service_number: '12951', name: 'Rajdhani', requested_class: '3ac'},
-    { data_type: 'rail_schedule' });
-  assert.ok(rail.includes('Railway schedule · RailRadar'));
-  assert.ok(rail.includes('Requested class 3ac · availability unverified'));
+test('live tracking, published schedules and mock inventory have distinct provenance', () => {
+  assert.equal(providerAttribution({data_type: 'flight_tracking'}), 'Real-time flight information · Aviationstack');
+  assert.equal(providerAttribution({data_type: 'flight_schedule'}), 'Published flight schedule · Aviationstack');
+  assert.equal(providerAttribution({data_type: 'rail_schedule'}), 'Railway schedule · RailRadar');
+  assert.equal(providerAttribution({data_type: 'simulated'}), 'Simulated inventory');
+});
+
+test('product formatting preserves Indian route codes, fares and overnight arrival', () => {
+  assert.deepEqual([577, 143, 439].map(duration), ['9h 37m', '2h 23m', '7h 19m']);
+  assert.deepEqual(['3ac', '2ac', 'sleeper'].map(travelClass), ['AC 3 Tier (3A)', 'AC 2 Tier (2A)', 'Sleeper (SL)']);
+  assert.deepEqual(['iata:PNQ', 'rail:PA', 'rail:BPL'].map(publicCode), ['PNQ', 'PUNE', 'BPL']);
+  assert.equal(inr(282500), '₹2,825');
+  assert.equal(inr(12345678), '₹1,23,456.78');
+  assert.deepEqual([1, 3].map(travellerCount), ['1 traveller', '3 travellers']);
+  assert.equal(overnight('2026-12-11T17:30:00Z', '2026-12-11T20:30:00Z'), 1);
+  assert.equal(overnight('2026-12-11T08:00:00+05:30', '2026-12-11T17:00:00+05:30'), 0);
 });

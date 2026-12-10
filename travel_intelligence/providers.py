@@ -1,5 +1,6 @@
 """Bounded app-local adapters for Aviationstack tracking and RailRadar schedules."""
 
+import re
 from datetime import datetime, time, timedelta, timezone
 from typing import Protocol
 
@@ -92,7 +93,8 @@ def flight_card(row, request):
                       origin_name=dep.get("airport"), destination_name=arr.get("airport"),
                       departure=start, arrival=end, duration_minutes=duration,
                       actual_departure=timestamp(dep.get("actual")), actual_arrival=timestamp(arr.get("actual")),
-                      status=row.get("flight_status"), passengers=request.passengers)
+                      status=row.get("flight_status"), stops=row.get("stops") if type(row.get("stops")) is int else None,
+                      passengers=request.passengers, requested_class=request.travel_class)
 
 
 def future_card(row, request):
@@ -131,12 +133,13 @@ def future_card(row, request):
     return TravelCard(service_number=number, name=(row.get("airline") or {}).get("name"),
                       origin=request.origin, destination=request.destination, departure=start, arrival=end,
                       duration_minutes=int((end-start).total_seconds()/60) if end else None,
-                      arrival_local_time=local_arrival, passengers=request.passengers)
+                      arrival_local_time=local_arrival, passengers=request.passengers,
+                      requested_class=request.travel_class)
 
 
-def rail_card(row, request):
+def rail_card(row, request, registry):
     train, dep, arr = row["train"], row["from"], row["to"]
-    if (dep["code"], arr["code"]) != (request.origin.split(":")[1], request.destination.split(":")[1]):
+    if (dep["code"], arr["code"]) != (registry.public_code(request.origin), registry.public_code(request.destination)):
         return None
     if request.train_number and train["number"] != request.train_number:
         return None
@@ -148,6 +151,7 @@ def rail_card(row, request):
     return TravelCard(service_number=train["number"], name=train["name"],
                       origin=request.origin, destination=request.destination,
                       origin_name=dep.get("name"), destination_name=arr.get("name"),
+                      origin_code=dep["code"], destination_code=arr["code"],
                       origin_city=dep.get("city"), destination_city=arr.get("city"),
                       departure=departure, arrival=arrival, duration_minutes=int((arrival-departure).total_seconds()/60),
                       passengers=request.passengers, requested_class=request.travel_class)
@@ -193,7 +197,7 @@ class LiveProviders:
                 self.http = ClientSession(timeout=ClientTimeout(total=5), trust_env=False)
             if aviation:
                 client = JsonProvider(self.http, self.air_key, "api.aviationstack.com", access_parameter=True)
-                dep, arr = (value.split(":")[1] for value in (request.origin, request.destination))
+                dep, arr = (self.registry.public_code(value) for value in (request.origin, request.destination))
                 future = request.travel_date > now.date()
                 endpoint = "flightsFuture" if future else "flights"
                 filters = (dict(iataCode=dep, type="departure", date=request.travel_date.isoformat(), limit=100)
@@ -239,10 +243,10 @@ class LiveProviders:
                     source.data_type = "rail_running_status"
                     result.detail = RunningStatus(train_number=number, delay_minutes=delay, last_reported_at=updated)
                     return result
-                origin, destination = (value.split(":")[1] for value in (request.origin, request.destination))
+                origin, destination = (self.registry.public_code(value) for value in (request.origin, request.destination))
                 payload = await client.get(f"trains/between/{origin}/{destination}", {"date": request.travel_date.isoformat()})
                 rows = payload["data"]["trains"]
-                convert = rail_card
+                convert = lambda row, req: rail_card(row, req, self.registry)
                 source.data_type = "rail_schedule"
             if not isinstance(rows, list):
                 raise ToolFailure("malformed_response")
@@ -270,6 +274,38 @@ class LiveProviders:
             matches = [card for card in cards.values() if timed_match(card, request)]
             if not matches:
                 raise ToolFailure("no_matching_time")
+            if source.data_type == "rail_schedule" and request.travel_class:
+                code = {"3ac": "3A", "2ac": "2A", "sleeper": "SL"}.get(request.travel_class)
+                if not code:
+                    raise ToolFailure("class_unverified")
+                verified = []
+                unchecked = False
+                metadata_by_service = {
+                    str(row["train"].get("number")): row["train"]
+                    for row in rows if isinstance(row, dict) and isinstance(row.get("train"), dict)
+                }
+                detail_budget = 3
+                matches.sort(key=lambda card: card.departure or datetime.max.replace(tzinfo=timezone.utc))
+                for card in matches:
+                    train = metadata_by_service.get(card.service_number, {})
+                    classes = train.get("availableClasses", train.get("classes"))
+                    if classes is None and detail_budget and re.fullmatch(r"[0-9]{5}", card.service_number):
+                        detail_budget -= 1
+                        try:
+                            detail = (await client.get(f"trains/{card.service_number}"))["data"]
+                            metadata = detail.get("train", {})
+                            classes = metadata.get("availableClasses", metadata.get("classes"))
+                        except (ToolFailure, AttributeError, KeyError, TypeError):
+                            unchecked = True
+                    if not isinstance(classes, list) or not all(isinstance(item, str) for item in classes):
+                        unchecked = True
+                    elif code in classes:
+                        card.confirmed_class = code
+                        verified.append(card)
+                if not verified:
+                    raise ToolFailure("class_unverified" if unchecked else "no_matching_class")
+                matches = verified
+                source.coverage_limited |= unchecked
             source.coverage_limited |= len(matches) > 12 or bool(malformed)
             result.cards = sorted(matches, key=lambda card: card.departure or datetime.max.replace(tzinfo=timezone.utc))[:12]
             return result

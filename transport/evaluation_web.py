@@ -10,6 +10,9 @@ ASSETS = {
     "/evaluation.js": "evaluation.js",
     "/replay.js": "replay.js",
     "/style.css": "style.css",
+    "/product.css": "product.css",
+    "/product.js": "product.js",
+    "/travel-icons.svg": "travel-icons.svg",
 }
 RESULTS = frozenset((
     "phase3-perception-clean", "phase32/clean", "phase32/assemblyai", "phase32/noise",

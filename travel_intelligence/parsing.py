@@ -418,8 +418,8 @@ def extract(text, registry, reference: datetime, repair_markers=()):
             if bound and ":" in mode:
                 put(key.replace("_time", "_relation"), "after" if bound[1].lower() == "after" else "before", bound[1])
 
-    for key, choices in (("travel_class", {"sleeper": r"sleeper|स्लीपर", "3ac": r"3\s*ac|third ac|थर्ड एसी",
-                                           "2ac": r"2\s*ac|second ac", "economy": r"economy|इकोनॉमी", "business": r"business class"}),
+    for key, choices in (("travel_class", {"sleeper": r"sleeper|स्लीपर", "3ac": r"\b(?:3\s*ac|3a|ac\s*3\s*tier)\b|third ac|थर्ड एसी",
+                                           "2ac": r"\b(?:2\s*ac|2a|ac\s*2\s*tier)\b|second ac", "economy": r"economy|इकोनॉमी", "business": r"business class"}),
                          ("seat", {"window": r"window|खिड़की", "aisle": r"aisle", "lower": r"lower berth|नीचे की बर्थ",
                                    "upper": r"upper berth|ऊपर की बर्थ"})):
         for value, pattern in choices.items():

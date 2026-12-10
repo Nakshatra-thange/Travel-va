@@ -21,7 +21,7 @@ Failure = Literal["no_availability", "invalid_location", "invalid_pnr", "timeout
                   "rate_limit", "stale_quote", "malformed_response", "invalid_request", "stale_generation", "backend_error",
                   "invalid_credentials", "subscription_restricted", "quota_exhausted",
                   "unsupported_future", "unsupported_feature", "provider_unavailable",
-                  "no_matching_time", "over_budget"]
+                  "no_matching_time", "over_budget", "class_unverified", "no_matching_class"]
 
 
 class Request(BaseModel):
@@ -137,8 +137,12 @@ class TravelCard(BaseModel):
     actual_arrival: datetime | None = None
     duration_minutes: int | None = Field(default=None, gt=0)
     status: str | None = None
+    stops: int | None = Field(default=None, ge=0)
     passengers: int = Field(ge=1, le=99)
     requested_class: str | None = None
+    confirmed_class: str | None = None
+    origin_code: str | None = None
+    destination_code: str | None = None
     fare_per_person_paise: int | None = Field(default=None, gt=0)
     total_fare_paise: int | None = Field(default=None, gt=0)
 

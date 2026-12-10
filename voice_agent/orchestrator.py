@@ -69,7 +69,7 @@ class VoiceAgent:
         record.update(agent=reply.display_text, language=language, kind=reply.kind)
         tool = result.tool_result
         if self.concise and tool and reply.kind in ("grounded", "live_provider"):
-            rows = tool.cards if not tool.simulated else tool.offers[:3]
+            rows = tool.cards if not tool.simulated else tool.offers
             record["structured_cards"] = [row.model_dump(mode="json") for row in rows]
         record["latency_ms"]["response_text"] = (monotonic()-start)*1000
         emit("voice_text_ready", language=language, kind=reply.kind, characters=sum(map(len, reply.speech)),

@@ -326,7 +326,7 @@ def main():
     parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
     parser.add_argument("--travel-provider", choices=("mock", "live"), default="mock")
     parser.add_argument("--local-tts-fallback", action="store_true", help="Explicitly allow local eSpeak diagnostic fallback")
-    parser.add_argument("--voice-agent", action="store_true", help="Enable the complete simulated travel voice agent")
+    parser.add_argument("--voice-agent", action="store_true", help="Enable the travel voice agent")
     parser.add_argument("--response-language", choices=("auto", "en", "hi", "hinglish"), default="auto")
     parser.add_argument("--no-llm", action="store_true", help="Skip the optional hosted general-question classifier")
     parser.add_argument("--experimental-phonetics", action="store_true")

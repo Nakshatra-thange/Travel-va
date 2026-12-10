@@ -1,3 +1,5 @@
+import { icon, resultGroup, renderJourney } from './product.js';
+
 export function microphoneError(error) {
   switch (error.name) {
     case 'NotAllowedError':
@@ -117,60 +119,11 @@ function instrumentPlayback(session, element, trackSid = '') {
 }
 
 
-const inr = paise => (paise / 100).toLocaleString('en-IN', {style: 'currency', currency: 'INR'});
-
-export function travelCardLines(row, source) {
-  const labels = {
-    flight_tracking: 'Real-time flight information · Aviationstack',
-    flight_schedule: 'Scheduled flight information · Aviationstack',
-    rail_schedule: 'Railway schedule · RailRadar',
-    simulated: 'Simulated inventory',
-  };
-  const type = source?.data_type;
-  const format = value => value ? new Intl.DateTimeFormat('en-IN', {
-    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
-  }).format(new Date(value)) + ' IST' : null;
-  const route = [row.origin_name ?? row.origin, row.destination_name ?? row.destination].join(' → ');
-  const fare = row.total_fare_paise ?? row.fare_paise;
-  return [
-    [row.name, row.service_number].filter(Boolean).join(' · '), route,
-    [row.origin_city, row.destination_city].filter(Boolean).join(' → '),
-    row.departure ? 'Scheduled departure ' + format(row.departure) : null,
-    row.arrival ? 'Scheduled arrival ' + format(row.arrival)
-      : row.arrival_local_time ? 'Scheduled arrival ' + row.arrival_local_time + ' local time, date unavailable' : null,
-    row.actual_departure ? 'Actual departure ' + format(row.actual_departure) : null,
-    row.actual_arrival ? 'Actual arrival ' + format(row.actual_arrival) : null,
-    row.duration_minutes ? `${row.duration_minutes} min` : null,
-    row.status ? 'Status ' + row.status : null,
-    row.requested_class ? 'Requested class ' + row.requested_class + ' · availability unverified' : row.travel_class,
-    row.passengers ? `${row.passengers} requested ${row.passengers === 1 ? 'passenger' : 'passengers'}` : null,
-    fare ? 'Total fare ' + inr(fare) : 'Fare unavailable.',
-    row.fare_per_person_paise ? 'Per passenger ' + inr(row.fare_per_person_paise) : null,
-    labels[type],
-    source?.retrieved_at ? 'Retrieved ' + format(source.retrieved_at) : null,
-  ].filter(Boolean);
-}
-
-function renderTravelCard(row, source) {
-  const card = document.createElement('details');
-  card.className = 'travel-card';
-  const [title, route, ...fields] = travelCardLines(row, source);
-  const heading = document.createElement('summary');
-  heading.textContent = [title, route].filter(Boolean).join(' — ');
-  card.append(heading);
-  for (const field of fields) {
-    const line = document.createElement('div');
-    line.textContent = field;
-    card.append(line);
-  }
-  return card;
-}
-
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics', 'text-input', 'text-submit', 'debug-recording-consent', 'provider-status', 'journey-summary']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics', 'text-input', 'text-submit', 'debug-recording-consent', 'provider-status', 'journey-summary', 'journey-empty', 'provider-mode', 'settings-open', 'engineering', 'voice-wave', 'voice-action', 'voice-state', 'composer-mic', 'conversation-scroll', 'conversation-empty', 'search-loading']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -218,9 +171,11 @@ function initialize() {
         if (Object.hasOwn(feed, 'travel')) {
           ui.travel.hidden = false;
           const travel = feed.travel;
+          const tool = travel?.tool_result;
           const status = travel?.clarification?.question ??
-            (travel?.error ? `Simulated tool error: ${travel.error}` :
-              travel?.tool_result ? 'Simulated tool result ready' : 'Waiting for a committed travel request');
+            (tool?.error || travel?.error ? `Travel search error: ${tool?.error ?? travel.error}` :
+              tool ? (tool.simulated ? 'Simulated results ready' : 'Provider results ready') :
+                'Waiting for a committed travel request');
           if (ui['travel-status'].textContent !== status) ui['travel-status'].textContent = status;
           const details = travel ? JSON.stringify(travel, null, 2) : '';
           if (ui['travel-diagnostics'].textContent !== details) ui['travel-diagnostics'].textContent = details;
@@ -257,8 +212,15 @@ function initialize() {
 
   function renderAgent(session, agent, travel, transcriptStatus, currentGeneration) {
     ui.agent.hidden = false;
-    const state = agent.state === 'speaking' ? 'Speaking' : agent.state === 'thinking' ? 'Thinking' : transcriptStatus;
+    const working = travel?.pending || agent.state === 'thinking';
+    const state = agent.state === 'speaking' ? 'Speaking' : working ? 'Thinking' : transcriptStatus;
+    const wasLoading = !ui['search-loading'].hidden;
+    const scroll = ui['conversation-scroll'];
+    const follow = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 100;
+    ui['search-loading'].hidden = !travel?.pending;
+    ui['conversation-empty'].hidden = !!agent.history.length || !!travel?.pending;
     if (ui['agent-state'].textContent !== state) ui['agent-state'].textContent = state;
+    syncVoice(state);
     const history = JSON.stringify([currentGeneration, agent.history]);
     if (session.agentHistory !== history) {
       session.agentHistory = history;
@@ -271,6 +233,9 @@ function initialize() {
         const item = document.createElement('li');
         const request = document.createElement('p');
         const answer = document.createElement('p');
+        request.className = 'user-bubble';
+        answer.className = 'assistant-bubble';
+        if (!turn.agent) answer.classList.add('pending');
         request.textContent = turn.user || 'Speech could not be transcribed';
         request.dir = answer.dir = 'auto';
         const audioError = ['tts_provider_402', 'tts_http_402'].includes(turn.error)
@@ -278,6 +243,7 @@ function initialize() {
         const end = turn.status === 'interrupted' ? ' (interrupted)' : '';
         const fallback = turn.synthesis === 'local-espeak-batch' ? ' (local batch voice)' : '';
         answer.textContent = (turn.agent ?? 'Preparing a reply…') + fallback + end;
+        answer.prepend(icon('mark'));
         item.append(request, answer);
         if (turn.status === 'error') {
           const indicator = document.createElement('small');
@@ -286,43 +252,36 @@ function initialize() {
           item.append(indicator);
         }
         if (turn.structured_cards?.length && turn.agent) {
-          const group = document.createElement('div');
-          group.className = 'travel-results';
-          const current = currentGeneration === turn.generation_id;
-          if (!current) {
-            const label = document.createElement('small');
-            label.textContent = 'Previous search';
-            group.append(label);
-          }
-          group.append(...turn.structured_cards.map(card => renderTravelCard(card, turn.source_metadata)));
-          item.append(group);
+          const active = currentGeneration === turn.generation_id;
+          const outbound = turn.structured_cards.filter(card => card.leg !== 'return');
+          const inbound = turn.structured_cards.filter(card => card.leg === 'return');
+          if (outbound.length) item.append(resultGroup(outbound, turn.source_metadata, active, inbound.length ? 'Outbound' : ''));
+          if (inbound.length) item.append(resultGroup(inbound, turn.source_metadata, active, 'Return'));
         }
         return item;
       }));
+      if (follow) {
+        const latest = ui['agent-history'].lastElementChild;
+        scroll.scrollTop = latest ? latest.offsetTop - 14 : 0;
+      }
     }
+    if (!wasLoading && travel?.pending && follow) scroll.scrollTop = scroll.scrollHeight;
     const question = travel?.clarification?.exhausted
       ? 'Type the exact detail, or say or type “start over” to restart.'
       : travel?.clarification?.question ?? '';
     ui.clarification.textContent = question;
-    ui.clarification.hidden = !question;
-    if (travel?.validated_slots) {
-      const slots = travel.validated_slots;
-      const names = travel.canonical_names ?? {};
-      const route = [names.origin, names.destination].filter(Boolean).join(' → ');
-      const parts = [route, slots.travel_date, travel.dialogue_state?.mode === 'air' ? 'Flight' :
-        travel.dialogue_state?.mode === 'rail' ? 'Train' : null,
-        route ? `${slots.passengers ?? 1} passenger(s)` : null,
-        slots.budget_paise ? `${inr(slots.budget_paise)} ${slots.budget_per_person ? 'per passenger' : 'total'}` : null,
-        slots.departure_time];
-      const summary = parts.filter(Boolean).join(' · ');
-      ui['journey-summary'].textContent = summary;
-      ui['journey-summary'].hidden = !summary;
+    ui.clarification.hidden = !question || agent.history.at(-1)?.kind === 'clarification';
+    const journeyKey = JSON.stringify([travel?.validated_slots, travel?.canonical_names, travel?.journey_cities, travel?.dialogue_state?.mode]);
+    if (session.journeyKey !== journeyKey) {
+      session.journeyKey = journeyKey;
+      ui['journey-empty'].hidden = renderJourney(ui['journey-summary'], travel);
     }
     const hasStructured = agent.history.some(turn => turn.structured_cards?.length);
     const offers = hasStructured ? [] : travel?.tool_result?.offers?.slice(0, 3) ?? [];
     const offerKey = JSON.stringify(offers);
     if (session.offerKey !== offerKey) {
       session.offerKey = offerKey;
+      ui['offer-cards'].hidden = !offers.length;
       ui['offer-cards'].replaceChildren(...offers.map(offer => {
         const card = document.createElement('li');
         const fare = (offer.fare_paise / 100).toLocaleString('en-IN', {
@@ -349,6 +308,27 @@ function initialize() {
 
   function status(message) {
     ui.status.textContent = message;
+    ui.status.dataset.connected = String(message === 'Connected');
+    syncVoice();
+  }
+
+  function syncVoice(state = ui['agent-state'].textContent) {
+    const ready = current?.mediaReady;
+    const muted = ready && current.mic?.isMuted;
+    const label = ready ? muted ? 'Microphone muted' : (state || 'Connecting audio…')
+      : current || ui.connect.disabled ? 'Connecting…' : 'Microphone off';
+    if (ui['voice-state'].textContent !== label) ui['voice-state'].textContent = label;
+    ui['voice-wave'].dataset.active = String(!!ready && !muted);
+    ui.connect.hidden = !!ready;
+    ui.disconnect.hidden = ui.disconnect.disabled;
+    ui.mute.hidden = !ready;
+    for (const button of [ui['voice-action'], ui['composer-mic']]) {
+      const action = ready ? muted ? 'Unmute microphone' : 'Mute microphone' : 'Connect microphone';
+      button.setAttribute('aria-label', action);
+      button.title = action;
+      button.disabled = ready ? ui.mute.disabled : ui.connect.disabled;
+      button.querySelector('use').setAttribute('href', '/travel-icons.svg#' + (muted ? 'mic-off' : 'mic'));
+    }
   }
 
   function report(session, event, fields = {}) {
@@ -369,8 +349,10 @@ function initialize() {
     session.context?.close().catch(() => {});
     if (current === session) {
       current = undefined;
+      if (transcriptSession === session) transcriptSession = undefined;
       ui.remote.replaceChildren();
       ui.level.value = 0;
+      ui['voice-wave'].style.setProperty('--level', '0');
       ui.connect.disabled = false;
       ui['capture-controls'].disabled = false;
       ui.disconnect.disabled = true;
@@ -419,6 +401,7 @@ function initialize() {
       analyser.getFloatTimeDomainData(samples);
       ui.level.value = session.mic.isMuted ? 0
         : Math.sqrt(samples.reduce((sum, sample) => sum + sample * sample, 0) / samples.length);
+      ui['voice-wave'].style.setProperty('--level', Math.min(1, ui.level.value * 8).toFixed(2));
       session.animation = requestAnimationFrame(draw);
     }
     draw();
@@ -453,6 +436,10 @@ function initialize() {
     ui.agent.hidden = true;
     ui['agent-history'].replaceChildren();
     ui['journey-summary'].hidden = true;
+    ui['journey-empty'].hidden = false;
+    ui['conversation-empty'].hidden = false;
+    ui['search-loading'].hidden = true;
+    ui['agent-state'].textContent = '';
     ui['journey-summary'].textContent = '';
     ui['response-diagnostics'].textContent = '';
     ui['offer-cards'].replaceChildren();
@@ -488,9 +475,13 @@ function initialize() {
         throw new Error('Server did not confirm the selected microphone processing settings.');
       }
       session.id = id;
+      ui['provider-mode'].hidden = false;
+      ui['provider-mode'].textContent = travelMode === 'live' ? 'Live schedules' : 'Demo data';
+      ui['provider-mode'].dataset.mode = travelMode;
+      ui['provider-status'].hidden = false;
       ui['provider-status'].textContent = travelMode === 'live'
-        ? 'Aviationstack flight information and RailRadar train schedules. Ticket availability and fares are unverified.'
-        : 'Simulated travel inventory';
+        ? 'Published schedules · fares and seats may be unverified'
+        : 'Simulated schedules, fares and seats';
       session.debugRecording = recording;
       if (requested.debug_recording && !recording) error('Local recording is disabled on the server.');
       if (transcription) {
@@ -592,9 +583,23 @@ function initialize() {
   }
 
   ui.connect.addEventListener('click', connect);
+  for (const button of [ui['voice-action'], ui['composer-mic']]) {
+    button.addEventListener('click', () => (current?.mediaReady ? ui.mute : ui.connect).click());
+  }
+  ui['settings-open'].addEventListener('click', () => {
+    const details = ui.engineering;
+    details.open = !details.open;
+    if (details.open) {
+      details.querySelector('summary').focus({ preventScroll: true });
+      details.scrollIntoView({ block: 'start' });
+    }
+  });
+  ui.engineering.addEventListener('toggle', () => {
+    ui['settings-open'].setAttribute('aria-expanded', String(ui.engineering.open));
+  });
   ui['text-submit'].addEventListener('click', submitTyped);
   ui['text-input'].addEventListener('keydown', event => {
-    if (event.key === 'Enter') submitTyped();
+    if (event.key === 'Enter' && !event.isComposing) submitTyped();
   });
   ui.disconnect.addEventListener('click', async () => {
     const session = current;
@@ -616,7 +621,10 @@ function initialize() {
     } catch {
       if (current === session) error('Could not change the microphone mute state.');
     } finally {
-      if (current === session) ui.mute.disabled = false;
+      if (current === session) {
+        ui.mute.disabled = false;
+        syncVoice();
+      }
     }
   });
   ui.play.addEventListener('click', async () => {

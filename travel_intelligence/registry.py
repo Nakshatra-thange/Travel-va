@@ -35,16 +35,18 @@ CITIES = (
     ("jaipur", "Jaipur", "जयपुर"),
 )
 RAILS = (
-    ("CSMT", "Chhatrapati Shivaji Maharaj Terminus", "mumbai", "CSTM|Mumbai CST|Victoria Terminus|VT|छत्रपति शिवाजी महाराज Terminus"),
-    ("MMCT", "Mumbai Central", "mumbai", "Bombay Central|BCT|मुंबई सेंट्रल"),
+    ("CSMT", "Chhatrapati Shivaji Maharaj Terminus", "mumbai", "CSTM|Mumbai CST|Mumbai CSMT|Victoria Terminus|VT|Chhatrapati Shivaji Terminus|छत्रपति शिवाजी महाराज टर्मिनस|छत्रपति शिवाजी महाराज Terminus"),
+    ("MMCT", "Mumbai Central", "mumbai", "Bombay Central|Mumbai Central Railway Station|Mumbai Central Station|BCT|मुंबई सेंट्रल"),
     ("LTT", "Lokmanya Tilak Terminus", "mumbai", "Lokmanya Tilak|लोकमान्य तिलक टर्मिनस"),
     ("BDTS", "Bandra Terminus", "mumbai", "Bandra Terminal|बांद्रा टर्मिनस"),
+    ("DR", "Dadar Central", "mumbai", "Dadar|Dadar station|Dadar Central Railway Station|दादर|दादर सेंट्रल"),
+    ("DDR", "Dadar Western", "mumbai", "Dadar|Dadar station|Dadar West|Dadar Western Railway Station|दादर|दादर पश्चिम"),
     ("NDLS", "New Delhi Railway Station", "delhi", "New Delhi station|नई दिल्ली रेलवे स्टेशन"),
     ("NZM", "Hazrat Nizamuddin", "delhi", "Hazrat Nizamuddin station|निजामुद्दीन"),
     ("DLI", "Delhi Junction", "delhi", "Old Delhi station|पुरानी दिल्ली"),
     ("SBC", "KSR Bengaluru", "bengaluru", "Bengaluru City Junction|Bangalore City Junction|KSR Bangalore"),
     ("YPR", "Yesvantpur Junction", "bengaluru", "Yeshwantpur Junction|Yesvantpur|यशवंतपुर"),
-    ("PA", "Pune Junction", "pune", "Pune station|Poona Junction|पुणे जंक्शन|पुणे जंक्शन"),
+    ("PA", "Pune Junction", "pune", "Pune station|Pune Railway Station|Pune Jn|Pune Jn.|Poona Junction|Poona Railway Station|Puna Junction|Pune relve station|पुणे जंक्शन|पुणे रेलवे स्टेशन|पुणे रेल्वे स्टेशन|Pune Railway Stn|Pune rail station"),
     ("BPL", "Bhopal Junction", "bhopal", "Bhopal Jn|Bhopal Junction railway station|Bhopal station|Bhopal Railway Station|भोपाल जंक्शन|भोपाल जंक्शन रेलवे स्टेशन"),
     ("RKMP", "Rani Kamlapati railway station", "bhopal", "Rani Kamalapati railway station|Rani Kamlapati Railway Station|Rani Kamalapati Railway Station|Rani Kamlapati station|Rani Kamalapati station|Rani Kamlapati|Rani Kamalapati|Rani Kamlapati Bhopal|Rani Kamalapati Bhopal|रानी कमलापति रेलवे स्टेशन|रानी कमलापती रेलवे स्टेशन|रानी कमलापति रेलवे स्टेशन|Habibganj|Habibganj railway station|Habibganj Junction|HBJ"),
     ("ADI", "Ahmedabad Junction", "ahmedabad", "Kalupur station|Ahmedabad station|अहमदाबाद जंक्शन|अहमदाबाद Junction"),
@@ -194,6 +196,10 @@ class Registry:
         for entity in self.entities.values():
             if f"city:{entity.city}" not in self.entities:
                 raise ValueError(f"Missing city for {entity.id}")
+
+    def public_code(self, identifier):
+        code = identifier.split(":", 1)[-1]
+        return "PUNE" if identifier == "rail:PA" else code
 
     def locations(self, city, kind):
         return tuple(e for e in self.entities.values() if e.city == city and e.kind == kind)

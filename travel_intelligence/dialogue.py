@@ -134,7 +134,7 @@ class TravelDialogue:
         )
         exact_reply = self.registry.resolve(turn.transcript.strip(), stage="exact").selected
         normalized_turn = normalize(turn.transcript)
-        mentions_rail = bool(re.search(r"\btrains?\b|रेल|ट्रेन", normalized_turn))
+        mentions_rail = bool(re.search(r"\b(?:trains?|rail|railway)\b|रेल|ट्रेन", normalized_turn))
         mentions_air = bool(re.search(r"\bflights?\b|फ्लाइट|उड़ान", normalized_turn))
         explicit_mode = "rail" if mentions_rail and not mentions_air else "air" if mentions_air and not mentions_rail else None
         pending_slot = previous.pending_clarification.slot if previous.pending_clarification else None
@@ -170,6 +170,32 @@ class TravelDialogue:
             new_journey = re.search(r"\bnew (?:flight|train|trip|journey|search)\b", normalized_turn)
             if previous.intent != recognized or different_route or new_journey:
                 state = DialogueState(session_id=previous.session_id)
+        mode_switch = (not parsed.reset and previous.intent in ROUTE_INTENTS and previous.mode
+                       and explicit_mode and previous.mode != explicit_mode
+                       and not parsed.intent.clarification_required
+                       and not all(key in parsed_values for key in ENTITY_SLOT)
+                       and parsed.intent.confidence != "unsupported_action"
+                       and recognized in {"search_trains", "search_flights", "modify_preferences"})
+        if mode_switch:
+            state = DialogueState(session_id=previous.session_id)
+            keep = {"travel_date", "return_date", "passengers", "adults", "children", "budget_paise",
+                    "budget_per_person", "currency"}
+            state.confirmed = previous.confirmed.model_copy(
+                update={key: None for key in Slots.model_fields if key not in keep})
+            state.evidence = {key: value for key, value in previous.evidence.items() if key in keep}
+            for slot in ENTITY_SLOT:
+                if slot in parsed_values:
+                    continue
+                entity = self.registry.entities.get(getattr(previous.confirmed, slot) or "")
+                if entity is None:
+                    unresolved = previous.provisional.get(slot, "")
+                    city = self.registry.resolve(unresolved, stage="exact").selected
+                    entity = self.registry.entities.get(city or "")
+                if entity:
+                    parsed_values[slot] = "city:" + entity.city
+            recognized = "search_trains" if explicit_mode == "rail" else "search_flights"
+            update = False
+            pending_slot = confirmed_candidate = exact_reply = None
         state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
 
         if parsed.reset:
@@ -272,9 +298,8 @@ class TravelDialogue:
             if identifier and kind and self.registry.entities[identifier].kind == "city":
                 city = self.registry.entities[identifier].city
                 known = self.registry.locations(city, kind)
-                # A curated directory is incomplete. A city is never a station, and
-                # Mumbai air travel also has more than one possible airport.
-                if kind == "airport" and len(known) == 1:
+                # Select a primary location only when the registry has one choice.
+                if len(known) == 1:
                     identifier = known[0].id
                 else:
                     identifier = None
@@ -520,10 +545,29 @@ class LiveTravel:
 
     def snapshot(self, room, current):
         dialogue = self.dialogues.get(room)
-        result = dialogue.result if dialogue else None
-        if not result or not current(result.generation_id):
+        if not dialogue or not dialogue.state.generation_id or not current(dialogue.state.generation_id):
             return None
-        data = result.model_dump(mode="json")
-        data["canonical_names"] = {slot: self.registry.entities[code].name
-                                   for slot, code in result.canonical_entities.items()}
+        result = dialogue.result
+        if not result:
+            job = self.tasks.get(room)
+            if not job or job[0] != dialogue.state.generation_id or job[1].done():
+                return None
+        state = result.dialogue_state if result else dialogue.state
+        slots = result.validated_slots if result else state.confirmed
+        data = result.model_dump(mode="json") if result else {
+            "pending": True,
+            "generation_id": state.generation_id,
+            "dialogue_state": {"mode": state.mode},
+            "validated_slots": slots.model_dump(mode="json"),
+        }
+        entities = {slot: self.registry.entities.get(getattr(slots, slot)) for slot in ENTITY_SLOT}
+        data["journey_cities"] = {}
+        for slot, entity in entities.items():
+            if not entity:
+                selected = self.registry.resolve(state.provisional.get(slot, ""), stage="exact").selected
+                entity = self.registry.entities.get(selected or "")
+            if entity:
+                city = self.registry.entities.get("city:" + entity.city)
+                data["journey_cities"][slot] = city.name if city else entity.name
+        data["canonical_names"] = {slot: entity.name for slot, entity in entities.items() if entity}
         return data

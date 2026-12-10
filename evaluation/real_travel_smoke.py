@@ -56,7 +56,7 @@ async def run():
 
     harness.server.create_app = app
     harness.INJECT = source.replace("window.test.responses =",
-                                   "window.test.cards = document.querySelectorAll('.travel-card').length; window.test.responses =")
+                                   "window.test.cards = document.querySelectorAll('.result-card').length; window.test.responses =")
     try:
         with tempfile.TemporaryDirectory(prefix="voice-a-travel-live-") as directory:
             result = await harness.run(Path(directory), ["rail"], scripts={"rail": (("en-in", PROMPT),)}, assess=assess)
