@@ -1,0 +1,123 @@
+{
+  "reference_checkpoint": "57f2bb4",
+  "holdout_checkpoint": "ce1b2b4",
+  "suites": [
+    [
+      "Original ASR",
+      48,
+      "Synthetic eSpeak recordings"
+    ],
+    [
+      "Independent ASR",
+      100,
+      "60 human recordings and 40 synthetic travel recordings"
+    ],
+    [
+      "Turn-taking",
+      52,
+      "28 event traces, 12 human Hindi recordings and 12 digital interruption controls"
+    ],
+    [
+      "Travel intelligence",
+      180,
+      "Phase 5 text evaluation and post-fix replay"
+    ],
+    [
+      "Response grounding",
+      42,
+      "Frozen response and safety cases"
+    ],
+    [
+      "Final travel requests",
+      30,
+      "New frozen text requests"
+    ],
+    [
+      "Final dialogue",
+      20,
+      "New frozen multi-turn conversations"
+    ],
+    [
+      "Final challenge cases",
+      18,
+      "New frozen ambiguity, failure and unsupported cases"
+    ],
+    [
+      "Final end-to-end",
+      10,
+      "Synthetic browser and LiveKit Cloud scenarios"
+    ]
+  ],
+  "tests": {
+    "python": 95,
+    "javascript": 5
+  },
+  "failure_classification": [
+    [
+      "Fresh baseline",
+      "Hindi flight",
+      "Late ASR final after a partial committed"
+    ],
+    [
+      "Fresh baseline",
+      "Correction",
+      "Late ASR final and incomplete first-turn transcript"
+    ],
+    [
+      "Fresh baseline",
+      "General baggage",
+      "Late ASR final after a partial committed"
+    ],
+    [
+      "800 ms and speculation",
+      "English flight",
+      "Playback failure after non-silent browser audio"
+    ],
+    [
+      "800 ms and speculation",
+      "Correction",
+      "Incomplete first turn and failed context carry; raw failure timing was not retained"
+    ],
+    [
+      "Longer wait and preconnect",
+      "Hindi flight",
+      "Late ASR final after a 2.4 s deadline"
+    ],
+    [
+      "Longer wait and preconnect",
+      "Barge-in",
+      "Incomplete finalized route, clarification, and interruption condition unmet"
+    ],
+    [
+      "Preconnect only",
+      "Missing origin",
+      "Late ASR final and repeat clarification"
+    ]
+  ],
+  "method": "Saved Phase 7 traces and outcomes. Categories can overlap. No failed scenario was attributed to transport loss or a provider connection timeout without supporting evidence.",
+  "browser_smoke": {
+    "dashboard_sections": 7,
+    "mobile_width": 390,
+    "replay_first_turn": true,
+    "replay_events": true,
+    "live_dom": true,
+    "physical_microphone": false
+  },
+  "demo_recheck": {
+    "correction": {
+      "passed": false,
+      "decoded_recordings": 2,
+      "interrupted": false
+    },
+    "missing-origin": {
+      "passed": false,
+      "decoded_recordings": 1,
+      "interrupted": false
+    },
+    "barge-in": {
+      "passed": false,
+      "decoded_recordings": 2,
+      "interrupted": true
+    }
+  }
+}

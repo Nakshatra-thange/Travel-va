@@ -86,7 +86,8 @@ class TravelDialogue:
         previous = previous if previous is not None else self.state
         recognized = parsed.intent.name
         previous_turns = [*previous.previous_turns, previous.turn_id][-12:] if previous.turn_id else []
-        if (getattr(turn, "reason", "") == "timeout_without_resumed_segment"
+        if (getattr(turn, "reason", "") in ("timeout_without_resumed_segment", "missing_transcript",
+                                                   "incomplete_transcript")
                 or getattr(turn, "history_truncated", False) or getattr(turn, "used_partial", False)):
             state = previous.model_copy(deep=True)
             state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns

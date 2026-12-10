@@ -149,6 +149,7 @@ INJECT = """
   const history = document.querySelector('#agent-history');
   new MutationObserver(() => {
     window.test.progress = Array.from(history.children).map(el => el.textContent);
+    window.test.responses = Array.from(history.children).map(el => el.lastElementChild?.textContent);
   }).observe(history, {childList: true});
   document.querySelector('#aec').checked = false;
   document.querySelector('#ns').value = 'off';
@@ -241,11 +242,14 @@ def timing_events(rows):
                   row["event"] != "asr_transcript" or row.get("kind") == "final")]
 
 
-async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_ms=1800, preconnect_tts=False):
+async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_ms=1800, preconnect_tts=False,
+              *, scripts=None, interruptions=None, assess=None, recover_transcript=False):
+    scripts = SCENARIOS if scripts is None else scripts
+    interruptions = {"barge-in"} if interruptions is None else interruptions
     env = {**dotenv_values(ROOT/".env"), **os.environ}
     asr = SarvamProvider(env["SARVAM_API_KEY"], silence_duration_ms=silence_ms)
     planner = OpenRouterPlanner(env["OPENROUTER_API_KEY"]) if env.get("OPENROUTER_API_KEY") else None
-    speech = SpeechService(asr, load_model(), turns=TurnSettings("fixed", 600, timeout_ms=turn_timeout_ms), travel=LiveTravel(speculate=speculate))
+    speech = SpeechService(asr, load_model(), turns=TurnSettings("fixed", 600, timeout_ms=turn_timeout_ms, recover_transcript=recover_transcript or assess is not None), travel=LiveTravel(speculate=speculate))
     metrics_path = directory / "metrics.jsonl"
 
     @web.middleware
@@ -267,7 +271,7 @@ async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_m
     ends = []
     for case in cases:
         fixtures = [await write_fixture(directory, case, i, *script, env["SARVAM_API_KEY"])
-                    for i, script in enumerate(SCENARIOS[case])]
+                    for i, script in enumerate(scripts[case])]
         clips.append([path for path, _ in fixtures])
         ends.append([end for _, end in fixtures])
     case_index = 0
@@ -308,12 +312,12 @@ async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_m
                             await cdp.wait("document.querySelector('#transcript-status').textContent === 'Listening'", 20)
                             await cdp.js("window.testPlay(0)")
                             await cdp.wait("window.test.decoded.some(sample => sample.first_ms !== null)")
-                            if case in ("barge-in", "correction"):
-                                if case == "correction":
-                                    await cdp.wait("document.querySelector('#agent-state').textContent === 'Listening'", 28)
-                                await cdp.js("window.testPlay(1)")
-                                await cdp.wait("window.test.decoded.filter(sample => sample.first_ms !== null).length >= 2", 28)
-                            await cdp.wait("document.querySelector('#agent-state').textContent === 'Listening'", 30)
+                            for index in range(1, len(scripts[case])):
+                                if case not in interruptions:
+                                    await cdp.wait("document.querySelector('#agent-state').textContent === 'Listening'", 55)
+                                await cdp.js(f"window.testPlay({index})")
+                                await cdp.wait(f"window.test.decoded.filter(sample => sample.first_ms !== null).length >= {index+1}", 28)
+                            await cdp.wait("document.querySelector('#agent-state').textContent === 'Listening'", 55 if assess else 30)
                         except (TimeoutError, AssertionError) as error:
                             fail = type(error).__name__
                         browser = await cdp.js("window.test")
@@ -335,6 +339,9 @@ async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_m
     out = {}
     for i, (case, browser, fail) in enumerate(observed):
         matches = [row for row in rows if row["room"] == browser["room"]]
+        if assess:
+            out[case] = assess(case, browser, matches, ends[i], fail)
+            continue
         if not fail:
             try:
                 out[case] = check(case, browser, matches, ends[i])
@@ -357,12 +364,13 @@ if __name__ == "__main__":
     parser.add_argument("--speculate-search", action="store_true")
     parser.add_argument("--turn-timeout-ms", type=int, default=1800)
     parser.add_argument("--preconnect-tts", action="store_true")
+    parser.add_argument("--recover-transcript", action="store_true", help="Apply the final travel demo recovery policy")
     parser.add_argument("--output", type=Path, default=Path("evaluation/results/phase6-cloud.json"))
     args = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-agent-") as temp:
         result = asyncio.run(run(Path(temp), args.case or list(SCENARIOS), args.asr_vad_ms, args.speculate_search,
-                                 args.turn_timeout_ms, args.preconnect_tts))
+                                 args.turn_timeout_ms, args.preconnect_tts, recover_transcript=args.recover_transcript))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
     raise SystemExit(any(not row["pass_checks"] for row in result.values()))

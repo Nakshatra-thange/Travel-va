@@ -415,3 +415,7 @@ The final regression runs passed **85 Python tests and five JavaScript tests**. 
 ## Phase 7 latency and reliability
 
 Sarvam ASR and hosted TTS worked again on the fresh recheck. The archived Phase 6 reference remains 2.45 seconds at the median from synthetic speech end to decoded browser audio. The Phase 7 runs observed late or incomplete transcripts and variable synthesis timing. Report actual Cloud passes alongside the matched local search timings and modeled endpointing results. [Phase 7 report, comparisons and reproduction commands](latency_optimization.md)
+
+## Phase 8 final evaluation
+
+The tracked inventory reached 500 heterogeneous component and integration cases. Phase 8 froze 68 text cases and 10 new synthetic Cloud scenarios. The first pass yielded 21/30 travel requests, 13/20 conversations, 16/18 challenge cases and 2/10 end-to-end voice tasks. All 12 Cloud turns produced decoded audio, while late or incomplete recognition and ambiguous entity resolutions limited task success. The successful-response browser latency median was 2.71 seconds over two turns. [Final evaluation, failure classifications and demo](final_evaluation.md)

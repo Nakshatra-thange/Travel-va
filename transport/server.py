@@ -184,6 +184,9 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
         return web.json_response(snapshot, headers={"Cache-Control": "no-store"})
 
     app.cleanup_ctx.append(lifecycle)
+    from .evaluation_web import add_evaluation_routes
+
+    add_evaluation_routes(app)
     app.router.add_get("/", index)
     app.router.add_get("/app.js", javascript)
     app.router.add_get("/livekit.js", sdk)
@@ -195,6 +198,7 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--replay", action="store_true", help="Serve verified traces and dashboard without credentials")
     parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
     parser.add_argument("--asr-provider", choices=("off", "sarvam", "assemblyai"), default="off",
                         help="Enable optional live transcription (default off)")
@@ -220,6 +224,11 @@ def main():
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
     parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
+    if args.replay:
+        from .evaluation_web import replay_app
+
+        web.run_app(replay_app(), host="127.0.0.1", port=8080, access_log=None)
+        return
     if args.voice_agent:
         if (args.asr_provider not in ("off", "sarvam") or args.endpointing not in ("off", "fixed")
                 or args.fixed_silence_ms != 600 or args.travel_keyterms or args.simulate_agent or args.test_tone):
@@ -244,7 +253,8 @@ def main():
     if args.endpointing != "off":
         try:
             turns = TurnSettings(args.endpointing, args.fixed_silence_ms, timeout_ms=args.turn_timeout_ms,
-                                 interrupt_ms=args.interrupt_ms, interrupt_probability=args.interrupt_probability)
+                                 interrupt_ms=args.interrupt_ms, interrupt_probability=args.interrupt_probability,
+                                 recover_transcript=args.travel_intelligence)
         except ValueError as error:
             parser.error(str(error))
     turn_model = None

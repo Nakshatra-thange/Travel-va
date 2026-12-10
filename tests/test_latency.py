@@ -5,7 +5,7 @@ import unittest
 from evaluation.latency_benchmark import CASES, FLIGHT, paired_case
 from evaluation.voice_benchmark import NOW
 from perception.sarvam import SarvamProvider
-from travel_intelligence.dialogue import LiveTravel
+from travel_intelligence.dialogue import LiveTravel, TravelDialogue
 from travel_intelligence.registry import Registry
 
 
@@ -62,3 +62,17 @@ class SpeculationTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(second.task.cancelled())
         self.assertEqual(first.outcome, "revised_partial")
         self.assertEqual(second.outcome, "room_closed")
+
+
+class MissingTranscriptTests(unittest.IsolatedAsyncioTestCase):
+    async def test_repair_only_preserves_previous_route_without_dispatch(self):
+        dialogue = TravelDialogue("room")
+        first = SimpleNamespace(session_id="room", generation_id=1, turn_id=1, transcript=FLIGHT, repairs=())
+        accepted = await dialogue.consume(first, lambda: True, NOW)
+        for generation, reason, raw in ((2, "missing_transcript", ""), (3, "incomplete_transcript", "Find flights from.")):
+            turn = SimpleNamespace(session_id="room", generation_id=generation, turn_id=generation,
+                                   transcript=raw, repairs=(), reason=reason)
+            clarification = await dialogue.consume(turn, lambda: True, NOW)
+            self.assertEqual(clarification.clarification.slot, "transcript")
+            self.assertIsNone(clarification.tool_arguments)
+            self.assertEqual(clarification.validated_slots.origin, accepted.validated_slots.origin)

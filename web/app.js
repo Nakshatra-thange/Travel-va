@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -46,7 +46,7 @@ function initialize() {
         })[feed.status];
         const status = feed.error === 'provider_startup_timeout'
           ? 'ASR connection timed out. Disconnect and reconnect to retry.'
-          : feed.error === 'provider_402' ? 'Sarvam returned 402. Check the account billing, then reconnect.'
+          : ['provider_402', 'http_402'].includes(feed.error) ? 'Sarvam returned 402. Check the account billing, then reconnect.'
           : feed.error ? `Transcription unavailable (${feed.error}).`
           : waiting && startupExpired ? 'Audio startup timed out. Disconnect and reconnect to retry.'
           : readyStatus;
@@ -90,6 +90,7 @@ function initialize() {
     const interruption = turn.interruption;
     const rows = [
       `State: ${turn.state}`,
+      `Generation: ${turn.generation_id}`,
       `Endpointing: ${mode}`,
       `VAD speech probability: ${turn.probability?.toFixed(3) ?? 'Awaiting audio'}`,
       turn.acoustic_probability != null && `Smart Turn completion probability: ${turn.acoustic_probability.toFixed(3)}`,
@@ -111,19 +112,29 @@ function initialize() {
     const history = JSON.stringify(agent.history);
     if (session.agentHistory !== history) {
       session.agentHistory = history;
+      const last = agent.history.at(-1);
+      ui['response-diagnostics'].textContent = last ? JSON.stringify({
+        generation_id: last.generation_id, status: last.status, synthesis: last.synthesis,
+        latency_ms: last.latency_ms, provider_error: last.error,
+      }, null, 2) : '';
       ui['agent-history'].replaceChildren(...agent.history.map(turn => {
         const item = document.createElement('li');
         const request = document.createElement('p');
         const answer = document.createElement('p');
-        request.textContent = turn.user;
+        request.textContent = turn.user || 'Speech could not be transcribed';
         request.dir = answer.dir = 'auto';
-        const end = turn.status === 'interrupted' ? ' (interrupted)' : turn.status === 'error' ? ' (audio unavailable)' : '';
+        const audioError = ['tts_provider_402', 'tts_http_402'].includes(turn.error)
+          ? 'Sarvam billing error' : 'audio unavailable';
+        const end = turn.status === 'interrupted' ? ' (interrupted)' : turn.status === 'error' ? ` (${audioError})` : '';
         const fallback = turn.synthesis === 'local-espeak-batch' ? ' (local batch voice)' : '';
         answer.textContent = (turn.agent ?? 'Preparing a reply…') + fallback + end;
         item.append(request, answer);
         return item;
       }));
     }
+    const question = travel?.clarification?.question ?? '';
+    ui.clarification.textContent = question;
+    ui.clarification.hidden = !question;
     const offers = travel?.tool_result?.offers?.slice(0, 3) ?? [];
     const offerKey = JSON.stringify(offers);
     if (session.offerKey !== offerKey) {
@@ -133,7 +144,15 @@ function initialize() {
         const fare = (offer.fare_paise / 100).toLocaleString('en-IN', {
           style: 'currency', currency: offer.currency,
         });
-        card.textContent = `Simulated · ${offer.origin} → ${offer.destination} · ${offer.departure.slice(0, 10)} ${offer.departure.slice(11, 16)} · ${offer.travel_class} · ${fare} · ${offer.seats_available} seats`;
+        const route = document.createElement('span');
+        const itinerary = document.createElement('span');
+        const price = document.createElement('strong');
+        const seats = document.createElement('small');
+        route.textContent = `${offer.origin.split(':').at(-1)} → ${offer.destination.split(':').at(-1)}`;
+        itinerary.textContent = `${offer.departure.slice(0, 10)} at ${offer.departure.slice(11, 16)} IST · ${offer.travel_class}`;
+        price.textContent = fare;
+        seats.textContent = `Simulated · ${offer.seats_available} seats`;
+        card.append(route, itinerary, price, seats);
         return card;
       }));
     }
@@ -247,7 +266,10 @@ function initialize() {
     ui.travel.hidden = true;
     ui.agent.hidden = true;
     ui['agent-history'].replaceChildren();
+    ui['response-diagnostics'].textContent = '';
     ui['offer-cards'].replaceChildren();
+    ui.clarification.hidden = true;
+    ui.clarification.textContent = '';
     ui['travel-status'].textContent = '';
     ui['travel-diagnostics'].textContent = '';
     ui['turn-diagnostics'].textContent = '';

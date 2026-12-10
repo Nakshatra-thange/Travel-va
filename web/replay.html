@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Voice · Recorded demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/replay.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-header">
+    <a class="wordmark" href="/">Travel Voice</a>
+    <nav aria-label="Project"><a href="/evaluation">Evaluation</a><a href="/replay" aria-current="page">Recorded demo</a></nav>
+  </header>
+  <div class="hero">
+    <h1>Recorded demo</h1>
+    <p>Replay saved transcripts and events from the verified Phase 6 Cloud session. This mode uses no microphone, provider calls or audio playback.</p>
+  </div>
+  <section class="panel" aria-labelledby="cases">
+    <h2 id="cases">Choose a scenario</h2>
+    <div class="replay-controls">
+      <label for="case">Scenario</label><select id="case" disabled></select>
+      <button id="start" disabled>Next turn</button><button id="reset" disabled>Reset</button>
+    </div>
+    <p id="replay-status" role="status">Loading archived Cloud traces…</p>
+    <ol id="agent-history"></ol>
+    <details><summary>Recorded engineering events</summary><pre id="replay-events"></pre></details>
+  </section>
+</main>
+</body>
+</html>

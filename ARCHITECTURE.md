@@ -135,3 +135,101 @@ The 16 kHz sample clock timestamps speech activity and turn decisions. Server te
 Optional search speculation starts after a partial remains stable for 200 ms of delivered audio. A room owns at most one active draft. Only a complete mock flight or train search can start. The final turn runs the normal extraction and dialogue path. A fresh result can be reused if the room, generation and typed request fingerprint match. Revisions, retirement and disconnect cancel the draft. The response layer only sees committed results.
 
 The TTS bridge streams 10 ms PCM frames into a 40 ms LiveKit source queue and carries only a partial frame across chunks. The hosted synthesizer reuses one room-scoped socket, retires it on failed or cancelled synthesis and avoids reissuing a 402 request in the same room. Optional room preconnection sends no transcript or synthesis request. Disconnect cancels the preconnection task before closing the synthesizer. Local eSpeak fallback performs WAV conversion off the event loop. [Phase 7 evaluation](docs/latency_optimization.md)
+
+## Final demo pipeline
+
+```mermaid
+flowchart LR
+    A[Microphone] --> B[Browser AEC, noise suppression and AGC]
+    B --> C[WebRTC Opus and LiveKit]
+    C --> D[Decoded PCM and SoXR 16 kHz mono]
+    D --> E[Silero VAD]
+    D --> F[100 ms packets and Saaras streaming ASR]
+    E --> G[Conversational turn manager]
+    F --> G
+    G --> H[Intent and slot extraction]
+    H --> I[Contextual entity resolution]
+    I --> J[Typed dialogue state]
+    J --> K[Validated simulated tools]
+    K --> L[Grounded renderer]
+    J --> L
+    L --> M[Speech text normalization]
+    M --> N[Bulbul streaming TTS or eSpeak fallback]
+    N --> O[LiveKit return PCM]
+    O --> P[Browser playback]
+```
+
+VAD and ASR run in parallel on the delivered PCM timeline. Startup audio uses a bounded FIFO while the ASR connection comes up. During synthesis and playback, new microphone audio still reaches VAD and ASR. The server routes each response and interruption by room, track and generation. The browser dashboard uses committed evaluation artifacts and the offline replay server does not create a LiveKit or provider session.
+
+### Normal travel search
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant V as VAD and ASR
+    participant T as Turn manager
+    participant D as Dialogue and tools
+    participant S as Renderer and TTS
+    B->>V: Microphone audio over LiveKit
+    par Acoustic evidence
+      V->>T: Silero speech windows
+    and Recognition evidence
+      V->>T: Partial revisions and final segments
+    end
+    T->>D: Commit validated transcript evidence with generation
+    D->>D: Extract slots, resolve canonical IDs, validate mock search
+    D->>S: Typed tool result
+    S->>B: Grounded response text and streaming return audio
+```
+
+### Multi-turn correction
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant T as Turn manager
+    participant D as Dialogue
+    participant K as Mock search
+    U->>T: Actually, three passengers
+    T->>D: New committed turn, correction evidence and generation
+    D->>D: Preserve route and date, update passengers, revalidate
+    D->>K: Search with the revised request
+    K-->>D: Current-generation offer
+    D-->>U: Updated simulated option
+```
+
+### Barge-in and cancellation
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant V as VAD and turn manager
+    participant R as Response task
+    participant L as LiveKit source
+    R->>L: Submit current generation audio
+    U->>V: Speak while the return track plays
+    V->>V: Confirm foreground candidate for 160 ms
+    V->>R: Retire old generation and cancel task
+    R->>L: Clear queued PCM and retire track
+    V->>V: Keep interrupt onset and accumulate the new turn
+```
+
+### Ambiguous entity clarification
+
+```mermaid
+sequenceDiagram
+    participant T as Turn manager
+    participant D as Dialogue
+    participant E as Entity resolver
+    participant R as Renderer
+    T->>D: Commit request with ambiguous station name
+    D->>E: Resolve with mode and city context
+    E-->>D: Candidates without a confident selection
+    D->>D: Keep unresolved slot and hold tool dispatch
+    D->>R: Structured clarification
+    R-->>T: Question is ready for audio playback
+```
+
+A finalized phrase that ends in a route connective waits until the existing transcript deadline for more evidence. When usable transcript evidence is missing after substantive speech, a single recovery result asks for repetition without dispatching a tool. The existing generation floor rejects late segments after that commit.
+
+The deterministic path handles validated travel searches, PNR, refund, ambiguity and tool failure. Eligible general questions can use a schema-bound Gemini topic selection before the renderer chooses the final answer. Hosted planner failures fall back to deterministic text. Fixed 600 ms tied fixed 800 ms at 1/23 false HOLD cutoffs on the Hindi replay and was 192 ms faster at the median. Phase 7 experiments found a false cutoff with shorter provider VAD and no consistent browser latency improvement with TTS preconnection. Speculation offered no useful gain with local simulated tools. Those options, phonetics, backend RNNoise, static keyterms and semantic turn detectors remain opt-in. [Final evaluation](docs/final_evaluation.md)

@@ -3,15 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travel Voice Transport</title>
+  <title>Travel Voice · Live demo</title>
+  <link rel="stylesheet" href="/style.css">
   <script defer src="/livekit.js"></script>
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Travel Voice Transport</h1>
+    <header class="site-header">
+      <a class="wordmark" href="/">Travel Voice</a>
+      <nav aria-label="Project"><a href="/evaluation">Evaluation</a><a href="/replay">Recorded demo</a></nav>
+    </header>
+    <div class="hero">
+      <h1>Plan a trip by voice.</h1>
+      <p>Ask about flights or trains in English, Hindi or Hinglish. All inventory and fares are simulated.</p>
+    </div>
+    <section class="connection panel" aria-label="Microphone and audio connection">
     <p id="status" role="status">Disconnected</p>
     <p id="error" role="alert" hidden></p>
+    <div class="controls">
+    <button id="connect" type="button">Connect</button>
+    <button id="disconnect" type="button" disabled>Disconnect</button>
+    <button id="mute" type="button" disabled>Mute</button>
+    <button id="play" type="button" hidden>Enable remote audio</button>
+    </div>
+    <p class="level"><label for="level">Microphone level</label>
+      <meter id="level" min="0" max="1" value="0"></meter></p>
+    </section>
+    <section id="transcript" class="panel" hidden aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Live transcript</h2>
+      <p id="transcript-status" role="status"></p>
+
+      <p id="transcript-partial" dir="auto"></p>
+      <section id="agent" hidden aria-labelledby="agent-heading">
+        <h3 id="agent-heading">Conversation</h3>
+        <p id="agent-state" role="status"></p>
+        <ol id="agent-history"></ol>
+        <p id="clarification" hidden></p>
+        <ul id="offer-cards"></ul>
+      </section>
+    </section>
+    <details class="panel engineering">
+      <summary>Engineering diagnostics</summary>
     <fieldset id="capture-controls" aria-describedby="capture-help">
       <legend>Microphone processing</legend>
       <label><input id="aec" type="checkbox" checked> Echo cancellation</label>
@@ -25,38 +58,23 @@
       <label><input id="resample" type="checkbox" checked> 16 kHz backend output</label>
       <p id="capture-help">Disconnect to change these settings.</p>
     </fieldset>
-    <button id="connect" type="button">Connect</button>
-    <button id="disconnect" type="button" disabled>Disconnect</button>
-    <button id="mute" type="button" disabled>Mute</button>
-    <button id="play" type="button" hidden>Enable remote audio</button>
-    <p><label for="level">Microphone level</label>
-      <meter id="level" min="0" max="1" value="0"></meter></p>
-    <details>
-      <summary>Audio diagnostics</summary>
+      <h3>Audio capture and WebRTC</h3>
       <pre id="diagnostics">Connect to inspect capture and codec settings.</pre>
-    </details>
-    <section id="transcript" hidden aria-labelledby="transcript-heading">
-      <h2 id="transcript-heading">Live transcript</h2>
-      <p id="transcript-status" role="status"></p>
+      <h3>Final ASR segments</h3>
       <ol id="transcript-final"></ol>
-      <p id="transcript-partial" dir="auto"></p>
-      <details id="conversation" hidden open>
+      <details id="conversation" hidden>
         <summary>Turn-taking diagnostics</summary>
         <pre id="turn-diagnostics"></pre>
         <p id="committed-turn" role="status" dir="auto"></p>
       </details>
-      <section id="agent" hidden aria-labelledby="agent-heading">
-        <h3 id="agent-heading">Conversation</h3>
-        <p id="agent-state" role="status"></p>
-        <ol id="agent-history"></ol>
-        <ul id="offer-cards"></ul>
-      </section>
-      <details id="travel" hidden open>
-        <summary>Simulated travel result</summary>
+      <details id="travel" hidden>
+        <summary>Travel reasoning and tool result</summary>
         <p id="travel-status" role="status"></p>
         <pre id="travel-diagnostics"></pre>
+        <h3>Response stage timing</h3>
+        <pre id="response-diagnostics"></pre>
       </details>
-    </section>
+    </details>
     <div id="remote"></div>
   </main>
 </body>

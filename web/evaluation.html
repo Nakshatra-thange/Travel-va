@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Voice · Evaluation</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/evaluation.js"></script>
+</head>
+<body>
+<main>
+  <header class="site-header">
+    <a class="wordmark" href="/">Travel Voice</a>
+    <nav aria-label="Project"><a href="/evaluation" aria-current="page">Evaluation</a><a href="/replay">Recorded demo</a></nav>
+  </header>
+  <div class="hero">
+    <h1>Evaluation results</h1>
+    <p>Saved benchmark data from local text and audio tests, recorded speech and synthetic LiveKit Cloud scenarios.</p>
+  </div>
+  <nav class="section-links" aria-label="Evaluation sections">
+    <a href="#overview">Overview</a><a href="#asr">ASR</a><a href="#turns">Turn-taking</a>
+    <a href="#travel-eval">Travel</a><a href="#grounding">Grounding</a><a href="#latency">Latency</a><a href="#reliability">Reliability</a>
+  </nav>
+  <p id="loading" role="status">Loading saved evaluations…</p>
+  <div id="report"></div>
+</main>
+</body>
+</html>

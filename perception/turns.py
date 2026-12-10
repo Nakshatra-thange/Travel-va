@@ -37,6 +37,7 @@ class TurnSettings:
     timeout_ms: int = 1800
     interrupt_ms: int = 160
     interrupt_probability: float = .75
+    recover_transcript: bool = False
 
     def __post_init__(self):
         if (self.mode not in ("fixed", "adaptive", "smart-turn") or self.fixed_ms not in FIXED_MS
@@ -335,9 +336,18 @@ class TurnManager:
                 hold_ms, reason = 384, "short_speech"
             else:
                 hold_ms, reason = 288, "complete_transcript"
+        # Some provider finals end mid-route even though they carry a final flag.
+        # Allow later segments until the existing deadline, then request a repeat.
+        incomplete_route = self.settings.recover_transcript and pending_partial is False and bool(tokens) and (
+            tokens[-1] in {"to", "from", "se", "से", "तक"} and len(tokens) >= 3
+        )
         if silence >= self.settings.timeout_ms:
             if tokens and not all(token in FILLERS for token in tokens):
-                self.commit(text, "timeout_without_resumed_segment" if incomplete_segment else "transcript_timeout")
+                reason = "timeout_without_resumed_segment" if incomplete_segment else (
+                    "incomplete_transcript" if incomplete_route else "transcript_timeout")
+                self.commit(text, reason)
+            elif self.settings.recover_transcript and self.voiced_samples >= 256 * SAMPLES_PER_MS:
+                self.commit("", "missing_transcript")
             else:
                 self.report("HOLD", "timeout_without_usable_transcript")
                 self.retire()
@@ -364,6 +374,8 @@ class TurnManager:
             self.report("HOLD", "awaiting_resumed_segment")
         elif pending_partial:
             self.report("HOLD", "awaiting_provider_final")
+        elif incomplete_route:
+            self.report("HOLD", "awaiting_complete_route")
         else:
             self.commit(text, reason)
 

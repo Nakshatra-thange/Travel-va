@@ -156,6 +156,27 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(self.book.state, State.LISTENING)
         self.assertEqual(self.book.last_decision.reason, "timeout_without_usable_transcript")
 
+    def test_travel_recovery_commits_once_without_usable_transcript(self):
+        self.book.settings = TurnSettings("fixed", recover_transcript=True)
+        self.frames(12, .95)
+        end = self.book.sample
+        self.frames(80, .0)
+        turn, = self.committed
+        self.assertEqual((turn.transcript, turn.reason), ("", "missing_transcript"))
+        self.final("Find flights from Pune to Delhi tomorrow", "late", end)
+        self.frames(60, .0)
+        self.assertEqual(len(self.committed), 1)
+
+    def test_truncated_route_final_waits_then_requests_repair(self):
+        self.book.settings = TurnSettings("fixed", recover_transcript=True)
+        self.frames(12, .95)
+        self.final("Find flights from.", "truncated")
+        self.frames(20, .0)
+        self.assertEqual(self.book.last_decision.reason, "awaiting_complete_route")
+        self.assertEqual(self.committed, [])
+        self.frames(60, .0)
+        self.assertEqual(self.committed[0].reason, "incomplete_transcript")
+
     def test_early_asr_event_stages_until_vad_and_other_room_isolated(self):
         other = TurnManager("other-room", TurnSettings(), lambda *args, **kwargs: None)
         other.attach("mic")
