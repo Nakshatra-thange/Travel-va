@@ -8,6 +8,7 @@ from .activity import ActivitySettings
 from .asr import AsrStream
 from .detection import DetectionStream
 from .normalize import normalize
+from .turns import TurnManager
 
 
 class TranscriptFeed:
@@ -37,45 +38,90 @@ class TranscriptFeed:
 
 
 class SpeechService:
-    def __init__(self, provider=None, vad_model=None, activity=ActivitySettings()):
+    def __init__(self, provider=None, vad_model=None, activity=ActivitySettings(), turns=None, turn_model=None):
         self.provider = provider
         self.vad_model = vad_model
         self.activity = activity
+        self.turn_settings = turns
+        self.turn_model = turn_model
+        if turns and turns.mode == "smart-turn" and turn_model is None:
+            raise ValueError("Smart Turn mode requires its model")
+        self.turn_gates = {}
+        self.turns = {}
         self.detectors = {}
         self.feeds = {}
         self.streams = {}
 
-    def open_room(self, room, emit):
+    def open_room(self, room, emit, on_commit=None, on_interrupt=None):
         self.feeds[room] = (TranscriptFeed(), emit)
+        if self.turn_settings is not None:
+            self.turns[room] = TurnManager(room, self.turn_settings, emit, on_commit, on_interrupt)
 
     def close_room(self, room):
         self.feeds.pop(room, None)
+        manager = self.turns.pop(room, None)
+        if manager:
+            manager.detach(manager.track)
 
     def snapshot(self, room):
         entry = self.feeds.get(room)
-        return entry[0].snapshot() if entry else None
+        if entry is None:
+            return None
+        snapshot = entry[0].snapshot()
+        if room in self.turns:
+            snapshot["conversation"] = self.turns[room].snapshot()
+        return snapshot
 
     async def __call__(self, room, track, chunk):
         feed, emit = self.feeds[room]
         key = (room, track)
+        manager = self.turns.get(room)
+        if manager and key not in self.detectors and key not in self.streams:
+            manager.attach(track)
+            feed = TranscriptFeed()
+            self.feeds[room] = (feed, emit)
+
+        def transcript(event):
+            if manager and manager.track != track:
+                return
+            feed.publish(event)
+            if manager:
+                manager.accept(track, event)
 
         def metric(event, **fields):
             emit(event, track_sid=track, **fields)
 
         if self.provider is not None:
             if key not in self.streams:
-                self.streams[key] = AsrStream(self.provider, feed.publish, metric)
+                self.streams[key] = AsrStream(self.provider, transcript, metric)
             # The provider sees contiguous PCM before the independent VAD queue.
             self.streams[key].push(chunk)
         if self.vad_model is not None:
             if key not in self.detectors:
-                self.detectors[key] = DetectionStream(self.vad_model, self.activity, metric)
+                gate = None
+                if self.turn_model is not None:
+                    from .smart_turn import SmartTurnGate
+                    self.turn_gates[key] = gate = SmartTurnGate(track, manager, self.turn_model, metric)
+
+                def window_ready(window):
+                    manager.observe(track, window)
+                    if gate:
+                        gate.observe(window)
+
+                self.detectors[key] = DetectionStream(self.vad_model, self.activity, metric,
+                                                      on_window=window_ready if manager else None)
             self.detectors[key].push(chunk)
 
     async def track_end(self, room, track):
         stream = self.streams.pop((room, track), None)
         detector = self.detectors.pop((room, track), None)
+        manager = self.turns.get(room)
+        if manager and manager.track == track:
+            manager.detach(track)
         await asyncio.gather(*(item.close() for item in (stream, detector) if item is not None))
+        gate = self.turn_gates.pop((room, track), None)
+        if gate:
+            await gate.close()
         entry = self.feeds.get(room)
-        if entry and stream and not stream.failure:
+        if entry and stream and not stream.failure and (not manager or manager.track is None):
             entry[0].status = "finished"

@@ -21,11 +21,12 @@ from evaluation.benchmark import fixtures
 from perception.sarvam import SarvamProvider
 from perception.service import SpeechService
 from perception.vad import load_model
+from perception.turns import TurnSettings
 from transport import server
 from transport.config import Config, ROOT
 
 
-async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_disconnect=False, wait_for_asr=False, require_tone=True):
+async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_disconnect=False, wait_for_asr=False, require_tone=True, turns=False):
     devtools = Path(profile) / "DevToolsActivePort"
     for _ in range(100):
         if devtools.exists():
@@ -63,10 +64,11 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
                           permission={"name": "microphone"}, setting="granted")
             await command("Page.navigate", url=origin + "/")
             await wait_for("document.readyState === 'complete' && Boolean(window.LivekitClient)")
-            await js(f"window.oneShot = {json.dumps(one_shot)}; window.waitForAsr = {json.dumps(wait_for_asr)}")
+            await js(f"window.oneShot = {json.dumps(one_shot)}; window.waitForAsr = {json.dumps(wait_for_asr)}; window.turnCheck = {json.dumps(turns)}")
             await js("""(() => {
               Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
                 configurable: true, value: async () => {
+                  if (window.turnCheck && window.fixtureAudio) await window.fixtureAudio.close();
                   const context = new AudioContext();
                   await context.resume();
                   const audio = await fetch('/__fixture.wav');
@@ -77,6 +79,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
                   source.buffer = buffer;
                   source.loop = !window.oneShot;
                   source.connect(destination);
+                  window.captures = (window.captures ?? 0) + 1;
                   if (window.oneShot) {
                     // A quiet primer keeps the synthetic track clock running while the
                     // ASR session opens, before starting the matched speech fixture.
@@ -84,12 +87,37 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
                     primer.offset.value = .000125;
                     primer.connect(destination);
                     primer.start();
+                    if (window.turnCheck && window.captures > 1) {
+                      const probe = context.createOscillator();
+                      const gain = context.createGain();
+                      gain.gain.value = 0.012;
+                      probe.frequency.value = 480;
+                      probe.connect(gain);
+                      gain.connect(destination);
+                      probe.start();
+                    }
                     const status = document.querySelector(window.waitForAsr ? '#transcript-status' : '#status');
                     const target = window.waitForAsr ? 'Listening' : 'Connected';
+                    if (window.turnCheck && window.captures === 1) {
+                      source.onended = () => source.disconnect();
+                      const reply = context.createBufferSource();
+                      const response = await fetch('/__interrupt.wav');
+                      reply.buffer = await context.decodeAudioData(await response.arrayBuffer());
+                      reply.connect(destination);
+                      const diagnostics = document.querySelector('#turn-diagnostics');
+                      const playback = new MutationObserver(() => {
+                        if (window.heard && diagnostics.textContent.includes('State: AGENT_SPEAKING')) {
+                          playback.disconnect();
+                          window.replyInjected = true;
+                          reply.start(context.currentTime + 0.1);
+                        }
+                      });
+                      playback.observe(diagnostics, {childList: true});
+                    }
                     const observer = new MutationObserver(() => {
                       if (status.textContent === target) {
                         observer.disconnect();
-                        source.start();
+                        if (!window.turnCheck || window.captures === 1) source.start();
                       }
                     });
                     observer.observe(status, {childList: true});
@@ -100,6 +128,11 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
               });
               window.heard = false;
               window.hadPartial = false;
+              window.turns = [];
+              const committed = document.querySelector('#committed-turn');
+              new MutationObserver(() => {
+                if (committed.textContent) window.turns.push(committed.textContent);
+              }).observe(committed, {childList: true});
               window.readiness = [];
               for (const selector of ['#status', '#transcript-status']) {
                 const element = document.querySelector(selector);
@@ -120,6 +153,49 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
               document.querySelector('#connect').click();
             })()""")
             await wait_for("document.querySelector('#status').textContent === 'Connected'", 20)
+            if turns:
+                try:
+                    await wait_for("window.turns.length >= 2", 26)
+                    await wait_for("document.querySelector('#turn-diagnostics').textContent.includes('Interrupted generation')", 5)
+                except TimeoutError as exc:
+                    diagnostics = await js("""({
+                      turns: window.turns,
+                      state: document.querySelector('#turn-diagnostics').textContent,
+                      finals: document.querySelector('#transcript-final').textContent,
+                      heard: window.heard
+                    })""")
+                    raise AssertionError(diagnostics) from exc
+                observed = await js("""({
+                  committed: window.turns.slice(),
+                  remote_playing: window.heard,
+                  diagnostics: document.querySelector('#turn-diagnostics').textContent,
+                  partial_seen: window.hadPartial, reply_injected: Boolean(window.replyInjected)
+                })""")
+                await js("document.querySelector('#disconnect').click()")
+                await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
+                await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'")
+                attempts = []
+                for _ in range(2):
+                    await js("document.querySelector('#connect').click()")
+                    await wait_for("document.querySelector('#status').textContent === 'Connected'", 20)
+                    try:
+                        await wait_for("document.querySelector('#transcript-status').textContent === 'Listening'", 14)
+                    except TimeoutError:
+                        attempts.append(await js("document.querySelector('#transcript-status').textContent"))
+                        await js("document.querySelector('#disconnect').click()")
+                        await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
+                        continue
+                    attempts.append("Listening")
+                    observed["reconnect_cleared"] = await js("""(
+                      document.querySelector('#committed-turn').textContent === '' &&
+                      !document.querySelector('#turn-diagnostics').textContent.includes('Interrupted generation')
+                    )""")
+                    await js("document.querySelector('#disconnect').click()")
+                    await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'")
+                    break
+                observed["reconnect_attempts"] = attempts
+                assert observed.get("reconnect_cleared"), observed
+                return observed
             if require_tone:
                 await wait_for("window.heard", 10)
             try:
@@ -156,7 +232,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
             return result
 
 
-async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True, asr_delay_ms=0):
+async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True, asr_delay_ms=0, turns=False, turn_mode="adaptive"):
     env = {**dotenv_values(ROOT / ".env"), **os.environ}
     if provider_name == "assemblyai":
         from perception.assemblyai import AssemblyAIProvider
@@ -174,9 +250,37 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
                     yield connection
 
         provider = DelayedProvider()
-    voice = SpeechService(provider, load_model())
+    turn_model = None
+    if turns and turn_mode == "smart-turn":
+        from perception.smart_turn import SmartTurnModel
+        turn_model = SmartTurnModel()
+    voice = SpeechService(provider, load_model(), turns=TurnSettings(turn_mode, 600) if turns else None,
+                          turn_model=turn_model)
     audio = Path(tmp) / "speech.wav"
-    if fixture_id is None:
+    if turns:
+        import soxr
+
+        def phrase(filename, text):
+            path = Path(tmp) / filename
+            subprocess.run(["espeak-ng", "-v", "en-in", "-w", str(path), text], check=True)
+            with wave.open(str(path)) as source:
+                pcm = np.frombuffer(source.readframes(source.getnframes()), dtype="<i2")
+                return soxr.resample(pcm, source.getframerate(), 48000)
+
+        def write_pcm(path, pcm):
+            with wave.open(str(path), "wb") as output:
+                output.setparams((1, 2, 48000, 0, "NONE", "not compressed"))
+                output.writeframes(pcm.astype("<i2", copy=False).tobytes())
+
+        head = phrase("head.wav", "I want to book a flight to")
+        end = phrase("end.wav", "Delhi tomorrow")
+        # Measure the deliberate gap from the last non-quiet edge of eSpeak output.
+        last = np.flatnonzero(np.abs(head.astype(np.int32)) > 200)[-1]
+        speech = np.concatenate((np.zeros(15360, np.int16), head[:last + 1],
+                                 np.zeros(21600, np.int16), end, np.zeros(48000, np.int16)))
+        reply = phrase("reply.wav", "Actually, three passengers please")
+        write_pcm(Path(tmp) / "interrupt.wav", np.pad(reply, (0, 48000)))
+    elif fixture_id is None:
         speech = np.pad(fixtures()["clean"], (12000, 72000))
     else:
         import soxr
@@ -200,11 +304,16 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
 
     server.local_only = loopback
     metrics_path = Path(tmp) / "runtime.jsonl"
-    app = server.create_app(Config.load(), tone=require_tone, speech=voice, metrics_path=metrics_path)
+    app = server.create_app(Config.load(), tone=require_tone, speech=voice, simulated_agent=turns, metrics_path=metrics_path)
     async def fixture_file(_request):
         return web.FileResponse(audio)
 
     app.router.add_get("/__fixture.wav", fixture_file)
+    if turns:
+        async def interruption_fixture(_request):
+            return web.FileResponse(Path(tmp) / "interrupt.wav")
+
+        app.router.add_get("/__interrupt.wav", interruption_fixture)
     runner = web.AppRunner(app, access_log=None)
     await runner.setup()
     await web.TCPSite(runner, "127.0.0.1", 0).start()
@@ -220,8 +329,8 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
         try:
             browser = await chrome_check(
                 profile, origin, max(seconds, len(speech) / 48000) if provider_name == "assemblyai" else seconds,
-                one_shot=fixture_id is not None, finalize_on_disconnect=provider_name == "assemblyai",
-                wait_for_asr=wait_for_asr, require_tone=require_tone,
+                one_shot=fixture_id is not None or turns, finalize_on_disconnect=provider_name == "assemblyai",
+                wait_for_asr=wait_for_asr or turns, require_tone=require_tone, turns=turns,
             )
         except Exception:
             rows = [json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
@@ -247,6 +356,36 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
     errors = [r for r in rows if r["event"].endswith("_error") or r["event"] in
               ("vad_queue_overflow", "metrics_dropped", "sample_discontinuity")]
     assert not errors, errors
+    if turns:
+        decisions = [r for r in rows if r["event"] == "turn_decision"]
+        assert events["turn_committed"] == 2 and events["turn_playback_cancelled"] == 1
+        assert events["browser_disconnected"] >= 2 and len(browser["committed"]) == 2
+        first = next(r for r in rows if r["event"] == "turn_speech_start")
+        first_eot = next(r for r in decisions if r["action"] == "EOT")
+        elapsed_ms = (first_eot["sample"] - first["sample"]) / 16
+        second_clause_ms = (last + 1 + 21600) / 48
+        assert elapsed_ms >= second_clause_ms and browser["reply_injected"], (browser, decisions)
+        assert browser["remote_playing"] and browser["partial_seen"]
+        transcript_keywords = dict(
+            first_turn=all(word in browser["committed"][0].lower() for word in ("flight", "delhi")),
+            interruption=any(word in browser["committed"][1].lower() for word in ("three", "3")),
+        )
+        start = next(r for r in rows if r["event"] == "turn_interrupted")
+        cancelled = next(r for r in rows if r["event"] == "turn_playback_cancelled")
+        accounting = [r for r in rows if r["event"] == "asr_audio_accounting"]
+        assert len(accounting) == 2
+        assert all(r["input_samples"] == r["locally_sent_samples"] and not r["failure"] for r in accounting)
+        return dict(endpointing_mode=turn_mode, browser=browser, events=dict(events),
+            first_turn_ms_from_detected_onset=elapsed_ms, expected_second_clause_ms_from_fixture_speech=second_clause_ms,
+            transcript_keywords=transcript_keywords, decisions=[
+            {k: r[k] for k in ("action", "reason", "sample", "delay_ms")} for r in decisions],
+            interrupt_confirmation_ms=start["confirmation_ms"],
+            cancellation_ms=cancelled["cancellation_ms"], vad_inference_ms=np.percentile(
+                [r["inference_ms"] for r in rows if r["event"] == "vad_probability"], [50, 95, 99]
+            ).tolist(), asr_queue_highwater=[r["queue_highwater"] for r in accounting],
+            vad_queue_highwater=[r["queue_highwater"] for r in rows if r["event"] == "vad_track_end"],
+            process=[{k: r[k] for k in ("cpu_percent", "peak_rss_bytes")} for r in rows if r["event"] == "process"],
+        )
     prep, = (r for r in rows if r["event"] == "preprocessing_end")
     vad, = (r for r in rows if r["event"] == "vad_track_end")
     asr, = (r for r in rows if r["event"] == "asr_audio_accounting")
@@ -280,10 +419,12 @@ if __name__ == "__main__":
     parser.add_argument("--wait-for-asr", action="store_true")
     parser.add_argument("--no-test-tone", action="store_true")
     parser.add_argument("--asr-delay-ms", type=int, default=0)
+    parser.add_argument("--turns", action="store_true", help="Run the turn-taking and interruption smoke")
+    parser.add_argument("--turn-mode", choices=("fixed", "adaptive", "smart-turn"), default="adaptive")
     options = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
-        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not options.no_test_tone, options.asr_delay_ms), options.seconds + 70))
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not (options.no_test_tone or options.turns), options.asr_delay_ms, options.turns, options.turn_mode), options.seconds + 70))
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

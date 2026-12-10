@@ -11,3 +11,8 @@
 - Keep paid provider runs opt-in. Use the synthetic benchmark cache to avoid repeat charges, and omit live transcript text and audio from server telemetry.
 - Preserve the original Phase 3 transcripts and scores. Report raw, normalized and ICU-aligned scores separately, and treat the bounded number parser as evaluation-only.
 - Keep natural recordings in a private ignored directory. Obtain explicit recording consent, keep held-out prompts separate, and avoid sending natural audio to providers during synthetic experiments.
+
+- Keep conversational turns on the delivered 16 kHz sample clock. Provider finals are recognition segments. Only the turn manager can commit a user turn.
+- Scope turn and playback work to room, track and generation. Retire stale model, ASR and playback events on replacement or disconnect. Keep playback cancellation separate from conversational commit callbacks.
+- Keep ASR continuous during playback. Treat repair markers as evidence and retain original transcript text. Avoid live transcript text and audio in telemetry.
+- Report barge-in detection and cancellation separately. Distinguish server queue cancellation from audible browser cutoff, and digital replay from physical echo testing.

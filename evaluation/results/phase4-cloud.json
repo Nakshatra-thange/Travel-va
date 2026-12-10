@@ -1,0 +1,186 @@
+{
+  "endpointing_mode": "fixed",
+  "browser": {
+    "committed": [
+      "Committed turn 1 \u00b7 I want to book a flight to Delhi tomorrow.",
+      "Committed turn 2 \u00b7 Actually, 3 passengers, please."
+    ],
+    "remote_playing": true,
+    "diagnostics": "State: TURN_COMMITTED\nEndpointing: Fixed 600 ms\nVAD speech probability: 0.025\nDecision: EOT \u00b7 fixed silence\nEndpointing delay: 1568 ms\nInterrupted generation 1 \u00b7 160 ms to confirm",
+    "partial_seen": true,
+    "reply_injected": true,
+    "reconnect_cleared": true,
+    "reconnect_attempts": [
+      "Listening"
+    ]
+  },
+  "events": {
+    "backend_connected": 2,
+    "browser_connected": 2,
+    "browser_capture": 2,
+    "browser_webrtc": 3,
+    "preprocessing_mode": 2,
+    "first_frame": 2,
+    "frame": 1134,
+    "first_pcm_output": 2,
+    "vad_probability": 353,
+    "asr_connected": 2,
+    "asr_audio_send": 115,
+    "turn_speech_start": 2,
+    "speech_start": 3,
+    "speech_activity": 121,
+    "worker_wait": 12,
+    "audio_input_levels": 10,
+    "preprocessing_latency": 12,
+    "frame_rate": 10,
+    "delivery_gaps": 12,
+    "turn_decision": 14,
+    "process": 6,
+    "speech_end": 3,
+    "asr_transcript": 26,
+    "backend_webrtc": 3,
+    "turn_committed": 2,
+    "turn_playback_started": 2,
+    "turn_interruption_candidate": 2,
+    "turn_interrupted": 1,
+    "turn_playback_cancelled": 1,
+    "browser_disconnected": 2,
+    "vad_track_end": 2,
+    "asr_session_end": 2,
+    "asr_audio_accounting": 2,
+    "preprocessing_end": 2
+  },
+  "first_turn_ms_from_detected_onset": 4224.0,
+  "expected_second_clause_ms_from_fixture_speech": 1952.3333333333333,
+  "transcript_keywords": {
+    "first_turn": true,
+    "interruption": true
+  },
+  "decisions": [
+    {
+      "action": "HOLD",
+      "reason": "fixed_silence",
+      "sample": 19968,
+      "delay_ms": 32.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 66560,
+      "delay_ms": 608.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 77312,
+      "delay_ms": 1280.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 79360,
+      "delay_ms": 1408.0
+    },
+    {
+      "action": "EOT",
+      "reason": "fixed_silence",
+      "sample": 80896,
+      "delay_ms": 1504.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "fixed_silence",
+      "sample": 103936,
+      "delay_ms": 32.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 135168,
+      "delay_ms": 608.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 136192,
+      "delay_ms": 672.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 136192,
+      "delay_ms": 672.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 138240,
+      "delay_ms": 800.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 141824,
+      "delay_ms": 1024.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 144384,
+      "delay_ms": 1184.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 148480,
+      "delay_ms": 1440.0
+    },
+    {
+      "action": "EOT",
+      "reason": "fixed_silence",
+      "sample": 150528,
+      "delay_ms": 1568.0
+    }
+  ],
+  "interrupt_confirmation_ms": 160.0,
+  "cancellation_ms": 0.070459,
+  "vad_inference_ms": [
+    0.494083,
+    1.0706917999999999,
+    2.1088030000000026
+  ],
+  "asr_queue_highwater": [
+    2,
+    8
+  ],
+  "vad_queue_highwater": [
+    1,
+    1
+  ],
+  "process": [
+    {
+      "cpu_percent": 11.733167429731141,
+      "peak_rss_bytes": 101466112
+    },
+    {
+      "cpu_percent": 22.634759163214234,
+      "peak_rss_bytes": 101466112
+    },
+    {
+      "cpu_percent": 17.524156035890982,
+      "peak_rss_bytes": 101466112
+    },
+    {
+      "cpu_percent": 4.36640941545193,
+      "peak_rss_bytes": 101466112
+    },
+    {
+      "cpu_percent": 11.306699093822786,
+      "peak_rss_bytes": 101466112
+    },
+    {
+      "cpu_percent": 3.2950273437685604,
+      "peak_rss_bytes": 101466112
+    }
+  ]
+}

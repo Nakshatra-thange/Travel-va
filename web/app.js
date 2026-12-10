@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -62,12 +62,34 @@ function initialize() {
           }));
         }
         ui['transcript-partial'].textContent = feed.partial?.raw ?? '';
+        if (feed.conversation) renderConversation(feed.conversation);
         if (feed.status === 'finished' || feed.status === 'error') return;
       }
     } catch {
       // The next poll can recover from a temporary local HTTP error.
     }
     if (transcriptSession === session) setTimeout(() => pollTranscript(session), 300);
+  }
+
+  function renderConversation(turn) {
+    ui.conversation.hidden = false;
+    const mode = turn.mode === 'fixed' ? `Fixed ${turn.fixed_ms} ms` : turn.mode;
+    const decision = turn.decision;
+    const interruption = turn.interruption;
+    const rows = [
+      `State: ${turn.state}`,
+      `Endpointing: ${mode}`,
+      `VAD speech probability: ${turn.probability?.toFixed(3) ?? 'Awaiting audio'}`,
+      turn.acoustic_probability != null && `Smart Turn completion probability: ${turn.acoustic_probability.toFixed(3)}`,
+      decision && `Decision: ${decision.action} · ${decision.reason.replaceAll('_', ' ')}`,
+      decision?.action === 'EOT' && `Endpointing delay: ${decision.delay_ms.toFixed(0)} ms`,
+      turn.repairs.length && `Possible repair: ${turn.repairs.map(repair => repair.marker).join(', ')}`,
+      interruption && `Interrupted generation ${interruption.generation_id} · ${interruption.confirmation_ms} ms to confirm`,
+    ].filter(Boolean);
+    ui['turn-diagnostics'].textContent = rows.join('\n');
+    const last = turn.committed;
+    const text = last ? `Committed turn ${last.turn_id} · ${last.transcript}` : '';
+    if (ui['committed-turn'].textContent !== text) ui['committed-turn'].textContent = text;
   }
 
   function error(message) {
@@ -174,6 +196,9 @@ function initialize() {
     };
     transcriptSession = undefined;
     ui.transcript.hidden = true;
+    ui.conversation.hidden = true;
+    ui['turn-diagnostics'].textContent = '';
+    ui['committed-turn'].textContent = '';
     ui['transcript-final'].replaceChildren();
     ui['transcript-partial'].textContent = '';
     const { Room, RoomEvent, Track, createLocalAudioTrack } = sdk;

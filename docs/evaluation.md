@@ -279,3 +279,47 @@ Median first partial on the 15 human clips was 2,129 ms for Sarvam and 1,399 ms 
 All 43 Python tests and five JavaScript tests passed. The three near-start LiveKit Cloud trials used 27.59 Sarvam-billed audio seconds, about ₹0.23. Both paced trials recovered the same opening words. Full readiness evidence and its limitations are in the investigation. [Browser readiness](asr_investigation.md#browser-and-provider-readiness)
 
 Keep **Sarvam Saaras v4 realtime, auto language, codemix finals, fast partials, 100 ms packets, SoXR to 16 kHz mono, backend RNNoise off and keyterms off**. AssemblyAI remains experimental given the higher matched error and previously observed browser instability. Deepgram remains deferred.
+
+## Phase 4 conversational turn-taking
+
+### Matched endpointing comparison
+
+The 52-case evaluation comprises 28 deterministic text and VAD event traces, 12 human Hindi recordings from the cached LiveKit EoT validation set (CC BY 4.0), and 12 digital interruption controls. The human cases were selected with seed `40028` from 2–20 s recordings with at least one eligible mid-turn pause. A pause of 200 ms or more before the last labeled silence was scored as HOLD. The last silence start is the labeled speech end. Replay used actual Silero windows and supplied reference segments at a common simulated ASR delay of 160 ms after each labeled pause. This transcription timing is a controlled input and can differ substantially from live Sarvam. The timing of Smart Turn's synchronous replay excludes its compute time from the sample-clock delay. The live check includes asynchronous model and provider timing. [LiveKit EoT source and license](https://huggingface.co/datasets/livekit/eot-bench-data) · [Machine-readable comparisons and cases](../evaluation/results/phase4-turns.json)
+
+| Cohort | Policy | False HOLD cutoffs | EOT precision / recall / F1 | Median delay |
+| --- | --- | ---: | ---: | ---: |
+| Synthetic events | Fixed 200 ms | 18/18 | 57.1 / 100 / 72.7% | 224 ms |
+| Synthetic events | Fixed 400 ms | 15/18 | 61.5 / 100 / 76.2% | 416 ms |
+| Synthetic events | Fixed 600 ms | 10/18 | 70.6 / 100 / 82.8% | 608 ms |
+| Synthetic events | Fixed 800 ms | 7/18 | 77.4 / 100 / 87.3% | 800 ms |
+| Synthetic events | Adaptive | 9/18 | 72.7 / 100 / 84.2% | 288 ms |
+| Human Hindi | Fixed 200 ms | 17/23 | 36.7 / 91.7 / 52.4% | 204 ms |
+| Human Hindi | Fixed 400 ms | 4/23 | 64.7 / 91.7 / 75.9% | 396 ms |
+| Human Hindi | Fixed 600 ms | 1/23 | 91.7 / 91.7 / 91.7% | 592 ms |
+| Human Hindi | Fixed 800 ms | 1/23 | 91.7 / 91.7 / 91.7% | 784 ms |
+| Human Hindi | Adaptive | 11/23 | 47.8 / 91.7 / 62.9% | 272 ms |
+| Human Hindi | Smart Turn v3.2 | 5/23 | 61.1 / 91.7 / 73.3% | 240 ms |
+
+No expected EOT was missed on the 24 complete synthetic traces. Every policy missed one of 12 human EOTs. Additional commits count against EOT precision, even if they fall outside a labeled HOLD span. The synthetic traces intentionally stress pauses and have no waveform for Smart Turn. The Hindi comparison is small and has no independently labeled English or Hinglish human cohort.
+
+Select **fixed 600 ms** for the prototype. It tied 800 ms on human false cutoffs at 4.35% and was 192 ms faster at the median. Its false cutoff rate was 55.6% on deliberately difficult synthetic traces, above the 5% target. Adaptive and Smart Turn had lower human replay medians with more premature commits. None of these replay results predicts live travel conversation accuracy.
+
+### Optional detector and runtime
+
+Smart Turn v3.2 runs on the ARM64 host using the pinned CPU ONNX model and the Whisper log-mel feature extractor. On 60 matched replay requests, feature extraction plus inference P50/P95/P99 was **44.0 / 59.1 / 191.6 ms**. Silero P50/P95/P99 was **0.099 / 0.117 / 0.187 ms** across 6,373 windows. The full offline harness used 4.54 process CPU seconds over 5.35 wall seconds with approximately 269 MiB peak RSS, including Parquet decoding and model imports. The upstream Smart Turn benchmark includes English and Hindi. Its published per-language results do not establish Hinglish performance here. [Smart Turn v3.2 model and benchmarks](https://huggingface.co/pipecat-ai/smart-turn-v3)
+
+LiveKit's official detector supports English and Hindi. The full multimodal model uses LiveKit Inference. The local v1-mini documents roughly 310–340 MB per loaded model on the agent path, including per-process loading on macOS. The text multilingual model is roughly 396 MB on disk. The local checkout had neither compatible TurnSense artifacts nor LiveKit detector assets. Native compatibility for the LiveKit model was not verified in this repository. It was deferred within the optional model budget, and the app exposes no LiveKit semantic mode. [LiveKit detector requirements and language coverage](https://docs.livekit.io/agents/logic/turns/turn-detector/)
+
+### Barge-in and Cloud integration
+
+The 12 digital controls used one public LibriSpeech clip at different amplitudes as foreground or competing speech, plus a 440 Hz return-tone proxy and deterministic fan-like noise. All four foreground cases interrupted. All three competing-speech cases also interrupted, giving a false interruption rate of **3/8** and a missed interruption rate of **0/4**. The five tone and fan cases did not interrupt. The 160 ms confirmation matched the configured five Silero windows. These are repeated digital controls, not independent speakers or acoustic echo trials.
+
+The selected-policy Cloud smoke used headless Chrome, synthetic eSpeak NG speech, LiveKit Cloud and the frozen Sarvam adapter. The first utterance contained a 450 ms inserted pause. The first commit occurred after the resumed clause. The interruption clip started during simulated return playback and yielded a separate second commit. ASR revisions yielded exactly two turn commits in total. The browser displayed both turns and cleared them on reconnect. Fixed-policy endpoint delays were **1,504 and 1,568 ms** after detected speech end. Smart Turn repeated the same scenario with **1,536 and 1,600 ms** delays. Both exceeded the 400 ms target. Waiting for provider transcript evidence accounted for much of the delay.
+
+Cloud interruption confirmation took **160 ms**. The fixed-policy server took **0.070 ms** from the confirmed callback to cancelling the task and clearing its queue, for about **160.07 ms** of sample-clock confirmation plus server action. Audible cutoff at the browser was not timed. Fixed-policy Silero P50/P95/P99 was **0.49 / 1.07 / 2.11 ms**. VAD queue high-water was one window input per track and ASR high-water was two and eight packets. Both sessions accounted for all locally received ASR samples on delivery to the provider connection. The fixed-policy Python process used 11.5% median CPU relative to one core and 96.8 MiB peak RSS. The Smart Turn run used 18.2% and 142.1 MiB. The runs were short and do not establish sustained queue or memory bounds under load.
+
+Preliminary runs sometimes returned a substituted destination or an incomplete provider transcript when the turn deadline expired. Other attempts reached browser connection without backend audio on reconnect and timed out. The final fixed and Smart Turn verification each reconnected on its first attempt. The app surfaces startup failure and the browser smoke bounds reconnect retries. No claim is made about physical echo rejection or a lossless transport path. [Fixed-policy Cloud results](../evaluation/results/phase4-cloud.json) · [Smart Turn Cloud results](../evaluation/results/phase4-smart-cloud.json)
+
+### Regression and integration
+
+All 53 Python and five JavaScript tests passed. New tests cover early transcripts, hold and commit transitions, duplicate finals with different provider IDs, repair candidates versus ASR revisions, timeouts, generation races, stale acoustic predictions and cancellation ownership. The original ASR configuration and startup buffer remain in use. [Reproduction commands](../README.md#phase-4-conversational-turns) · [Phase 5 turn and cancellation contract](../ARCHITECTURE.md#phase-5-turn-and-cancellation-contract)

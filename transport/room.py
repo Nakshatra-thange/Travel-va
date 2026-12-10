@@ -58,6 +58,10 @@ class Session:
         self.name = name
         self.identity = identity
         self.tone_enabled = tone
+        self.simulated_agent = False
+        self.response = None
+        self.response_task = None
+        self.response_source = None
         self.audio_settings = audio_settings
         self.on_audio = on_audio
         self.rnnoise_library = rnnoise_library
@@ -101,6 +105,8 @@ class Session:
                 or publication.source != rtc.TrackSource.SOURCE_MICROPHONE
                 or track.sid in self.tracks):
             return
+        if self.response and self.response[1] != track.sid:
+            self.cancel_response(self.response[0])
         task = asyncio.create_task(self.receive(track))
         self.tracks[track.sid] = task
         self.readers.add(task)
@@ -201,6 +207,8 @@ class Session:
                 except Exception as error:
                     self.emit("preprocessing_cleanup_error", error_type=type(error).__name__)
                 finally:
+                    if self.response and self.response[1] == track.sid:
+                        await self.stop_response()
                     track_end = getattr(self.on_audio, "track_end", None)
                     if track_end is not None:
                         try:
@@ -226,7 +234,7 @@ class Session:
 
     async def connect(self):
         started = time.monotonic()
-        token = self.config.token(self.name, "receiver-" + self.name, publish=self.tone_enabled)
+        token = self.config.token(self.name, "receiver-" + self.name, publish=self.tone_enabled or self.simulated_agent)
         await asyncio.wait_for(self.room.connect(self.config.url, token), 15)
         self.emit("backend_connected", elapsed_ms=(time.monotonic() - started) * 1000)
 
@@ -271,8 +279,74 @@ class Session:
             finally:
                 await source.aclose()
 
+    def schedule_response(self, turn):
+        if self.closing or self.response_task is not None:
+            return
+        manager = self.on_audio.turns[self.name]
+        self.response = (turn.generation_id, manager.track)
+        self.response_task = asyncio.create_task(self.play_response(manager, turn.generation_id))
+        # Also runs if the task was cancelled before its coroutine first executed.
+        self.response_task.add_done_callback(self.response_done)
+
+    def response_done(self, task):
+        if self.response_task is task:
+            self.response_task = self.response = None
+
+    def cancel_response(self, generation):
+        if not self.response or self.response[0] != generation or self.response_task.done():
+            return False
+        if self.response_task.cancelling():
+            return False
+        self.response_task.cancel()
+        if self.response_source:
+            self.response_source.clear_queue()
+        return True
+
+    def interrupt_response(self, event):
+        started = time.monotonic_ns()
+        if self.cancel_response(event.generation_id):
+            self.emit("turn_playback_cancelled", generation_id=event.generation_id,
+                      cancellation_ms=(time.monotonic_ns() - started) / 1e6)
+
+    async def stop_response(self):
+        task = self.response_task
+        if task is not None:
+            self.cancel_response(self.response[0])
+            await asyncio.gather(task, return_exceptions=True)
+
+    async def play_response(self, manager, generation):
+        source = rtc.AudioSource(48000, 1, queue_size_ms=40)
+        self.response_source = source
+        publication = None
+        try:
+            track = rtc.LocalAudioTrack.create_audio_track("simulated-agent", source)
+            publication = await self.room.local_participant.publish_track(
+                track, rtc.TrackPublishOptions(source=rtc.TrackSource.SOURCE_MICROPHONE))
+            if not manager.start_playback(generation):
+                return
+            self.emit("turn_playback_started", generation_id=generation)
+            # A tone is only a stand-in for generated playback.
+            data = array("h", (int(1800 * math.sin(2 * math.pi * 440 * i / 48000))
+                               for i in range(480))).tobytes()
+            frame = rtc.AudioFrame(data, 48000, 1, 480)
+            for _ in range(500):
+                await source.capture_frame(frame)
+            await source.wait_for_playout()
+            self.emit("turn_playback_finished", generation_id=generation)
+        except Exception as error:
+            self.emit("turn_playback_error", error_type=type(error).__name__)
+        finally:
+            manager.playback_finished(generation)
+            try:
+                if publication:
+                    await self.room.local_participant.unpublish_track(publication.sid)
+            finally:
+                await source.aclose()
+                self.response_source = None
+
     async def close(self):
         self.closing = True
+        await self.stop_response()
         if self.leave_timer is not None:
             self.leave_timer.cancel()
         readers = tuple(self.readers)

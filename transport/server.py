@@ -4,6 +4,7 @@ import logging
 import math
 import os
 import uuid
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from aiohttp import web
@@ -45,8 +46,10 @@ async def local_only(request, handler):
     return await handler(request)
 
 
-def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
+def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
                session_factory=Session, on_audio=None, speech=None):
+    if simulated_agent and (speech is None or speech.turn_settings is None):
+        raise ValueError("Simulated playback requires conversational turns")
     if speech is not None and on_audio is not None:
         raise ValueError("Provide one audio consumer")
     app = web.Application(middlewares=[local_only], client_max_size=4096)
@@ -96,6 +99,8 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
             settings = AudioSettings.from_query(request.query)
         except ValueError:
             raise web.HTTPBadRequest(text="Invalid audio preprocessing settings.") from None
+        if speech is not None and speech.turn_settings is not None and settings.noise_mode is NoiseMode.RNNOISE:
+            raise web.HTTPBadRequest(text="Conversational turns require backend RNNoise off.")
         if speech is not None and not settings.resample:
             raise web.HTTPBadRequest(text="Speech perception requires 16 kHz backend output.")
         if settings.noise_mode is NoiseMode.RNNOISE and rnnoise_library is None:
@@ -106,7 +111,11 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
         identity = "browser-" + uuid.uuid4().hex
         session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=speech if speech is not None else on_audio)
         if speech is not None:
-            speech.open_room(name, session.emit)
+            if simulated_agent:
+                session.simulated_agent = True
+                speech.open_room(name, session.emit, session.schedule_response, session.interrupt_response)
+            else:
+                speech.open_room(name, session.emit)
         ready = asyncio.get_running_loop().create_future()
         active[name] = asyncio.create_task(own(session, ready))
         if not await ready:
@@ -181,6 +190,12 @@ def main():
     parser.add_argument("--asr-provider", choices=("off", "sarvam", "assemblyai"), default="off",
                         help="Enable optional live transcription (default off)")
     parser.add_argument("--travel-keyterms", action="store_true", help="Enable Sarvam travel keyterms")
+    parser.add_argument("--endpointing", choices=("off", "fixed", "adaptive", "smart-turn"), default="off")
+    parser.add_argument("--smart-turn-model", type=Path)
+    parser.add_argument("--fixed-silence-ms", type=int, choices=(200, 400, 600, 800), default=600)
+    parser.add_argument("--interrupt-ms", type=int, default=160)
+    parser.add_argument("--interrupt-probability", type=float, default=.75)
+    parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
     parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
@@ -188,6 +203,25 @@ def main():
         parser.error("--vad-threshold must be between zero and one")
     if args.travel_keyterms and args.asr_provider != "sarvam":
         parser.error("--travel-keyterms requires --asr-provider sarvam")
+    if args.endpointing != "off" and (args.asr_provider != "sarvam" or args.travel_keyterms):
+        parser.error("Conversational turns require Sarvam with the frozen configuration and keyterms off")
+    if args.simulate_agent and args.endpointing == "off":
+        parser.error("--simulate-agent requires conversational endpointing")
+    from perception.turns import TurnSettings
+    turns = None
+    if args.endpointing != "off":
+        try:
+            turns = TurnSettings(args.endpointing, args.fixed_silence_ms,
+                                 interrupt_ms=args.interrupt_ms, interrupt_probability=args.interrupt_probability)
+        except ValueError as error:
+            parser.error(str(error))
+    turn_model = None
+    if args.endpointing == "smart-turn":
+        from perception.smart_turn import MODEL, SmartTurnModel
+        try:
+            turn_model = SmartTurnModel(args.smart_turn_model or MODEL)
+        except (OSError, ImportError, ValueError) as error:
+            parser.error(f"Smart Turn unavailable: {error}. See the Phase 4 setup in README.md")
     speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
@@ -207,7 +241,7 @@ def main():
             parser.error("Silero is unavailable. Install requirements and run sh scripts/install-silero.sh")
         speech = SpeechService(provider, model, ActivitySettings(
             start_threshold=args.vad_threshold, stop_threshold=min(.35, args.vad_threshold),
-        ))
+        ), turns=turns, turn_model=turn_model)
     try:
         config = Config.load()
     except ValueError as error:
@@ -215,7 +249,7 @@ def main():
     if not (ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js").is_file():
         parser.exit(2, "Browser SDK missing. Run npm ci first.\n")
     logging.getLogger("livekit").setLevel(logging.ERROR)
-    web.run_app(create_app(config, tone=args.test_tone, speech=speech), host="127.0.0.1", port=8080,
+    web.run_app(create_app(config, tone=args.test_tone, simulated_agent=args.simulate_agent, speech=speech), host="127.0.0.1", port=8080,
                 access_log=None, shutdown_timeout=5)
 
 

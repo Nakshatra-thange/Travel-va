@@ -77,6 +77,7 @@ class SarvamConnection:
                     "kind": name.split(".")[1], "text": data["text"], "language": data.get("language"),
                     "start_sample": samples(data.get("start_s")), "end_sample": samples(data.get("end_s")),
                     "event_id": data.get("utterance_id") or data.get("segment_id"),
+                    "confidence": data.get("confidence"),
                 }
             elif name in ("vad.speech_start", "vad.speech_end"):
                 yield {"kind": name.split(".")[1]}

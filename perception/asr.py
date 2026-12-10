@@ -4,6 +4,7 @@ import asyncio
 from collections import deque
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
+from math import isfinite
 from time import monotonic, monotonic_ns
 from typing import AsyncContextManager, AsyncIterator, Protocol
 
@@ -18,6 +19,8 @@ class Transcript:
     start_sample: int | None = None
     end_sample: int | None = None
     event_id: str | None = None
+    confidence: float | None = None
+    connection_id: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -71,6 +74,7 @@ class AsrStream:
         self.previous_partial = None
         self.first_input_ns = None
         self.input_samples = self.sent_samples = 0
+        self.connection_id = 0
         self.task = asyncio.create_task(self.run())
 
     def enqueue(self, pcm, start):
@@ -162,6 +166,7 @@ class AsrStream:
                 return
 
     async def session(self):
+        self.connection_id += 1
         started = monotonic()
         offset = None
         sent_end = None
@@ -252,7 +257,11 @@ class AsrStream:
                             timings["since_provider_speech_end_ms"] = (now - provider_speech_end) / 1e6
                             provider_speech_end = None
                     self.metric("asr_transcript", kind=kind, start_sample=start, end_sample=end, **timings)
-                    self.on_event(Transcript(kind, raw, message.get("language"), start, end, event_id))
+                    confidence = message.get("confidence")
+                    if type(confidence) not in (int, float) or not isfinite(confidence) or not 0 <= confidence <= 1:
+                        confidence = None
+                    self.on_event(Transcript(kind, raw, message.get("language"), start, end, event_id,
+                                             confidence, self.connection_id))
                 elif kind == "end":
                     self.metric("asr_session_end", billed_audio_seconds=message.get("audio_seconds"),
                                 billed_session_seconds=message.get("session_seconds"))

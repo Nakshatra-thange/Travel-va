@@ -202,3 +202,51 @@ node --test
 Add `--offline` to a scoring command to reuse cached provider responses without making API calls.
 
 The [frozen manifest](evaluation/results/phase32/manifest-v1.json) records each source and checksum. Original audio lives in the ignored `metrics/phase32/audio/` cache. Preserve the 40 synthetic originals when moving the validation run to another machine. Generating audio again with a hosted model can produce different bytes. `build` is the paid acquisition command for an unfrozen workspace. It refuses to overwrite the v1 manifest. [Method and results](docs/evaluation.md#phase-32-independent-asr-validation)
+
+## Phase 4 conversational turns
+
+Run the selected fixed 600 ms policy with cancellable simulated playback:
+
+```sh
+.venv/bin/python -m transport.server --asr-provider sarvam \
+  --endpointing fixed --fixed-silence-ms 600 --simulate-agent
+```
+
+Open [the local browser app](http://127.0.0.1:8080/), connect, and wait for **Listening**. Say “I want to book a flight to,” pause briefly, then say “Delhi tomorrow.” Check **Turn-taking diagnostics** for one committed turn. When the simulated return tone plays, say “Actually, three passengers, please.” Check the interrupted generation and the next committed turn. Disconnect and reconnect to verify that the previous committed turn and interruption clear. The tone is simulated playback. It does not invoke travel services or generate a response.
+
+Use `--endpointing adaptive` for the lightweight heuristic, or choose `200`, `400`, `600` or `800` with `--fixed-silence-ms`. `--interrupt-ms` and `--interrupt-probability` default to 160 and 0.75. Conversational mode requires the frozen Sarvam configuration. Browser processing remains configurable with backend RNNoise off. Omit `--simulate-agent` to observe turn commits without playback.
+
+Smart Turn v3.2 is optional. Install the feature extractor and fetch the pinned 8.7 MB CPU model. The server checks its SHA-256 and runs it through the existing native ONNX Runtime:
+
+```sh
+.venv/bin/python -m pip install 'transformers==4.57.6'
+curl -fL --create-dirs \
+  'https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx' \
+  -o .native/smart-turn-v3.2-cpu.onnx
+.venv/bin/python -m transport.server --asr-provider sarvam --endpointing smart-turn
+```
+
+Reproduce the checks from the repository root. The Cloud command uses headless Chrome, eSpeak NG, and the LiveKit and Sarvam credentials from `.env`. It makes live provider calls.
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+node --test
+.venv/bin/python -m evaluation.turn_benchmark --output metrics/phase4-local.json
+.venv/bin/python -m evaluation.perception_integration --turns --turn-mode fixed \
+  --output metrics/phase4-cloud.json
+```
+
+For the full matched replay, install `pyarrow==23.0.1` and use the Hindi validation Parquet from the linked LiveKit dataset revision. The benchmark reads only the selected audio into the turn analysis. No human recordings are sent to any API in this replay.
+
+```sh
+.venv/bin/python -m pip install 'pyarrow==23.0.1'
+curl -fL --create-dirs \
+  'https://huggingface.co/datasets/livekit/eot-bench-data/resolve/ca9d98a9686b920a2d8c9eb984224ba9be74e4dd/data/hi/validation-00000-of-00001.parquet' \
+  -o metrics/phase4/hi-validation.parquet
+.venv/bin/python -m evaluation.turn_benchmark \
+  --human-parquet metrics/phase4/hi-validation.parquet \
+  --smart-turn-model .native/smart-turn-v3.2-cpu.onnx \
+  --output metrics/phase4-matched.json
+```
+
+[Evaluation and limitations](docs/evaluation.md#phase-4-conversational-turn-taking) · [Phase 5 event contract](ARCHITECTURE.md#phase-5-turn-and-cancellation-contract)

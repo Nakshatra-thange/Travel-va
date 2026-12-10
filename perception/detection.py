@@ -7,10 +7,11 @@ from .vad import Vad
 
 
 class DetectionStream:
-    def __init__(self, model, settings, metric, capacity=24):
+    def __init__(self, model, settings, metric, capacity=24, on_window=None):
         self.vad = Vad(model, settings.start_threshold)
         self.activity = SpeechActivity(settings)
         self.metric = metric
+        self.on_window = on_window
         self.queue = asyncio.Queue(maxsize=capacity)
         self.highwater = self.dropped_samples = self.windows = 0
         self.task = asyncio.create_task(self.run())
@@ -37,6 +38,8 @@ class DetectionStream:
                     self.windows += 1
                     self.metric("vad_probability", start_sample=window.start_sample, end_sample=window.end_sample,
                                 probability=window.value, speech=window.speech, inference_ms=window.inference_ms)
+                    if self.on_window:
+                        self.on_window(window)
                     event = self.activity.observe(window)
                     if event:
                         self.metric(event.kind, sample=event.sample, decision_sample=event.decision_sample,

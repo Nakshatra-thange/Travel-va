@@ -1,0 +1,250 @@
+{
+  "endpointing_mode": "smart-turn",
+  "browser": {
+    "committed": [
+      "Committed turn 1 \u00b7 I want to book a flight to Delhi tomorrow.",
+      "Committed turn 2 \u00b7 Actually, 3 passengers, please."
+    ],
+    "remote_playing": true,
+    "diagnostics": "State: AGENT_SPEAKING\nEndpointing: smart-turn\nVAD speech probability: 0.015\nSmart Turn completion probability: 0.966\nDecision: EOT \u00b7 acoustic model complete\nEndpointing delay: 1600 ms\nInterrupted generation 1 \u00b7 160 ms to confirm",
+    "partial_seen": true,
+    "reply_injected": true,
+    "reconnect_cleared": true,
+    "reconnect_attempts": [
+      "Listening"
+    ]
+  },
+  "events": {
+    "process": 5,
+    "backend_connected": 2,
+    "browser_connected": 2,
+    "browser_capture": 2,
+    "browser_webrtc": 3,
+    "preprocessing_mode": 2,
+    "first_frame": 2,
+    "frame": 1271,
+    "first_pcm_output": 2,
+    "vad_probability": 396,
+    "asr_connected": 2,
+    "asr_audio_send": 128,
+    "worker_wait": 14,
+    "audio_input_levels": 12,
+    "preprocessing_latency": 14,
+    "frame_rate": 12,
+    "delivery_gaps": 14,
+    "turn_speech_start": 2,
+    "speech_start": 3,
+    "speech_activity": 122,
+    "turn_decision": 25,
+    "asr_transcript": 42,
+    "turn_model_inference": 14,
+    "speech_end": 3,
+    "backend_webrtc": 7,
+    "turn_committed": 2,
+    "turn_playback_started": 2,
+    "turn_interruption_candidate": 1,
+    "turn_interrupted": 1,
+    "turn_playback_cancelled": 1,
+    "browser_disconnected": 2,
+    "vad_track_end": 2,
+    "asr_session_end": 2,
+    "asr_audio_accounting": 2,
+    "preprocessing_end": 2,
+    "backend_disconnected": 1
+  },
+  "first_turn_ms_from_detected_onset": 4256.0,
+  "expected_second_clause_ms_from_fixture_speech": 1952.3333333333333,
+  "transcript_keywords": {
+    "first_turn": true,
+    "interruption": true
+  },
+  "decisions": [
+    {
+      "action": "HOLD",
+      "reason": "awaiting_acoustic_prediction",
+      "sample": 20992,
+      "delay_ms": 32.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "acoustic_model_continue",
+      "sample": 43008,
+      "delay_ms": 192.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 46592,
+      "delay_ms": 416.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_acoustic_prediction",
+      "sample": 59392,
+      "delay_ms": 32.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "acoustic_model_complete",
+      "sample": 61440,
+      "delay_ms": 160.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 62976,
+      "delay_ms": 256.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 64000,
+      "delay_ms": 320.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 68608,
+      "delay_ms": 608.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 69120,
+      "delay_ms": 640.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 71168,
+      "delay_ms": 768.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 72704,
+      "delay_ms": 864.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 77312,
+      "delay_ms": 1152.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 77312,
+      "delay_ms": 1152.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_resumed_segment",
+      "sample": 79360,
+      "delay_ms": 1280.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 80896,
+      "delay_ms": 1376.0
+    },
+    {
+      "action": "EOT",
+      "reason": "acoustic_model_complete",
+      "sample": 83456,
+      "delay_ms": 1536.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_acoustic_prediction",
+      "sample": 105984,
+      "delay_ms": 32.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "acoustic_model_complete",
+      "sample": 130048,
+      "delay_ms": 192.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 131072,
+      "delay_ms": 256.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 136192,
+      "delay_ms": 576.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 138240,
+      "delay_ms": 704.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 138752,
+      "delay_ms": 736.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "awaiting_provider_final",
+      "sample": 140800,
+      "delay_ms": 864.0
+    },
+    {
+      "action": "HOLD",
+      "reason": "recent_asr_revision",
+      "sample": 150528,
+      "delay_ms": 1472.0
+    },
+    {
+      "action": "EOT",
+      "reason": "acoustic_model_complete",
+      "sample": 152576,
+      "delay_ms": 1600.0
+    }
+  ],
+  "interrupt_confirmation_ms": 160.0,
+  "cancellation_ms": 0.052625,
+  "vad_inference_ms": [
+    0.39004150000000004,
+    0.9625105,
+    1.5079556000000012
+  ],
+  "asr_queue_highwater": [
+    2,
+    2
+  ],
+  "vad_queue_highwater": [
+    1,
+    2
+  ],
+  "process": [
+    {
+      "cpu_percent": 4.864483573613442,
+      "peak_rss_bytes": 146423808
+    },
+    {
+      "cpu_percent": 18.230300506662307,
+      "peak_rss_bytes": 149012480
+    },
+    {
+      "cpu_percent": 24.94868314317671,
+      "peak_rss_bytes": 149028864
+    },
+    {
+      "cpu_percent": 18.799963736351078,
+      "peak_rss_bytes": 149028864
+    },
+    {
+      "cpu_percent": 14.226098333168082,
+      "peak_rss_bytes": 149028864
+    }
+  ]
+}

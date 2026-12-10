@@ -1,0 +1,3504 @@
+{
+  "seed": 40028,
+  "synthetic_event_traces": {
+    "fixed-200": {
+      "summary": {
+        "cases": 28,
+        "holds": 18,
+        "hold_false_cutoffs": 18,
+        "hold_false_cutoff_rate": 1.0,
+        "eot_tp": 24,
+        "eot_fp": 18,
+        "eot_fn": 0,
+        "eot_precision": 0.5714285714285714,
+        "eot_recall": 1.0,
+        "eot_f1": 0.7272727272727273,
+        "missed_turn_rate": 0.0,
+        "endpoint_ms": {
+          "p50": 224.0,
+          "p95": 224.0,
+          "p99": 224.0
+        }
+      },
+      "cases": [
+        {
+          "id": "trace-00",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            13824
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-01",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            11776
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-02",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            17920
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-03",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            15872
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-04",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            15872
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-05",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            15872
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-06",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            6144
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-07",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            6144
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-08",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            6144
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-09",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 224.0,
+          "decisions": [
+            6144
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-10",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            17920,
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-11",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            11776,
+            28672
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-12",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            17920,
+            30208
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-13",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            13824,
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-14",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            13824,
+            30720
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-15",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            11776,
+            28160
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-16",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            26112
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-17",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            28160
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-18",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            28160
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-19",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            35328
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-20",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            9728,
+            24064
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-21",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            19456
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-22",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            7680,
+            20480
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-23",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            9728,
+            19968
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-24",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            15872
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-25",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            9728
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-26",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            7680
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-27",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            7680
+          ],
+          "repairs": []
+        }
+      ]
+    },
+    "fixed-400": {
+      "summary": {
+        "cases": 28,
+        "holds": 18,
+        "hold_false_cutoffs": 15,
+        "hold_false_cutoff_rate": 0.8333333333333334,
+        "eot_tp": 24,
+        "eot_fp": 15,
+        "eot_fn": 0,
+        "eot_precision": 0.6153846153846154,
+        "eot_recall": 1.0,
+        "eot_f1": 0.7619047619047619,
+        "missed_turn_rate": 0.0,
+        "endpoint_ms": {
+          "p50": 416.0,
+          "p95": 416.0,
+          "p99": 416.0
+        }
+      },
+      "cases": [
+        {
+          "id": "trace-00",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-01",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            14848
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-02",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            20992
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-03",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-04",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-05",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-06",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            9216
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-07",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            9216
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-08",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            9216
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-09",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            9216
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-10",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            20992,
+            34304
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-11",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            14848,
+            31744
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-12",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            20992,
+            33280
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-13",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            16896,
+            34304
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-14",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            16896,
+            33792
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-15",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-16",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            29184
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-17",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-18",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-19",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            38400
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-20",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            27136
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-21",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            22528
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-22",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 416.0,
+          "decisions": [
+            10752,
+            23552
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-23",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 416.0,
+          "decisions": [
+            23040
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-24",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-25",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            12800
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-26",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            10752
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-27",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            10752
+          ],
+          "repairs": []
+        }
+      ]
+    },
+    "fixed-600": {
+      "summary": {
+        "cases": 28,
+        "holds": 18,
+        "hold_false_cutoffs": 10,
+        "hold_false_cutoff_rate": 0.5555555555555556,
+        "eot_tp": 24,
+        "eot_fp": 10,
+        "eot_fn": 0,
+        "eot_precision": 0.7058823529411765,
+        "eot_recall": 1.0,
+        "eot_f1": 0.8275862068965517,
+        "missed_turn_rate": 0.0,
+        "endpoint_ms": {
+          "p50": 608.0,
+          "p95": 608.0,
+          "p99": 608.0
+        }
+      },
+      "cases": [
+        {
+          "id": "trace-00",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            19968
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-01",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            17920
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-02",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            24064
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-03",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            22016
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-04",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            22016
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-05",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            22016
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-06",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            12288
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-07",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            12288
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-08",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            12288
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-09",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            12288
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-10",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            37376
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-11",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            17920,
+            34816
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-12",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            36352
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-13",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            19968,
+            37376
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-14",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            36864
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-15",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            34304
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-16",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            13824,
+            32256
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-17",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            13824,
+            34304
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-18",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            13824,
+            34304
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-19",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 608.0,
+          "decisions": [
+            13824,
+            41472
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-20",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            30208
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-21",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            25600
+          ],
+          "repairs": [
+            "actually"
+          ]
+        },
+        {
+          "id": "trace-22",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            26624
+          ],
+          "repairs": [
+            "sorry"
+          ]
+        },
+        {
+          "id": "trace-23",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 608.0,
+          "decisions": [
+            26112
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-24",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            22016
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-25",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            15872
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-26",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            13824
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-27",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            13824
+          ],
+          "repairs": []
+        }
+      ]
+    },
+    "fixed-800": {
+      "summary": {
+        "cases": 28,
+        "holds": 18,
+        "hold_false_cutoffs": 7,
+        "hold_false_cutoff_rate": 0.3888888888888889,
+        "eot_tp": 24,
+        "eot_fp": 7,
+        "eot_fn": 0,
+        "eot_precision": 0.7741935483870968,
+        "eot_recall": 1.0,
+        "eot_f1": 0.8727272727272727,
+        "missed_turn_rate": 0.0,
+        "endpoint_ms": {
+          "p50": 800.0,
+          "p95": 800.0,
+          "p99": 800.0
+        }
+      },
+      "cases": [
+        {
+          "id": "trace-00",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            23040
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-01",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            20992
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-02",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            27136
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-03",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            25088
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-04",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            25088
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-05",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            25088
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-06",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            15360
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-07",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            15360
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-08",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            15360
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-09",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            15360
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-10",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            40448
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-11",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            37888
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-12",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            39424
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-13",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            40448
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-14",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            39936
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-15",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            37376
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-16",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            35328
+          ],
+          "repairs": [
+            "actually"
+          ]
+        },
+        {
+          "id": "trace-17",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 800.0,
+          "decisions": [
+            16896,
+            37376
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-18",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 800.0,
+          "decisions": [
+            16896,
+            37376
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-19",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 800.0,
+          "decisions": [
+            16896,
+            44544
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-20",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            33280
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-21",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            28672
+          ],
+          "repairs": [
+            "actually"
+          ]
+        },
+        {
+          "id": "trace-22",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            29696
+          ],
+          "repairs": [
+            "sorry"
+          ]
+        },
+        {
+          "id": "trace-23",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 800.0,
+          "decisions": [
+            29184
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-24",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            25088
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-25",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-26",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-27",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        }
+      ]
+    },
+    "adaptive": {
+      "summary": {
+        "cases": 28,
+        "holds": 18,
+        "hold_false_cutoffs": 9,
+        "hold_false_cutoff_rate": 0.5,
+        "eot_tp": 24,
+        "eot_fp": 9,
+        "eot_fn": 0,
+        "eot_precision": 0.7272727272727273,
+        "eot_recall": 1.0,
+        "eot_f1": 0.8421052631578947,
+        "missed_turn_rate": 0.0,
+        "endpoint_ms": {
+          "p50": 288.0,
+          "p95": 384.0,
+          "p99": 384.0
+        }
+      },
+      "cases": [
+        {
+          "id": "trace-00",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            14848
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-01",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            12800
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-02",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            18944
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-03",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-04",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-05",
+          "category": "complete",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-06",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 384.0,
+          "decisions": [
+            8704
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-07",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 384.0,
+          "decisions": [
+            8704
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-08",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 384.0,
+          "decisions": [
+            8704
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-09",
+          "category": "short",
+          "hold_spans": 0,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 384.0,
+          "decisions": [
+            8704
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-10",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            32256
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-11",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            29696
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-12",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            31232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-13",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            14848,
+            32256
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-14",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            14848,
+            31744
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-15",
+          "category": "mid_pause",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            12800,
+            29184
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-16",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            27136
+          ],
+          "repairs": [
+            "actually"
+          ]
+        },
+        {
+          "id": "trace-17",
+          "category": "filler",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            29184
+          ],
+          "repairs": [
+            "\u092e\u0924\u0932\u092c"
+          ]
+        },
+        {
+          "id": "trace-18",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            29184
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-19",
+          "category": "hesitation",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            8704,
+            36352
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-20",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            10752,
+            25088
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-21",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            8704,
+            20480
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-22",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 288.0,
+          "decisions": [
+            8704,
+            21504
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-23",
+          "category": "repair",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 288.0,
+          "decisions": [
+            20992
+          ],
+          "repairs": [
+            "nahi"
+          ]
+        },
+        {
+          "id": "trace-24",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            16896
+          ],
+          "repairs": []
+        },
+        {
+          "id": "trace-25",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "trace-26",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "trace-27",
+          "category": "open",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": false,
+          "detected_eot": false,
+          "extra_commits": 1,
+          "delay_ms": null,
+          "decisions": [
+            8704
+          ],
+          "repairs": []
+        }
+      ]
+    }
+  },
+  "human_replay": {
+    "fixed-200": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 17,
+        "hold_false_cutoff_rate": 0.7391304347826086,
+        "eot_tp": 11,
+        "eot_fp": 19,
+        "eot_fn": 1,
+        "eot_precision": 0.36666666666666664,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.5238095238095238,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 204.0,
+          "p95": 230.0,
+          "p99": 231.6
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 192.0,
+          "decisions": [
+            114688,
+            156672
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 212.0,
+          "decisions": [
+            134144,
+            161792
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 228.0,
+          "decisions": [
+            43520,
+            91648
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 204.0,
+          "decisions": [
+            81920,
+            107520,
+            177664
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 3,
+          "delay_ms": 204.0,
+          "decisions": [
+            56320,
+            72704,
+            92672,
+            126464
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 176.0,
+          "decisions": [
+            81408,
+            175616
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 208.0,
+          "decisions": [
+            81920,
+            201728,
+            278528
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 168.0,
+          "decisions": [
+            40448,
+            66048,
+            101888
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 3,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 3,
+          "delay_ms": 232.0,
+          "decisions": [
+            57344,
+            91136,
+            128000,
+            141312
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 220.0,
+          "decisions": [
+            68608,
+            94720
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 168.0,
+          "decisions": [
+            118784,
+            222208,
+            293888
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    },
+    "fixed-400": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 4,
+        "hold_false_cutoff_rate": 0.17391304347826086,
+        "eot_tp": 11,
+        "eot_fp": 6,
+        "eot_fn": 1,
+        "eot_precision": 0.6470588235294118,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.7586206896551724,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 396.0,
+          "p95": 422.0,
+          "p99": 423.6
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 384.0,
+          "decisions": [
+            159744
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 404.0,
+          "decisions": [
+            137216,
+            164864
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 420.0,
+          "decisions": [
+            94720
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 396.0,
+          "decisions": [
+            84992,
+            180736
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 396.0,
+          "decisions": [
+            129536
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 368.0,
+          "decisions": [
+            83968,
+            178688
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 400.0,
+          "decisions": [
+            204800,
+            281600
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 360.0,
+          "decisions": [
+            43520,
+            104960
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 424.0,
+          "decisions": [
+            144384
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 412.0,
+          "decisions": [
+            71168,
+            97792
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 360.0,
+          "decisions": [
+            296960
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    },
+    "fixed-600": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 1,
+        "hold_false_cutoff_rate": 0.043478260869565216,
+        "eot_tp": 11,
+        "eot_fp": 1,
+        "eot_fn": 1,
+        "eot_precision": 0.9166666666666666,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.9166666666666666,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 592.0,
+          "p95": 1482.0,
+          "p99": 2174.8000000000006
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 576.0,
+          "decisions": [
+            162816
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 596.0,
+          "decisions": [
+            140288,
+            167936
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 612.0,
+          "decisions": [
+            97792
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 2348.0,
+          "decisions": [
+            211968
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 588.0,
+          "decisions": [
+            132608
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 560.0,
+          "decisions": [
+            181760
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 592.0,
+          "decisions": [
+            284672
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 552.0,
+          "decisions": [
+            108032
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 616.0,
+          "decisions": [
+            147456
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 604.0,
+          "decisions": [
+            100864
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 552.0,
+          "decisions": [
+            300032
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    },
+    "fixed-800": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 1,
+        "hold_false_cutoff_rate": 0.043478260869565216,
+        "eot_tp": 11,
+        "eot_fp": 1,
+        "eot_fn": 1,
+        "eot_precision": 0.9166666666666666,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.9166666666666666,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 784.0,
+          "p95": 1578.0,
+          "p99": 2194.0000000000005
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 768.0,
+          "decisions": [
+            165888
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 788.0,
+          "decisions": [
+            143360,
+            171008
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 804.0,
+          "decisions": [
+            100864
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 2348.0,
+          "decisions": [
+            211968
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 780.0,
+          "decisions": [
+            135680
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 752.0,
+          "decisions": [
+            184832
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 784.0,
+          "decisions": [
+            287744
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 744.0,
+          "decisions": [
+            111104
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 808.0,
+          "decisions": [
+            150528
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 796.0,
+          "decisions": [
+            103936
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 744.0,
+          "decisions": [
+            303104
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    },
+    "adaptive": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 11,
+        "hold_false_cutoff_rate": 0.4782608695652174,
+        "eot_tp": 11,
+        "eot_fp": 12,
+        "eot_fn": 1,
+        "eot_precision": 0.4782608695652174,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.6285714285714286,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 272.0,
+          "p95": 1322.0,
+          "p99": 2142.8000000000006
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 256.0,
+          "decisions": [
+            115712,
+            157696
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 276.0,
+          "decisions": [
+            135168,
+            162816
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 292.0,
+          "decisions": [
+            92672
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 2348.0,
+          "decisions": [
+            82944,
+            108544,
+            211968
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 268.0,
+          "decisions": [
+            73728,
+            127488
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 240.0,
+          "decisions": [
+            81920,
+            176640
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 272.0,
+          "decisions": [
+            202752,
+            279552
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 2,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 232.0,
+          "decisions": [
+            41472,
+            67072,
+            102912
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 296.0,
+          "decisions": [
+            92160,
+            142336
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 284.0,
+          "decisions": [
+            69120,
+            95744
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 232.0,
+          "decisions": [
+            119808,
+            294912
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    },
+    "smart-turn": {
+      "summary": {
+        "cases": 12,
+        "holds": 23,
+        "hold_false_cutoffs": 5,
+        "hold_false_cutoff_rate": 0.21739130434782608,
+        "eot_tp": 11,
+        "eot_fp": 7,
+        "eot_fn": 1,
+        "eot_precision": 0.6111111111111112,
+        "eot_recall": 0.9166666666666666,
+        "eot_f1": 0.7333333333333333,
+        "missed_turn_rate": 0.08333333333333333,
+        "endpoint_ms": {
+          "p50": 240.0,
+          "p95": 610.0,
+          "p99": 800.4000000000002
+        }
+      },
+      "cases": [
+        {
+          "id": "hi__4044",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 224.0,
+          "decisions": [
+            115200,
+            157184
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4048",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 372.0,
+          "decisions": [
+            164352
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4078",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 260.0,
+          "decisions": [
+            44032,
+            92160
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4122",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 236.0,
+          "decisions": [
+            82432,
+            178176
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4158",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 236.0,
+          "decisions": [
+            126976
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4196",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 848.0,
+          "decisions": [
+            186368
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902",
+            "\u0928\u0939\u0940\u0902"
+          ]
+        },
+        {
+          "id": "hi__4207",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 2,
+          "delay_ms": 240.0,
+          "decisions": [
+            82432,
+            202240,
+            279040
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4234",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 200.0,
+          "decisions": [
+            102400
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4269",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": false,
+          "extra_commits": 0,
+          "delay_ms": null,
+          "decisions": [],
+          "repairs": []
+        },
+        {
+          "id": "hi__4367",
+          "category": "human_hi",
+          "hold_spans": 3,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 264.0,
+          "decisions": [
+            57856,
+            141824
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4370",
+          "category": "human_hi",
+          "hold_spans": 1,
+          "hold_false_cutoffs": 1,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 1,
+          "delay_ms": 252.0,
+          "decisions": [
+            68608,
+            95232
+          ],
+          "repairs": []
+        },
+        {
+          "id": "hi__4425",
+          "category": "human_hi",
+          "hold_spans": 2,
+          "hold_false_cutoffs": 0,
+          "expected_eot": true,
+          "detected_eot": true,
+          "extra_commits": 0,
+          "delay_ms": 200.0,
+          "decisions": [
+            294400
+          ],
+          "repairs": [
+            "\u0928\u0939\u0940\u0902",
+            "\u092e\u0924\u0932\u092c"
+          ]
+        }
+      ]
+    }
+  },
+  "barge_in": {
+    "cases": [
+      {
+        "category": "foreground",
+        "expected": true,
+        "detected": true,
+        "scale": 0.9,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.00925
+      },
+      {
+        "category": "foreground",
+        "expected": true,
+        "detected": true,
+        "scale": 0.55,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.006166
+      },
+      {
+        "category": "foreground",
+        "expected": true,
+        "detected": true,
+        "scale": 0.35,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.006709
+      },
+      {
+        "category": "foreground",
+        "expected": true,
+        "detected": true,
+        "scale": 0.16,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.003584
+      },
+      {
+        "category": "background_speech",
+        "expected": false,
+        "detected": true,
+        "scale": 0.14,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.003917
+      },
+      {
+        "category": "background_speech",
+        "expected": false,
+        "detected": true,
+        "scale": 0.075,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.004292
+      },
+      {
+        "category": "background_speech",
+        "expected": false,
+        "detected": true,
+        "scale": 0.045,
+        "candidate_count": 1,
+        "confirmation_ms": 160.0,
+        "callback_dispatch_ms": 0.003208
+      },
+      {
+        "category": "echo_tone_only",
+        "expected": false,
+        "detected": false,
+        "scale": 0.15,
+        "candidate_count": 0,
+        "confirmation_ms": null,
+        "callback_dispatch_ms": null
+      },
+      {
+        "category": "echo_tone_only",
+        "expected": false,
+        "detected": false,
+        "scale": 0.07,
+        "candidate_count": 0,
+        "confirmation_ms": null,
+        "callback_dispatch_ms": null
+      },
+      {
+        "category": "echo_tone_only",
+        "expected": false,
+        "detected": false,
+        "scale": 0.03,
+        "candidate_count": 0,
+        "confirmation_ms": null,
+        "callback_dispatch_ms": null
+      },
+      {
+        "category": "fan_noise",
+        "expected": false,
+        "detected": false,
+        "scale": 0.14,
+        "candidate_count": 0,
+        "confirmation_ms": null,
+        "callback_dispatch_ms": null
+      },
+      {
+        "category": "fan_noise",
+        "expected": false,
+        "detected": false,
+        "scale": 0.06,
+        "candidate_count": 0,
+        "confirmation_ms": null,
+        "callback_dispatch_ms": null
+      }
+    ],
+    "false_interruption_rate": 0.375,
+    "missed_interruption_rate": 0.0,
+    "confirmation_ms": {
+      "p50": 160.0,
+      "p95": 160.0,
+      "p99": 160.0
+    }
+  },
+  "vad_inference_ms": {
+    "p50": 0.099417,
+    "p95": 0.11726679999999998,
+    "p99": 0.18738323999999693
+  },
+  "vad_windows": 6373,
+  "smart_turn_inference_ms": {
+    "p50": 43.9693755,
+    "p95": 59.09134519999999,
+    "p99": 191.6029937499991
+  },
+  "smart_turn_requests": 60,
+  "process_cpu_seconds": 4.541468999999999,
+  "wall_seconds": 5.347236917,
+  "peak_rss_bytes": 281919488
+}
