@@ -1,0 +1,8 @@
+[
+  {"id":"unseen-rail-hindi","voice":"hi","turns":[{"text":"कल पुणे जंक्शन से मुंबई सेंट्रल के लिए ट्रेन बताइए।","intent":"search_trains","slots":{"origin":"rail:PA","destination":"rail:MMCT"},"tool":"search_trains"}]},
+  {"id":"unseen-hinglish","voice":"hinglish","turns":[{"text":"Kal Hyderabad Airport se Chennai Airport ki flight batao, do passengers.","intent":"search_flights","slots":{"origin":"iata:HYD","destination":"iata:MAA","passengers":2},"tool":"search_flights"}]},
+  {"id":"unseen-origin","turns":[{"text":"Show me flights to Hyderabad Airport tomorrow.","intent":"search_flights","slots":{"destination":"iata:HYD"},"tool":null,"clarification":"origin"}]},
+  {"id":"unseen-afternoon","turns":[{"text":"Find flights from Delhi Airport to Kolkata Airport tomorrow afternoon.","intent":"search_flights","slots":{"origin":"iata:DEL","destination":"iata:CCU","departure_time":"afternoon"},"tool":"search_flights"}]},
+  {"id":"unseen-day-after","turns":[{"text":"Find flights from Chennai Airport to Jaipur Airport the day after tomorrow.","intent":"search_flights","slots":{"origin":"iata:MAA","destination":"iata:JAI"},"tool":"search_flights"}]},
+  {"id":"unseen-correction","turns":[{"text":"Find flights from Chennai Airport to Pune Airport tomorrow.","intent":"search_flights","slots":{"origin":"iata:MAA","destination":"iata:PNQ"},"tool":"search_flights"},{"text":"Actually, two passengers please.","intent":"search_flights","slots":{"origin":"iata:MAA","destination":"iata:PNQ","passengers":2},"tool":"search_flights"}]}
+]
