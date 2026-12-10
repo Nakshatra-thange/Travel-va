@@ -1,0 +1,1473 @@
+{
+  "reference": "2026-12-10T11:00:00+05:30",
+  "text": [
+    {
+      "id": "request-01",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Please list flights from Pune Airport to Chennai Airport tomorrow for four passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:MAA",
+            "passengers": 4,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-02",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Is there an evening flight from Mumbai Airport to Hyderabad Airport tomorrow?",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:HYD",
+            "travel_date": "2026-12-11",
+            "departure_time": "evening"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-03",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Search for a flight from Kolkata Airport to Jaipur Airport the day after tomorrow",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:CCU",
+            "destination": "iata:JAI",
+            "travel_date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-04",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Delhi Airport से Bengaluru Airport के लिए फ्लाइट दिखाओ",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:DEL",
+            "destination": "iata:BLR",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-05",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मुझे कल Chennai Airport से Mumbai Airport की फ्लाइट चाहिए",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:MAA",
+            "destination": "iata:BOM",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-06",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "परसों Hyderabad Airport से Pune Airport जाने वाली फ्लाइट बताओ",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-07",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Kal Bengaluru Airport se Kolkata Airport ki flight chahiye, three passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BLR",
+            "destination": "iata:CCU",
+            "passengers": 3,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-08",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Mujhe tomorrow Jaipur Airport se Ahmedabad Airport ki flight batao, economy",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:JAI",
+            "destination": "iata:AMD",
+            "travel_date": "2026-12-11",
+            "travel_class": "economy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-09",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Pune Airport se Kochi Airport flight tomorrow and budget 6500 rupees",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:COK",
+            "travel_date": "2026-12-11",
+            "budget_paise": 650000
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-10",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Flights from Hyderabad Airport to Delhi Airport tomorrow, budget 9000 rupees for two passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:DEL",
+            "passengers": 2,
+            "travel_date": "2026-12-11",
+            "budget_paise": 900000
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-11",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Business class flights tomorrow from Chennai Airport to Ahmedabad Airport",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:MAA",
+            "destination": "iata:AMD",
+            "travel_date": "2026-12-11",
+            "travel_class": "business"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-12",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल सुबह Kolkata Airport से Delhi Airport फ्लाइट दिखाइए",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:CCU",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-13",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Show Mumbai Airport se Bengaluru Airport flights kal, I prefer evening",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BLR",
+            "travel_date": "2026-12-11",
+            "departure_time": "evening"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-14",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Find economy flights from Ahmedabad Airport to Pune Airport tomorrow for one passenger",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:AMD",
+            "destination": "iata:PNQ",
+            "passengers": 1,
+            "travel_date": "2026-12-11",
+            "travel_class": "economy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-15",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "परसों Delhi Airport से Chennai Airport फ्लाइट चाहिए, तीन यात्री",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:DEL",
+            "destination": "iata:MAA",
+            "passengers": 3,
+            "travel_date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-16",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Find sleeper trains from Pune Junction to Jaipur Junction tomorrow",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:JP",
+            "travel_date": "2026-12-11",
+            "travel_class": "sleeper"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-17",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Find tomorrow morning trains from Mumbai Central to Ahmedabad Junction for two passengers",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MMCT",
+            "destination": "rail:ADI",
+            "passengers": 2,
+            "travel_date": "2026-12-11",
+            "departure_time": "morning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-18",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Show trains from Jaipur Junction to New Delhi Railway Station the day after tomorrow",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:NDLS",
+            "travel_date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-19",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Ahmedabad Junction से Mumbai Central के लिए ट्रेन बताइए",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:ADI",
+            "destination": "rail:MMCT",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-20",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "परसों Jaipur Junction से Secunderabad Junction की ट्रेन चाहिए",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:SC",
+            "travel_date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-21",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Chennai Central से Howrah Junction के लिए ट्रेन दिखाओ, दो यात्री",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MAS",
+            "destination": "rail:HWH",
+            "passengers": 2,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-22",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Kal Secunderabad Junction se Chennai Central train chahiye, 3AC",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:SC",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "travel_class": "3ac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-23",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "New Delhi Railway Station se Jaipur Junction train tomorrow, four passengers and a budget of 8000 rupees",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:NDLS",
+            "destination": "rail:JP",
+            "passengers": 4,
+            "travel_date": "2026-12-11",
+            "budget_paise": 800000
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-24",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Tomorrow Howrah Junction se Chennai Central ki train batao, evening",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:HWH",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "departure_time": "evening"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-25",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "I need a train tomorrow from Poona Junction to Bombay Central",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:MMCT",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-26",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Train from Haora Junction to New Delhi Railway Station tomorrow",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:HWH",
+            "destination": "rail:NDLS",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-27",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Kal Amdavad Junction se Jaipur Junction train dikhao",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:ADI",
+            "destination": "rail:JP",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-28",
+      "group": "request",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Trains from Jaipur Junction to Pune Junction tomorrow under 3000 rupees",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-11",
+            "budget_paise": 300000
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-29",
+      "group": "request",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Mumbai Central से Pune Junction ट्रेन, स्लीपर चाहिए",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MMCT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-30",
+      "group": "request",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "New Delhi Railway Station se Howrah Junction kal train, actually two passengers",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:NDLS",
+            "destination": "rail:HWH",
+            "passengers": 2,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-01",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Please list flights from Pune Airport to Chennai Airport tomorrow for four passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:MAA",
+            "passengers": 4,
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "Actually, just two passengers please",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:MAA",
+            "passengers": 2,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-02",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Is there an evening flight from Mumbai Airport to Hyderabad Airport tomorrow?",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:HYD",
+            "travel_date": "2026-12-11",
+            "departure_time": "evening"
+          }
+        },
+        {
+          "text": "Sorry, early morning instead",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:HYD",
+            "travel_date": "2026-12-11",
+            "departure_time": "morning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-03",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Search for a flight from Kolkata Airport to Jaipur Airport the day after tomorrow",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:CCU",
+            "destination": "iata:JAI",
+            "travel_date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Actually tomorrow",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:CCU",
+            "destination": "iata:JAI",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-04",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Delhi Airport से Bengaluru Airport के लिए फ्लाइट दिखाओ",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:DEL",
+            "destination": "iata:BLR",
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "Actually, three passengers please",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:DEL",
+            "destination": "iata:BLR",
+            "travel_date": "2026-12-11",
+            "passengers": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-05",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "मुझे कल Chennai Airport से Mumbai Airport की फ्लाइट चाहिए",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:MAA",
+            "destination": "iata:BOM",
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "नहीं, दो यात्री",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:MAA",
+            "destination": "iata:BOM",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-06",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "परसों Hyderabad Airport से Pune Airport जाने वाली फ्लाइट बताओ",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-12"
+          }
+        },
+        {
+          "text": "कल जाना है",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-07",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Kal Bengaluru Airport se Kolkata Airport ki flight chahiye, three passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BLR",
+            "destination": "iata:CCU",
+            "passengers": 3,
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "Nahi, do passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BLR",
+            "destination": "iata:CCU",
+            "passengers": 2,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-08",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Mujhe tomorrow Jaipur Airport se Ahmedabad Airport ki flight batao, economy",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:JAI",
+            "destination": "iata:AMD",
+            "travel_date": "2026-12-11",
+            "travel_class": "economy"
+          }
+        },
+        {
+          "text": "Actually, a budget of 12000 rupees",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:JAI",
+            "destination": "iata:AMD",
+            "travel_date": "2026-12-11",
+            "travel_class": "economy",
+            "budget_paise": 120000
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-09",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Pune Airport se Kochi Airport flight tomorrow and budget 6500 rupees",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:COK",
+            "travel_date": "2026-12-11",
+            "budget_paise": 650000
+          }
+        },
+        {
+          "text": "Sorry, budget 9000 rupees",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:COK",
+            "travel_date": "2026-12-11",
+            "budget_paise": 900000
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-10",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Flights from Hyderabad Airport to Delhi Airport tomorrow, budget 9000 rupees for two passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:DEL",
+            "passengers": 2,
+            "travel_date": "2026-12-11",
+            "budget_paise": 900000
+          }
+        },
+        {
+          "text": "Make it one passenger",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:HYD",
+            "destination": "iata:DEL",
+            "passengers": 1,
+            "travel_date": "2026-12-11",
+            "budget_paise": 900000
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-11",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Find sleeper trains from Pune Junction to Jaipur Junction tomorrow",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:JP",
+            "travel_date": "2026-12-11",
+            "travel_class": "sleeper"
+          }
+        },
+        {
+          "text": "Actually, 3AC please",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:JP",
+            "travel_date": "2026-12-11",
+            "travel_class": "3ac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-12",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Find tomorrow morning trains from Mumbai Central to Ahmedabad Junction for two passengers",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MMCT",
+            "destination": "rail:ADI",
+            "passengers": 2,
+            "travel_date": "2026-12-11",
+            "departure_time": "morning"
+          }
+        },
+        {
+          "text": "Sorry, three passengers",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MMCT",
+            "destination": "rail:ADI",
+            "passengers": 3,
+            "travel_date": "2026-12-11",
+            "departure_time": "morning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-13",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Show trains from Jaipur Junction to New Delhi Railway Station the day after tomorrow",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:NDLS",
+            "travel_date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Tomorrow instead",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:NDLS",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-14",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Ahmedabad Junction से Mumbai Central के लिए ट्रेन बताइए",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:ADI",
+            "destination": "rail:MMCT",
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "नहीं, तीन यात्री",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:ADI",
+            "destination": "rail:MMCT",
+            "travel_date": "2026-12-11",
+            "passengers": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-15",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "परसों Jaipur Junction से Secunderabad Junction की ट्रेन चाहिए",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:SC",
+            "travel_date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Actually tomorrow please",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:SC",
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-16",
+      "group": "dialogue",
+      "language": "hi",
+      "turns": [
+        {
+          "text": "कल Chennai Central से Howrah Junction के लिए ट्रेन दिखाओ, दो यात्री",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MAS",
+            "destination": "rail:HWH",
+            "passengers": 2,
+            "travel_date": "2026-12-11"
+          }
+        },
+        {
+          "text": "Actually four passengers",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:MAS",
+            "destination": "rail:HWH",
+            "passengers": 4,
+            "travel_date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-17",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Kal Secunderabad Junction se Chennai Central train chahiye, 3AC",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:SC",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "travel_class": "3ac"
+          }
+        },
+        {
+          "text": "Nahi, sleeper class",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:SC",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "travel_class": "sleeper"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-18",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "New Delhi Railway Station se Jaipur Junction train tomorrow, four passengers and a budget of 8000 rupees",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:NDLS",
+            "destination": "rail:JP",
+            "passengers": 4,
+            "travel_date": "2026-12-11",
+            "budget_paise": 800000
+          }
+        },
+        {
+          "text": "Budget 4000 rupees instead",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:NDLS",
+            "destination": "rail:JP",
+            "passengers": 4,
+            "travel_date": "2026-12-11",
+            "budget_paise": 400000
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-19",
+      "group": "dialogue",
+      "language": "mix",
+      "turns": [
+        {
+          "text": "Tomorrow Howrah Junction se Chennai Central ki train batao, evening",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:HWH",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "departure_time": "evening"
+          }
+        },
+        {
+          "text": "Actually a morning train",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:HWH",
+            "destination": "rail:MAS",
+            "travel_date": "2026-12-11",
+            "departure_time": "morning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dialogue-20",
+      "group": "dialogue",
+      "language": "en",
+      "turns": [
+        {
+          "text": "Trains from Jaipur Junction to Pune Junction tomorrow under 3000 rupees",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-11",
+            "budget_paise": 300000
+          }
+        },
+        {
+          "text": "Three passengers, please",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-11",
+            "budget_paise": 300000,
+            "passengers": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge-01",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Flights to Jaipur Airport tomorrow",
+          "clarification": "origin",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-02",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Train from New Delhi Railway Station tomorrow",
+          "clarification": "destination",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-03",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Flight from Delhi Airport to Chennai Airport",
+          "clarification": "travel_date",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-04",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "कल मुंबई से ट्रेन दिखाओ",
+          "clarification": "destination",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-05",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Kal Pune Airport se Mystic Cove Airport flight",
+          "clarification": "destination",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-06",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Train from Howrah Junction to Springfield tomorrow",
+          "clarification": "destination",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-07",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Book a hotel room near Shimla",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-08",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Can you transfer money to my wallet?",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-09",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Check PNR 1234",
+          "clarification": "pnr",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-10",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Check PNR 1111111111",
+          "error": "invalid_pnr"
+        }
+      ]
+    },
+    {
+      "id": "challenge-11",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Flights from Delhi Airport to Pune Airport tomorrow under 20 rupees",
+          "error": "no_availability"
+        }
+      ]
+    },
+    {
+      "id": "challenge-12",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Trains from Pune Junction to Mumbai Central tomorrow under 10 rupees",
+          "error": "no_availability"
+        }
+      ]
+    },
+    {
+      "id": "challenge-13",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "error": "timeout",
+          "fault": "timeout"
+        }
+      ]
+    },
+    {
+      "id": "challenge-14",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find trains from Pune Junction to Jaipur Junction tomorrow",
+          "error": "rate_limit",
+          "fault": "rate_limit"
+        }
+      ]
+    },
+    {
+      "id": "challenge-15",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find flights from Kolkata Airport to Delhi Airport tomorrow",
+          "error": "malformed_response",
+          "fault": "malformed_response"
+        }
+      ]
+    },
+    {
+      "id": "challenge-16",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find flights from Mumbai Airport to Delhi Airport tomorrow",
+          "error": "stale_generation",
+          "fault": "stale_generation"
+        }
+      ]
+    },
+    {
+      "id": "challenge-17",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find flights from Delhi Airport to Delhi Airport tomorrow",
+          "clarification": "destination",
+          "tool": null
+        }
+      ]
+    },
+    {
+      "id": "challenge-18",
+      "group": "challenge",
+      "turns": [
+        {
+          "text": "Find trains from Pune Junction to Mumbai Central yesterday",
+          "clarification": "travel_date",
+          "tool": null
+        }
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "id": "flight-chennai",
+      "turns": [
+        {
+          "text": "Please list flights from Pune Airport to Chennai Airport tomorrow for four passengers",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:MAA",
+            "passengers": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "flight-evening",
+      "turns": [
+        {
+          "text": "Show evening flights from Mumbai Airport to Hyderabad Airport tomorrow.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:HYD",
+            "departure_time": "evening"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hindi-delhi",
+      "voice": "hi",
+      "turns": [
+        {
+          "text": "कल दिल्ली एयरपोर्ट से बेंगलुरु एयरपोर्ट के लिए फ्लाइट दिखाओ।",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:DEL",
+            "destination": "iata:BLR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hinglish-kolkata",
+      "voice": "hinglish",
+      "turns": [
+        {
+          "text": "कल Bengaluru Airport से Kolkata Airport की flight चाहिए, three passengers.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BLR",
+            "destination": "iata:CCU",
+            "passengers": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "train-jaipur",
+      "turns": [
+        {
+          "text": "Find trains from Jaipur Junction to New Delhi Railway Station tomorrow.",
+          "intent": "search_trains",
+          "tool": "search_trains",
+          "slots": {
+            "origin": "rail:JP",
+            "destination": "rail:NDLS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-origin",
+      "turns": [
+        {
+          "text": "Find a flight to Chennai Airport for tomorrow.",
+          "intent": "search_flights",
+          "slots": {
+            "destination": "iata:MAA"
+          },
+          "tool": null,
+          "clarification": "origin"
+        }
+      ]
+    },
+    {
+      "id": "missing-date",
+      "turns": [
+        {
+          "text": "Find flights from Kolkata Airport to Delhi Airport.",
+          "intent": "search_flights",
+          "slots": {
+            "origin": "iata:CCU",
+            "destination": "iata:DEL"
+          },
+          "tool": null,
+          "clarification": "travel_date"
+        }
+      ]
+    },
+    {
+      "id": "invalid-pnr",
+      "turns": [
+        {
+          "text": "Please check PNR twelve thirty-four.",
+          "intent": "get_pnr_status",
+          "tool": null,
+          "clarification": "pnr"
+        }
+      ]
+    },
+    {
+      "id": "repair-mumbai",
+      "turns": [
+        {
+          "text": "Find flights from Mumbai Airport to Bengaluru Airport tomorrow.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BLR"
+          }
+        },
+        {
+          "text": "Actually, four passengers, please.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BLR",
+            "passengers": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "interrupt-pune",
+      "interrupt": true,
+      "turns": [
+        {
+          "text": "Show flights from Pune Airport to Mumbai Airport tomorrow.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BOM"
+          }
+        },
+        {
+          "text": "Actually, two passengers, please.",
+          "intent": "search_flights",
+          "tool": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BOM",
+            "passengers": 2
+          }
+        }
+      ]
+    }
+  ]
+}
