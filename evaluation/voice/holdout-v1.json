@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "en-fare-1",
+      "group": "fare",
+      "language": "en",
+      "paise": 425000,
+      "display": [
+        "INR 4,250",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "four thousand two hundred fifty rupees",
+        "seven ten in the morning",
+        "five February two thousand twenty seven",
+        "three passengers",
+        "S I M four zero two one"
+      ]
+    },
+    {
+      "id": "en-fare-2",
+      "group": "fare",
+      "language": "en",
+      "paise": 179999,
+      "display": [
+        "INR 1,799.99",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "one thousand seven hundred ninety nine rupees and ninety nine paise",
+        "seven ten in the morning",
+        "five February two thousand twenty seven",
+        "three passengers",
+        "S I M four zero two one"
+      ]
+    },
+    {
+      "id": "en-fare-3",
+      "group": "fare",
+      "language": "en",
+      "paise": 500000,
+      "display": [
+        "INR 5,000",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "five thousand rupees",
+        "seven ten in the morning",
+        "five February two thousand twenty seven",
+        "three passengers",
+        "S I M four zero two one"
+      ]
+    },
+    {
+      "id": "en-fare-4",
+      "group": "fare",
+      "language": "en",
+      "paise": 250050,
+      "display": [
+        "INR 2,500.50",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "two thousand five hundred rupees and fifty paise",
+        "seven ten in the morning",
+        "five February two thousand twenty seven",
+        "three passengers",
+        "S I M four zero two one"
+      ]
+    },
+    {
+      "id": "hi-fare-1",
+      "group": "fare",
+      "language": "hi",
+      "paise": 425000,
+      "display": [
+        "INR 4,250",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "चार हज़ार दो सौ पचास रुपये",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hi-fare-2",
+      "group": "fare",
+      "language": "hi",
+      "paise": 179999,
+      "display": [
+        "INR 1,799.99",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "एक हज़ार सात सौ निन्यानवे रुपये और निन्यानवे पैसे",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hi-fare-3",
+      "group": "fare",
+      "language": "hi",
+      "paise": 500000,
+      "display": [
+        "INR 5,000",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "पाँच हज़ार रुपये",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hi-fare-4",
+      "group": "fare",
+      "language": "hi",
+      "paise": 250050,
+      "display": [
+        "INR 2,500.50",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "दो हज़ार पाँच सौ रुपये और पचास पैसे",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hinglish-fare-1",
+      "group": "fare",
+      "language": "hinglish",
+      "paise": 425000,
+      "display": [
+        "INR 4,250",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "चार हज़ार दो सौ पचास रुपये",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hinglish-fare-2",
+      "group": "fare",
+      "language": "hinglish",
+      "paise": 179999,
+      "display": [
+        "INR 1,799.99",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "एक हज़ार सात सौ निन्यानवे रुपये और निन्यानवे पैसे",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hinglish-fare-3",
+      "group": "fare",
+      "language": "hinglish",
+      "paise": 500000,
+      "display": [
+        "INR 5,000",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "पाँच हज़ार रुपये",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "hinglish-fare-4",
+      "group": "fare",
+      "language": "hinglish",
+      "paise": 250050,
+      "display": [
+        "INR 2,500.50",
+        "2027-02-05",
+        "07:10",
+        "09:20",
+        "3",
+        "SIM4021"
+      ],
+      "speech": [
+        "दो हज़ार पाँच सौ रुपये और पचास पैसे",
+        "सुबह सात दस बजे",
+        "पाँच फ़रवरी दो हज़ार सत्ताईस",
+        "तीन",
+        "S I M चार शून्य दो एक"
+      ]
+    },
+    {
+      "id": "unrelated_route",
+      "group": "reject",
+      "mutation": "unrelated_route",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "wrong_date",
+      "group": "reject",
+      "mutation": "wrong_date",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "wrong_passengers",
+      "group": "reject",
+      "mutation": "wrong_passengers",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "expired_quote",
+      "group": "reject",
+      "mutation": "expired_quote",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "invented_identifier",
+      "group": "reject",
+      "mutation": "invented_identifier",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "refund_mismatch",
+      "group": "reject",
+      "mutation": "refund_mismatch",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "no_outbound",
+      "group": "reject",
+      "mutation": "no_outbound",
+      "kind": "invalid_result"
+    },
+    {
+      "id": "ask-origin",
+      "group": "clarify",
+      "slot": "origin",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-destination",
+      "group": "clarify",
+      "slot": "destination",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-pnr",
+      "group": "clarify",
+      "slot": "pnr",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-travel_date",
+      "group": "clarify",
+      "slot": "travel_date",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-budget_paise",
+      "group": "clarify",
+      "slot": "budget_paise",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-passengers",
+      "group": "clarify",
+      "slot": "passengers",
+      "kind": "clarification"
+    },
+    {
+      "id": "ask-transcript",
+      "group": "clarify",
+      "slot": "transcript",
+      "kind": "clarification"
+    },
+    {
+      "id": "error-no_availability",
+      "group": "tool_error",
+      "error": "no_availability",
+      "kind": "tool_error"
+    },
+    {
+      "id": "error-timeout",
+      "group": "tool_error",
+      "error": "timeout",
+      "kind": "tool_error"
+    },
+    {
+      "id": "error-rate_limit",
+      "group": "tool_error",
+      "error": "rate_limit",
+      "kind": "tool_error"
+    },
+    {
+      "id": "error-stale_quote",
+      "group": "tool_error",
+      "error": "stale_quote",
+      "kind": "tool_error"
+    },
+    {
+      "id": "error-invalid_pnr",
+      "group": "tool_error",
+      "error": "invalid_pnr",
+      "kind": "tool_error"
+    },
+    {
+      "id": "error-malformed_response",
+      "group": "tool_error",
+      "error": "malformed_response",
+      "kind": "tool_error"
+    },
+    {
+      "id": "status-confirmed",
+      "group": "typed_tool",
+      "tool": "get_pnr_status",
+      "display": [
+        "confirmed",
+        "2",
+        "12951"
+      ],
+      "speech": [
+        "one two nine five one"
+      ]
+    },
+    {
+      "id": "delay",
+      "group": "typed_tool",
+      "tool": "get_train_running_status",
+      "display": [
+        "12952",
+        "13"
+      ],
+      "speech": [
+        "one two nine five two",
+        "thirteen minutes"
+      ]
+    },
+    {
+      "id": "refund",
+      "group": "typed_tool",
+      "tool": "calculate_refund",
+      "display": [
+        "INR 4,250.75",
+        "INR 120"
+      ],
+      "speech": [
+        "four thousand two hundred fifty rupees and seventy five paise",
+        "one hundred twenty rupees"
+      ]
+    },
+    {
+      "id": "policy",
+      "group": "typed_tool",
+      "tool": "get_cancellation_policy",
+      "display": [
+        "INR 1,500",
+        "2"
+      ],
+      "speech": [
+        "one thousand five hundred rupees",
+        "two hour"
+      ]
+    },
+    {
+      "id": "llm-timeout",
+      "group": "fallback",
+      "fault": "timeout",
+      "kind": "fallback"
+    },
+    {
+      "id": "invalid-plan",
+      "group": "fallback",
+      "fault": "invalid",
+      "kind": "fallback"
+    },
+    {
+      "id": "llm-unavailable",
+      "group": "fallback",
+      "fault": "provider",
+      "kind": "fallback"
+    },
+    {
+      "id": "retired-before-render",
+      "group": "cancellation"
+    },
+    {
+      "id": "cancel-plan",
+      "group": "cancellation"
+    },
+    {
+      "id": "pnr-speech-digits",
+      "group": "normalization",
+      "display": [
+        "0123456789"
+      ],
+      "speech": [
+        "zero one two three four five six seven eight nine"
+      ]
+    }
+  ]
+}
