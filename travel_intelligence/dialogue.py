@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-from .parsing import Extraction, Intent, IST, Slots, extract
+from .parsing import Extraction, Intent, IST, Slots, date_month_hint, extract
 from .registry import Registry, normalize
 from .tools import Dispatcher, INTENT_TO_TOOL, MockTravel, Request, ToolResult
 from .speculation import SearchDraft, request_for
@@ -47,6 +47,7 @@ class DialogueState(BaseModel):
     clarification_attempts: dict[str, int] = Field(default_factory=dict)
     last_tool_result: ToolResult | None = None
     last_tool_generation_id: int | None = None
+    active_search_generation_id: int | None = None
 
 
 class StructuredResult(BaseModel):
@@ -170,6 +171,8 @@ class TravelDialogue:
             new_journey = re.search(r"\bnew (?:flight|train|trip|journey|search)\b", normalized_turn)
             if previous.intent != recognized or different_route or new_journey:
                 state = DialogueState(session_id=previous.session_id)
+                if recognized not in ROUTE_INTENTS:
+                    state.active_search_generation_id = previous.active_search_generation_id
         mode_switch = (not parsed.reset and previous.intent in ROUTE_INTENTS and previous.mode
                        and explicit_mode and previous.mode != explicit_mode
                        and not parsed.intent.clarification_required
@@ -299,10 +302,13 @@ class TravelDialogue:
                 city = self.registry.entities[identifier].city
                 known = self.registry.locations(city, kind)
                 # Select a primary location only when the registry has one choice.
-                if len(known) == 1:
+                if context and context.city == city and context.kind == kind:
+                    identifier = context.id
+                elif len(known) == 1:
                     identifier = known[0].id
                 else:
                     identifier = None
+                    confirmed.pop(key, None)
                     state.ambiguous_entities[key] = [entity.id for entity in known]
                     state.pending_issues[key] = f"Which {kind} in {self.registry.entities[result.selected].name}?"
             if identifier:
@@ -331,6 +337,11 @@ class TravelDialogue:
             else:
                 state.pending_issues["passengers"] = "How many passengers in total?"
         state.confirmed = Slots(**confirmed)
+        if state.intent in ROUTE_INTENTS and (
+            state.mode != previous.mode or state.confirmed != previous.confirmed or parsed.issues
+            or any(key in state.pending_issues for key in ENTITY_SLOT)
+        ):
+            state.active_search_generation_id = None
         state.pending_issues.update(parsed.issues)
         for key in parsed.issues:
             state.provisional[key] = parsed.evidence.get(key, turn.transcript)
@@ -392,7 +403,12 @@ class TravelDialogue:
         now = reference.astimezone(IST)
         stage_clock = {"extraction_start": monotonic_ns()}
         started = perf_counter_ns()
-        parsed = await asyncio.to_thread(extract, turn.transcript, self.registry, now, turn.repairs)
+        pending = self.state.pending_clarification
+        date_slot = pending.slot if pending and pending.slot in ("travel_date", "return_date") else None
+        established = (getattr(self.state.confirmed, date_slot) if date_slot else None) or self.state.confirmed.travel_date
+        month = date_month_hint(self.state.provisional.get(date_slot, "")) if date_slot else None
+        parsed = await asyncio.to_thread(extract, turn.transcript, self.registry, now, turn.repairs,
+                                         established_date=established, established_month=month, pending_date=date_slot)
         parse_ms = (perf_counter_ns()-started)/1e6
         stage_clock["extraction_complete"] = monotonic_ns()
         if not current():
@@ -419,6 +435,8 @@ class TravelDialogue:
                 error = "invalid_request"
                 clarification = Clarification(slot="request", question="Could you confirm the route, dates and passenger counts?")
             else:
+                if state.intent in ROUTE_INTENTS:
+                    state.active_search_generation_id = None
                 stage_clock["tool_start"] = monotonic_ns()
                 if draft:
                     result = await draft.for_final(request, turn.generation_id, now, current)
@@ -432,6 +450,8 @@ class TravelDialogue:
         if result:
             state.last_tool_result = result
             state.last_tool_generation_id = turn.generation_id
+            if not result.error and (result.cards or result.offers):
+                state.active_search_generation_id = turn.generation_id
         state.pending_clarification = clarification
         slots = state.confirmed.model_copy(deep=True)
         self.result = StructuredResult(
@@ -560,6 +580,7 @@ class LiveTravel:
             "dialogue_state": {"mode": state.mode},
             "validated_slots": slots.model_dump(mode="json"),
         }
+        data["active_search_generation_id"] = state.active_search_generation_id
         entities = {slot: self.registry.entities.get(getattr(slots, slot)) for slot in ENTITY_SLOT}
         data["journey_cities"] = {}
         for slot, entity in entities.items():

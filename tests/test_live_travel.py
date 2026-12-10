@@ -131,6 +131,62 @@ class DialogueTests(unittest.IsolatedAsyncioTestCase):
                 await task
         self.assertNotIn("pending", live.snapshot("sample", lambda generation: generation == 2))
 
+    async def test_natural_date_answer_preserves_flight_route_and_party(self):
+        for answer in ("On 15th of December.", "Yeah, 15th of December.", "December ki pandrah tareekh"):
+            with self.subTest(answer=answer):
+                room = TravelDialogue("sample")
+                first = await self.consume(room, 1, "I would like to book a flight from Pune to Bhopal for two passengers.")
+                self.assertEqual(first.clarification.slot, "travel_date")
+                result = await self.consume(room, 2, answer)
+                self.assertEqual(result.tool_arguments.travel_date.isoformat(), "2026-12-15")
+                self.assertEqual((result.tool_arguments.origin, result.tool_arguments.destination), ("iata:PNQ", "iata:BHO"))
+                self.assertEqual(result.tool_arguments.passengers, 2)
+
+        room = TravelDialogue("sample")
+        await self.consume(room, 1, "Find flights from Pune to Bhopal.")
+        month = await self.consume(room, 2, "December.")
+        self.assertEqual(month.clarification.slot, "travel_date")
+        day = await self.consume(room, 3, "On the 15th.")
+        self.assertEqual(day.tool_arguments.travel_date.isoformat(), "2026-12-15")
+        day = await self.consume(room, 4, "Actually, on the 16th.")
+        self.assertEqual(day.tool_arguments.travel_date.isoformat(), "2026-12-16")
+
+    async def test_station_and_airport_corrections_keep_other_canonical_endpoint(self):
+        room = TravelDialogue("sample")
+        initial = await self.consume(room, 1, "Find evening trains from Pune Junction to Bhopal Junction tomorrow for two passengers.")
+        self.assertEqual(initial.tool_arguments.destination, "rail:BPL")
+        await self.consume(room, 2, "AC 3 Tier, budget 5000 rupees.")
+        changed = await self.consume(room, 3, "Actually make it from Mumbai to Bhopal.")
+        self.assertEqual(changed.clarification.slot, "origin")
+        self.assertEqual(changed.validated_slots.destination, "rail:BPL")
+        self.assertIsNone(changed.dialogue_state.active_search_generation_id)
+        ready = await self.consume(room, 4, "CSMT.")
+        req = ready.tool_arguments
+        self.assertEqual((req.origin, req.destination), ("rail:CSMT", "rail:BPL"))
+        self.assertEqual((req.passengers, req.travel_class, req.budget_paise, req.departure_time),
+                         (2, "3ac", 500000, "evening"))
+        self.assertEqual(req.travel_date.isoformat(), "2026-12-11")
+
+        room = TravelDialogue("sample")
+        await self.consume(room, 1, "Find flights from Pune Airport to Bhopal tomorrow for two passengers.")
+        changed = await self.consume(room, 2, "Actually make it from Mumbai to Bhopal.")
+        self.assertEqual((changed.tool_arguments.origin, changed.tool_arguments.destination), ("iata:BOM", "iata:BHO"))
+        self.assertEqual(changed.tool_arguments.passengers, 2)
+        self.assertEqual(changed.tool_arguments.travel_date.isoformat(), "2026-12-11")
+
+    async def test_acknowledgements_preserve_active_results_until_replacement(self):
+        room = TravelDialogue("sample")
+        search = await self.consume(room, 1, "Find flights from Pune to Bhopal tomorrow.")
+        self.assertEqual(search.dialogue_state.active_search_generation_id, 1)
+        for i, answer in enumerate(("Okay.", "Thank you.", "Cool.", "All right."), 2):
+            ack = await self.consume(room, i, answer)
+            self.assertIsNone(ack.tool_arguments)
+            self.assertEqual(ack.dialogue_state.active_search_generation_id, 1)
+        updated = await self.consume(room, 6, "Actually on December 15.")
+        self.assertEqual(updated.dialogue_state.active_search_generation_id, 6)
+        reset = await self.consume(room, 7, "Start over.")
+        self.assertIsNone(reset.dialogue_state.active_search_generation_id)
+
     def test_mumbai_aliases(self):
         registry = Registry()
         for alias in ("BOM", "Bombay Airport", "Chhatrapati Shivaji Airport",
@@ -216,6 +272,48 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(failed.error, expected)
                     self.assertFalse(failed.cards)
                     self.assertFalse(failed.simulated)
+        finally:
+            await backend.close()
+
+    async def test_goa_express_aliases_follow_service_origin_date(self):
+        backend = LiveProviders(Registry(), "air", "rail")
+        def row(number, arrive="19:10"):
+            return {"train": {"number": number, "name": "Goa Express"},
+                    "from": {"code": "PUNE", "departure": "04:30", "day": 2},
+                    "to": {"code": "BPL", "arrival": arrive, "day": 2}}
+        try:
+            for travel_date, wanted, alias in [("2026-12-15", "12779", "17379"),
+                                               ("2027-01-01", "12779", "17379"),
+                                               ("2027-01-02", "17379", "12779")]:
+                request = Request(tool="search_trains", origin="rail:PA", destination="rail:BPL",
+                                  travel_date=travel_date)
+                with patch("travel_intelligence.providers.JsonProvider.get", return_value={"data": {
+                    "trains": [row("17379"), row("12779"), row("12951")]}}):
+                    result = await backend.execute(request, NOW)
+                self.assertEqual({card.service_number for card in result.cards}, {wanted, "12951"})
+                self.assertEqual(next(card.provider_aliases for card in result.cards if card.service_number == wanted), [alias])
+            with patch("travel_intelligence.providers.JsonProvider.get", return_value={"data": {
+                "trains": [row("17379", "19:12"), row("12779")]}}):
+                conflict = await backend.execute(request, NOW)
+            self.assertEqual(len(conflict.cards), 2)
+        finally:
+            await backend.close()
+
+    async def test_live_greeting_and_concise_grounded_train_reply(self):
+        backend = LiveProviders(Registry(), "air", "rail")
+        try:
+            room = TravelDialogue("sample", backend.registry, Dispatcher(backend))
+            renderer = GroundedRenderer(backend.registry)
+            greeting = await DialogueTests.consume(self, room, 1, "Hi!")
+            self.assertEqual(renderer.render(greeting, "en", concise=True).speech, ("Hi! Where would you like to travel?",))
+            rows = [{"train": {"number": str(12340+i), "name": "Test Express"},
+                     "from": {"code": "PUNE", "departure": "04:30", "day": 1},
+                     "to": {"code": "BPL", "arrival": "19:10", "day": 1}} for i in range(4)]
+            with patch("travel_intelligence.providers.JsonProvider.get", return_value={"data":{"trains": rows}}):
+                result = await DialogueTests.consume(self, room, 2,
+                                                      "Find trains from Pune to Bhopal Junction tomorrow.")
+            self.assertEqual(renderer.render(result, "en", concise=True).speech,
+                             ("I found four trains for tomorrow. Ticket prices aren't available.",))
         finally:
             await backend.close()
 

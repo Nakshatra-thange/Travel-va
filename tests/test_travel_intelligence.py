@@ -81,6 +81,43 @@ class ParserTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read("tomorrow", datetime(2026, 12, 10))
 
+    def test_natural_dates_in_english_hindi_and_hinglish(self):
+        for expected, phrases in {
+            "2026-12-15": ("15th of December", "December fifteenth", "15 December", "On December 15",
+                           "Fifteenth December", "Yeah, 15th of December", "Pandrah December",
+                           "December ki pandrah tareekh", "15 दिसंबर", "पंद्रह दिसंबर", "१५ दिसम्बर", "15/12/2026",
+                           "Find a flight from Pune to Bhopal on the fifteenth of December"),
+            "2026-12-11": ("Tomorrow", "Kal"),
+            "2026-12-12": ("Day after tomorrow", "Parso", "This Saturday"),
+            "2026-12-13": ("In three days", "तीन दिन बाद"),
+            "2026-12-14": ("Next Monday",),
+        }.items():
+            for phrase in phrases:
+                with self.subTest(phrase=phrase):
+                    parsed = self.read(phrase)
+                    self.assertEqual(parsed.slots.travel_date.isoformat(), expected)
+                    self.assertFalse(parsed.issues)
+        parsed = self.read("Find flight on 15 December from Pune to Bhopal")
+        self.assertIsNone(parsed.slots.flight_number)
+        parsed = self.read("Find trains from Pune to Bhopal day after tomorrow")
+        self.assertEqual(parsed.slots.destination, "Bhopal")
+        self.assertEqual(parsed.slots.travel_date.isoformat(), "2026-12-12")
+
+    def test_date_boundaries_past_and_ambiguous_dates(self):
+        for phrase in ("31 November", "29 February 2027", "December 9 2026", "yesterday",
+                       "15/12/26", "On the 15th", "December 15 or December 16"):
+            with self.subTest(phrase=phrase):
+                self.assertIn("travel_date", self.read(phrase).issues)
+        self.assertEqual(self.read("December 9").slots.travel_date.isoformat(), "2027-12-09")
+        self.assertEqual(self.read("29 February").slots.travel_date.isoformat(), "2028-02-29")
+        for ref, phrase, expected in [
+            (datetime(2026, 12, 31, 23, tzinfo=IST), "tomorrow", "2027-01-01"),
+            (datetime(2027, 1, 31, 23, tzinfo=IST), "day after tomorrow", "2027-02-02"),
+            (datetime(2028, 2, 28, 23, tzinfo=IST), "tomorrow", "2028-02-29"),
+            (datetime.fromisoformat("2026-12-10T20:00:00+00:00"), "tomorrow", "2026-12-12"),
+        ]:
+            self.assertEqual(self.read(phrase, ref).slots.travel_date.isoformat(), expected)
+
     def test_breakdown_correction_and_identifier_distinction(self):
         parsed = self.read("Do adults aur ek child")
         self.assertEqual((parsed.slots.adults, parsed.slots.children, parsed.slots.passengers), (2,1,3))

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { duration, inr, overnight, providerAttribution, publicCode, travelClass, travellerCount } from '../web/product.js';
-import { captureOptions, microphoneError } from '../web/app.js';
+import { captureOptions, currentSearchGeneration, microphoneError } from '../web/app.js';
 
 test('microphone permission denial explains how to retry', () => {
   for (const name of ['NotAllowedError', 'PermissionDeniedError']) {
@@ -63,4 +63,14 @@ test('product formatting preserves Indian route codes, fares and overnight arriv
   assert.deepEqual([1, 3].map(travellerCount), ['1 traveller', '3 travellers']);
   assert.equal(overnight('2026-12-11T17:30:00Z', '2026-12-11T20:30:00Z'), 1);
   assert.equal(overnight('2026-12-11T08:00:00+05:30', '2026-12-11T17:00:00+05:30'), 0);
+});
+
+
+test('active search holds through acknowledgements and clears on journey changes', () => {
+  const session = {};
+  assert.equal(currentSearchGeneration(session, {active_search_generation_id: 1}, 1), 1);
+  assert.equal(currentSearchGeneration(session, null, 2), 1);
+  assert.equal(currentSearchGeneration(session, {active_search_generation_id: 1}, 2), 1);
+  assert.equal(currentSearchGeneration(session, {active_search_generation_id: null}, 3), null);
+  assert.equal(currentSearchGeneration(session, {active_search_generation_id: 4}, 4), 4);
 });

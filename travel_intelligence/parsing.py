@@ -107,6 +107,21 @@ MONTHS = "january february march april may june july august september october no
 MONTH_INDEX = {m: i for i, m in enumerate(MONTHS, 1)}
 MONTH_INDEX.update({m[:3]: i for i, m in enumerate(MONTHS, 1)})
 MONTH_INDEX.update(dict(zip("जनवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split(), range(1, 13))))
+MONTH_INDEX.update(dict(zip(
+    "janvari farvari march aprail mai joon julai agast sitambar aktubar navambar disambar".split(), range(1, 13)
+)))
+MONTH_INDEX.update({"sept": 9, "जन्वरी": 1, "फ़रवरी": 2, "सितम्बर": 9, "अक्तूबर": 10,
+                    "नवम्बर": 11, "दिसम्बर": 12, "decembar": 12, "december": 12})
+EN_ORDINALS = dict(zip(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth "
+    "fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(), range(1, 21)
+))
+EN_ORDINALS["thirtieth"] = 30
+DATE_WORDS = UNITS | TENS | EN_ORDINALS | dict(zip(
+    "इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस इकतीस".split(),
+    (*range(21, 30), 31)
+)) | dict(zip("ikkees bais teis chaubees pachis chhabbees sattais atthais untees iktees".split(),
+              (*range(21, 30), 31))) | {"पन्द्रह": 15, "पंद्रा": 15}
 WEEK = "monday tuesday wednesday thursday friday saturday sunday".split()
 WEEKDAY = {name: i for i, name in enumerate(WEEK)}
 WEEKDAY.update(dict(zip("सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार रविवार".split(), range(7))))
@@ -174,39 +189,103 @@ def numbers(text):
             index += 1
 
 
+MONTH_PATTERN = "|".join(sorted(MONTH_INDEX, key=len, reverse=True))
+DAY_WORD_PATTERN = "|".join(sorted(DATE_WORDS, key=len, reverse=True))
+DAY_PATTERN = (
+    rf"(?:\d{{1,3}}(?:st|nd|rd|th)?|(?:twenty|thirty)[ -](?:{DAY_WORD_PATTERN})|{DAY_WORD_PATTERN})"
+)
 DATE_PAT = re.compile(
-    r"\b(?:today|tomorrow|day after tomorrow|yesterday|kal|parso|aaj)\b|आज|कल|परसों|"
-    r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)|"
-    r"(?<!\d)\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{4})?(?!\d)|"
-    r"(?<!\w)\d{1,2}(?:st|nd|rd|th)?\s+(?:" + "|".join(MONTH_INDEX) + r")(?!\w)(?:\s+\d{4})?|"
-    r"(?<!\w)(?:(?:next|agle|agli|agla|अगले|अगली)\s+)?(?:" + "|".join(WEEKDAY) + r")(?!\w)",
+    rf"(?<!\w)(?:(?P<relative>(?:the\s+)?day after tomorrow|today|tomorrow|yesterday|aaj|kal|"
+    rf"parso[n]?|parsu|आज|कल|परसों|परसो)|"
+    rf"in\s+(?P<days>{DAY_PATTERN})\s+days?|(?P<days_hi>{DAY_PATTERN})\s+(?:din\s+baad|दिन\s+बाद)|"
+    rf"(?P<iso>\d{{4}}-\d{{2}}-\d{{2}})|"
+    rf"(?P<numeric>\d{{1,2}}(?P<sep>[/.-])\d{{1,2}}(?:(?P=sep)\d{{2,4}})?)(?![\d/.-]\d)|"
+    rf"(?P<day_first>{DAY_PATTERN})\s+(?:(?:of|ki|की|tareekh|tarikh|तारीख|तारीख़)\s+)*(?P<month_after>{MONTH_PATTERN})"
+    rf"(?:\s+(?P<year_after>\d{{4}})(?!\w))?|"
+    rf"(?P<month_first>{MONTH_PATTERN})\s+(?:(?:the|ki|की)\s+)?(?P<day_after>{DAY_PATTERN})"
+    rf"(?:(?:,\s*|\s+)(?P<year_first>\d{{4}})(?!\w))?(?:\s+(?:tareekh|tarikh|तारीख़?)(?!\w))?|"
+    rf"(?:(?P<week_prefix>next|this|agle|agli|agla|iss|is|अगले|अगली|इस)\s+)?"
+    rf"(?P<weekday>{'|'.join(WEEKDAY)})|"
+    rf"(?P<day_only>(?:on\s+(?:the\s+)?|the\s+)\d{{1,2}}(?:st|nd|rd|th)"
+    rf"(?!\s+(?:(?:of|ki|की)\s+)?(?:{MONTH_PATTERN})(?!\w))))(?!\w)",
     re.IGNORECASE,
 )
 
 
-def date_value(raw, today):
+def date_number(raw):
     token = raw.casefold()
-    if token == "yesterday":
-        return today - timedelta(days=1)
-    if token in ("today", "aaj", "आज", "tomorrow", "kal", "कल", "day after tomorrow", "parso", "परसों"):
-        days = 0 if token in ("today", "aaj", "आज") else 2 if token in ("day after tomorrow", "parso", "परसों") else 1
-        return today + timedelta(days=days)
-    if token.split()[-1] in WEEKDAY:
-        delta = (WEEKDAY[token.split()[-1]] - today.weekday()) % 7
-        return today + timedelta(days=delta or 7)
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", token):
-        return date.fromisoformat(token)
-    if re.fullmatch(r"\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{4})?", token):
-        parts = [int(x) for x in re.split(r"[/.-]", token)]
-        day, month = parts[:2]
-        year = parts[2] if len(parts) > 2 else today.year
-        chosen = date(year, month, day)
-        return chosen.replace(year=year+1) if len(parts) == 2 and chosen < today else chosen
-    fields = token.split()
-    day = int(re.match(r"\d+", fields[0]).group())
-    year = int(fields[2]) if len(fields) > 2 else today.year
-    chosen = date(year, MONTH_INDEX[fields[1]], day)
-    return chosen.replace(year=year+1) if len(fields) == 2 and chosen < today else chosen
+    if re.fullmatch(r"\d{1,3}(?:st|nd|rd|th)?", token):
+        digit = re.match(r"\d+", token).group()
+        value = int(digit)
+        suffix = token[len(digit):]
+        expected = "th" if 11 <= value % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(value % 10, "th")
+        if not suffix or suffix == expected:
+            return value
+    parts = re.split("[ -]", token)
+    if len(parts) == 2 and parts[0] in ("twenty", "thirty") and 1 <= DATE_WORDS.get(parts[1], 0) <= 9:
+        return DATE_WORDS[parts[0]] + DATE_WORDS[parts[1]]
+    return DATE_WORDS[token]
+
+
+def calendar_date(today, day, month, year=None):
+    if year is not None:
+        return date(year, month, day)
+    # A leap year validates the month/day pair before looking for an occurrence.
+    date(2000, month, day)
+    for year in range(today.year, min(today.year + 9, 10000)):
+        try:
+            chosen = date(year, month, day)
+        except ValueError:  # February 29 in a non-leap year.
+            continue
+        if chosen >= today:
+            return chosen
+    raise ValueError("No future occurrence")
+
+
+def date_month_hint(raw):
+    match = re.fullmatch(rf"(?:(?:yeah|yes|on|in|haan)[, ]+)*(?P<month>{MONTH_PATTERN})",
+                         raw.strip(" .!?।"), re.I)
+    return MONTH_INDEX[match["month"].casefold()] if match else None
+
+
+def date_value(raw, today, established_date=None, established_month=None):
+    match = DATE_PAT.fullmatch(digits(raw).strip())
+    if not match:
+        raise ValueError("Unrecognized date")
+    fields = match.groupdict()
+    if relative := fields["relative"]:
+        token = relative.casefold().removeprefix("the ")
+        offsets = {"yesterday": -1, "today": 0, "aaj": 0, "आज": 0,
+                   "tomorrow": 1, "kal": 1, "कल": 1}
+        return today + timedelta(days=offsets.get(token, 2))
+    if number := fields["days"] or fields["days_hi"]:
+        return today + timedelta(days=date_number(number))
+    if weekday := fields["weekday"]:
+        delta = (WEEKDAY[weekday.casefold()] - today.weekday()) % 7
+        prefix = (fields["week_prefix"] or "").casefold()
+        if prefix in {"this", "is", "iss", "इस"}:
+            delta = WEEKDAY[weekday.casefold()] - today.weekday()
+        else:
+            delta = delta or 7
+        return today + timedelta(days=delta)
+    if fields["iso"]:
+        return date.fromisoformat(fields["iso"])
+    if fields["numeric"]:
+        day, month, *years = fields["numeric"].split(fields["sep"])
+        if years and len(years[0]) != 4:
+            raise ValueError("Use a four-digit year")
+        return calendar_date(today, int(day), int(month), int(years[0]) if years else None)
+    if fields["day_only"]:
+        day = date_number(digits(raw.split()[-1]))
+        if established_month:
+            return calendar_date(today, day, established_month)
+        if not established_date:
+            raise ValueError("No established month")
+        return date(established_date.year, established_date.month, day)
+    month = fields["month_after"] or fields["month_first"]
+    day = fields["day_first"] or fields["day_after"]
+    year = fields["year_after"] or fields["year_first"]
+    return calendar_date(today, date_number(day), MONTH_INDEX[month.casefold()], int(year) if year else None)
 
 
 TAIL = r"\b(?:today|tomorrow|yesterday|kal|aaj|parso|next|agle|on|budget|under|for|at|in the|morning|evening|tonight|return|after|before|instead|please|chahiye|jaana|jana|jane|jaani|chale|travel|ticket[s]?|passenger[s]?)\b|कल|आज|बजट|जाना|चाहिए|सुबह|शाम"
@@ -220,7 +299,8 @@ ROUTE_SUFFIX = re.compile(
 
 def route_text(raw):
     # Constrain fuzzy retrieval to a route phrase, never the entire transcript.
-    head = WORD_AFTER_ROUTE.split(ROUTE_SUFFIX.split(raw, maxsplit=1)[0], 1)[0]
+    head = DATE_PAT.split(raw, maxsplit=1)[0]
+    head = WORD_AFTER_ROUTE.split(ROUTE_SUFFIX.split(head, maxsplit=1)[0], 1)[0]
     head = re.split(r"[,;!?।]|\s+(?=\d)", head, maxsplit=1)[0]
     return head.strip(" .:-")
 
@@ -272,7 +352,7 @@ def routes(text, registry, correction):
     return {key: value for key, value in result.items() if value}
 
 
-def extract(text, registry, reference: datetime, repair_markers=()):
+def extract(text, registry, reference: datetime, repair_markers=(), *, established_date=None, established_month=None, pending_date=None):
     if reference.tzinfo is None:
         raise ValueError("reference must be timezone aware")
     today = reference.astimezone(IST).date()
@@ -291,18 +371,22 @@ def extract(text, registry, reference: datetime, repair_markers=()):
     for key, value in routes(text, registry, correction).items():
         put(key, value, value)
     dates = list(DATE_PAT.finditer(text))
-    for index, match in enumerate(dates):
+    date_answer_slot = pending_date if not {"origin", "destination"} & slots.keys() else None
+    if date_answer_slot and not dates and date_month_hint(text):
+        issues[date_answer_slot] = "Which day of that month would you like to travel?"
+        evidence[date_answer_slot] = raw_text
+    for match in dates:
         before = text[max(0, match.start()-24):match.start()]
-        key = "return_date" if re.search(r"return|wapas|वापसी|लौटना", before, re.I) else "travel_date"
-        if index and key in slots:
+        key = "return_date" if re.search(r"return|wapas|वापसी|लौटना", before, re.I) else date_answer_slot or "travel_date"
+        if key in slots or key in issues:
             issues[key] = "Which travel date should I use?"
             continue
         try:
-            value = date_value(match.group(), today)
+            value = date_value(match.group(), today, established_date, established_month)
             if value < today:
                 raise ValueError()
             put(key, value, match.group(), match.start())
-        except (ValueError, KeyError):
+        except (ValueError, KeyError, OverflowError):
             issues[key] = "What is the correct travel date?"
 
     identifier_spans = []
@@ -312,7 +396,7 @@ def extract(text, registry, reference: datetime, repair_markers=()):
         ("flight_number", r"\b(?:flight|फ्लाइट)\s*(?:number|no\.?)?\s*([A-Za-z0-9]{2,3}\s*\d{1,4})\b"),
     ):
         match = re.search(pattern, text, re.I)
-        if match:
+        if match and not any(match.start(1) < d.end() and match.end(1) > d.start() for d in dates):
             identifier_spans.append(match.span(1))
             value = re.sub(r"[ -]", "", match[1]).upper()
             if key == "pnr" and len(value) != 10:

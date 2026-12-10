@@ -1,7 +1,7 @@
 """Bounded app-local adapters for Aviationstack tracking and RailRadar schedules."""
 
 import re
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Protocol
 
 from aiohttp import ClientError, ClientSession, ClientTimeout
@@ -157,6 +157,27 @@ def rail_card(row, request, registry):
                       passengers=request.passengers, requested_class=request.travel_class)
 
 
+# Northern Railway notice 1523 and South Western Railway notice 1398.
+GOA_EXPRESS_CUTOVER = date(2027, 1, 1)
+
+
+def collapse_goa_express(cards, boarding_days):
+    """Use the published number for the service's origin date when both aliases agree."""
+    for (number, departure), old in tuple(cards.items()):
+        if number != "12779":
+            continue
+        new_key = "17379", departure
+        new = cards.get(new_key)
+        day = boarding_days.get((number, departure))
+        if (not new or not isinstance(day, int) or day < 1 or boarding_days.get(new_key) != day
+                or (old.origin, old.destination, old.arrival) != (new.origin, new.destination, new.arrival)):
+            continue
+        start_date = departure.astimezone(IST).date() - timedelta(days=day-1)
+        winner, alias = (new, old) if start_date >= GOA_EXPRESS_CUTOVER else (old, new)
+        winner.provider_aliases.append(alias.service_number)
+        del cards[alias.service_number, departure]
+
+
 def timed_match(card, request):
     for field in ("departure", "arrival"):
         preference = getattr(request, field+"_time")
@@ -251,6 +272,7 @@ class LiveProviders:
             if not isinstance(rows, list):
                 raise ToolFailure("malformed_response")
             cards = {}
+            boarding_days = {}
             malformed = 0
             for row in rows:
                 try:
@@ -266,7 +288,12 @@ class LiveProviders:
                         city = self.registry.entities.get("city:"+entity.city)
                         if city and not getattr(card, side+"_city"):
                             setattr(card, side+"_city", city.name)
-                    cards.setdefault((card.service_number, card.departure), card)
+                    key = card.service_number, card.departure
+                    cards.setdefault(key, card)
+                    if source.data_type == "rail_schedule" and card.service_number in {"12779", "17379"}:
+                        boarding_days.setdefault(key, row["from"]["day"])
+            if boarding_days:
+                collapse_goa_express(cards, boarding_days)
             if rows and malformed == len(rows):
                 raise ToolFailure("malformed_response")
             if not cards:

@@ -141,6 +141,7 @@ class TravelCard(BaseModel):
     passengers: int = Field(ge=1, le=99)
     requested_class: str | None = None
     confirmed_class: str | None = None
+    provider_aliases: list[str] = Field(default_factory=list)
     origin_code: str | None = None
     destination_code: str | None = None
     fare_per_person_paise: int | None = Field(default=None, gt=0)

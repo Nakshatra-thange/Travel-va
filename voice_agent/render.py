@@ -1,7 +1,7 @@
 """Deterministic response grounding and value-specific speech rendering."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 import re
 
 from travel_intelligence.tools import CancellationPolicy, PNRStatus, RefundQuote, RunningStatus
@@ -138,9 +138,9 @@ TOPICS = {
     "connections": ("Check the transfer requirements with your carrier before choosing a connection.",
                     "कनेक्शन चुनने से पहले ट्रांसफ़र की आवश्यकताएँ कैरियर से जाँचें।",
                     "Connection choose karne se pehle transfer rules carrier se check kar lijiye."),
-    "support": ("I can help with simulated flights, trains, fares, and travel status. What would you like to check?",
-                "मैं सिम्युलेटेड उड़ान, ट्रेन, किराये और यात्रा की स्थिति में मदद कर सकता हूँ। आप क्या देखना चाहेंगे?",
-                "Main simulated flights, trains, fares aur status mein help kar sakta hoon. Aap kya check karna chahenge?"),
+    "support": ("I can look up flights and trains. Where would you like to travel?",
+                "मैं उड़ानें और ट्रेनें खोज सकता हूँ। आप कहाँ जाना चाहेंगे?",
+                "Main flights aur trains dhoond sakta hoon. Aap kahan jaana chahenge?"),
 }
 CLARIFY = {
     "origin": ("Where are you leaving from?", "आप कहाँ से निकलेंगे?", "Aap kahan se niklenge?"),
@@ -282,7 +282,14 @@ class GroundedRenderer:
             return Reply(result.session_id, result.turn_id, result.generation_id, language, " ".join(parts), tuple(parts), kind)
 
         tool = result.tool_result
+        if re.fullmatch(r"(?:hi|hello|hey|namaste|namaskar|नमस्ते|नमस्कार)[.!? ]*",
+                        result.committed_transcript.strip(), re.I):
+            return text((pick(language, "Hi! Where would you like to travel?", "नमस्ते! आप कहाँ जाना चाहेंगे?",
+                              "Hi! Aap kahan jaana chahenge?"),), "greeting")
         if result.intent.confidence == "unrelated":
+            if re.fullmatch(r"(?:okay|ok|cool|all right|alright|thanks|thank you)[.! ]*",
+                            result.committed_transcript.strip(), re.I):
+                return text((pick(language, "Of course.", "ज़रूर।", "Zaroor."),), "unrelated")
             return text((pick(language, "I’ll keep your current journey. Tell me if you want to change anything.",
                               "मैं आपकी मौजूदा यात्रा रखूँगा। कोई बदलाव चाहिए तो बताइए।",
                               "Main current journey rakhunga. Koi change chahiye toh bataiye."),), "unrelated")
@@ -324,7 +331,10 @@ class GroundedRenderer:
                                   "मैंने आपका बजट नोट किया है। इस खोज के लिए टिकट का किराया उपलब्ध नहीं है।",
                                   "Budget note kar liya hai. Is search ke liye ticket price available nahi hai.")
                 else:
-                    spoken = pick(language, f"I found {number(n, language)} {kind}. Fares are unavailable.",
+                    tomorrow = result.validated_slots.travel_date == result.reference_time.date() + timedelta(days=1)
+                    label = ("train" if n == 1 else "trains") if tool.source.data_type == "rail_schedule" else kind
+                    when = " for tomorrow" if tomorrow else ""
+                    spoken = pick(language, f"I found {number(n, language)} {label}{when}. Ticket prices aren't available.",
                                   f"{number(n, language)} परिणाम मिले। किराया उपलब्ध नहीं है।",
                                   f"{number(n, language)} {kind} mile. Fare available nahi hai.")
                 return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
@@ -345,6 +355,14 @@ class GroundedRenderer:
                 return text((pick(language, *TOPICS["support"]),), "unsupported" if result.intent.confidence == "unsupported_action" else "clarification")
             attempts = result.dialogue_state.clarification_attempts.get(slot, clarification.attempts)
             prompt = clarification_prompt(slot, language, attempts=attempts, exhausted=clarification.exhausted)
+            if slot in ("travel_date", "return_date") and not clarification.exhausted:
+                if clarification.question.startswith("Which day of that month"):
+                    prompt = pick(language, clarification.question, "उस महीने की कौन सी तारीख़?",
+                                  "Us maheene ki kaunsi tareekh?")
+                elif clarification.question.startswith(("Which travel date", "What is the correct travel date")):
+                    prompt = pick(language, "Which date should I use? You can say the day and month.",
+                                  "कौन सी तारीख़ चुनूँ? दिन और महीना बताइए।",
+                                  "Kaunsi tareekh chahiye? Din aur maheena bataiye.")
             options = [self.registry.entities[key] for key in clarification.options[:3]
                        if key in self.registry.entities]
             if concise and len(options) == 1 and clarification.candidates_from_evidence and not clarification.exhausted:

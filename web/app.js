@@ -119,6 +119,13 @@ function instrumentPlayback(session, element, trackSid = '') {
 }
 
 
+export function currentSearchGeneration(session, travel, fallback) {
+  if (travel && Object.hasOwn(travel, 'active_search_generation_id')) {
+    session.searchGeneration = travel.active_search_generation_id;
+  }
+  return Object.hasOwn(session, 'searchGeneration') ? session.searchGeneration : fallback;
+}
+
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
@@ -221,7 +228,8 @@ function initialize() {
     ui['conversation-empty'].hidden = !!agent.history.length || !!travel?.pending;
     if (ui['agent-state'].textContent !== state) ui['agent-state'].textContent = state;
     syncVoice(state);
-    const history = JSON.stringify([currentGeneration, agent.history]);
+    const searchGeneration = currentSearchGeneration(session, travel, currentGeneration);
+    const history = JSON.stringify([searchGeneration, agent.history]);
     if (session.agentHistory !== history) {
       session.agentHistory = history;
       const last = agent.history.at(-1);
@@ -252,7 +260,7 @@ function initialize() {
           item.append(indicator);
         }
         if (turn.structured_cards?.length && turn.agent) {
-          const active = currentGeneration === turn.generation_id;
+          const active = searchGeneration === turn.generation_id;
           const outbound = turn.structured_cards.filter(card => card.leg !== 'return');
           const inbound = turn.structured_cards.filter(card => card.leg === 'return');
           if (outbound.length) item.append(resultGroup(outbound, turn.source_metadata, active, inbound.length ? 'Outbound' : ''));
