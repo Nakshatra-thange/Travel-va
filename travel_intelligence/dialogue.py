@@ -124,14 +124,53 @@ class TravelDialogue:
         self.state = DialogueState(session_id=session_id)
         self.result = None
 
+    def pending_answer(self, turn, parsed, previous, context, today):
+        pending = previous.pending_clarification
+        if not pending or not turn.transcript.strip() or parsed.intent.confidence == "unsupported_action":
+            return None
+        slot = pending.slot
+        text = normalize(turn.transcript)
+        values = parsed.slots.model_dump(exclude_none=True)
+        if slot in ENTITY_SLOT and not values and not parsed.issues:
+            if text in AFFIRMATIVE and len(pending.options) == 1:
+                return ContextUpdate(action="CONFIRM", values={slot: pending.options[0]})
+            kind = "station" if previous.mode == "rail" else "airport" if previous.mode == "air" else None
+            identifier = self.registry.resolve(turn.transcript, kind=kind, stage="exact").selected
+            if identifier and (not pending.options or identifier in pending.options or
+                               identifier == "city:" + (canonical_city(previous, slot, self.registry) or "")):
+                return ContextUpdate(action="SET", values={slot: identifier})
+        if slot in ("travel_date", "return_date"):
+            if not values and not parsed.issues and context.action == "KEEP" and context.reference == slot:
+                established = getattr(previous.confirmed, slot)
+                if established and established >= today:
+                    return ContextUpdate(action="SET", values={slot: established}, reference=slot)
+        if set(values) != {slot} or parsed.issues or slot not in ("travel_date", "return_date", "passengers", "travel_class"):
+            return None
+        evidence = normalize(parsed.evidence.get(slot, ""))
+        if not evidence:
+            return None
+        pattern = re.escape(evidence)
+        if slot in ("travel_date", "return_date"):
+            pattern = r"(?:(?:yes|yeah|on|for) )*" + pattern
+        elif slot == "passengers":
+            pattern += r" (?:passengers?|people|tickets?|travellers?|travelers?)"
+        if re.fullmatch(pattern + r"(?: please)?", text):
+            return ContextUpdate(action="SET", values=values)
+        return None
+
     def apply(self, turn, parsed, now, stage_clock=None, previous=None, contextual=None):
         resolution_ms = 0.0
         previous = previous if previous is not None else self.state
         recognized = parsed.intent.name
         previous_turns = [*previous.previous_turns, previous.turn_id][-12:] if previous.turn_id else []
-        if (getattr(turn, "reason", "") in ("timeout_without_resumed_segment", "missing_transcript",
-                                                   "incomplete_transcript")
-                or getattr(turn, "history_truncated", False) or getattr(turn, "used_partial", False)):
+        reason = getattr(turn, "reason", "")
+        hard_failure = reason in {"missing_transcript", "incomplete_transcript"} or getattr(turn, "history_truncated", False)
+        partial_evidence = reason == "timeout_without_resumed_segment" or getattr(turn, "used_partial", False)
+        context = contextual or contextual_update(turn.transcript, previous, parsed, self.registry, now.date())
+        answer = self.pending_answer(turn, parsed, previous, context, now.date()) if not hard_failure and (
+            partial_evidence or context.action == "KEEP" and context.reference in {"travel_date", "return_date"}
+        ) else None
+        if hard_failure or (partial_evidence and answer is None):
             state = previous.model_copy(deep=True)
             state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
             state.incomplete_fields = list(parsed.slots.model_dump(exclude_none=True))
@@ -155,7 +194,7 @@ class TravelDialogue:
                 "mode": prior_mode, "confirmed": prior, "pending_clarification": None,
                 "pending_issues": {}, "provisional": {}, "ambiguous_entities": {},
             })
-        context = contextual or contextual_update(turn.transcript, previous, parsed, self.registry, now.date())
+        context = answer or context
         state = previous.model_copy(deep=True)
         state.last_update = context
         state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
@@ -593,6 +632,9 @@ class TravelDialogue:
         if self.debug:
             trace = {"turn_id": turn.turn_id, "generation_id": turn.generation_id, "transcript": turn.transcript,
                      "raw_asr": [getattr(event, "raw", None) for event in getattr(turn, "raw_history", ())],
+                     "turn_validation": {"reason": getattr(turn, "reason", None),
+                                         "used_partial": getattr(turn, "used_partial", False),
+                                         "history_truncated": getattr(turn, "history_truncated", False)},
                      "before": previous.model_dump(mode="json")}
         pending = previous.pending_clarification
         date_slot = pending.slot if pending and pending.slot in ("travel_date", "return_date") else None
