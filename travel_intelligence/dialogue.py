@@ -9,9 +9,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
+from .context import (ContextUpdate, canonical_city, contextual_update, interpretation_payload,
+                      needs_interpreter, validate_interpretation)
 from .parsing import Extraction, Intent, IST, Slots, date_month_hint, extract
 from .registry import Registry, normalize
-from .tools import Dispatcher, INTENT_TO_TOOL, MockTravel, Request, ToolResult
+from .tools import Dispatcher, INTENT_TO_TOOL, MockTravel, Offer, Request, ToolResult, TravelCard
 from .speculation import SearchDraft, request_for
 
 
@@ -48,6 +50,14 @@ class DialogueState(BaseModel):
     last_tool_result: ToolResult | None = None
     last_tool_generation_id: int | None = None
     active_search_generation_id: int | None = None
+    location_history: dict[str, dict[str, str]] = Field(default_factory=dict)
+    slot_turns: dict[str, int] = Field(default_factory=dict)
+    previous_journeys: list[Slots] = Field(default_factory=list)
+    recent_turns: list[dict[str, str]] = Field(default_factory=list)
+    last_update: ContextUpdate = Field(default_factory=ContextUpdate)
+    comparing: bool = False
+    comparison_pending: tuple[str, str] | None = None
+    last_comparison: dict[str, ToolResult] = Field(default_factory=dict)
 
 
 class StructuredResult(BaseModel):
@@ -66,6 +76,10 @@ class StructuredResult(BaseModel):
     clarification: Clarification | None = None
     tool_arguments: Request | None = None
     tool_result: ToolResult | None = None
+    comparison_arguments: dict[str, Request] = Field(default_factory=dict)
+    comparison_results: dict[str, ToolResult] = Field(default_factory=dict)
+    referenced_result: TravelCard | Offer | None = None
+    referenced_simulated: bool = False
     error: str | None = None
     latency_ms: dict[str, float]
     stage_clock_ns: dict[str, int] = Field(default_factory=dict)
@@ -101,13 +115,14 @@ def pending_entity_value(transcript):
 
 
 class TravelDialogue:
-    def __init__(self, session_id, registry=None, dispatcher=None):
+    def __init__(self, session_id, registry=None, dispatcher=None, interpreter=None):
         self.registry = registry or Registry()
         self.dispatcher = dispatcher or Dispatcher(MockTravel(self.registry))
+        self.interpreter = interpreter
         self.state = DialogueState(session_id=session_id)
         self.result = None
 
-    def apply(self, turn, parsed, now, stage_clock=None, previous=None):
+    def apply(self, turn, parsed, now, stage_clock=None, previous=None, contextual=None):
         resolution_ms = 0.0
         previous = previous if previous is not None else self.state
         recognized = parsed.intent.name
@@ -129,15 +144,64 @@ class TravelDialogue:
                                              awaiting_manual_recovery=bool(previous.pending_clarification
                                                  and previous.pending_clarification.slot == "transcript"
                                                  and previous.pending_clarification.exhausted)), resolution_ms
-        update = recognized in ("modify_preferences", "unsupported_or_unknown") or (
+        if (previous.intent not in ROUTE_INTENTS and previous.previous_journeys and
+                recognized in ROUTE_INTENTS | {"modify_preferences"}):
+            prior = previous.previous_journeys[-1]
+            prior_mode = "rail" if (prior.origin or prior.destination or "").startswith("rail:") else "air"
+            previous = previous.model_copy(update={
+                "intent": "search_trains" if prior_mode == "rail" else "search_flights",
+                "mode": prior_mode, "confirmed": prior, "pending_clarification": None,
+                "pending_issues": {}, "provisional": {}, "ambiguous_entities": {},
+            })
+        context = contextual or contextual_update(turn.transcript, previous, parsed, self.registry, now.date())
+        state = previous.model_copy(deep=True)
+        state.last_update = context
+        state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
+        initial_values = parsed.slots.model_dump(exclude_none=True) | context.values
+        if context.action == "ACKNOWLEDGE" or (
+            context.reference and context.action in {"SET", "KEEP"} and not previous.pending_clarification
+            and not parsed.issues and all(getattr(previous.confirmed, k) == v for k, v in initial_values.items())
+        ):
+            parsed.intent.confidence = "unrelated"
+            return state, {}, None, resolution_ms
+        if context.action == "KEEP" and context.reference and not initial_values and previous.pending_clarification:
+            parsed.intent.confidence = "unrelated"
+            answered = context.reference in {"first_rail_result", "first_air_result"}
+            return state, {}, None if answered else previous.pending_clarification, resolution_ms
+        if recognized == "general_travel_query" and not initial_values and previous.intent in ROUTE_INTENTS:
+            parsed.intent.confidence = "informational"
+            return state, {}, None, resolution_ms
+        if previous.comparison_pending and context.action != "NEW_JOURNEY":
+            mode, role = previous.comparison_pending
+            pending = previous.pending_clarification
+            choice = context.values.get(role) or self.registry.resolve(
+                pending_entity_value(turn.transcript), stage="exact").selected
+            if normalize(turn.transcript) in AFFIRMATIVE and pending and len(pending.options) == 1:
+                choice = pending.options[0]
+            if pending and choice in pending.options:
+                state.comparison_pending = None
+                state.location_history.setdefault(mode, {})[role] = choice
+                return state, {}, None, resolution_ms
+            if not initial_values and not parsed.issues:
+                return state, {}, pending, resolution_ms
+        update = context.action in {"CLEAR", "CONFIRM", "REJECT", "CLARIFY"} or (
+            bool(context.values) and context.action != "NEW_JOURNEY"
+        ) or recognized in ("modify_preferences", "unsupported_or_unknown") or (
             previous.intent in ROUTE_INTENTS and parsed.slots.budget_paise is not None
             and recognized == "general_travel_query"
         )
         exact_reply = self.registry.resolve(turn.transcript.strip(), stage="exact").selected
         normalized_turn = normalize(turn.transcript)
+        comparison = context.action == "COMPARE_MODES"
+        if comparison:
+            parsed.intent.clarification_required = False
+            recognized = "search_trains"
+            update = False
         mentions_rail = bool(re.search(r"\b(?:trains?|rail|railway)\b|रेल|ट्रेन", normalized_turn))
         mentions_air = bool(re.search(r"\bflights?\b|फ्लाइट|उड़ान", normalized_turn))
         explicit_mode = "rail" if mentions_rail and not mentions_air else "air" if mentions_air and not mentions_rail else None
+        if comparison:
+            explicit_mode = "rail"
         pending_slot = previous.pending_clarification.slot if previous.pending_clarification else None
         pending = previous.pending_clarification
         confirmed_candidate = None
@@ -149,38 +213,72 @@ class TravelDialogue:
                                                     "generation_id": turn.generation_id})
                 return state, {}, prompt, resolution_ms
             confirmed_candidate = pending.options[0]
+            context = context.model_copy(update={"action": "CONFIRM", "reference": pending_slot})
         if pending_slot in ENTITY_SLOT and (exact_reply or confirmed_candidate):
             recognized = "modify_preferences"
             update = True
         if pending_slot == "mode" and explicit_mode and previous.intent:
             recognized = previous.intent
             update = True
+        if previous.intent is None and recognized in ROUTE_INTENTS:
+            update = False
         continuing_unclassified = previous.intent is None and pending_slot == "intent" and recognized in ROUTE_INTENTS
-        state = previous.model_copy(deep=True)
-        parsed_values = parsed.slots.model_dump(exclude_none=True)
+        parsed_values = initial_values.copy()
+        if context.action == "CLARIFY" and context.reference == "candidate":
+            role, candidate = next(iter(context.values.items()))
+            state.ambiguous_entities[role] = [candidate]
+            state.pending_issues[role] = f"Do you mean {self.registry.entities[candidate].name}?"
+            parsed_values.pop(role, None)
+        elif context.action == "REJECT" and pending:
+            city = canonical_city(state, pending_slot, self.registry)
+            kind = "station" if state.mode == "rail" else "airport"
+            if len(pending.options) == 1:
+                rejected = pending.options[0]
+                city = city or self.registry.entities[rejected].city
+                state.ambiguous_entities[pending_slot] = [entity.id for entity in self.registry.locations(city, kind)
+                                                          if entity.id != rejected]
+            else:
+                state.ambiguous_entities[pending_slot] = pending.options
+            name = self.registry.entities.get("city:" + city) if city else None
+            state.pending_issues[pending_slot] = (f"Which {kind} in {name.name}?" if name else
+                                                  f"Which {kind} would you prefer?")
+        for key in context.values.keys() & {"travel_date", "return_date"}:
+            parsed.issues.pop(key, None)
+        parsed.issues.update(context.issues)
         if (previous.intent in ROUTE_INTENTS and not parsed_values and not parsed.issues and not pending_slot
-                and parsed.intent.confidence == "no_rule" and not parsed.reset):
+                and parsed.intent.confidence == "no_rule" and context.action == "KEEP" and not parsed.reset):
             parsed.intent.confidence = "unrelated"
             state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
             return state, {}, None, resolution_ms
-        if parsed.reset:
-            state = DialogueState(session_id=previous.session_id)
+        if context.action == "NEW_JOURNEY":
+            previous_journeys = [] if parsed.reset else [*previous.previous_journeys, previous.confirmed][-4:]
+            state = DialogueState(session_id=previous.session_id, previous_journeys=previous_journeys)
         elif not update and not parsed.intent.clarification_required and not continuing_unclassified:
-            different_route = all(key in parsed_values for key in ENTITY_SLOT) and any(
-                normalize(parsed_values[key]) != normalize(previous.evidence.get(key, "")) for key in ENTITY_SLOT)
-            new_journey = re.search(r"\bnew (?:flight|train|trip|journey|search)\b", normalized_turn)
-            if previous.intent != recognized or different_route or new_journey:
-                state = DialogueState(session_id=previous.session_id)
-                if recognized not in ROUTE_INTENTS:
-                    state.active_search_generation_id = previous.active_search_generation_id
+            if recognized not in ROUTE_INTENTS and previous.intent != recognized:
+                if previous.intent in ROUTE_INTENTS:
+                    state.previous_journeys = [*previous.previous_journeys, previous.confirmed][-4:]
+                    state.confirmed = Slots()
+                    state.provisional = {}
+                    state.pending_issues = {}
+                state.intent = recognized
+        if comparison:
+            state.comparing = True
+        elif explicit_mode and recognized in {"search_trains", "search_flights"} and not pending_slot:
+            state.comparing = False
         mode_switch = (not parsed.reset and previous.intent in ROUTE_INTENTS and previous.mode
                        and explicit_mode and previous.mode != explicit_mode
                        and not parsed.intent.clarification_required
-                       and not all(key in parsed_values for key in ENTITY_SLOT)
+                       and context.action != "NEW_JOURNEY"
                        and parsed.intent.confidence != "unsupported_action"
                        and recognized in {"search_trains", "search_flights", "modify_preferences"})
         if mode_switch:
-            state = DialogueState(session_id=previous.session_id)
+            state.pending_clarification = None
+            state.pending_issues = {}
+            state.ambiguous_entities = {}
+            state.provisional = {}
+            state.comparison_pending = None
+            if not comparison:
+                state.comparing = False
             keep = {"travel_date", "return_date", "passengers", "adults", "children", "budget_paise",
                     "budget_per_person", "currency"}
             state.confirmed = previous.confirmed.model_copy(
@@ -195,11 +293,15 @@ class TravelDialogue:
                     city = self.registry.resolve(unresolved, stage="exact").selected
                     entity = self.registry.entities.get(city or "")
                 if entity:
-                    parsed_values[slot] = "city:" + entity.city
+                    cached = self.registry.entities.get(previous.location_history.get(explicit_mode, {}).get(slot))
+                    parsed_values[slot] = cached.id if cached and cached.city == entity.city else "city:" + entity.city
             recognized = "search_trains" if explicit_mode == "rail" else "search_flights"
             update = False
             pending_slot = confirmed_candidate = exact_reply = None
         state.turn_id, state.generation_id, state.previous_turns = turn.turn_id, turn.generation_id, previous_turns
+        if mode_switch and not comparison:
+            context = context.model_copy(update={"action": "SWITCH_MODE"})
+        state.last_update = context
 
         if parsed.reset:
             return state, {}, Clarification(slot="intent", question="What trip would you like to plan?"), resolution_ms
@@ -230,7 +332,7 @@ class TravelDialogue:
                 parsed_values[pending_slot] = exact_reply
             elif (not parsed_values and not parsed.issues and update
                   and parsed.intent.confidence != "unsupported_action"):
-                value = pending_entity_value(turn.transcript)
+                value = pending_entity_value(turn.transcript) if context.action not in {"CLARIFY", "REJECT"} else ""
                 if value and len(value.split()) <= 6:
                     # A short reply answers the pending entity slot; it is not
                     # a new unrelated request. Unknown names remain unresolved.
@@ -244,7 +346,7 @@ class TravelDialogue:
             if retry.slots.budget_paise and not retry.issues:
                 parsed_values.update(budget_paise=retry.slots.budget_paise, currency="INR")
 
-        if (update and not parsed_values and not parsed.issues
+        if (update and not parsed_values and not parsed.issues and not context.clear
                 and pending_slot in (None, "intent")
                 and not (explicit_mode and pending_slot == "mode")):
             state.pending_issues["intent"] = (
@@ -257,6 +359,11 @@ class TravelDialogue:
             state.pending_issues.pop("intent", None)
 
         confirmed = state.confirmed.model_dump(exclude_none=True)
+        for key in context.clear:
+            confirmed.pop(key, None)
+            state.evidence.pop(key, None)
+            state.provisional.pop(key, None)
+            state.pending_issues.pop(key, None)
         if state.mode and update and not any(key in parsed_values for key in ENTITY_SLOT):
             repair = re.search(r"^(?:actually\s*,?\s*)?(.+?)\s+(?:nahi|नहीं|instead of)[, ]+(.+)$",
                                turn.transcript, re.I)
@@ -283,16 +390,17 @@ class TravelDialogue:
                 if key not in parsed.issues:
                     state.provisional.pop(key, None)
                     confirmed[key] = value
-                    state.evidence[key] = parsed.evidence.get(key, turn.transcript)
+                    if value != getattr(previous.confirmed, key) or key not in state.evidence:
+                        state.evidence[key] = parsed.evidence.get(key, turn.transcript)
                 continue
             started = perf_counter_ns()
             if stage_clock is not None:
                 stage_clock[f"entity_{key}_start"] = monotonic_ns()
             other = "origin" if key == "destination" else "destination"
             context_id = confirmed.get(key)
-            context = self.registry.entities.get(context_id)
-            result = self.registry.resolve(value, kind=kind, city=context.city if context else None,
-                                           exclude=confirmed.get(other))
+            current_entity = self.registry.entities.get(context_id)
+            result = self.registry.resolve(value, kind=kind, city=current_entity.city if current_entity else None,
+                                           exclude=confirmed.get(other) if other not in parsed_values else None)
             resolution_ms += (perf_counter_ns() - started) / 1e6
             if stage_clock is not None:
                 stage_clock[f"entity_{key}_complete"] = monotonic_ns()
@@ -302,8 +410,8 @@ class TravelDialogue:
                 city = self.registry.entities[identifier].city
                 known = self.registry.locations(city, kind)
                 # Select a primary location only when the registry has one choice.
-                if context and context.city == city and context.kind == kind:
-                    identifier = context.id
+                if current_entity and current_entity.city == city and current_entity.kind == kind:
+                    identifier = current_entity.id
                 elif len(known) == 1:
                     identifier = known[0].id
                 else:
@@ -313,9 +421,13 @@ class TravelDialogue:
                     state.pending_issues[key] = f"Which {kind} in {self.registry.entities[result.selected].name}?"
             if identifier:
                 confirmed[key] = identifier
+                entity = self.registry.entities[identifier]
+                if state.mode and entity.kind == kind:
+                    state.location_history.setdefault(state.mode, {})[key] = identifier
                 state.provisional.pop(key, None)
                 state.ambiguous_entities.pop(key, None)
-                state.evidence[key] = parsed.evidence.get(key, turn.transcript)
+                if identifier != getattr(previous.confirmed, key) or key not in state.evidence:
+                    state.evidence[key] = parsed.evidence.get(key, turn.transcript)
             else:
                 state.provisional[key] = value
                 if key not in state.pending_issues:
@@ -337,11 +449,23 @@ class TravelDialogue:
             else:
                 state.pending_issues["passengers"] = "How many passengers in total?"
         state.confirmed = Slots(**confirmed)
+        if state.mode != previous.mode:
+            state.slot_turns["mode"] = turn.turn_id
+            state.evidence["mode"] = turn.transcript
+        for key in Slots.model_fields:
+            if getattr(state.confirmed, key) != getattr(previous.confirmed, key):
+                state.slot_turns[key] = turn.turn_id
+        state.last_update = context.model_copy(update={
+            "preserve": tuple(key for key in Slots.model_fields if getattr(previous.confirmed, key) is not None
+                              and getattr(previous.confirmed, key) == getattr(state.confirmed, key)),
+            "values": {key: value for key, value in confirmed.items() if getattr(previous.confirmed, key) != value},
+        })
         if state.intent in ROUTE_INTENTS and (
             state.mode != previous.mode or state.confirmed != previous.confirmed or parsed.issues
             or any(key in state.pending_issues for key in ENTITY_SLOT)
         ):
             state.active_search_generation_id = None
+            state.last_comparison = {}
         state.pending_issues.update(parsed.issues)
         for key in parsed.issues:
             state.provisional[key] = parsed.evidence.get(key, turn.transcript)
@@ -360,6 +484,8 @@ class TravelDialogue:
             state.pending_issues["travel_date"] = "What date would you like to travel?"
         if state.confirmed.travel_date and state.confirmed.return_date and state.confirmed.return_date < state.confirmed.travel_date:
             state.pending_issues["return_date"] = "What is your return date? It must be on or after departure."
+        if parsed_values:
+            state.pending_issues.pop("selection", None)
         if parsed_values and all(key in parsed_values and key not in state.pending_issues
                                  for key in state.incomplete_fields):
             state.pending_issues.pop("transcript", None)
@@ -393,6 +519,58 @@ class TravelDialogue:
             state.clarification_attempts = {}
         return state, candidates, clarification, resolution_ms
 
+    def reference_result(self, state):
+        reference = state.last_update.reference
+        tools = list(state.last_comparison.values()) if state.last_comparison else (
+            [state.last_tool_result] if state.active_search_generation_id == state.last_tool_generation_id else [])
+        mode_tool = {"first_rail_result": "search_trains", "first_air_result": "search_flights"}.get(reference)
+        successful = [tool for tool in tools if tool and not tool.error and (tool.cards or tool.offers)
+                      and (not mode_tool or tool.tool == mode_tool)]
+        rows = [(tool.simulated, card) for tool in successful
+                for card in (tool.cards if not tool.simulated else [offer for offer in tool.offers if offer.leg == "outbound"])]
+        if reference.startswith("first"):
+            return rows[0] if len(successful) == 1 else None
+        if (reference == "cheapest_result" and rows and len({sim for sim, _ in rows}) == 1
+                and (not state.last_comparison or len(successful) == len(state.last_comparison))):
+            def price(pair):
+                card = pair[1]
+                return card.fare_paise if isinstance(card, Offer) else card.total_fare_paise
+            if all(price(row) is not None for row in rows):
+                ordered = sorted(rows, key=price)
+                if len(ordered) == 1 or price(ordered[0]) != price(ordered[1]):
+                    return ordered[0]
+        return None
+
+    def comparison_requests(self, state):
+        requests = {}
+        for mode, kind in (("air", "airport"), ("rail", "station")):
+            intent = "search_flights" if mode == "air" else "search_trains"
+            common = {"travel_date", "return_date", "passengers", "adults", "children", "budget_paise",
+                      "budget_per_person", "currency"}
+            values = state.confirmed.model_dump(exclude_none=True, include=common)
+            if mode == state.mode:
+                values = state.confirmed.model_dump(exclude_none=True)
+            for slot in ENTITY_SLOT:
+                city = canonical_city(state, slot, self.registry)
+                known = self.registry.locations(city, kind)
+                cached = state.location_history.get(mode, {}).get(slot)
+                options = [entity.id for entity in known]
+                if cached in options:
+                    values[slot] = cached
+                elif len(options) == 1:
+                    values[slot] = options[0]
+                else:
+                    name = self.registry.entities.get("city:" + city) if city else None
+                    prompt = f"Which {kind} in {name.name}?" if name and options else (
+                        f"I don't have a supported {kind} in {name.name}." if name else QUESTIONS[slot])
+                    state.comparison_pending = (mode, slot)
+                    return {}, Clarification(slot=slot, question=prompt, options=options,
+                                             candidate_names=[self.registry.entities[key].name for key in options],
+                                             candidates_from_evidence=bool(options), generation_id=state.generation_id)
+            projected = state.model_copy(update={"mode": mode, "intent": intent, "confirmed": Slots(**values)})
+            requests[mode] = request_for(projected)
+        return requests, None
+
     async def consume(self, turn, current, reference=None, draft=None):
         if (turn.session_id != self.state.session_id or not current()
                 or turn.turn_id <= self.state.turn_id or turn.generation_id <= self.state.generation_id):
@@ -403,7 +581,8 @@ class TravelDialogue:
         now = reference.astimezone(IST)
         stage_clock = {"extraction_start": monotonic_ns()}
         started = perf_counter_ns()
-        pending = self.state.pending_clarification
+        previous = self.state
+        pending = previous.pending_clarification
         date_slot = pending.slot if pending and pending.slot in ("travel_date", "return_date") else None
         established = (getattr(self.state.confirmed, date_slot) if date_slot else None) or self.state.confirmed.travel_date
         month = date_month_hint(self.state.provisional.get(date_slot, "")) if date_slot else None
@@ -413,21 +592,61 @@ class TravelDialogue:
         stage_clock["extraction_complete"] = monotonic_ns()
         if not current():
             return None
+        contextual = contextual_update(turn.transcript, previous, parsed, self.registry, now.date())
+        interpreter_ms = None
+        eligible = (not getattr(turn, "used_partial", False)
+                    and not getattr(turn, "history_truncated", False)
+                    and getattr(turn, "reason", "") not in {"missing_transcript", "incomplete_transcript",
+                                                           "timeout_without_resumed_segment"}
+                    and needs_interpreter(turn.transcript, previous, parsed, contextual))
+        if eligible and self.interpreter:
+            from voice_agent.providers import ProviderError
+            interpretation_started = perf_counter_ns()
+            try:
+                async with asyncio.timeout(3):
+                    plan = await self.interpreter.interpret(interpretation_payload(turn.transcript, previous, self.registry, now))
+                contextual = validate_interpretation(plan, turn.transcript, previous, self.registry) or contextual
+            except (ProviderError, TimeoutError, ValidationError):
+                pass
+            interpreter_ms = (perf_counter_ns()-interpretation_started)/1e6
+        if eligible and contextual.action == "KEEP":
+            contextual = ContextUpdate(action="CLARIFY", issues={
+                "selection": "Which part of the journey would you like to change?"})
+        if not current() or self.state is not previous:
+            return None
         started = perf_counter_ns()
         stage_clock["dialogue_start"] = monotonic_ns()
-        state, candidates, clarification, entity_ms = await asyncio.to_thread(self.apply, turn, parsed, now, stage_clock)
+        state, candidates, clarification, entity_ms = await asyncio.to_thread(
+            self.apply, turn, parsed, now, stage_clock, previous, contextual)
         stage_clock["dialogue_complete"] = monotonic_ns()
         if (not current() or turn.turn_id <= self.state.turn_id
-                or turn.generation_id <= self.state.generation_id):
+                or turn.generation_id <= self.state.generation_id or self.state is not previous):
             return None
         dialogue_ms = (perf_counter_ns()-started)/1e6 - entity_ms
-        state.pending_clarification = clarification
+        if state.last_update.action != "ACKNOWLEDGE":
+            state.pending_clarification = clarification
         self.state = state
         self.result = None
         request = result = error = None
+        comparison_arguments, comparison_results = {}, {}
         tool_ms = 0.0
         tool = INTENT_TO_TOOL.get(state.intent)
-        if tool and not clarification and parsed.intent.confidence != "unrelated":
+        dispatch = parsed.intent.confidence not in {"unrelated", "informational"}
+        if state.comparing and not clarification and dispatch and state.intent in ROUTE_INTENTS:
+            started = perf_counter_ns()
+            stage_clock["tool_start"] = monotonic_ns()
+            try:
+                comparison_arguments, clarification = self.comparison_requests(state)
+            except ValidationError:
+                clarification = Clarification(slot="request", question="Could you confirm the route, dates and passengers?")
+            if comparison_arguments and current():
+                state.active_search_generation_id = None
+                results = await asyncio.gather(*(self.dispatcher.run(item, now, current)
+                                                 for item in comparison_arguments.values()))
+                comparison_results = dict(zip(comparison_arguments, results, strict=True))
+            tool_ms = (perf_counter_ns()-started)/1e6
+            stage_clock["tool_complete"] = monotonic_ns()
+        elif tool and not clarification and dispatch:
             started = perf_counter_ns()
             try:
                 request = request_for(state)
@@ -452,18 +671,37 @@ class TravelDialogue:
             state.last_tool_generation_id = turn.generation_id
             if not result.error and (result.cards or result.offers):
                 state.active_search_generation_id = turn.generation_id
-        state.pending_clarification = clarification
+        referenced = None
+        if state.last_update.reference in {"first_result", "cheapest_result", "first_rail_result", "first_air_result"}:
+            referenced = self.reference_result(state)
+            if not referenced:
+                question = {"first_result": "Which mode's first result do you mean?",
+                            "cheapest_result": "I can't identify a single cheapest option from the available fares."}.get(
+                                state.last_update.reference, "There are no matching results for that mode.")
+                clarification = Clarification(slot="selection", question=question, generation_id=turn.generation_id)
+        if comparison_results:
+            state.last_comparison = comparison_results
+            if any(not item.error and (item.cards or item.offers) for item in comparison_results.values()):
+                state.active_search_generation_id = turn.generation_id
+        if parsed.intent.confidence != "unrelated" or state.last_update.action == "ACKNOWLEDGE":
+            state.recent_turns = [*state.recent_turns, {"user": turn.transcript[:240],
+                "assistant_question": clarification.question if clarification else ""}][-6:]
+        if state.last_update.action != "ACKNOWLEDGE":
+            state.pending_clarification = clarification
         slots = state.confirmed.model_copy(deep=True)
         self.result = StructuredResult(
             session_id=state.session_id, turn_id=turn.turn_id, generation_id=turn.generation_id,
             committed_transcript=turn.transcript, reference_time=now,
-            intent=parsed.intent, effective_intent=state.intent,
+            intent=parsed.intent, effective_intent=parsed.intent.name if parsed.intent.confidence == "informational" else state.intent,
             extraction=parsed, validated_slots=slots, entity_candidates=candidates,
             canonical_entities={key: getattr(slots, key) for key in ENTITY_SLOT if getattr(slots, key)},
             dialogue_state=state.model_copy(deep=True), clarification=clarification,
             tool_arguments=request, tool_result=result, error=error, stage_clock_ns=stage_clock,
+            comparison_arguments=comparison_arguments, comparison_results=comparison_results,
+            referenced_simulated=referenced[0] if referenced else False,
+            referenced_result=referenced[1] if referenced else None,
             latency_ms={"extraction": parse_ms, "entity_resolution": entity_ms, "dialogue": max(0, dialogue_ms),
-                        "tool": tool_ms},
+                        "tool": tool_ms, **({"context_interpreter": interpreter_ms} if interpreter_ms is not None else {})},
         )
         return self.result
 
@@ -471,9 +709,10 @@ class TravelDialogue:
 class LiveTravel:
     """Phase 4 callback adapter. One cancellable job per room."""
 
-    def __init__(self, on_result=None, *, phonetic=False, speculate=False, provider_factory=None):
+    def __init__(self, on_result=None, *, phonetic=False, speculate=False, provider_factory=None, interpreter=None):
         self.registry = Registry(phonetic=phonetic)
         self.on_result = on_result
+        self.interpreter = interpreter
         self.provider = provider_factory(self.registry) if provider_factory else None
         self.dispatcher = Dispatcher(self.provider, timeout=7, registry=self.registry) if self.provider else None
         self.dialogues = {}
@@ -484,7 +723,7 @@ class LiveTravel:
         self.emitters = {}
 
     def open(self, room, on_result=None, emit=None):
-        self.dialogues[room] = TravelDialogue(room, self.registry, self.dispatcher)
+        self.dialogues[room] = TravelDialogue(room, self.registry, self.dispatcher, self.interpreter)
         if self.speculate and emit:
             self.emitters[room] = emit
         if on_result:
@@ -581,6 +820,17 @@ class LiveTravel:
             "validated_slots": slots.model_dump(mode="json"),
         }
         data["active_search_generation_id"] = state.active_search_generation_id
+        data["journey_slots"] = {}
+        slot_values = slots.model_dump(mode="json")
+        for key, value in slot_values.items():
+            if key == "pnr":
+                continue
+            status = ("ambiguous" if state.ambiguous_entities.get(key) else "provisional" if key in state.provisional
+                      else "confirmed" if value is not None else "missing")
+            data["journey_slots"][key] = {"value": value, "status": status,
+                "source": state.evidence.get(key) or state.provisional.get(key),
+                "last_updated_turn": state.slot_turns.get(key),
+                "canonical_id": value if key in ENTITY_SLOT and value in self.registry.entities else None}
         entities = {slot: self.registry.entities.get(getattr(slots, slot)) for slot in ENTITY_SLOT}
         data["journey_cities"] = {}
         for slot, entity in entities.items():
@@ -591,4 +841,13 @@ class LiveTravel:
                 city = self.registry.entities.get("city:" + entity.city)
                 data["journey_cities"][slot] = city.name if city else entity.name
         data["canonical_names"] = {slot: entity.name for slot, entity in entities.items() if entity}
+        data["journey_slots"]["mode"] = {"value": state.mode,
+            "status": "confirmed" if state.mode else "missing", "source": state.evidence.get("mode"),
+            "last_updated_turn": state.slot_turns.get("mode"), "canonical_id": None}
+        for slot in ENTITY_SLOT:
+            city = canonical_city(state, slot, self.registry)
+            data["journey_slots"][slot + "_city"] = {
+                **data["journey_slots"][slot], "value": data["journey_cities"].get(slot),
+                "status": "confirmed" if city else "missing", "canonical_id": "city:" + city if city else None,
+            }
         return data

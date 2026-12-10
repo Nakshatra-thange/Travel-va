@@ -71,6 +71,12 @@ class VoiceAgent:
         if self.concise and tool and reply.kind in ("grounded", "live_provider"):
             rows = tool.cards if not tool.simulated else tool.offers
             record["structured_cards"] = [row.model_dump(mode="json") for row in rows]
+        if result.comparison_results:
+            record["comparison_groups"] = [
+                {"mode": mode, "source": item.source.model_dump(mode="json") if item.source else {"data_type": "simulated"},
+                 "cards": [card.model_dump(mode="json") for card in (item.offers if item.simulated else item.cards)]}
+                for mode, item in result.comparison_results.items() if not item.error and (item.cards or item.offers)
+            ]
         record["latency_ms"]["response_text"] = (monotonic()-start)*1000
         emit("voice_text_ready", language=language, kind=reply.kind, characters=sum(map(len, reply.speech)),
              duration_ms=record["latency_ms"]["response_text"])

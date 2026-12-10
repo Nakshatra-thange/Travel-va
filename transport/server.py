@@ -383,6 +383,9 @@ def main():
         except (OSError, ImportError, ValueError) as error:
             parser.error(f"Smart Turn unavailable: {error}. See the Phase 4 setup in README.md")
     travel = None
+    from voice_agent.providers import OpenRouterPlanner
+    llm_key = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
+    planner = OpenRouterPlanner(llm_key) if llm_key and not args.no_llm else None
     if args.travel_intelligence:
         from travel_intelligence.dialogue import LiveTravel
         factory = None
@@ -396,7 +399,7 @@ def main():
             if args.speculate_search:
                 parser.error("Live provider requests require committed turns")
             factory = lambda registry: LiveProviders(registry, aviation, rail)
-        travel = LiveTravel(phonetic=args.experimental_phonetics, speculate=args.speculate_search, provider_factory=factory)
+        travel = LiveTravel(phonetic=args.experimental_phonetics, speculate=args.speculate_search, provider_factory=factory, interpreter=planner)
     elif args.travel_provider == "live":
         parser.error("Live travel requires --voice-agent or --travel-intelligence")
     speech = provider = None
@@ -431,9 +434,7 @@ def main():
     voice_factory = None
     if args.voice_agent:
         from voice_agent.orchestrator import VoiceAgent
-        from voice_agent.providers import FallbackSynthesizer, LocalSynthesizer, OpenRouterPlanner, SarvamSynthesizer
-        llm_key = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
-        planner = OpenRouterPlanner(llm_key) if llm_key and not args.no_llm else None
+        from voice_agent.providers import FallbackSynthesizer, LocalSynthesizer, SarvamSynthesizer
 
         executable = shutil.which("espeak-ng") if args.local_tts_fallback and not args.no_local_tts_fallback else None
 

@@ -1,0 +1,3338 @@
+{
+  "metrics": {
+    "development": {
+      "joint_goal_accuracy": {
+        "passed": 72,
+        "total": 84
+      },
+      "slot_preservation_accuracy": {
+        "passed": 133,
+        "total": 135
+      },
+      "context_reference_accuracy": {
+        "passed": 8,
+        "total": 13
+      },
+      "correction_accuracy": {
+        "passed": 16,
+        "total": 25
+      },
+      "unnecessary_clarification_rate": {
+        "passed": 7,
+        "total": 78
+      },
+      "necessary_clarification_recall": {
+        "passed": 4,
+        "total": 6
+      },
+      "complete_conversation_success": {
+        "passed": 27,
+        "total": 40
+      },
+      "average_scripted_turns": 2.1,
+      "average_turns_for_successful_conversation": 2.0,
+      "missed_dispatch_turns": 12,
+      "incorrect_dispatch_rate": {
+        "passed": 2,
+        "total": 56
+      },
+      "hosted_interpreter_used": false
+    },
+    "reported": {
+      "joint_goal_accuracy": {
+        "passed": 5,
+        "total": 15
+      },
+      "slot_preservation_accuracy": {
+        "passed": 9,
+        "total": 23
+      },
+      "context_reference_accuracy": {
+        "passed": 1,
+        "total": 5
+      },
+      "correction_accuracy": {
+        "passed": 0,
+        "total": 3
+      },
+      "unnecessary_clarification_rate": {
+        "passed": 6,
+        "total": 11
+      },
+      "necessary_clarification_recall": {
+        "passed": 1,
+        "total": 4
+      },
+      "complete_conversation_success": {
+        "passed": 0,
+        "total": 2
+      },
+      "average_scripted_turns": 7.5,
+      "average_turns_for_successful_conversation": null,
+      "missed_dispatch_turns": 4,
+      "incorrect_dispatch_rate": {
+        "passed": 2,
+        "total": 5
+      },
+      "hosted_interpreter_used": false
+    },
+    "holdout": {
+      "joint_goal_accuracy": {
+        "passed": 13,
+        "total": 16
+      },
+      "slot_preservation_accuracy": {
+        "passed": 29,
+        "total": 29
+      },
+      "context_reference_accuracy": {
+        "passed": 5,
+        "total": 8
+      },
+      "correction_accuracy": {
+        "passed": 0,
+        "total": 0
+      },
+      "unnecessary_clarification_rate": {
+        "passed": 0,
+        "total": 16
+      },
+      "necessary_clarification_recall": {
+        "passed": 0,
+        "total": 0
+      },
+      "complete_conversation_success": {
+        "passed": 5,
+        "total": 8
+      },
+      "average_scripted_turns": 2.0,
+      "average_turns_for_successful_conversation": 2.0,
+      "missed_dispatch_turns": 3,
+      "incorrect_dispatch_rate": {
+        "passed": 0,
+        "total": 9
+      },
+      "hosted_interpreter_used": false
+    }
+  },
+  "traces": [
+    {
+      "id": "date-reference-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Same date.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Same day.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "The same date, 15th.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-4",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Fifteenth.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-5",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "The same fifteenth.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-6",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Usi din.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "date-reference-7",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Same tareekh.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "partial-date-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually, the seventeenth.",
+          "reply": "Would you like to search for a train or a flight?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "partial-date-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "The 17th.",
+          "reply": "6 simulated options. Lowest total fare INR 5,752.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-17",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-17",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partial-date-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Same month, the seventeenth.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "party-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Make it three.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "party-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Teen kar do.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "party-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Make it three passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 8,712.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 3,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "party-4",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually three passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 8,712.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 3,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually, Mumbai to Bhopal.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually make it from Mumbai to Bhopal, a flight.",
+          "reply": "What date would you like to travel?",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "origin-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Change origin to Mumbai.",
+          "reply": "5 simulated options. Lowest total fare INR 5,652.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:BOM",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin-4",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "From Mumbai please.",
+          "reply": "5 simulated options. Lowest total fare INR 5,652.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:BOM",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "destination-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Instead, Delhi.",
+          "reply": "Would you like to search for a train or a flight?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "destination-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually, make it Delhi instead.",
+          "reply": "Would you like to search for a train or a flight?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "destination-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Change destination to Delhi.",
+          "reply": "6 simulated options. Lowest total fare INR 5,634.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:DEL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "destination-4",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "To Delhi instead.",
+          "reply": "6 simulated options. Lowest total fare INR 5,634.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:DEL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unchanged-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Okay, thank you.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unchanged-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Cool.",
+          "reply": "Of course.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unchanged-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Hi.",
+          "reply": "Hi! Where would you like to travel?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unchanged-4",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "They are here.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "relative-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Do the same for tomorrow.",
+          "reply": "5 simulated options. Lowest total fare INR 5,650.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-11",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Keep everything else the same, but tomorrow.",
+          "reply": "5 simulated options. Lowest total fare INR 5,650.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-11",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-3",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Kal.",
+          "reply": "5 simulated options. Lowest total fare INR 5,650.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-11",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "reply": "6 simulated options. Lowest total fare INR 804.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "AC 3 Tier please.",
+          "reply": "2 simulated AC 3 Tier options. Lowest total fare INR 1,096.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "travel_class": "3ac"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "travel_class": "3ac",
+              "mode": "rail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "reply": "6 simulated options. Lowest total fare INR 804.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "Sleeper please.",
+          "reply": "2 simulated Sleeper options. Lowest total fare INR 804.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "travel_class": "sleeper"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "travel_class": "sleeper",
+              "mode": "rail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget-1",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Budget 6000 rupees.",
+          "reply": "1 simulated option. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": false,
+            "currency": "INR"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "budget_paise": 600000,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget-2",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Budget 6000 rupees per passenger.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": true,
+            "currency": "INR"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "budget_paise": 600000,
+              "budget_per_person": true,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clear-budget",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Budget 6000 rupees per passenger.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": true,
+            "currency": "INR"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "budget_paise": 600000,
+              "budget_per_person": true,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Remove the budget limit.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": true,
+            "currency": "INR"
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "confirm-pending",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find trains from Mumbai to Bhopal Junction tomorrow.",
+          "reply": "Which station in Mumbai? Chhatrapati Shivaji Maharaj Terminus, Mumbai Central, Lokmanya Tilak Terminus.",
+          "slots": {
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": "origin",
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "The first one.",
+          "reply": "What is the exact origin city, airport or railway station name? You can spell it or type it.",
+          "slots": {
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": "origin",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "approximate-pending",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find trains from Mumbai to Bhopal Junction tomorrow.",
+          "reply": "Which station in Mumbai? Chhatrapati Shivaji Maharaj Terminus, Mumbai Central, Lokmanya Tilak Terminus.",
+          "slots": {
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": "origin",
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "Mumbai CSMD.",
+          "reply": "6 simulated options. Lowest total fare INR 386.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": false,
+          "checks": {
+            "slots": true,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:CSMT",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-11",
+              "passengers": 1,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "Yes.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "partial-date-missing-month",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal.",
+          "reply": "What date would you like to travel?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "The fifteenth.",
+          "reply": "What date would you like to travel? Please type it exactly.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": true,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "December.",
+          "reply": "I can't match that. Please type it exactly, choose a shown candidate, or say 'start over' to restart.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "switch-and-return",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "reply": "6 simulated options. Lowest total fare INR 804.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:PA",
+              "destination": "rail:BPL",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "What about flights?",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "What about trains?",
+          "reply": "Which station in Bhopal? Bhopal Junction, Rani Kamlapati railway station.",
+          "slots": {
+            "origin": "rail:PA",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": "destination",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "explicit-reset",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Start over.",
+          "reply": "I can look up flights and trains. Where would you like to travel?",
+          "slots": {},
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "explicit-new",
+      "group": "development",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Find a new flight from Pune to Delhi tomorrow.",
+          "reply": "6 simulated options. Lowest total fare INR 2,919.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-11"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:DEL",
+              "travel_date": "2026-12-11",
+              "passengers": 1,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "group": "reported",
+      "turns": [
+        {
+          "user": "Find me a flight from Bhopal to Pune on December 15.",
+          "reply": "6 simulated options. Lowest total fare INR 2,881.",
+          "slots": {
+            "origin": "iata:BHO",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:BHO",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-15",
+              "passengers": 1,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually, I want it from Mumbai to Pune, a flight.",
+          "reply": "What date would you like to travel?",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:PNQ"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        },
+        {
+          "user": "The same date, 15th.",
+          "reply": "What date would you like to travel? Please type it exactly.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:PNQ"
+          },
+          "clarification": "travel_date",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "What about trains? Compare between train and flight.",
+          "reply": "Is this for a train or a flight?",
+          "slots": {},
+          "clarification": "mode",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "The same Mumbai.",
+          "reply": "Is this for a train or a flight? Please type it exactly.",
+          "slots": {},
+          "clarification": "mode",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "CSMT.",
+          "reply": "I can't match that. Please type it exactly, choose a shown candidate, or say 'start over' to restart.",
+          "slots": {},
+          "clarification": "mode",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "group": "reported",
+      "turns": [
+        {
+          "user": "Find me a flight from Bhopal to Pune on December 15.",
+          "reply": "6 simulated options. Lowest total fare INR 2,881.",
+          "slots": {
+            "origin": "iata:BHO",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:BHO",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-15",
+              "passengers": 1,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Actually, Mumbai to Pune.",
+          "reply": "6 simulated options. Lowest total fare INR 2,881.",
+          "slots": {
+            "origin": "iata:BHO",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:BHO",
+              "destination": "iata:PNQ",
+              "travel_date": "2026-12-15",
+              "passengers": 1,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "What about trains?",
+          "reply": "Which station in Bhopal? Bhopal Junction, Rani Kamlapati railway station.",
+          "slots": {
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": "origin",
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "CSMT.",
+          "reply": "5 simulated options. Lowest total fare INR 359.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:CSMT",
+              "destination": "rail:PA",
+              "travel_date": "2026-12-15",
+              "passengers": 1,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "Actually, make it Bhopal instead.",
+          "reply": "Would you like to search for a train or a flight?",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": true,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        },
+        {
+          "user": "Bhopal Junction.",
+          "reply": "Would you like to search for a train or a flight? Please type it exactly.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarification": "intent",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        },
+        {
+          "user": "Make it three passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 1,077.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": [
+            {
+              "tool": "search_trains",
+              "origin": "rail:CSMT",
+              "destination": "rail:PA",
+              "travel_date": "2026-12-15",
+              "passengers": 3,
+              "mode": "rail"
+            }
+          ]
+        },
+        {
+          "user": "Compare both.",
+          "reply": "Is this for a train or a flight?",
+          "slots": {},
+          "clarification": "mode",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": false
+          },
+          "arguments": []
+        },
+        {
+          "user": "Thank you.",
+          "reply": "Is this for a train or a flight? Please type it exactly.",
+          "slots": {},
+          "clarification": "mode",
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": false,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-hindi-date",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "उसी दिन।",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-hinglish-party",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Chaar kar do.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-month-bound",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "The nineteenth.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-reuse",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Same destination.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-greeting",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Hello!",
+          "reply": "Hi! Where would you like to travel?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-return",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Return on December 20.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "return_date": "2026-12-20",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "return_date": "2026-12-20",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unseen-no-date-change",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "Wahi.",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-hindi-party",
+      "group": "holdout",
+      "turns": [
+        {
+          "user": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "reply": "5 simulated options. Lowest total fare INR 5,808.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "passed": true,
+          "checks": {
+            "slots": true,
+            "clarification": true,
+            "dispatch": true
+          },
+          "arguments": [
+            {
+              "tool": "search_flights",
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO",
+              "travel_date": "2026-12-15",
+              "passengers": 2,
+              "mode": "air"
+            }
+          ]
+        },
+        {
+          "user": "तीन कर दो।",
+          "reply": "I’ll keep your current journey. Tell me if you want to change anything.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarification": null,
+          "dispatch": [],
+          "passed": false,
+          "checks": {
+            "slots": false,
+            "clarification": true,
+            "dispatch": false
+          },
+          "arguments": []
+        }
+      ]
+    }
+  ]
+}

@@ -281,6 +281,19 @@ class GroundedRenderer:
         def text(parts, kind):
             return Reply(result.session_id, result.turn_id, result.generation_id, language, " ".join(parts), tuple(parts), kind)
 
+        if result.comparison_results:
+            return self.comparison_reply(result, language)
+        if result.referenced_result:
+            card = result.referenced_result
+            label = "simulated option" if result.referenced_simulated else card.name or "scheduled option"
+            when = f" It leaves at {clock(card.departure, language, True)}." if card.departure else ""
+            return text((f"That is the {label}.{when}",), "result_reference")
+        if result.dialogue_state.last_update.action == "ACKNOWLEDGE" and re.search(
+            r"thank|धन्यवाद|shukriya|शुक्रिया", result.committed_transcript, re.I
+        ):
+            return text((pick(language, "You're welcome!", "आपका स्वागत है!", "Koi baat nahi!"),), "unrelated")
+        if result.clarification and result.clarification.slot == "selection":
+            return text((result.clarification.question,), "clarification")
         tool = result.tool_result
         if re.fullmatch(r"(?:hi|hello|hey|namaste|namaskar|नमस्ते|नमस्कार)[.!? ]*",
                         result.committed_transcript.strip(), re.I):
@@ -356,7 +369,9 @@ class GroundedRenderer:
             attempts = result.dialogue_state.clarification_attempts.get(slot, clarification.attempts)
             prompt = clarification_prompt(slot, language, attempts=attempts, exhausted=clarification.exhausted)
             if slot in ("travel_date", "return_date") and not clarification.exhausted:
-                if clarification.question.startswith("Which day of that month"):
+                if clarification.question == "Which month?":
+                    prompt = pick(language, "Which month?", "कौन सा महीना?", "Kaunsa maheena?")
+                elif clarification.question.startswith("Which day of that month"):
                     prompt = pick(language, clarification.question, "उस महीने की कौन सी तारीख़?",
                                   "Us maheene ki kaunsi tareekh?")
                 elif clarification.question.startswith(("Which travel date", "What is the correct travel date")):
@@ -422,6 +437,56 @@ class GroundedRenderer:
                          self.facts(result, language, True), "grounded")
         except (ValueError, TypeError, KeyError):
             return text((pick(language, *ERRORS["failure"]),), "invalid_result")
+
+    def comparison_reply(self, result, language):
+        summaries = []
+        fares = {}
+        simulation = set()
+        for mode, tool in result.comparison_results.items():
+            label = "flights" if mode == "air" else "trains"
+            singular = label[:-1]
+            hindi = "उड़ान" if mode == "air" else "ट्रेन"
+            rows = [offer for offer in tool.offers if offer.leg == "outbound"] if tool.simulated else tool.cards
+            if tool.error or not rows:
+                qualifier = "simulated" if tool.simulated else "verified"
+                summaries.append(pick(language, f"I couldn't find {qualifier} {label} for this trip.",
+                                      f"इस यात्रा के लिए {hindi} का कोई विकल्प नहीं मिला।",
+                                      f"Is trip ke liye {qualifier} {label} nahi mile."))
+                continue
+            simulation.add(tool.simulated)
+            durations = [row.duration_minutes for row in rows if row.duration_minutes is not None]
+            qualifier = "simulated" if tool.simulated else "scheduled"
+            if durations:
+                hours, minutes = divmod(min(durations), 60)
+                h_unit = "hour" if hours == 1 else "hours"
+                m_unit = "minute" if minutes == 1 else "minutes"
+                spoken = " ".join(part for part in (f"{number(hours, language)} {h_unit}" if hours else "",
+                                                     f"{number(minutes, language)} {m_unit}" if minutes else "") if part)
+                hi_duration = " ".join(part for part in (f"{number(hours, language)} घंटे" if hours else "",
+                                                          f"{number(minutes, language)} मिनट" if minutes else "") if part)
+                summaries.append(pick(language, f"The quickest {qualifier} {singular} shown takes {spoken}.",
+                                      f"दिखाई गई सबसे तेज़ {'सिम्युलेटेड ' if tool.simulated else ''}{hindi} में {hi_duration} लगेंगे।",
+                                      f"Sabse jaldi {qualifier} {singular} ko {spoken} lagte hain."))
+            else:
+                count = number(len(rows), language)
+                summaries.append(pick(language, f"I found {count} {qualifier} {label}.",
+                                      f"{hindi} के {count} {'सिम्युलेटेड ' if tool.simulated else ''}विकल्प मिले।",
+                                      f"{count} {qualifier} {label} mile."))
+            values = [row.fare_paise if tool.simulated else row.total_fare_paise for row in rows]
+            if values and all(value is not None for value in values):
+                fares[mode] = min(values)
+        if len(fares) == 2 and len(simulation) == 1:
+            air, rail = (money(fares[mode], language, True) for mode in ("air", "rail"))
+            label = "simulated " if True in simulation else ""
+            summaries.append(pick(language, f"The lowest {label}totals are {air} for flights and {rail} for trains.",
+                                  f"{'सिम्युलेटेड ' if label else ''}सबसे कम कुल किराया उड़ान का {air} और ट्रेन का {rail} है।",
+                                  f"Sabse kam {label}total flight ka {air} aur train ka {rail} hai."))
+        else:
+            summaries.append(pick(language, "I can't compare ticket prices with the fares available.",
+                                  "उपलब्ध जानकारी से टिकट के किरायों की तुलना नहीं कर सकता।",
+                                  "Available fares se ticket prices compare nahi kar sakta."))
+        return Reply(result.session_id, result.turn_id, result.generation_id, language,
+                     " ".join(summaries), tuple(summaries), "comparison")
 
     def facts(self, result, language, spoken):
         tool, request = result.tool_result, result.tool_arguments

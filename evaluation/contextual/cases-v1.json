@@ -1,0 +1,1780 @@
+{
+  "reference": "2026-12-10T12:00:00+05:30",
+  "cases": [
+    {
+      "id": "date-reference-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Same date.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Same day.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "The same date, 15th.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-4",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Fifteenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-5",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "The same fifteenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-6",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Usi din.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "date-reference-7",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Same tareekh.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "partial-date-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually, the seventeenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-17",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "partial-date-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "The 17th.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-17",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "partial-date-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Same month, the seventeenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-17",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "party-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Make it three.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "party-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Teen kar do.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "party-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Make it three passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "party-4",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually three passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "origin-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually, Mumbai to Bhopal.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "origin-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually make it from Mumbai to Bhopal, a flight.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "origin-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Change origin to Mumbai.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "origin-4",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "From Mumbai please.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "destination-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Instead, Delhi.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "destination-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually, make it Delhi instead.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "destination-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Change destination to Delhi.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "destination-4",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "To Delhi instead.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "unchanged-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Okay, thank you.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "unchanged-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Cool.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "unchanged-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Hi.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "unchanged-4",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "They are here.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "preservation"
+        }
+      ]
+    },
+    {
+      "id": "relative-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Do the same for tomorrow.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "relative-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Keep everything else the same, but tomorrow.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "relative-3",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Kal.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "class-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "AC 3 Tier please.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "travel_class": "3ac"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "class-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "Sleeper please.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "travel_class": "sleeper"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "budget-1",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Budget 6000 rupees.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": false
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "budget-2",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Budget 6000 rupees per passenger.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000,
+            "budget_per_person": true
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "clear-budget",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Budget 6000 rupees per passenger.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": 600000
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Remove the budget limit.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "budget_paise": null,
+            "budget_per_person": null
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "confirm-pending",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find trains from Mumbai to Bhopal Junction tomorrow.",
+          "slots": {
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarify": "origin",
+          "dispatch": []
+        },
+        {
+          "text": "The first one.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-11"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "approximate-pending",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find trains from Mumbai to Bhopal Junction tomorrow.",
+          "slots": {
+            "destination": "rail:BPL"
+          },
+          "clarify": "origin",
+          "dispatch": []
+        },
+        {
+          "text": "Mumbai CSMD.",
+          "slots": {
+            "destination": "rail:BPL"
+          },
+          "clarify": "origin",
+          "dispatch": [],
+          "options": [
+            "rail:CSMT"
+          ],
+          "tag": "reference"
+        },
+        {
+          "text": "Yes.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "partial-date-missing-month",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO"
+          },
+          "clarify": "travel_date",
+          "dispatch": []
+        },
+        {
+          "text": "The fifteenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO"
+          },
+          "clarify": "travel_date",
+          "dispatch": [],
+          "question": "month"
+        },
+        {
+          "text": "December.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "switch-and-return",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find trains from Pune Junction to Bhopal Junction on December 15 for two passengers.",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "What about flights?",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        },
+        {
+          "text": "What about trains?",
+          "slots": {
+            "origin": "rail:PA",
+            "destination": "rail:BPL",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "explicit-reset",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Start over.",
+          "slots": {
+            "origin": null,
+            "destination": null,
+            "travel_date": null
+          },
+          "clarify": "intent",
+          "dispatch": [],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "explicit-new",
+      "group": "development",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Find a new flight from Pune to Delhi tomorrow.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:DEL",
+            "travel_date": "2026-12-11",
+            "passengers": null
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "group": "reported",
+      "turns": [
+        {
+          "text": "Find me a flight from Bhopal to Pune on December 15.",
+          "slots": {
+            "origin": "iata:BHO",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually, I want it from Mumbai to Pune, a flight.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        },
+        {
+          "text": "The same date, 15th.",
+          "slots": {
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        },
+        {
+          "text": "What about trains? Compare between train and flight.",
+          "slots": {
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": "origin",
+          "dispatch": [],
+          "tag": "reference"
+        },
+        {
+          "text": "The same Mumbai.",
+          "slots": {
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": "origin",
+          "dispatch": [],
+          "tag": "reference"
+        },
+        {
+          "text": "CSMT.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights",
+            "search_trains"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "group": "reported",
+      "turns": [
+        {
+          "text": "Find me a flight from Bhopal to Pune on December 15.",
+          "slots": {
+            "origin": "iata:BHO",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Actually, Mumbai to Pune.",
+          "slots": {
+            "origin": "iata:BOM",
+            "destination": "iata:PNQ",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "correction"
+        },
+        {
+          "text": "What about trains?",
+          "slots": {
+            "destination": "rail:PA",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": "origin",
+          "dispatch": [],
+          "tag": "reference"
+        },
+        {
+          "text": "CSMT.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:PA"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "Actually, make it Bhopal instead.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "travel_date": "2026-12-15"
+          },
+          "clarify": "destination",
+          "dispatch": [],
+          "tag": "correction"
+        },
+        {
+          "text": "Bhopal Junction.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "Make it three passengers.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_trains"
+          ]
+        },
+        {
+          "text": "Compare both.",
+          "slots": {
+            "origin": "rail:CSMT",
+            "destination": "rail:BPL",
+            "passengers": 3,
+            "travel_date": "2026-12-15"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights",
+            "search_trains"
+          ]
+        },
+        {
+          "text": "Thank you.",
+          "slots": {
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": []
+        }
+      ]
+    },
+    {
+      "id": "unseen-hindi-date",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "उसी दिन।",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-hinglish-party",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Chaar kar do.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 4
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-month-bound",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "The nineteenth.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-19",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-reuse",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Same destination.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-greeting",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Hello!",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-return",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Return on December 20.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2,
+            "return_date": "2026-12-20"
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-no-date-change",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "Wahi.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [],
+          "tag": "reference"
+        }
+      ]
+    },
+    {
+      "id": "unseen-hindi-party",
+      "group": "holdout",
+      "turns": [
+        {
+          "text": "Find flights from Pune to Bhopal on December 15 for two passengers.",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 2
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ]
+        },
+        {
+          "text": "तीन कर दो।",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-15",
+            "passengers": 3
+          },
+          "clarify": null,
+          "dispatch": [
+            "search_flights"
+          ],
+          "tag": "reference"
+        }
+      ]
+    }
+  ]
+}

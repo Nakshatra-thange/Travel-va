@@ -1,0 +1,55 @@
+{
+  "hosted_context": {
+    "model": "google/gemini-2.5-flash-lite via OpenRouter",
+    "samples": 1,
+    "utterances": [
+      "Find flights from Pune to Bhopal on December 15.",
+      "Let's leave out of Mumbai."
+    ],
+    "status": "measured",
+    "interpreter_ms": 1716.69375,
+    "origin": "iata:BOM",
+    "destination": "iata:BHO",
+    "date": "2026-12-15",
+    "action": "SET",
+    "clarification": null
+  },
+  "live_comparison": {
+    "samples": 1,
+    "utterance": "Compare flights and trains from Mumbai Central to New Delhi Railway Station tomorrow.",
+    "date": "2026-12-11",
+    "clarification": null,
+    "requests": {
+      "air": [
+        "iata:BOM",
+        "iata:DEL"
+      ],
+      "rail": [
+        "rail:MMCT",
+        "rail:NDLS"
+      ]
+    },
+    "results": {
+      "air": {
+        "data_type": "flight_schedule",
+        "cards": 12,
+        "error": null
+      },
+      "rail": {
+        "data_type": "rail_schedule",
+        "cards": 1,
+        "error": null
+      }
+    },
+    "reply": "The quickest scheduled flight shown takes two hours five minutes. The quickest scheduled train shown takes fifteen hours thirty two minutes. I can't compare ticket prices with the fares available."
+  },
+  "browser_fixture": {
+    "viewport_widths": [
+      1440,
+      390
+    ],
+    "independent_group_sources": true,
+    "collapsed_history": true,
+    "provider_calls": 0
+  }
+}

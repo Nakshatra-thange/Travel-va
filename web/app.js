@@ -181,6 +181,7 @@ function initialize() {
           const tool = travel?.tool_result;
           const status = travel?.clarification?.question ??
             (tool?.error || travel?.error ? `Travel search error: ${tool?.error ?? travel.error}` :
+              travel?.comparison_results && Object.keys(travel.comparison_results).length ? 'Comparison results ready' :
               tool ? (tool.simulated ? 'Simulated results ready' : 'Provider results ready') :
                 'Waiting for a committed travel request');
           if (ui['travel-status'].textContent !== status) ui['travel-status'].textContent = status;
@@ -258,6 +259,16 @@ function initialize() {
           indicator.className = 'note';
           indicator.textContent = audioError === 'Sarvam billing error' ? 'Voice unavailable · Sarvam billing' : 'Voice unavailable · reply shown above';
           item.append(indicator);
+        }
+        if (turn.agent && turn.comparison_groups) {
+          const active = searchGeneration === turn.generation_id;
+          for (const group of turn.comparison_groups) {
+            const label = group.mode === 'air' ? 'Flights' : 'Trains';
+            const outbound = group.cards.filter(card => card.leg !== 'return');
+            const inbound = group.cards.filter(card => card.leg === 'return');
+            if (outbound.length) item.append(resultGroup(outbound, group.source, active, label));
+            if (inbound.length) item.append(resultGroup(inbound, group.source, active, label + ' return'));
+          }
         }
         if (turn.structured_cards?.length && turn.agent) {
           const active = searchGeneration === turn.generation_id;
