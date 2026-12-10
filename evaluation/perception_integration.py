@@ -25,7 +25,7 @@ from transport import server
 from transport.config import Config, ROOT
 
 
-async def chrome_check(profile, origin, seconds, one_shot=False):
+async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_disconnect=False, wait_for_asr=False, require_tone=True):
     devtools = Path(profile) / "DevToolsActivePort"
     for _ in range(100):
         if devtools.exists():
@@ -63,7 +63,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False):
                           permission={"name": "microphone"}, setting="granted")
             await command("Page.navigate", url=origin + "/")
             await wait_for("document.readyState === 'complete' && Boolean(window.LivekitClient)")
-            await js(f"window.oneShot = {json.dumps(one_shot)}")
+            await js(f"window.oneShot = {json.dumps(one_shot)}; window.waitForAsr = {json.dumps(wait_for_asr)}")
             await js("""(() => {
               Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
                 configurable: true, value: async () => {
@@ -78,9 +78,16 @@ async def chrome_check(profile, origin, seconds, one_shot=False):
                   source.loop = !window.oneShot;
                   source.connect(destination);
                   if (window.oneShot) {
-                    const status = document.querySelector('#status');
+                    // A quiet primer keeps the synthetic track clock running while the
+                    // ASR session opens, before starting the matched speech fixture.
+                    const primer = context.createConstantSource();
+                    primer.offset.value = .000125;
+                    primer.connect(destination);
+                    primer.start();
+                    const status = document.querySelector(window.waitForAsr ? '#transcript-status' : '#status');
+                    const target = window.waitForAsr ? 'Listening' : 'Connected';
                     const observer = new MutationObserver(() => {
-                      if (status.textContent === 'Connected') {
+                      if (status.textContent === target) {
                         observer.disconnect();
                         source.start();
                       }
@@ -106,9 +113,13 @@ async def chrome_check(profile, origin, seconds, one_shot=False):
               document.querySelector('#connect').click();
             })()""")
             await wait_for("document.querySelector('#status').textContent === 'Connected'", 20)
-            await wait_for("window.heard", 10)
+            if require_tone:
+                await wait_for("window.heard", 10)
             try:
-                await wait_for("window.hadPartial && document.querySelector('#transcript-final li') !== null", 25)
+                await wait_for(
+                    "window.hadPartial" if finalize_on_disconnect else
+                    "window.hadPartial && document.querySelector('#transcript-final li') !== null", 25,
+                )
             except TimeoutError as error:
                 observed = await js("""({
                   status: document.querySelector('#transcript-status').textContent,
@@ -122,20 +133,22 @@ async def chrome_check(profile, origin, seconds, one_shot=False):
                 finals_before = await js("document.querySelectorAll('#transcript-final li').length")
                 # Disconnect in a natural fixture silence interval after a completed utterance.
                 await wait_for(f"document.querySelectorAll('#transcript-final li').length > {finals_before}", 12)
+            before = await js("document.querySelectorAll('#transcript-final li').length")
+            await js("document.querySelector('#disconnect').click()")
+            await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
+            await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
             result = await js("""({
               partial_seen: window.hadPartial, remote_playing: window.heard,
               finals_visible: document.querySelectorAll('#transcript-final li').length,
               raw: window.oneShot ? [...document.querySelectorAll('#transcript-final li')].map(e=>e.textContent).join(' ') : undefined,
               error: document.querySelector('#error').textContent
             })""")
+            result["finals_before_disconnect"] = before
             assert result["finals_visible"] >= (1 if one_shot else 2) and not result["error"]
-            await js("document.querySelector('#disconnect').click()")
-            await wait_for("document.querySelector('#status').textContent === 'Disconnected'")
-            await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
             return result
 
 
-async def run(tmp, seconds, fixture_id=None, provider_name="sarvam"):
+async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True):
     env = {**dotenv_values(ROOT / ".env"), **os.environ}
     if provider_name == "assemblyai":
         from perception.assemblyai import AssemblyAIProvider
@@ -168,7 +181,7 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam"):
 
     server.local_only = loopback
     metrics_path = Path(tmp) / "runtime.jsonl"
-    app = server.create_app(Config.load(), tone=True, speech=voice, metrics_path=metrics_path)
+    app = server.create_app(Config.load(), tone=require_tone, speech=voice, metrics_path=metrics_path)
     async def fixture_file(_request):
         return web.FileResponse(audio)
 
@@ -186,7 +199,11 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam"):
     ]
     with subprocess.Popen(chrome_args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as chrome:
         try:
-            browser = await chrome_check(profile, origin, seconds, one_shot=fixture_id is not None)
+            browser = await chrome_check(
+                profile, origin, max(seconds, len(speech) / 48000) if provider_name == "assemblyai" else seconds,
+                one_shot=fixture_id is not None, finalize_on_disconnect=provider_name == "assemblyai",
+                wait_for_asr=wait_for_asr, require_tone=require_tone,
+            )
         except Exception:
             rows = [json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
             print(json.dumps({"events": dict(Counter(r["event"] for r in rows)),
@@ -204,9 +221,9 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam"):
 
     rows = [json.loads(line) for line in metrics_path.read_text().splitlines()]
     events = Counter(row["event"] for row in rows)
-    expected = ("test_tone_sent", "browser_disconnected") if fixture_id else (
-        "speech_start", "speech_end", "test_tone_sent", "browser_disconnected",
-    )
+    expected = ("browser_disconnected",) if fixture_id else ("speech_start", "speech_end", "browser_disconnected")
+    if require_tone:
+        expected += ("test_tone_sent",)
     assert all(events[name] >= 1 for name in expected)
     errors = [r for r in rows if r["event"].endswith("_error") or r["event"] in
               ("vad_queue_overflow", "metrics_dropped", "sample_discontinuity")]
@@ -237,10 +254,12 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--fixture-id")
     parser.add_argument("--provider", choices=("sarvam", "assemblyai"), default="sarvam")
+    parser.add_argument("--wait-for-asr", action="store_true")
+    parser.add_argument("--no-test-tone", action="store_true")
     options = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
-        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider), options.seconds + 70))
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not options.no_test_tone), options.seconds + 70))
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

@@ -193,3 +193,7 @@ The separate final transport smoke decoded the return tone, received 630 frames,
 A supplemental quiet trial attenuated the first three travel clips by 24 dB. All three returned a final. WER was 54.17%, CER 36.00%, all three expected IDs were missed, and one of three written numeric targets was correct. It added 16.58 billed seconds. The 48-case clean run, matched pilot, and quiet trial together added 419.71 billed seconds, around ₹3.43 at the published pay-as-you-go rate. [Quiet trial](../evaluation/results/phase3-perception-quiet.json)
 
 Python/JavaScript regression counts progressed from 22/5 (baseline and instrumentation) to 24/5 (Silero), 26/5 (activity), 30/5 (Sarvam), 31/5 (keyterms), 33/5 (normalization), 34/5 (benchmark), and **36/5** (final integration and timeout coverage). Dependency checks passed on native ARM64 Python 3.12.12.
+
+## Phase 3.1 accuracy investigation
+
+The fixture and scoring audit, direct provider controls, matched provider comparisons, preprocessing, chunking and keyterm experiments are in the [ASR investigation](asr_investigation.md). Original Phase 3 data remains immutable. Phase 3.1 operates on synthetic fixtures unless explicitly labeled otherwise. The separate consent recorder is ready for human validation.

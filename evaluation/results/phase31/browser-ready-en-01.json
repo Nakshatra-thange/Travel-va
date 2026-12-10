@@ -1,0 +1,72 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "en-01",
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": false,
+    "finals_visible": 1,
+    "raw": "Book a train from C. H. Hatrapati Shivaji Maharaj Terminus for 2 passengers.",
+    "error": "",
+    "finals_before_disconnect": 1
+  },
+  "events": {
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 845,
+    "first_pcm_output": 1,
+    "vad_probability": 264,
+    "asr_connected": 1,
+    "asr_audio_send": 85,
+    "speech_start": 1,
+    "speech_activity": 156,
+    "worker_wait": 9,
+    "audio_input_levels": 8,
+    "preprocessing_latency": 9,
+    "frame_rate": 8,
+    "delivery_gaps": 9,
+    "asr_transcript": 35,
+    "process": 2,
+    "backend_webrtc": 4,
+    "speech_end": 1,
+    "vad_track_end": 1,
+    "browser_disconnected": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1,
+    "backend_disconnected": 1
+  },
+  "samples_16k": 135200,
+  "vad_windows": 264,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 1,
+  "latency": {
+    "first_partial_since_input_ms": [
+      1667.5265
+    ],
+    "since_provider_speech_end_ms": [
+      214.732292
+    ]
+  },
+  "backend_connect_ms": [
+    783.9230420067906
+  ],
+  "asr_connect_ms": [
+    104.1004580038134
+  ],
+  "vad_live_p95_ms": 1.06669725,
+  "process": [
+    {
+      "cpu_percent": 17.448671995856614,
+      "peak_rss_bytes": 127074304
+    },
+    {
+      "cpu_percent": 25.341199929954445,
+      "peak_rss_bytes": 127074304
+    }
+  ],
+  "billed_seconds": 8.45
+}

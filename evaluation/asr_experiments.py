@@ -21,7 +21,7 @@ from dotenv import dotenv_values
 from evaluation.asr_accuracy import AUDIO, RESULTS, average, diagnostics
 from evaluation.benchmark import fixtures
 from evaluation.perception_benchmark import MANIFEST
-from perception.asr import AsrError, AsrStream, Transcript
+from perception.asr import AsrError, AsrStream
 from perception.sarvam import SarvamProvider
 from perception.travel import BY_ID, keyterms
 from transport.config import ROOT
@@ -49,11 +49,12 @@ CAMPAIGN = {
     "traffic_5_rn": {"noise": "traffic", "snr": 5, "rnnoise": True},
     "crowd_0": {"noise": "crowd", "snr": 0},
     "crowd_0_rn": {"noise": "crowd", "snr": 0, "rnnoise": True},
+    "small_fixed": {"noise": "fan", "snr": 10, "keyterms": "small_fixed"},
     "small_keyterms": {"noise": "fan", "snr": 10, "keyterms": "small_oracle"},
     "medium_keyterms": {"noise": "fan", "snr": 10, "keyterms": "medium_fixed"},
     "broad_keyterms": {"noise": "fan", "snr": 10, "keyterms": "broad_fixed"},
-    "assembly_whisper": {"provider": "assemblyai"},
-    "assembly_whisper_fan": {"provider": "assemblyai", "noise": "fan", "snr": 10},
+    "assembly_agent": {"provider": "assemblyai"},
+    "assembly_agent_fan": {"provider": "assemblyai", "noise": "fan", "snr": 10},
 }
 CASES = ("en-01", "hi-01", "hinglish-01", "en-03", "hi-02", "hinglish-03",
          "en-06", "hi-07", "hinglish-07")
@@ -144,6 +145,8 @@ def configure(case, condition, sarvam_key, assembly_key):
     elif hint == "medium_fixed":
         terms = ("Chhatrapati Shivaji Maharaj Terminus", "Hazrat Nizamuddin", "KSR Bengaluru",
                  "Lokmanya Tilak Terminus", "Ahmedabad Junction", "Indira Gandhi International Airport")
+    elif hint == "small_fixed":
+        terms = ("Hazrat Nizamuddin", "Ahmedabad Junction")
     elif hint == "small_oracle":
         terms = tuple(BY_ID[id].name for id in case["entities"] if id in BY_ID)
     lang = {"en": "en-IN", "hi": "hi-IN"}.get(case["language"], "auto") if condition.get("oracle_language") else "auto"
@@ -247,14 +250,15 @@ def brief(metrics, audio, provider_name, route, new_call):
     def med(field):
         values = [row[field] for row in metrics if row.get(field) is not None]
         return statistics.median(values) if values else None
-    seconds = sum(row.get("billed_audio_seconds") or 0 for row in metrics if row["event"] == "asr_session_end")
+    billing_field = "billed_session_seconds" if provider_name == "assemblyai" else "billed_audio_seconds"
+    seconds = sum(row.get(billing_field) or 0 for row in metrics if row["event"] == "asr_session_end")
     errors = [r.get("reason", "unknown") for r in metrics if r["event"] == "asr_error"]
     # REST doesn't expose billed seconds in its response. Use the accepted file duration estimate.
     seconds = seconds or (audio["duration_s"] if route == "rest" and not errors else 0)
-    cost = seconds * (.49/60 if provider_name == "sarvam" else .30/3600)
+    cost = seconds * (.49/60 if provider_name == "sarvam" else .45/3600)
     accounting = next((row for row in reversed(metrics) if row["event"] == "asr_audio_accounting"), None)
     return {"first_partial_ms": med("first_partial_since_input_ms"), "final_ms": med("since_provider_speech_end_ms"),
-            "queue_wait_median_ms": med("queue_wait_ms"), "connect_or_rest_ms": med("elapsed_ms"),
+            "queue_wait_median_ms": med("queue_wait_ms"), "final_since_input_ms": med("final_since_input_ms"), "connect_or_rest_ms": med("elapsed_ms"),
             "provider_errors": errors, "billed_seconds_or_estimate": seconds, "cost_estimate": cost,
             "incremental_cost_estimate": cost if new_call else 0,
             "currency": "INR" if provider_name == "sarvam" else "USD", "accounting": accounting}
@@ -289,7 +293,7 @@ async def campaign(names, ids, concurrency, output):
                         raw, metrics = await rest(pcm, provider)
                     else:
                         raw, metrics = await (direct_stream if route == "direct" else client_stream)(pcm, provider, packet_ms)
-                except (Exception, ExceptionGroup) as error:
+                except Exception as error:
                     reason = error.reason if isinstance(error, AsrError) else type(error).__name__
                     raw, metrics = "", [{"event": "asr_error", "reason": reason}]
                 if raw and not any(row["event"] == "asr_error" for row in metrics):
@@ -314,6 +318,7 @@ async def campaign(names, ids, concurrency, output):
                         "finals": sum(bool(r["raw"]) for r in subset),
                         "first_partial_median_ms": median(subset, "first_partial_ms"),
                         "final_latency_median_ms": median(subset, "final_ms"),
+                        "final_since_input_median_ms": median(subset, "final_since_input_ms"),
                         "queue_wait_median_ms": median(subset, "queue_wait_median_ms"),
                         "preprocessing_p95_median_ms": statistics.median(
                             [r["audio"]["preprocessing_p95_ms"] or 0 for r in subset]),

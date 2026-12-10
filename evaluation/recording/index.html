@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel speech evaluation recorder</title>
+<style>
+ body { font: 1rem/1.55 system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+ button, select { min-height: 2.75rem; margin: .25rem .25rem .25rem 0; }
+ textarea { width: 100%; box-sizing: border-box; font: inherit; }
+ [hidden] { display: none !important; }
+ audio { display: block; margin: 1rem 0; max-width: 100%; }
+</style>
+<main>
+<h1>Travel speech recorder</h1>
+<p>Respond to the scenario in your own words. Use invented details. Audio stays in this page until you download it.</p>
+<label for="prompt">Prompt</label>
+<select id="prompt"></select>
+<p id="scenario" aria-live="polite"></p>
+<p><label><input id="consent" type="checkbox"> I consent to recording this utterance for the travel speech evaluation.</label></p>
+<button id="record" disabled>Record</button>
+<button id="stop" disabled>Stop</button>
+<p id="status" role="status"></p>
+<audio id="playback" controls hidden></audio>
+<label for="reference">What you actually said, including any corrections or fillers</label>
+<textarea id="reference" rows="4" spellcheck="false"></textarea>
+<button id="save-audio" disabled>Download audio</button>
+<button id="save-reference" disabled>Download reference</button>
+<button id="discard" disabled>Discard take</button>
+</main>
+<script type="module" src="./recorder.js"></script>
+</html>

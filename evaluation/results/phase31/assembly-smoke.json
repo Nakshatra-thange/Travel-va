@@ -1,0 +1,1670 @@
+{
+  "fixture": "existing eSpeak NG synthetic corpus",
+  "reference": {
+    "default": "sarvam_pipeline",
+    "ablation": "minimal necessary resampling, no RNNoise"
+  },
+  "architecture": "arm64",
+  "cases": [
+    "en-01",
+    "hi-01",
+    "hinglish-01"
+  ],
+  "peak_rss_mib": 65.140625,
+  "conditions": {
+    "assembly_agent": {
+      "configuration": {
+        "provider": "assemblyai"
+      },
+      "all": {
+        "cases": 3,
+        "scores": {
+          "raw": {
+            "words": {
+              "S": 11,
+              "D": 1,
+              "I": 1,
+              "reference": 24,
+              "error_rate": 0.5416666666666666
+            },
+            "chars": {
+              "S": 48,
+              "D": 12,
+              "I": 0,
+              "reference": 128,
+              "error_rate": 0.46875
+            }
+          },
+          "normalized": {
+            "words": {
+              "S": 11,
+              "D": 1,
+              "I": 1,
+              "reference": 24,
+              "error_rate": 0.5416666666666666
+            },
+            "chars": {
+              "S": 45,
+              "D": 12,
+              "I": 0,
+              "reference": 125,
+              "error_rate": 0.456
+            }
+          },
+          "script_aligned": {
+            "words": {
+              "S": 11,
+              "D": 2,
+              "I": 1,
+              "reference": 26,
+              "error_rate": 0.5384615384615384
+            },
+            "chars": {
+              "S": 17,
+              "D": 15,
+              "I": 8,
+              "reference": 129,
+              "error_rate": 0.31007751937984496
+            }
+          }
+        },
+        "entity_tp": 0,
+        "entity_fp": 0,
+        "entity_fn": 3,
+        "numeric_matches": 1,
+        "numeric_expected": 3,
+        "numeric_unexpected": 0,
+        "entity_precision": null,
+        "entity_recall": 0.0,
+        "entity_f1": 0.0,
+        "entity_unexpected_per_case": 0.0,
+        "numeric_accuracy": 0.3333333333333333
+      },
+      "languages": {
+        "en": {
+          "cases": 1,
+          "scores": {
+            "raw": {
+              "words": {
+                "S": 1,
+                "D": 0,
+                "I": 1,
+                "reference": 11,
+                "error_rate": 0.18181818181818182
+              },
+              "chars": {
+                "S": 2,
+                "D": 0,
+                "I": 0,
+                "reference": 62,
+                "error_rate": 0.03225806451612903
+              }
+            },
+            "normalized": {
+              "words": {
+                "S": 1,
+                "D": 0,
+                "I": 1,
+                "reference": 11,
+                "error_rate": 0.18181818181818182
+              },
+              "chars": {
+                "S": 0,
+                "D": 0,
+                "I": 0,
+                "reference": 61,
+                "error_rate": 0.0
+              }
+            },
+            "script_aligned": {
+              "words": {
+                "S": 1,
+                "D": 0,
+                "I": 1,
+                "reference": 11,
+                "error_rate": 0.18181818181818182
+              },
+              "chars": {
+                "S": 0,
+                "D": 0,
+                "I": 0,
+                "reference": 61,
+                "error_rate": 0.0
+              }
+            }
+          },
+          "entity_tp": 0,
+          "entity_fp": 0,
+          "entity_fn": 1,
+          "numeric_matches": 1,
+          "numeric_expected": 1,
+          "numeric_unexpected": 0,
+          "entity_precision": null,
+          "entity_recall": 0.0,
+          "entity_f1": 0.0,
+          "entity_unexpected_per_case": 0.0,
+          "numeric_accuracy": 1.0
+        },
+        "hi": {
+          "cases": 1,
+          "scores": {
+            "raw": {
+              "words": {
+                "S": 5,
+                "D": 1,
+                "I": 0,
+                "reference": 6,
+                "error_rate": 1.0
+              },
+              "chars": {
+                "S": 19,
+                "D": 11,
+                "I": 0,
+                "reference": 30,
+                "error_rate": 1.0
+              }
+            },
+            "normalized": {
+              "words": {
+                "S": 5,
+                "D": 1,
+                "I": 0,
+                "reference": 6,
+                "error_rate": 1.0
+              },
+              "chars": {
+                "S": 18,
+                "D": 11,
+                "I": 0,
+                "reference": 29,
+                "error_rate": 1.0
+              }
+            },
+            "script_aligned": {
+              "words": {
+                "S": 5,
+                "D": 2,
+                "I": 0,
+                "reference": 7,
+                "error_rate": 1.0
+              },
+              "chars": {
+                "S": 11,
+                "D": 15,
+                "I": 0,
+                "reference": 33,
+                "error_rate": 0.7878787878787878
+              }
+            }
+          },
+          "entity_tp": 0,
+          "entity_fp": 0,
+          "entity_fn": 1,
+          "numeric_matches": 0,
+          "numeric_expected": 1,
+          "numeric_unexpected": 0,
+          "entity_precision": null,
+          "entity_recall": 0.0,
+          "entity_f1": 0.0,
+          "entity_unexpected_per_case": 0.0,
+          "numeric_accuracy": 0.0
+        },
+        "hinglish": {
+          "cases": 1,
+          "scores": {
+            "raw": {
+              "words": {
+                "S": 5,
+                "D": 0,
+                "I": 0,
+                "reference": 7,
+                "error_rate": 0.7142857142857143
+              },
+              "chars": {
+                "S": 27,
+                "D": 1,
+                "I": 0,
+                "reference": 36,
+                "error_rate": 0.7777777777777778
+              }
+            },
+            "normalized": {
+              "words": {
+                "S": 5,
+                "D": 0,
+                "I": 0,
+                "reference": 7,
+                "error_rate": 0.7142857142857143
+              },
+              "chars": {
+                "S": 27,
+                "D": 1,
+                "I": 0,
+                "reference": 35,
+                "error_rate": 0.8
+              }
+            },
+            "script_aligned": {
+              "words": {
+                "S": 5,
+                "D": 0,
+                "I": 0,
+                "reference": 8,
+                "error_rate": 0.625
+              },
+              "chars": {
+                "S": 6,
+                "D": 0,
+                "I": 8,
+                "reference": 35,
+                "error_rate": 0.4
+              }
+            }
+          },
+          "entity_tp": 0,
+          "entity_fp": 0,
+          "entity_fn": 1,
+          "numeric_matches": 0,
+          "numeric_expected": 1,
+          "numeric_unexpected": 0,
+          "entity_precision": null,
+          "entity_recall": 0.0,
+          "entity_f1": 0.0,
+          "entity_unexpected_per_case": 0.0,
+          "numeric_accuracy": 0.0
+        }
+      },
+      "errors": 0,
+      "finals": 3,
+      "first_partial_median_ms": 883.994417,
+      "final_latency_median_ms": null,
+      "final_since_input_median_ms": 4692.339583,
+      "queue_wait_median_ms": 0.08410400000000001,
+      "preprocessing_p95_median_ms": 0.19350859999999992,
+      "billed_seconds": 20,
+      "total_cost_estimate": 0.0025,
+      "incremental_cost_estimate": 0.0025,
+      "currency": "USD"
+    }
+  },
+  "records": [
+    {
+      "condition": "assembly_agent",
+      "id": "en-01",
+      "language": "en",
+      "new_request": true,
+      "provider": "assemblyai",
+      "route": "pipeline",
+      "keyterm_count": 0,
+      "packet_ms": 100,
+      "audio": {
+        "source_rate": 22050,
+        "source_samples": 120259,
+        "input_48k_samples": 335040,
+        "provider_samples": 111680,
+        "duration_s": 6.98,
+        "audio_sha256": "1ae0843b73e80a8c09b5c27cbde2ad4addf8b89e38a44713a43be1b13fde6fac",
+        "rms": 0.0881403545596127,
+        "peak": 0.685333251953125,
+        "clipped": 0,
+        "measured_input_snr_db": null,
+        "tail_ms_added": 1200,
+        "leading_ms_added": 320,
+        "format": "16 kHz mono PCM16 little-endian",
+        "preprocessing_p95_ms": 0.17110455,
+        "offline_rtf": 0.005479900859463773
+      },
+      "reference": "Book a train from Chhatrapati Shivaji Maharaj Terminus for 2 passengers.",
+      "raw": "Book a train from CH Hatrapati Shivaji Maharaj Terminus for 2 passengers.",
+      "normalized": "book a train from ch hatrapati shivaji maharaj terminus for 2 passengers",
+      "views": {
+        "raw": {
+          "words": {
+            "S": 1,
+            "D": 0,
+            "I": 1,
+            "reference": 11,
+            "changes": [
+              [
+                "I",
+                "",
+                "CH"
+              ],
+              [
+                "S",
+                "Chhatrapati",
+                "Hatrapati"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 2,
+            "D": 0,
+            "I": 0,
+            "reference": 62,
+            "changes": [
+              [
+                "S",
+                "h",
+                "H"
+              ],
+              [
+                "S",
+                "h",
+                "H"
+              ]
+            ]
+          }
+        },
+        "normalized": {
+          "words": {
+            "S": 1,
+            "D": 0,
+            "I": 1,
+            "reference": 11,
+            "changes": [
+              [
+                "I",
+                "",
+                "ch"
+              ],
+              [
+                "S",
+                "chhatrapati",
+                "hatrapati"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 0,
+            "D": 0,
+            "I": 0,
+            "reference": 61,
+            "changes": []
+          }
+        },
+        "script_aligned": {
+          "words": {
+            "S": 1,
+            "D": 0,
+            "I": 1,
+            "reference": 11,
+            "changes": [
+              [
+                "I",
+                "",
+                "ch"
+              ],
+              [
+                "S",
+                "chhatrapati",
+                "hatrapati"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 0,
+            "D": 0,
+            "I": 0,
+            "reference": 61,
+            "changes": []
+          }
+        }
+      },
+      "expected_entities": [
+        "rail:CSMT"
+      ],
+      "observed_entities": [],
+      "entity_tp": 0,
+      "entity_fp": 0,
+      "entity_fn": 1,
+      "reference_numbers": [
+        "2"
+      ],
+      "hypothesis_numbers": [
+        "2"
+      ],
+      "numeric_matches": 1,
+      "numeric_expected": 1,
+      "numeric_unexpected": 0,
+      "number_sequence_exact": true,
+      "legacy": {
+        "word_errors": 2,
+        "words": 11,
+        "char_errors": 0,
+        "chars": 61,
+        "entity_errors": 1,
+        "entities": 1,
+        "unexpected_critical_entities": [],
+        "numeric_correct": 1,
+        "numeric_expected": 1,
+        "numeric_exact_utterance": true
+      },
+      "first_partial_ms": 883.994417,
+      "final_ms": null,
+      "queue_wait_median_ms": 0.08410400000000001,
+      "final_since_input_ms": 5998.718417,
+      "connect_or_rest_ms": 1714.9808750109514,
+      "provider_errors": [],
+      "billed_seconds_or_estimate": 8,
+      "cost_estimate": 0.001,
+      "incremental_cost_estimate": 0.001,
+      "currency": "USD",
+      "accounting": {
+        "event": "asr_audio_accounting",
+        "input_samples": 111680,
+        "locally_sent_samples": 111680,
+        "queue_highwater": 1,
+        "queued_packets": 0,
+        "failure": null
+      }
+    },
+    {
+      "condition": "assembly_agent",
+      "id": "hi-01",
+      "language": "hi",
+      "new_request": true,
+      "provider": "assemblyai",
+      "route": "pipeline",
+      "keyterm_count": 0,
+      "packet_ms": 100,
+      "audio": {
+        "source_rate": 22050,
+        "source_samples": 67138,
+        "input_48k_samples": 219360,
+        "provider_samples": 73120,
+        "duration_s": 4.57,
+        "audio_sha256": "6a649806fca6dc2faceb1c417c493ca6d52848873078e7894b271da964115e78",
+        "rms": 0.07999608837760716,
+        "peak": 0.7427978515625,
+        "clipped": 0,
+        "measured_input_snr_db": null,
+        "tail_ms_added": 1200,
+        "leading_ms_added": 320,
+        "format": "16 kHz mono PCM16 little-endian",
+        "preprocessing_p95_ms": 0.19476679999999996,
+        "offline_rtf": 0.007412354049809822
+      },
+      "reference": "हज़रत निज़ामुद्दीन से २ टिकट चाहिए।",
+      "raw": "Her mother is a Muslim.",
+      "normalized": "her mother is a muslim",
+      "views": {
+        "raw": {
+          "words": {
+            "S": 5,
+            "D": 1,
+            "I": 0,
+            "reference": 6,
+            "changes": [
+              [
+                "D",
+                "हज़रत",
+                ""
+              ],
+              [
+                "S",
+                "निज़ामुद्दीन",
+                "Her"
+              ],
+              [
+                "S",
+                "से",
+                "mother"
+              ],
+              [
+                "S",
+                "२",
+                "is"
+              ],
+              [
+                "S",
+                "टिकट",
+                "a"
+              ],
+              [
+                "S",
+                "चाहिए।",
+                "Muslim."
+              ]
+            ]
+          },
+          "chars": {
+            "S": 19,
+            "D": 11,
+            "I": 0,
+            "reference": 30,
+            "changes": [
+              [
+                "D",
+                "ह",
+                ""
+              ],
+              [
+                "D",
+                "ज",
+                ""
+              ],
+              [
+                "D",
+                "़",
+                ""
+              ],
+              [
+                "D",
+                "र",
+                ""
+              ],
+              [
+                "D",
+                "त",
+                ""
+              ],
+              [
+                "D",
+                "न",
+                ""
+              ],
+              [
+                "D",
+                "ि",
+                ""
+              ],
+              [
+                "D",
+                "ज",
+                ""
+              ],
+              [
+                "D",
+                "़",
+                ""
+              ],
+              [
+                "D",
+                "ा",
+                ""
+              ],
+              [
+                "D",
+                "म",
+                ""
+              ],
+              [
+                "S",
+                "ु",
+                "H"
+              ],
+              [
+                "S",
+                "द",
+                "e"
+              ],
+              [
+                "S",
+                "्",
+                "r"
+              ],
+              [
+                "S",
+                "द",
+                "m"
+              ],
+              [
+                "S",
+                "ी",
+                "o"
+              ],
+              [
+                "S",
+                "न",
+                "t"
+              ],
+              [
+                "S",
+                "स",
+                "h"
+              ],
+              [
+                "S",
+                "े",
+                "e"
+              ],
+              [
+                "S",
+                "२",
+                "r"
+              ],
+              [
+                "S",
+                "ट",
+                "i"
+              ],
+              [
+                "S",
+                "ि",
+                "s"
+              ],
+              [
+                "S",
+                "क",
+                "a"
+              ],
+              [
+                "S",
+                "ट",
+                "M"
+              ],
+              [
+                "S",
+                "च",
+                "u"
+              ],
+              [
+                "S",
+                "ा",
+                "s"
+              ],
+              [
+                "S",
+                "ह",
+                "l"
+              ],
+              [
+                "S",
+                "ि",
+                "i"
+              ],
+              [
+                "S",
+                "ए",
+                "m"
+              ],
+              [
+                "S",
+                "।",
+                "."
+              ]
+            ]
+          }
+        },
+        "normalized": {
+          "words": {
+            "S": 5,
+            "D": 1,
+            "I": 0,
+            "reference": 6,
+            "changes": [
+              [
+                "D",
+                "हज़रत",
+                ""
+              ],
+              [
+                "S",
+                "निज़ामुद्दीन",
+                "her"
+              ],
+              [
+                "S",
+                "से",
+                "mother"
+              ],
+              [
+                "S",
+                "2",
+                "is"
+              ],
+              [
+                "S",
+                "टिकट",
+                "a"
+              ],
+              [
+                "S",
+                "चाहिए",
+                "muslim"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 18,
+            "D": 11,
+            "I": 0,
+            "reference": 29,
+            "changes": [
+              [
+                "D",
+                "ह",
+                ""
+              ],
+              [
+                "D",
+                "ज",
+                ""
+              ],
+              [
+                "D",
+                "़",
+                ""
+              ],
+              [
+                "D",
+                "र",
+                ""
+              ],
+              [
+                "D",
+                "त",
+                ""
+              ],
+              [
+                "D",
+                "न",
+                ""
+              ],
+              [
+                "D",
+                "ि",
+                ""
+              ],
+              [
+                "D",
+                "ज",
+                ""
+              ],
+              [
+                "D",
+                "़",
+                ""
+              ],
+              [
+                "D",
+                "ा",
+                ""
+              ],
+              [
+                "D",
+                "म",
+                ""
+              ],
+              [
+                "S",
+                "ु",
+                "h"
+              ],
+              [
+                "S",
+                "द",
+                "e"
+              ],
+              [
+                "S",
+                "्",
+                "r"
+              ],
+              [
+                "S",
+                "द",
+                "m"
+              ],
+              [
+                "S",
+                "ी",
+                "o"
+              ],
+              [
+                "S",
+                "न",
+                "t"
+              ],
+              [
+                "S",
+                "स",
+                "h"
+              ],
+              [
+                "S",
+                "े",
+                "e"
+              ],
+              [
+                "S",
+                "2",
+                "r"
+              ],
+              [
+                "S",
+                "ट",
+                "i"
+              ],
+              [
+                "S",
+                "ि",
+                "s"
+              ],
+              [
+                "S",
+                "क",
+                "a"
+              ],
+              [
+                "S",
+                "ट",
+                "m"
+              ],
+              [
+                "S",
+                "च",
+                "u"
+              ],
+              [
+                "S",
+                "ा",
+                "s"
+              ],
+              [
+                "S",
+                "ह",
+                "l"
+              ],
+              [
+                "S",
+                "ि",
+                "i"
+              ],
+              [
+                "S",
+                "ए",
+                "m"
+              ]
+            ]
+          }
+        },
+        "script_aligned": {
+          "words": {
+            "S": 5,
+            "D": 2,
+            "I": 0,
+            "reference": 7,
+            "changes": [
+              [
+                "D",
+                "hazarata",
+                ""
+              ],
+              [
+                "D",
+                "nizamuddina",
+                ""
+              ],
+              [
+                "S",
+                "se",
+                "her"
+              ],
+              [
+                "S",
+                "2",
+                "mother"
+              ],
+              [
+                "S",
+                "tikata",
+                "is"
+              ],
+              [
+                "S",
+                "cahi",
+                "a"
+              ],
+              [
+                "S",
+                "e",
+                "muslim"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 11,
+            "D": 15,
+            "I": 0,
+            "reference": 33,
+            "changes": [
+              [
+                "D",
+                "a",
+                ""
+              ],
+              [
+                "D",
+                "z",
+                ""
+              ],
+              [
+                "S",
+                "a",
+                "e"
+              ],
+              [
+                "D",
+                "a",
+                ""
+              ],
+              [
+                "D",
+                "t",
+                ""
+              ],
+              [
+                "D",
+                "a",
+                ""
+              ],
+              [
+                "D",
+                "n",
+                ""
+              ],
+              [
+                "D",
+                "i",
+                ""
+              ],
+              [
+                "D",
+                "z",
+                ""
+              ],
+              [
+                "D",
+                "a",
+                ""
+              ],
+              [
+                "D",
+                "u",
+                ""
+              ],
+              [
+                "D",
+                "d",
+                ""
+              ],
+              [
+                "D",
+                "d",
+                ""
+              ],
+              [
+                "D",
+                "i",
+                ""
+              ],
+              [
+                "S",
+                "n",
+                "o"
+              ],
+              [
+                "S",
+                "a",
+                "t"
+              ],
+              [
+                "S",
+                "s",
+                "h"
+              ],
+              [
+                "D",
+                "2",
+                ""
+              ],
+              [
+                "S",
+                "t",
+                "r"
+              ],
+              [
+                "S",
+                "k",
+                "s"
+              ],
+              [
+                "D",
+                "t",
+                ""
+              ],
+              [
+                "S",
+                "a",
+                "m"
+              ],
+              [
+                "S",
+                "c",
+                "u"
+              ],
+              [
+                "S",
+                "a",
+                "s"
+              ],
+              [
+                "S",
+                "h",
+                "l"
+              ],
+              [
+                "S",
+                "e",
+                "m"
+              ]
+            ]
+          }
+        }
+      },
+      "expected_entities": [
+        "rail:NZM"
+      ],
+      "observed_entities": [],
+      "entity_tp": 0,
+      "entity_fp": 0,
+      "entity_fn": 1,
+      "reference_numbers": [
+        "2"
+      ],
+      "hypothesis_numbers": [],
+      "numeric_matches": 0,
+      "numeric_expected": 1,
+      "numeric_unexpected": 0,
+      "number_sequence_exact": false,
+      "legacy": {
+        "word_errors": 6,
+        "words": 6,
+        "char_errors": 29,
+        "chars": 29,
+        "entity_errors": 1,
+        "entities": 1,
+        "unexpected_critical_entities": [],
+        "numeric_correct": 0,
+        "numeric_expected": 1,
+        "numeric_exact_utterance": false
+      },
+      "first_partial_ms": 986.236291,
+      "final_ms": null,
+      "queue_wait_median_ms": 0.140541,
+      "final_since_input_ms": 4674.75325,
+      "connect_or_rest_ms": 1717.526041000383,
+      "provider_errors": [],
+      "billed_seconds_or_estimate": 6,
+      "cost_estimate": 0.00075,
+      "incremental_cost_estimate": 0.00075,
+      "currency": "USD",
+      "accounting": {
+        "event": "asr_audio_accounting",
+        "input_samples": 73120,
+        "locally_sent_samples": 73120,
+        "queue_highwater": 1,
+        "queued_packets": 0,
+        "failure": null
+      }
+    },
+    {
+      "condition": "assembly_agent",
+      "id": "hinglish-01",
+      "language": "hinglish",
+      "new_request": true,
+      "provider": "assemblyai",
+      "route": "pipeline",
+      "keyterm_count": 0,
+      "packet_ms": 100,
+      "audio": {
+        "source_rate": 22050,
+        "source_samples": 77279,
+        "input_48k_samples": 241440,
+        "provider_samples": 80480,
+        "duration_s": 5.03,
+        "audio_sha256": "755ce2a8447e686e3beb906e749f613b8c2a251643cc4d7d117308784f23e791",
+        "rms": 0.07899037656142273,
+        "peak": 0.707489013671875,
+        "clipped": 0,
+        "measured_input_snr_db": null,
+        "tail_ms_added": 1200,
+        "leading_ms_added": 320,
+        "format": "16 kHz mono PCM16 little-endian",
+        "preprocessing_p95_ms": 0.19350859999999992,
+        "offline_rtf": 0.007078578528669471
+      },
+      "reference": "Lokmanya Tilak Terminus से 3 berths चाहिए।",
+      "raw": "लखमानिया तिलाक टर्मिनस से बीन बर्थ चाहिए।",
+      "normalized": "लखमानिया तिलाक टर्मिनस से बीन बर्थ चाहिए",
+      "views": {
+        "raw": {
+          "words": {
+            "S": 5,
+            "D": 0,
+            "I": 0,
+            "reference": 7,
+            "changes": [
+              [
+                "S",
+                "Lokmanya",
+                "लखमानिया"
+              ],
+              [
+                "S",
+                "Tilak",
+                "तिलाक"
+              ],
+              [
+                "S",
+                "Terminus",
+                "टर्मिनस"
+              ],
+              [
+                "S",
+                "3",
+                "बीन"
+              ],
+              [
+                "S",
+                "berths",
+                "बर्थ"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 27,
+            "D": 1,
+            "I": 0,
+            "reference": 36,
+            "changes": [
+              [
+                "D",
+                "L",
+                ""
+              ],
+              [
+                "S",
+                "o",
+                "ल"
+              ],
+              [
+                "S",
+                "k",
+                "ख"
+              ],
+              [
+                "S",
+                "m",
+                "म"
+              ],
+              [
+                "S",
+                "a",
+                "ा"
+              ],
+              [
+                "S",
+                "n",
+                "न"
+              ],
+              [
+                "S",
+                "y",
+                "ि"
+              ],
+              [
+                "S",
+                "a",
+                "य"
+              ],
+              [
+                "S",
+                "T",
+                "ा"
+              ],
+              [
+                "S",
+                "i",
+                "त"
+              ],
+              [
+                "S",
+                "l",
+                "ि"
+              ],
+              [
+                "S",
+                "a",
+                "ल"
+              ],
+              [
+                "S",
+                "k",
+                "ा"
+              ],
+              [
+                "S",
+                "T",
+                "क"
+              ],
+              [
+                "S",
+                "e",
+                "ट"
+              ],
+              [
+                "S",
+                "r",
+                "र"
+              ],
+              [
+                "S",
+                "m",
+                "्"
+              ],
+              [
+                "S",
+                "i",
+                "म"
+              ],
+              [
+                "S",
+                "n",
+                "ि"
+              ],
+              [
+                "S",
+                "u",
+                "न"
+              ],
+              [
+                "S",
+                "s",
+                "स"
+              ],
+              [
+                "S",
+                "3",
+                "ब"
+              ],
+              [
+                "S",
+                "b",
+                "ी"
+              ],
+              [
+                "S",
+                "e",
+                "न"
+              ],
+              [
+                "S",
+                "r",
+                "ब"
+              ],
+              [
+                "S",
+                "t",
+                "र"
+              ],
+              [
+                "S",
+                "h",
+                "्"
+              ],
+              [
+                "S",
+                "s",
+                "थ"
+              ]
+            ]
+          }
+        },
+        "normalized": {
+          "words": {
+            "S": 5,
+            "D": 0,
+            "I": 0,
+            "reference": 7,
+            "changes": [
+              [
+                "S",
+                "lokmanya",
+                "लखमानिया"
+              ],
+              [
+                "S",
+                "tilak",
+                "तिलाक"
+              ],
+              [
+                "S",
+                "terminus",
+                "टर्मिनस"
+              ],
+              [
+                "S",
+                "3",
+                "बीन"
+              ],
+              [
+                "S",
+                "berths",
+                "बर्थ"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 27,
+            "D": 1,
+            "I": 0,
+            "reference": 35,
+            "changes": [
+              [
+                "D",
+                "l",
+                ""
+              ],
+              [
+                "S",
+                "o",
+                "ल"
+              ],
+              [
+                "S",
+                "k",
+                "ख"
+              ],
+              [
+                "S",
+                "m",
+                "म"
+              ],
+              [
+                "S",
+                "a",
+                "ा"
+              ],
+              [
+                "S",
+                "n",
+                "न"
+              ],
+              [
+                "S",
+                "y",
+                "ि"
+              ],
+              [
+                "S",
+                "a",
+                "य"
+              ],
+              [
+                "S",
+                "t",
+                "ा"
+              ],
+              [
+                "S",
+                "i",
+                "त"
+              ],
+              [
+                "S",
+                "l",
+                "ि"
+              ],
+              [
+                "S",
+                "a",
+                "ल"
+              ],
+              [
+                "S",
+                "k",
+                "ा"
+              ],
+              [
+                "S",
+                "t",
+                "क"
+              ],
+              [
+                "S",
+                "e",
+                "ट"
+              ],
+              [
+                "S",
+                "r",
+                "र"
+              ],
+              [
+                "S",
+                "m",
+                "्"
+              ],
+              [
+                "S",
+                "i",
+                "म"
+              ],
+              [
+                "S",
+                "n",
+                "ि"
+              ],
+              [
+                "S",
+                "u",
+                "न"
+              ],
+              [
+                "S",
+                "s",
+                "स"
+              ],
+              [
+                "S",
+                "3",
+                "ब"
+              ],
+              [
+                "S",
+                "b",
+                "ी"
+              ],
+              [
+                "S",
+                "e",
+                "न"
+              ],
+              [
+                "S",
+                "r",
+                "ब"
+              ],
+              [
+                "S",
+                "t",
+                "र"
+              ],
+              [
+                "S",
+                "h",
+                "्"
+              ],
+              [
+                "S",
+                "s",
+                "थ"
+              ]
+            ]
+          }
+        },
+        "script_aligned": {
+          "words": {
+            "S": 5,
+            "D": 0,
+            "I": 0,
+            "reference": 8,
+            "changes": [
+              [
+                "S",
+                "lokmanya",
+                "lakhamaniya"
+              ],
+              [
+                "S",
+                "tilak",
+                "tilaka"
+              ],
+              [
+                "S",
+                "terminus",
+                "tarminasa"
+              ],
+              [
+                "S",
+                "3",
+                "bina"
+              ],
+              [
+                "S",
+                "berths",
+                "bartha"
+              ]
+            ]
+          },
+          "chars": {
+            "S": 6,
+            "D": 0,
+            "I": 8,
+            "reference": 35,
+            "changes": [
+              [
+                "S",
+                "o",
+                "a"
+              ],
+              [
+                "I",
+                "",
+                "h"
+              ],
+              [
+                "I",
+                "",
+                "a"
+              ],
+              [
+                "I",
+                "",
+                "i"
+              ],
+              [
+                "I",
+                "",
+                "a"
+              ],
+              [
+                "S",
+                "e",
+                "a"
+              ],
+              [
+                "S",
+                "u",
+                "a"
+              ],
+              [
+                "I",
+                "",
+                "a"
+              ],
+              [
+                "I",
+                "",
+                "b"
+              ],
+              [
+                "I",
+                "",
+                "i"
+              ],
+              [
+                "I",
+                "",
+                "n"
+              ],
+              [
+                "S",
+                "3",
+                "a"
+              ],
+              [
+                "S",
+                "e",
+                "a"
+              ],
+              [
+                "S",
+                "s",
+                "a"
+              ]
+            ]
+          }
+        }
+      },
+      "expected_entities": [
+        "rail:LTT"
+      ],
+      "observed_entities": [],
+      "entity_tp": 0,
+      "entity_fp": 0,
+      "entity_fn": 1,
+      "reference_numbers": [
+        "3"
+      ],
+      "hypothesis_numbers": [],
+      "numeric_matches": 0,
+      "numeric_expected": 1,
+      "numeric_unexpected": 0,
+      "number_sequence_exact": false,
+      "legacy": {
+        "word_errors": 5,
+        "words": 7,
+        "char_errors": 28,
+        "chars": 35,
+        "entity_errors": 1,
+        "entities": 1,
+        "unexpected_critical_entities": [],
+        "numeric_correct": 0,
+        "numeric_expected": 1,
+        "numeric_exact_utterance": false
+      },
+      "first_partial_ms": 785.634875,
+      "final_ms": null,
+      "queue_wait_median_ms": 0.076541,
+      "final_since_input_ms": 4692.339583,
+      "connect_or_rest_ms": 1722.1004589955555,
+      "provider_errors": [],
+      "billed_seconds_or_estimate": 6,
+      "cost_estimate": 0.00075,
+      "incremental_cost_estimate": 0.00075,
+      "currency": "USD",
+      "accounting": {
+        "event": "asr_audio_accounting",
+        "input_samples": 80480,
+        "locally_sent_samples": 80480,
+        "queue_highwater": 1,
+        "queued_packets": 0,
+        "failure": null
+      }
+    }
+  ]
+}

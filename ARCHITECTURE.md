@@ -63,3 +63,9 @@ Saaras v4 realtime receives consecutive 100 ms PCM16 packets and a shorter final
 Only the Sarvam adapter implements provider-specific protocol details. Optional travel keyterms are sent through the provider's native query parameter. Room snapshots keep up to 64 finals plus the latest partial and expose raw and deterministic normalized forms. The server signs LiveKit tokens as before and keeps the Sarvam key server-side. Speech metrics contain timing and sample offsets, not live transcript text.
 
 The pinned model SHA-256 is checked at load. See the installer and upstream licenses. [Silero model and license](https://github.com/snakers4/silero-vad/tree/v6.2.1) · [Saaras realtime protocol](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/realtime-streaming) · [Native keyterms](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/how-to/keyterms)
+
+## Comparative ASR and evaluation
+
+Sarvam and the experimental AssemblyAI 3.7 Realtime Agent adapter share the same bounded speech-stream interface. AssemblyAI paces binary audio, maps Turn revisions to partials and finals, suppresses repeated turn IDs and tracks the provider's session-duration billing. Its explicit shutdown can request provider finalization of an active partial before sending Terminate. Provider boundaries remain recognition events only.
+
+Phase 3.1 compares prerecorded, wire-level, application, and browser routes. It keeps raw, normalized and optional ICU script-aligned metrics separate. Semantic number and exact entity-alias scoring operate in evaluation only. The standalone recorder keeps consented natural audio outside the synthetic fixture and live provider pipelines.

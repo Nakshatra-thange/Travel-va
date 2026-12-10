@@ -143,3 +143,32 @@ node --test tests/browser.test.js
 ```
 
 The fixture generator requires eSpeak NG. The benchmark and integration commands make live Sarvam calls for uncached audio. The integration smoke also requires installed Chrome and injects a public speech fixture into an isolated browser MediaStream. [Evaluation provenance, scoring and results](docs/evaluation.md#phase-3-transcript-and-benchmark-measurement-policy)
+
+## Phase 3.1 ASR verification
+
+Use `--asr-provider sarvam` for the current default recognition configuration, or `--asr-provider assemblyai` to try the experimental AssemblyAI 3.7 Realtime Agent adapter. AssemblyAI accepts `ASSEMBLYAI_API_KEY` or the existing `ASSEMBLY_API_KEY` alias. Wait for **Listening** before speaking. This avoids making the opening words compete with provider startup. Keep Sarvam keyterms and backend RNNoise off for an initial comparison. Paid recognition remains opt-in. [Investigation](docs/asr_investigation.md)
+
+Reproduce the local fixture audit and selected streaming comparisons from the project directory:
+
+```sh
+.venv/bin/python -m evaluation.perception_benchmark --generate-only
+.venv/bin/python -m evaluation.asr_accuracy
+.venv/bin/python -m evaluation.asr_experiments --conditions sarvam_rest sarvam_direct direct_same_pcm sarvam_pipeline --output metrics/direct.json
+.venv/bin/python -m evaluation.asr_experiments --conditions sarvam_pipeline assembly_agent fan_10 assembly_agent_fan --concurrency 1 --output metrics/providers.json
+.venv/bin/python -m evaluation.asr_experiments --conditions sarvam_pipeline chunk_20 chunk_40 chunk_80 short_tail --output metrics/streaming.json
+.venv/bin/python -m evaluation.phase31_summary
+```
+
+The audit uses ICU's `uconv` when installed for a separate script-aligned score. The comparison command makes paid requests only for uncached successful configurations. Provider errors remain visible in each output.
+
+### Record natural speech
+
+Start the separate local recorder:
+
+```sh
+cd /Users/nakshatravijaythange/Downloads/travel/voice-a
+mkdir -p metrics/natural-audio
+.venv/bin/python -m http.server 8090 --bind 127.0.0.1 --directory evaluation/recording
+```
+
+Open `http://127.0.0.1:8090/`. Select a prompt, check the consent box, and click **Record**. Speak naturally with invented details, then stop and review the playback. Enter what you actually said, including any fillers and corrections. Download both the audio and its matching JSON, then move the pair to `metrics/natural-audio/` or another private folder. Discard the take before selecting the next prompt. The page never uploads the audio and has no automatic saving. Keep the held-out prompts out of development comparisons until the configuration is frozen.

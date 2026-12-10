@@ -9,3 +9,5 @@
 - Preserve continuous 16 kHz PCM for ASR even during silence. Keep sample-clock VAD activity separate from provider transcript finalization and conversational turn policy.
 - Preserve raw provider transcripts. Normalize deterministically without translation, transliteration, entity substitution, or numeric correction. Label recorded and synthesized evaluation data separately.
 - Keep paid provider runs opt-in. Use the synthetic benchmark cache to avoid repeat charges, and omit live transcript text and audio from server telemetry.
+- Preserve the original Phase 3 transcripts and scores. Report raw, normalized and ICU-aligned scores separately, and treat the bounded number parser as evaluation-only.
+- Keep natural recordings in a private ignored directory. Obtain explicit recording consent, keep held-out prompts separate, and avoid sending natural audio to providers during synthetic experiments.

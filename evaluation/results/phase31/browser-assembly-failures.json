@@ -1,0 +1,10 @@
+{
+  "fixture_source": "existing synthetic WAVs injected into isolated Chrome MediaStream",
+  "results": [
+    {"fixture": "hi-01", "outcome": "live_final_not_seen", "browser_partial_seen": true, "finals_visible": 0, "pcm_frames_observed": 2489},
+    {"fixture": "en-01", "outcome": "startup_audio_queue_overflow", "provider_ready": false, "pcm_frames_observed": 2413},
+    {"fixture": "en-01", "outcome": "return_tone_observation_timeout", "provider_connected": true, "transcript_events": 3, "pcm_frames_observed": 960},
+    {"fixture": "en-01", "outcome": "provider_finalization_timeout", "provider_connected": true, "test_tone_disabled_for_asr_isolation": true, "transcript_events": 6, "pcm_frames_observed": 1132, "pipeline_cleanup_observed": true}
+  ],
+  "notes": "These are distinct smoke attempts, not a randomized reliability estimate. No successful end-to-end AssemblyAI browser drain was recorded. AssemblyAI direct fixture results are separate."
+}
