@@ -1,0 +1,50 @@
+{
+  "guwahati": {
+    "pass": false,
+    "failure": "TimeoutError",
+    "rows": [
+      {
+        "turn": 1,
+        "transcript": "I'd like to book a flight from Bali to Doha.",
+        "cities": {},
+        "confirmed": {},
+        "question": "Which airport did you mean by Bali?",
+        "error": null
+      },
+      {
+        "turn": 2,
+        "transcript": "On 18th of December.",
+        "cities": {},
+        "confirmed": {},
+        "question": "Which airport did you mean by Bali?",
+        "error": null
+      },
+      {
+        "turn": 3,
+        "transcript": ", you kept rains from",
+        "cities": {},
+        "confirmed": {},
+        "question": "I missed part of that request. Could you repeat the complete request?",
+        "error": null
+      },
+      {
+        "turn": 4,
+        "transcript": "Dali Junction.",
+        "cities": {},
+        "confirmed": {},
+        "question": "Which airport did you mean by Bali?",
+        "error": null
+      }
+    ],
+    "decoded": 3,
+    "responses": [
+      "Do you mean Hubballi Airport?",
+      "Do you mean Hubballi Airport?",
+      "Could you repeat the complete request?",
+      "I still can't match the origin. Please type or spell the exact name, choose a shown candidate, or say 'start over' to restart. I won't guess a location. Supported candidates: Hubballi Airport."
+    ],
+    "response_errors": [
+      "response_timeout"
+    ]
+  }
+}

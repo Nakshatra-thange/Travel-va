@@ -1,0 +1,151 @@
+{
+  "aviationstack": {
+    "endpoint": "flightsFuture",
+    "params": {
+      "iataCode": "DEL",
+      "type": "departure",
+      "date": "2026-12-18",
+      "limit": 100
+    },
+    "status": 429,
+    "body": {
+      "code": "rate_limit_reached",
+      "message": "You have exceeded the maximum rate limitation allowed on your subscription plan. Please refer to the \"Rate Limits\" section of the API Documentation for details. "
+    },
+    "limits": {
+      "Retry-After": "60"
+    },
+    "rows": 0,
+    "matching_arrival": 0
+  },
+  "interpreter": {
+    "turns": [
+      {
+        "turn": 1,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 2,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 3,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 4,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 5,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 6,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 7,
+        "outcome": "not_needed",
+        "input": null,
+        "output": null,
+        "elapsed_ms": null
+      },
+      {
+        "turn": 8,
+        "outcome": "applied",
+        "input": {
+          "utterance": "Let's leave out of Mumbai.",
+          "journey": {
+            "mode": "air",
+            "origin": "Indira Gandhi International Airport",
+            "destination": "Lokapriya Gopinath Bordoloi International Airport",
+            "travel_date": "2026-12-18",
+            "return_date": null,
+            "departure_time": null,
+            "arrival_time": null,
+            "departure_relation": null,
+            "arrival_relation": null,
+            "passengers": null,
+            "adults": null,
+            "children": null,
+            "budget_paise": null,
+            "budget_per_person": null,
+            "currency": null,
+            "travel_class": null,
+            "seat": null,
+            "origin_city": "Delhi",
+            "destination_city": "Guwahati"
+          },
+          "pending_slot": null,
+          "latest_question": null,
+          "candidates": [],
+          "recent_turns": [
+            {
+              "user": "Dalli Junction.",
+              "assistant_question": "Do you mean Delhi Junction?"
+            },
+            {
+              "user": "Yes.",
+              "assistant_question": "Which station in Guwahati?"
+            },
+            {
+              "user": "Guwahati railway station.",
+              "assistant_question": ""
+            },
+            {
+              "user": "Find flights from Delhi to Guwahati on December 18.",
+              "assistant_question": ""
+            }
+          ],
+          "reference_date": "2026-12-10",
+          "timezone": "Asia/Kolkata"
+        },
+        "output": {
+          "action": "SET",
+          "intent": "search_flights",
+          "updates": [
+            {
+              "slot": "origin",
+              "evidence": "Mumbai"
+            }
+          ],
+          "preserve": [
+            "destination",
+            "travel_date"
+          ],
+          "clear": [],
+          "references": [
+            "origin"
+          ],
+          "ambiguities": [],
+          "clarification_needed": false
+        },
+        "elapsed_ms": 1957.475083
+      }
+    ],
+    "confirmed": {
+      "origin": "iata:BOM",
+      "destination": "iata:GAU"
+    },
+    "date": "2026-12-18"
+  }
+}

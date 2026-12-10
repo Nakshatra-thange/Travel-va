@@ -1,0 +1,54 @@
+{
+  "guwahati": {
+    "pass": false,
+    "failure": "TimeoutError",
+    "rows": [
+      {
+        "turn": 1,
+        "transcript": "I'd like to book a flight from Delhi to Guwahati.",
+        "cities": {
+          "origin": "delhi",
+          "destination": "guwahati"
+        },
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU"
+        },
+        "question": "What date would you like to travel?",
+        "error": null
+      },
+      {
+        "turn": 2,
+        "transcript": "On 18th of December.",
+        "cities": {
+          "origin": "delhi",
+          "destination": "guwahati"
+        },
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU"
+        },
+        "question": null,
+        "error": "rate_limit"
+      },
+      {
+        "turn": 3,
+        "transcript": "Can you check trains from Delhi to Guwahati?",
+        "cities": {
+          "origin": "delhi",
+          "destination": "guwahati"
+        },
+        "confirmed": {},
+        "question": "Which station in Delhi?",
+        "error": null
+      }
+    ],
+    "decoded": 3,
+    "responses": [
+      "What date would you like to travel?",
+      "I couldn't verify a simulated result. Please try again.",
+      "Which station in Delhi? New Delhi Railway Station, Hazrat Nizamuddin, Delhi Junction."
+    ],
+    "response_errors": []
+  }
+}

@@ -99,7 +99,10 @@ class SpeechService:
                                   interrupted if self.travel else on_interrupt)
             self.turns[room] = manager
             if self.travel:
-                self.travel.open(room, on_travel_result, emit)
+                if debug:
+                    self.travel.open(room, on_travel_result, emit, debug=debug.event)
+                else:
+                    self.travel.open(room, on_travel_result, emit)
 
     def close_room(self, room):
         self.feeds.pop(room, None)

@@ -1,0 +1,1347 @@
+{
+  "reference": "2026-12-10T12:00:00+05:30",
+  "source": "reported typed transcript with injected HTTP outcome",
+  "turns": [
+    {
+      "turn": 1,
+      "user": "I'd like to book a flight from Delhi to Guwahati.",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 0,
+        "generation_id": 0,
+        "confirmed": {},
+        "provisional": {},
+        "evidence": {},
+        "missing_required": [],
+        "ambiguous_entities": {},
+        "pending_issues": {},
+        "incomplete_fields": [],
+        "previous_turns": [],
+        "clarification_attempts": {},
+        "location_history": {},
+        "slot_turns": {},
+        "previous_journeys": [],
+        "recent_turns": [],
+        "last_update": {
+          "action": "KEEP",
+          "values": {},
+          "clear": [],
+          "preserve": [],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "search_flights",
+          "alternatives": [],
+          "evidence": [
+            "flight"
+          ],
+          "confidence": "rule_match",
+          "clarification_required": false
+        },
+        "slots": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 1,
+        "generation_id": 1,
+        "intent": "search_flights",
+        "mode": "air",
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU"
+        },
+        "provisional": {},
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati",
+          "mode": "I'd like to book a flight from Delhi to Guwahati."
+        },
+        "missing_required": [
+          "travel_date"
+        ],
+        "ambiguous_entities": {},
+        "pending_issues": {},
+        "incomplete_fields": [],
+        "previous_turns": [],
+        "pending_clarification": {
+          "slot": "travel_date",
+          "question": "What date would you like to travel?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": false,
+          "candidates_from_evidence": false,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [],
+          "generation_id": 1
+        },
+        "clarification_attempts": {
+          "travel_date": 1
+        },
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 1,
+          "origin": 1,
+          "destination": 1
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          }
+        ],
+        "last_update": {
+          "action": "SET",
+          "values": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          },
+          "clear": [],
+          "preserve": [],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": null,
+      "dispatch": null,
+      "display": "What date would you like to travel?",
+      "spoken": [
+        "What date would you like to travel?"
+      ]
+    },
+    {
+      "turn": 2,
+      "user": "On 18th of December.",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 1,
+        "generation_id": 1,
+        "intent": "search_flights",
+        "mode": "air",
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU"
+        },
+        "provisional": {},
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati",
+          "mode": "I'd like to book a flight from Delhi to Guwahati."
+        },
+        "missing_required": [
+          "travel_date"
+        ],
+        "ambiguous_entities": {},
+        "pending_issues": {},
+        "incomplete_fields": [],
+        "previous_turns": [],
+        "pending_clarification": {
+          "slot": "travel_date",
+          "question": "What date would you like to travel?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": false,
+          "candidates_from_evidence": false,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [],
+          "generation_id": 1
+        },
+        "clarification_attempts": {
+          "travel_date": 1
+        },
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 1,
+          "origin": 1,
+          "destination": 1
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          }
+        ],
+        "last_update": {
+          "action": "SET",
+          "values": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          },
+          "clear": [],
+          "preserve": [],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "unsupported_or_unknown",
+          "alternatives": [],
+          "evidence": [],
+          "confidence": "no_rule",
+          "clarification_required": false
+        },
+        "slots": {
+          "travel_date": "2026-12-18"
+        },
+        "evidence": {
+          "travel_date": "18th of December"
+        },
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 2,
+        "generation_id": 2,
+        "intent": "search_flights",
+        "mode": "air",
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU",
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {},
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati",
+          "mode": "I'd like to book a flight from Delhi to Guwahati.",
+          "travel_date": "18th of December"
+        },
+        "missing_required": [],
+        "ambiguous_entities": {},
+        "pending_issues": {},
+        "incomplete_fields": [],
+        "previous_turns": [
+          1
+        ],
+        "clarification_attempts": {},
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 1,
+          "origin": 1,
+          "destination": 1,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          }
+        ],
+        "last_update": {
+          "action": "SET",
+          "values": {
+            "travel_date": "2026-12-18"
+          },
+          "clear": [],
+          "preserve": [
+            "origin",
+            "destination"
+          ],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": "rate_limit",
+      "dispatch": {
+        "tool": "search_flights",
+        "origin": "iata:DEL",
+        "destination": "iata:GAU",
+        "travel_date": "2026-12-18",
+        "return_date": null,
+        "passengers": 1,
+        "adults": null,
+        "children": null,
+        "budget_paise": null,
+        "budget_per_person": null,
+        "departure_time": null,
+        "arrival_time": null,
+        "departure_relation": null,
+        "arrival_relation": null,
+        "travel_class": null,
+        "seat": null,
+        "train_number": null,
+        "flight_number": null,
+        "pnr": null,
+        "mode": "air",
+        "quote_expires_at": null
+      },
+      "display": "This travel provider is busy. Please try again in a minute.",
+      "spoken": [
+        "This travel provider is busy. Please try again in a minute."
+      ]
+    },
+    {
+      "turn": 3,
+      "user": "Can you check trains from Delhi to Guwahati?",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 2,
+        "generation_id": 2,
+        "intent": "search_flights",
+        "mode": "air",
+        "confirmed": {
+          "origin": "iata:DEL",
+          "destination": "iata:GAU",
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {},
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati",
+          "mode": "I'd like to book a flight from Delhi to Guwahati.",
+          "travel_date": "18th of December"
+        },
+        "missing_required": [],
+        "ambiguous_entities": {},
+        "pending_issues": {},
+        "incomplete_fields": [],
+        "previous_turns": [
+          1
+        ],
+        "clarification_attempts": {},
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 1,
+          "origin": 1,
+          "destination": 1,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          }
+        ],
+        "last_update": {
+          "action": "SET",
+          "values": {
+            "travel_date": "2026-12-18"
+          },
+          "clear": [],
+          "preserve": [
+            "origin",
+            "destination"
+          ],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "search_trains",
+          "alternatives": [],
+          "evidence": [
+            "trains"
+          ],
+          "confidence": "rule_match",
+          "clarification_required": false
+        },
+        "slots": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 3,
+        "generation_id": 3,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?"
+        },
+        "missing_required": [
+          "origin",
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "origin": [
+            "rail:NDLS",
+            "rail:NZM",
+            "rail:DLI"
+          ],
+          "destination": []
+        },
+        "pending_issues": {
+          "origin": "Which station in Delhi?",
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2
+        ],
+        "pending_clarification": {
+          "slot": "origin",
+          "question": "Which station in Delhi?",
+          "options": [
+            "rail:NDLS",
+            "rail:NZM",
+            "rail:DLI"
+          ],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [
+            "New Delhi Railway Station",
+            "Hazrat Nizamuddin",
+            "Delhi Junction"
+          ],
+          "generation_id": 3
+        },
+        "clarification_attempts": {
+          "origin": 1
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 3,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          }
+        ],
+        "last_update": {
+          "action": "SWITCH_MODE",
+          "values": {},
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": null,
+      "dispatch": null,
+      "display": "Which station in Delhi? New Delhi Railway Station, Hazrat Nizamuddin, Delhi Junction.",
+      "spoken": [
+        "Which station in Delhi should I use? New Delhi Railway Station, Hazrat Nizamuddin, Delhi Junction?"
+      ]
+    },
+    {
+      "turn": 4,
+      "user": "Dalli Junction.",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 3,
+        "generation_id": 3,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?"
+        },
+        "missing_required": [
+          "origin",
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "origin": [
+            "rail:NDLS",
+            "rail:NZM",
+            "rail:DLI"
+          ],
+          "destination": []
+        },
+        "pending_issues": {
+          "origin": "Which station in Delhi?",
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2
+        ],
+        "pending_clarification": {
+          "slot": "origin",
+          "question": "Which station in Delhi?",
+          "options": [
+            "rail:NDLS",
+            "rail:NZM",
+            "rail:DLI"
+          ],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [
+            "New Delhi Railway Station",
+            "Hazrat Nizamuddin",
+            "Delhi Junction"
+          ],
+          "generation_id": 3
+        },
+        "clarification_attempts": {
+          "origin": 1
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 3,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          }
+        ],
+        "last_update": {
+          "action": "SWITCH_MODE",
+          "values": {},
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "unsupported_or_unknown",
+          "alternatives": [],
+          "evidence": [],
+          "confidence": "no_rule",
+          "clarification_required": false
+        },
+        "slots": {},
+        "evidence": {},
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 4,
+        "generation_id": 4,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?"
+        },
+        "missing_required": [
+          "origin",
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "origin": [
+            "rail:DLI"
+          ],
+          "destination": []
+        },
+        "pending_issues": {
+          "origin": "Do you mean Delhi Junction?",
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2,
+          3
+        ],
+        "pending_clarification": {
+          "slot": "origin",
+          "question": "Do you mean Delhi Junction?",
+          "options": [
+            "rail:DLI"
+          ],
+          "attempts": 2,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [
+            "Delhi Junction"
+          ],
+          "generation_id": 4
+        },
+        "clarification_attempts": {
+          "origin": 2
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 3,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          },
+          {
+            "user": "Dalli Junction.",
+            "assistant_question": "Do you mean Delhi Junction?"
+          }
+        ],
+        "last_update": {
+          "action": "CLARIFY",
+          "values": {},
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {},
+          "reference": "candidate"
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": null,
+      "dispatch": null,
+      "display": "Do you mean Delhi Junction?",
+      "spoken": [
+        "Do you mean Delhi Junction?"
+      ]
+    },
+    {
+      "turn": 5,
+      "user": "Yes.",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 4,
+        "generation_id": 4,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "origin": "Delhi",
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?"
+        },
+        "missing_required": [
+          "origin",
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "origin": [
+            "rail:DLI"
+          ],
+          "destination": []
+        },
+        "pending_issues": {
+          "origin": "Do you mean Delhi Junction?",
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2,
+          3
+        ],
+        "pending_clarification": {
+          "slot": "origin",
+          "question": "Do you mean Delhi Junction?",
+          "options": [
+            "rail:DLI"
+          ],
+          "attempts": 2,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [
+            "Delhi Junction"
+          ],
+          "generation_id": 4
+        },
+        "clarification_attempts": {
+          "origin": 2
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 3,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          },
+          {
+            "user": "Dalli Junction.",
+            "assistant_question": "Do you mean Delhi Junction?"
+          }
+        ],
+        "last_update": {
+          "action": "CLARIFY",
+          "values": {},
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {},
+          "reference": "candidate"
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "unsupported_or_unknown",
+          "alternatives": [],
+          "evidence": [],
+          "confidence": "no_rule",
+          "clarification_required": false
+        },
+        "slots": {},
+        "evidence": {},
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 5,
+        "generation_id": 5,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "origin": "rail:DLI",
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?",
+          "origin": "Yes."
+        },
+        "missing_required": [
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "destination": []
+        },
+        "pending_issues": {
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pending_clarification": {
+          "slot": "destination",
+          "question": "Which station in Guwahati?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": false,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [],
+          "generation_id": 5
+        },
+        "clarification_attempts": {
+          "origin": 2,
+          "destination": 1
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          },
+          "rail": {
+            "origin": "rail:DLI"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 5,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          },
+          {
+            "user": "Dalli Junction.",
+            "assistant_question": "Do you mean Delhi Junction?"
+          },
+          {
+            "user": "Yes.",
+            "assistant_question": "Which station in Guwahati?"
+          }
+        ],
+        "last_update": {
+          "action": "CONFIRM",
+          "values": {
+            "origin": "rail:DLI"
+          },
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {},
+          "reference": "origin"
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": null,
+      "dispatch": null,
+      "display": "Where would you like to go?",
+      "spoken": [
+        "Where would you like to go?"
+      ]
+    },
+    {
+      "turn": 6,
+      "user": "Guwahati railway station.",
+      "before": {
+        "session_id": "guwahati-replay",
+        "turn_id": 5,
+        "generation_id": 5,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "origin": "rail:DLI",
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?",
+          "origin": "Yes."
+        },
+        "missing_required": [
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "destination": []
+        },
+        "pending_issues": {
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pending_clarification": {
+          "slot": "destination",
+          "question": "Which station in Guwahati?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": false,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [],
+          "generation_id": 5
+        },
+        "clarification_attempts": {
+          "origin": 2,
+          "destination": 1
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          },
+          "rail": {
+            "origin": "rail:DLI"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 5,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          },
+          {
+            "user": "Dalli Junction.",
+            "assistant_question": "Do you mean Delhi Junction?"
+          },
+          {
+            "user": "Yes.",
+            "assistant_question": "Which station in Guwahati?"
+          }
+        ],
+        "last_update": {
+          "action": "CONFIRM",
+          "values": {
+            "origin": "rail:DLI"
+          },
+          "clear": [],
+          "preserve": [
+            "travel_date"
+          ],
+          "issues": {},
+          "reference": "origin"
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "extraction": {
+        "intent": {
+          "name": "search_trains",
+          "alternatives": [],
+          "evidence": [
+            "railway"
+          ],
+          "confidence": "rule_match",
+          "clarification_required": false
+        },
+        "slots": {},
+        "evidence": {},
+        "issues": {},
+        "reset": false
+      },
+      "after": {
+        "session_id": "guwahati-replay",
+        "turn_id": 6,
+        "generation_id": 6,
+        "intent": "search_trains",
+        "mode": "rail",
+        "confirmed": {
+          "origin": "rail:DLI",
+          "travel_date": "2026-12-18"
+        },
+        "provisional": {
+          "destination": "Guwahati"
+        },
+        "evidence": {
+          "travel_date": "18th of December",
+          "mode": "Can you check trains from Delhi to Guwahati?",
+          "origin": "Yes."
+        },
+        "missing_required": [
+          "destination"
+        ],
+        "ambiguous_entities": {
+          "destination": []
+        },
+        "pending_issues": {
+          "destination": "Which station in Guwahati?"
+        },
+        "incomplete_fields": [],
+        "previous_turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pending_clarification": {
+          "slot": "destination",
+          "question": "Which station in Guwahati?",
+          "options": [],
+          "attempts": 2,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": false,
+          "awaiting_manual_recovery": false,
+          "candidate_names": [],
+          "generation_id": 6
+        },
+        "clarification_attempts": {
+          "origin": 2,
+          "destination": 2
+        },
+        "last_tool_result": {
+          "tool": "search_flights",
+          "simulated": false,
+          "source": {
+            "provider": "aviationstack",
+            "data_type": "unavailable",
+            "retrieved_at": "2026-12-10T12:00:00+05:30",
+            "coverage_limited": false,
+            "fare_unavailable": true
+          },
+          "cards": [],
+          "offers": [],
+          "error": "rate_limit",
+          "attempts": 1
+        },
+        "last_tool_generation_id": 2,
+        "location_history": {
+          "air": {
+            "origin": "iata:DEL",
+            "destination": "iata:GAU"
+          },
+          "rail": {
+            "origin": "rail:DLI"
+          }
+        },
+        "slot_turns": {
+          "mode": 3,
+          "origin": 5,
+          "destination": 3,
+          "travel_date": 2
+        },
+        "previous_journeys": [],
+        "recent_turns": [
+          {
+            "user": "I'd like to book a flight from Delhi to Guwahati.",
+            "assistant_question": "What date would you like to travel?"
+          },
+          {
+            "user": "On 18th of December.",
+            "assistant_question": ""
+          },
+          {
+            "user": "Can you check trains from Delhi to Guwahati?",
+            "assistant_question": "Which station in Delhi?"
+          },
+          {
+            "user": "Dalli Junction.",
+            "assistant_question": "Do you mean Delhi Junction?"
+          },
+          {
+            "user": "Yes.",
+            "assistant_question": "Which station in Guwahati?"
+          },
+          {
+            "user": "Guwahati railway station.",
+            "assistant_question": "Which station in Guwahati?"
+          }
+        ],
+        "last_update": {
+          "action": "KEEP",
+          "values": {},
+          "clear": [],
+          "preserve": [
+            "origin",
+            "travel_date"
+          ],
+          "issues": {}
+        },
+        "comparing": false,
+        "last_comparison": {}
+      },
+      "provider_error": null,
+      "dispatch": null,
+      "display": "What is the exact destination city, airport or railway station name? You can spell it or type it.",
+      "spoken": [
+        "What is the exact destination city, airport or railway station name? You can spell it or type it."
+      ]
+    }
+  ],
+  "consent_trace_example": []
+}

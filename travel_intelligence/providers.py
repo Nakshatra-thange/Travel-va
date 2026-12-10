@@ -1,5 +1,6 @@
 """Bounded app-local adapters for Aviationstack tracking and RailRadar schedules."""
 
+from contextvars import ContextVar
 import re
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Protocol
@@ -15,10 +16,24 @@ class TravelProvider(Protocol):
     async def execute(self, request: Request, now: datetime) -> ToolResult: ...
 
 
+provider_debug = ContextVar("travel_provider_debug", default=None)
+
+
+def error_fields(payload):
+    raw = payload.get("error") if isinstance(payload, dict) else payload
+    if isinstance(raw, dict):
+        return {key: str(raw[key]) for key in ("code", "type", "message", "info")
+                if isinstance(raw.get(key), (str, int))}
+    return {"message": raw} if isinstance(raw, str) else {}
+
+
 def classify_failure(status, data, monthly):
-    error = data.get("error") or {}
-    code = str(error.get("code", "")).casefold() if isinstance(error, dict) else ""
-    if code in {"usage_limit_reached", "monthly_limit_reached"} or status == 429 and monthly == "0":
+    error = error_fields(data)
+    identifier = error.get("code") or error.get("type") or ""
+    code = identifier.casefold()
+    message = (error.get("message", "") + " " + error.get("info", "")).casefold()
+    if code in {"usage_limit_reached", "monthly_limit_reached"} or (
+            status == 429 and (monthly == "0" or "monthly quota" in message or "monthly request limit" in message)):
         return "quota_exhausted"
     if status == 429 or code in {"rate_limit_reached", "too_many_requests"}:
         return "rate_limit"
@@ -65,8 +80,17 @@ class JsonProvider:
                 except (ValueError, ClientError):
                     payload = {}
                 if not isinstance(payload, dict):
-                    payload = {}
-                error = classify_failure(response.status, payload, response.headers.get("X-RateLimit-Remaining-Month"))
+                    payload = {"error": payload} if isinstance(payload, str) else {}
+                limits = {name: response.headers[name] for name in
+                          ("Retry-After", "X-RateLimit-Remaining-Month") if name in response.headers}
+                error = classify_failure(response.status, payload, limits.get("X-RateLimit-Remaining-Month"))
+                debug = provider_debug.get()
+                if debug:
+                    body = {k: re.sub(r"https?://\S+", "[url]", v.replace(self.key, "[redacted]") if self.key else v)[:300]
+                            for k, v in error_fields(payload).items()} if error else {}
+                    debug("travel_provider_http", host=self.host, endpoint=endpoint,
+                          params=dict(params or {}), status=response.status,
+                          provider_error=body, limits=limits, classification=error)
                 if error:
                     raise ToolFailure(error)
                 if "data" not in payload or 300 <= response.status < 400:

@@ -314,7 +314,7 @@ class GroundedRenderer:
                 "invalid_credentials": "This travel provider is unavailable. Its credentials need to be checked.",
                 "subscription_restricted": "This information isn't included in the current provider subscription.",
                 "quota_exhausted": "This travel provider has reached its monthly request limit.",
-                "rate_limit": "This travel provider is busy. Please try again in a minute.",
+                "rate_limit": "The travel provider has temporarily rate-limited searches. Please try again shortly.",
                 "timeout": "The travel provider took too long to reply. Please try again.",
                 "class_unverified": "I found trains, but couldn’t verify that class. Would you like to see the schedules without a class filter?",
                 "no_matching_class": "None of the matching schedules list that class. Would you like to try another class?",
@@ -400,6 +400,17 @@ class GroundedRenderer:
                               f"Kaun sa {kind} chahiye? {names}?")
                 return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
                              (spoken,), "clarification")
+            if concise and not options and slot in ("origin", "destination"):
+                city = result.dialogue_state.journey_cities.get(slot)
+                entity = self.registry.entities.get("city:" + city) if city else None
+                if entity:
+                    kind = "station" if result.dialogue_state.mode == "rail" else "airport"
+                    name = entity.name
+                    if clarification.question.startswith("I don't have a supported"):
+                        return text((clarification.question,), "clarification")
+                    return text((pick(language, f"Which {kind} in {name} should I use?",
+                                      f"{name} में कौन सा {'स्टेशन' if kind == 'station' else 'हवाई अड्डा'} चुनूँ?",
+                                      f"{name} mein kaun sa {kind} chahiye?"),), "clarification")
             if options and slot in ("origin", "destination") and clarification.candidates_from_evidence:
                 names = [self.name(entity.id, language, True) for entity in options]
                 candidate_note = pick(language, "Supported candidates:", "समर्थित संभावित स्थान:", "Supported candidates:")

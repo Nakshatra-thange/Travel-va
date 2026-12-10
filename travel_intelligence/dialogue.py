@@ -50,6 +50,7 @@ class DialogueState(BaseModel):
     last_tool_result: ToolResult | None = None
     last_tool_generation_id: int | None = None
     active_search_generation_id: int | None = None
+    journey_cities: dict[str, str] = Field(default_factory=dict)
     location_history: dict[str, dict[str, str]] = Field(default_factory=dict)
     slot_turns: dict[str, int] = Field(default_factory=dict)
     previous_journeys: list[Slots] = Field(default_factory=list)
@@ -88,7 +89,7 @@ class StructuredResult(BaseModel):
 ENTITY_SLOT = ("origin", "destination")
 MAX_CLARIFICATION_ATTEMPTS = 3
 AFFIRMATIVE = {"yes", "yes that one", "yes that only", "correct", "haan", "han", "wahi",
-               "हाँ", "हां", "वही", "haan wahi", "yes please"}
+               "हाँ", "हां", "वही", "haan wahi", "yes please", "yes correct", "yes yes"}
 
 QUESTIONS = {
     "intent": "Would you like to search for a train or a flight?",
@@ -115,10 +116,11 @@ def pending_entity_value(transcript):
 
 
 class TravelDialogue:
-    def __init__(self, session_id, registry=None, dispatcher=None, interpreter=None):
+    def __init__(self, session_id, registry=None, dispatcher=None, interpreter=None, debug=None):
         self.registry = registry or Registry()
         self.dispatcher = dispatcher or Dispatcher(MockTravel(self.registry))
         self.interpreter = interpreter
+        self.debug = debug
         self.state = DialogueState(session_id=session_id)
         self.result = None
 
@@ -287,14 +289,12 @@ class TravelDialogue:
             for slot in ENTITY_SLOT:
                 if slot in parsed_values:
                     continue
-                entity = self.registry.entities.get(getattr(previous.confirmed, slot) or "")
-                if entity is None:
-                    unresolved = previous.provisional.get(slot, "")
-                    city = self.registry.resolve(unresolved, stage="exact").selected
-                    entity = self.registry.entities.get(city or "")
-                if entity:
+                city = canonical_city(previous, slot, self.registry)
+                if city:
                     cached = self.registry.entities.get(previous.location_history.get(explicit_mode, {}).get(slot))
-                    parsed_values[slot] = cached.id if cached and cached.city == entity.city else "city:" + entity.city
+                    parsed_values[slot] = cached.id if cached and cached.city == city else "city:" + city
+                elif slot in previous.provisional:
+                    parsed_values[slot] = previous.provisional[slot]
             recognized = "search_trains" if explicit_mode == "rail" else "search_flights"
             update = False
             pending_slot = confirmed_candidate = exact_reply = None
@@ -364,6 +364,8 @@ class TravelDialogue:
             state.evidence.pop(key, None)
             state.provisional.pop(key, None)
             state.pending_issues.pop(key, None)
+            if key in ENTITY_SLOT:
+                state.journey_cities.pop(key, None)
         if state.mode and update and not any(key in parsed_values for key in ENTITY_SLOT):
             repair = re.search(r"^(?:actually\s*,?\s*)?(.+?)\s+(?:nahi|नहीं|instead of)[, ]+(.+)$",
                                turn.transcript, re.I)
@@ -408,6 +410,7 @@ class TravelDialogue:
             identifier = result.selected
             if identifier and kind and self.registry.entities[identifier].kind == "city":
                 city = self.registry.entities[identifier].city
+                state.journey_cities[key] = city
                 known = self.registry.locations(city, kind)
                 # Select a primary location only when the registry has one choice.
                 if current_entity and current_entity.city == city and current_entity.kind == kind:
@@ -418,10 +421,13 @@ class TravelDialogue:
                     identifier = None
                     confirmed.pop(key, None)
                     state.ambiguous_entities[key] = [entity.id for entity in known]
-                    state.pending_issues[key] = f"Which {kind} in {self.registry.entities[result.selected].name}?"
+                    name = self.registry.entities[result.selected].name
+                    state.pending_issues[key] = (f"Which {kind} in {name}?" if known else
+                                                 f"I don't have a supported {kind} in {name}. Which {kind} should I check?")
             if identifier:
                 confirmed[key] = identifier
                 entity = self.registry.entities[identifier]
+                state.journey_cities[key] = entity.city
                 if state.mode and entity.kind == kind:
                     state.location_history.setdefault(state.mode, {})[key] = identifier
                 state.provisional.pop(key, None)
@@ -494,7 +500,8 @@ class TravelDialogue:
         if not state.intent or state.intent == "general_travel_query":
             clarification = Clarification(slot="intent", question=QUESTIONS["intent"])
         elif state.pending_issues:
-            key, question = next(iter(state.pending_issues.items()))
+            key = pending_slot if pending_slot in state.pending_issues else next(iter(state.pending_issues))
+            question = state.pending_issues[key]
             clarification = Clarification(slot=key, question=question, options=state.ambiguous_entities.get(key, []))
         elif state.missing_required:
             key = state.missing_required[0]
@@ -582,6 +589,11 @@ class TravelDialogue:
         stage_clock = {"extraction_start": monotonic_ns()}
         started = perf_counter_ns()
         previous = self.state
+        trace = None
+        if self.debug:
+            trace = {"turn_id": turn.turn_id, "generation_id": turn.generation_id, "transcript": turn.transcript,
+                     "raw_asr": [getattr(event, "raw", None) for event in getattr(turn, "raw_history", ())],
+                     "before": previous.model_dump(mode="json")}
         pending = previous.pending_clarification
         date_slot = pending.slot if pending and pending.slot in ("travel_date", "return_date") else None
         established = (getattr(self.state.confirmed, date_slot) if date_slot else None) or self.state.confirmed.travel_date
@@ -599,19 +611,35 @@ class TravelDialogue:
                     and getattr(turn, "reason", "") not in {"missing_transcript", "incomplete_transcript",
                                                            "timeout_without_resumed_segment"}
                     and needs_interpreter(turn.transcript, previous, parsed, contextual))
+        outcome = "not_needed" if not eligible else "disabled"
+        model_input = model_output = None
         if eligible and self.interpreter:
             from voice_agent.providers import ProviderError
             interpretation_started = perf_counter_ns()
             try:
+                model_input = interpretation_payload(turn.transcript, previous, self.registry, now)
                 async with asyncio.timeout(3):
-                    plan = await self.interpreter.interpret(interpretation_payload(turn.transcript, previous, self.registry, now))
-                contextual = validate_interpretation(plan, turn.transcript, previous, self.registry) or contextual
-            except (ProviderError, TimeoutError, ValidationError):
-                pass
+                    plan = await self.interpreter.interpret(model_input)
+                if trace is not None:
+                    model_output = plan.model_dump(mode="json")
+                validated = validate_interpretation(plan, turn.transcript, previous, self.registry)
+                outcome = "applied" if validated else "rejected"
+                contextual = validated or contextual
+            except ProviderError as exc:
+                outcome = str(exc)
+            except TimeoutError:
+                outcome = "timeout"
+            except ValidationError:
+                outcome = "invalid_schema"
             interpreter_ms = (perf_counter_ns()-interpretation_started)/1e6
         if eligible and contextual.action == "KEEP":
             contextual = ContextUpdate(action="CLARIFY", issues={
                 "selection": "Which part of the journey would you like to change?"})
+        if trace is not None:
+            trace.update(extraction=parsed.model_dump(mode="json"), proposed=contextual.model_dump(mode="json"),
+                         interpreter={"outcome": outcome, "input": model_input, "output": model_output,
+                                      "elapsed_ms": interpreter_ms})
+            self.debug("travel_dialogue_before_merge", **trace)
         if not current() or self.state is not previous:
             return None
         started = perf_counter_ns()
@@ -627,6 +655,10 @@ class TravelDialogue:
             state.pending_clarification = clarification
         self.state = state
         self.result = None
+        if trace is not None:
+            self.debug("travel_dialogue_after_merge", turn_id=turn.turn_id, generation_id=turn.generation_id,
+                       state=state.model_dump(mode="json"), validated_update=state.last_update.model_dump(mode="json"),
+                       candidates=candidates)
         request = result = error = None
         comparison_arguments, comparison_results = {}, {}
         tool_ms = 0.0
@@ -703,6 +735,12 @@ class TravelDialogue:
             latency_ms={"extraction": parse_ms, "entity_resolution": entity_ms, "dialogue": max(0, dialogue_ms),
                         "tool": tool_ms, **({"context_interpreter": interpreter_ms} if interpreter_ms is not None else {})},
         )
+        if trace is not None:
+            self.debug("travel_dialogue_complete", turn_id=turn.turn_id, generation_id=turn.generation_id,
+                       after=state.model_dump(mode="json"), dispatch=(request.model_dump(mode="json") if request else
+                           {mode: req.model_dump(mode="json") for mode, req in comparison_arguments.items()}),
+                       clarification=clarification.model_dump(mode="json") if clarification else None,
+                       error=error, comparison_errors={mode: tool.error for mode, tool in comparison_results.items()})
         return self.result
 
 
@@ -722,8 +760,8 @@ class LiveTravel:
         self.drafts = {}
         self.emitters = {}
 
-    def open(self, room, on_result=None, emit=None):
-        self.dialogues[room] = TravelDialogue(room, self.registry, self.dispatcher, self.interpreter)
+    def open(self, room, on_result=None, emit=None, debug=None):
+        self.dialogues[room] = TravelDialogue(room, self.registry, self.dispatcher, self.interpreter, debug)
         if self.speculate and emit:
             self.emitters[room] = emit
         if on_result:
@@ -756,9 +794,17 @@ class LiveTravel:
         draft = self.drafts.pop(room, None)
 
         async def consume():
+            from .providers import provider_debug
+            token = None
+            if dialogue.debug:
+                def record_provider(event, **fields):
+                    dialogue.debug(event, turn_id=turn.turn_id, generation_id=turn.generation_id, **fields)
+                token = provider_debug.set(record_provider)
             try:
                 return await dialogue.consume(turn, current, draft=draft)
             finally:
+                if token is not None:
+                    provider_debug.reset(token)
                 if draft and draft.outcome is None:
                     draft.discard("unused_at_commit")
 
@@ -837,9 +883,11 @@ class LiveTravel:
             if not entity:
                 selected = self.registry.resolve(state.provisional.get(slot, ""), stage="exact").selected
                 entity = self.registry.entities.get(selected or "")
-            if entity:
-                city = self.registry.entities.get("city:" + entity.city)
-                data["journey_cities"][slot] = city.name if city else entity.name
+            city = canonical_city(state, slot, self.registry)
+            if city:
+                data["journey_cities"][slot] = self.registry.entities["city:" + city].name
+            elif entity:
+                data["journey_cities"][slot] = entity.name
         data["canonical_names"] = {slot: entity.name for slot, entity in entities.items() if entity}
         data["journey_slots"]["mode"] = {"value": state.mode,
             "status": "confirmed" if state.mode else "missing", "source": state.evidence.get("mode"),

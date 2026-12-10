@@ -40,6 +40,9 @@ def canonical_city(state, slot, registry):
     entity = registry.entities.get(getattr(state.confirmed, slot) or "")
     if entity is not None:
         return entity.city
+    city = state.journey_cities.get(slot)
+    if city:
+        return city
     selected = registry.resolve(state.provisional.get(slot, ""), stage="exact").selected
     entity = registry.entities.get(selected or "")
     return entity.city if entity else None
@@ -63,6 +66,8 @@ def contextual_update(text, state, parsed, registry, today):
     if compare_requested(utterance, state):
         return ContextUpdate(action="COMPARE_MODES")
     if slot in ("origin", "destination"):
+        if re.match(r"^(?:yes|haan|हाँ)\b", utterance) and re.search(r"\b(?:no|not|nahi|nahin)\b|नहीं", utterance):
+            return ContextUpdate(action="CLARIFY", issues={slot: pending.question}, reference="mixed_confirmation")
         if re.fullmatch(r"no|no thanks|not that one|nahi|nahin|नहीं", utterance):
             return ContextUpdate(action="REJECT", reference=slot)
         ranked = re.fullmatch(r"(?:the )?(first|second|third|1st|2nd|3rd)(?: one)?", utterance)

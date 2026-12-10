@@ -18,6 +18,7 @@ RAIL = "https://indianrailways.gov.in/station_name.pdf"
 AIR = "https://www.airindiaexpress.com/en-in/book-flights/domestic-flights"
 MINISTRY = "https://www.civilaviation.gov.in/sites/default/files/2025-03/Annual%20Report%20Civil%20Aviation%20for%20the%20year%202024-25%20English_0.pdf"
 OURAIRPORTS = "https://ourairports.com/about.html (public domain); https://davidmegginson.github.io/ourairports-data/airports.csv"
+GUWAHATI_AIR = "https://lgbia-guwahati.adaniairports.com/en/about-us"
 BHOPAL_RAIL = "https://indianrailways.gov.in/Railway_station_zone-category_wise_list.pdf"
 DATA = Path(__file__).resolve().parent / "data"
 
@@ -26,6 +27,7 @@ CITIES = (
     ("delhi", "Delhi", "Dilli|New Delhi|दिल्ली|नई दिल्ली"),
     ("bengaluru", "Bengaluru", "Bangalore|बैंगलोर|बेंगलुरु"),
     ("pune", "Pune", "Poona|पुणे|पुना"),
+    ("guwahati", "Guwahati", "Gauhati|Guvahati|Guwahathi|Guwahatee|गुवाहाटी|गौहाटी|गुवाहटी"),
     ("bhopal", "Bhopal", "Bhojpal|Bhoopal|Bhupal|भोपाल|भोजपाल|भूपाल|भोपाल"),
     ("ahmedabad", "Ahmedabad", "Ahmadabad|अहमदाबाद"),
     ("chennai", "Chennai", "Madras|चेन्नई"),
@@ -54,6 +56,8 @@ RAILS = (
     ("SC", "Secunderabad Junction", "hyderabad", "Secunderabad|सिकंदराबाद जंक्शन"),
     ("HWH", "Howrah Junction", "kolkata", "Howrah|हावड़ा जंक्शन"),
     ("ERS", "Ernakulam Junction", "kochi", "Ernakulam South|एर्नाकुलम जंक्शन"),
+    ("GHY", "Guwahati railway station", "guwahati", "Guwahati Junction|Guwahati Station|Gauhati Railway Station|Gauhati Junction|गुवाहाटी रेलवे स्टेशन|गुवाहाटी जंक्शन"),
+    ("KYQ", "Kamakhya Junction", "guwahati", "Kamakhya|Kamakhya Railway Station|Kamakhya Jn|Kamakhia Junction|कामाख्या|कामाख्या जंक्शन"),
     ("JP", "Jaipur Junction", "jaipur", "Jaipur station|जयपुर जंक्शन"),
 )
 AIRPORTS = (
@@ -66,6 +70,7 @@ AIRPORTS = (
     ("HYD", "Rajiv Gandhi International Airport", "hyderabad", "Hyderabad Airport|Shamshabad Airport"),
     ("CCU", "Netaji Subhas Chandra Bose International Airport", "kolkata", "Kolkata Airport|Calcutta Airport"),
     ("COK", "Cochin International Airport", "kochi", "Kochi Airport|Cochin Airport"),
+    ("GAU", "Lokapriya Gopinath Bordoloi International Airport", "guwahati", "Guwahati Airport|Gauhati Airport|Borjhar Airport|LGBI Airport|गुवाहाटी हवाई अड्डा|गुवाहाटी एयरपोर्ट"),
     ("JAI", "Jaipur International Airport", "jaipur", "Jaipur Airport|Sanganer Airport"),
 )
 
@@ -128,7 +133,7 @@ def catalog():
             previous = prior.get(identifier)
             editorial = tuple(aliases.split("|")) + (previous.aliases if previous else ())
             add(Entity(identifier, name, kind, city, tuple(dict.fromkeys((code, *editorial))),
-                       BHOPAL_RAIL if city == "bhopal" and kind == "station" else source))
+                       BHOPAL_RAIL if city == "bhopal" and kind == "station" else GUWAHATI_AIR if code == "GAU" else source))
 
     snapshot = DATA / "indian_airports.json"
     if snapshot.exists():

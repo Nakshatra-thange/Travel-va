@@ -1,0 +1,20 @@
+{
+  "confirmation": {
+    "fixture": "Typed state seeded immediately before spoken confirmation",
+    "passed": false,
+    "failure": null,
+    "transcript": "Yes, not one.",
+    "origin": null,
+    "cities": {
+      "origin": "delhi",
+      "destination": "guwahati"
+    },
+    "date": "2026-12-18",
+    "question": "Which station in Guwahati?",
+    "dispatch": null,
+    "browser_decoded": 1,
+    "responses": [
+      "Which station in Guwahati? Guwahati railway station, Kamakhya Junction."
+    ]
+  }
+}
