@@ -232,13 +232,17 @@ class AsrStream:
                         if self.previous_partial is not None:
                             timings["partial_interval_ms"] = (now - self.previous_partial) / 1e6
                         self.previous_partial = now
-                    elif provider_speech_end is not None:
-                        timings["since_provider_speech_end_ms"] = (now - provider_speech_end) / 1e6
-                        provider_speech_end = None
+                    else:
+                        if self.first_input_ns is not None:
+                            timings["final_since_input_ms"] = (now - self.first_input_ns) / 1e6
+                        if provider_speech_end is not None:
+                            timings["since_provider_speech_end_ms"] = (now - provider_speech_end) / 1e6
+                            provider_speech_end = None
                     self.metric("asr_transcript", kind=kind, start_sample=start, end_sample=end, **timings)
                     self.on_event(Transcript(kind, raw, message.get("language"), start, end, event_id))
                 elif kind == "end":
-                    self.metric("asr_session_end", billed_audio_seconds=message.get("audio_seconds"))
+                    self.metric("asr_session_end", billed_audio_seconds=message.get("audio_seconds"),
+                                billed_session_seconds=message.get("session_seconds"))
                     if not self.closed:
                         raise AsrError("unexpected_session_end", retry=True)
                     return

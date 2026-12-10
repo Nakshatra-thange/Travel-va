@@ -36,7 +36,7 @@ function initialize() {
         const feed = await response.json();
         if (transcriptSession !== session) return;
         const status = feed.error ? `Transcription unavailable (${feed.error}).` : ({
-          waiting: 'Waiting for audio…', listening: 'Listening', reconnecting: 'Reconnecting transcription…',
+          waiting: 'Connecting transcription. Speak when Listening appears.', listening: 'Listening', reconnecting: 'Reconnecting transcription…',
           finished: 'Transcription finished',
         })[feed.status];
         if (ui['transcript-status'].textContent !== status) ui['transcript-status'].textContent = status;

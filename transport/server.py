@@ -10,6 +10,7 @@ from aiohttp import web
 from dotenv import dotenv_values
 
 from perception.activity import ActivitySettings
+from perception.assemblyai import AssemblyAIProvider
 from perception.sarvam import SarvamProvider
 from perception.service import SpeechService
 from perception.travel import keyterms
@@ -177,7 +178,7 @@ def create_app(config, *, tone=False, metrics_path=ROOT / "metrics" / "transport
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
-    parser.add_argument("--asr-provider", choices=("off", "sarvam"), default="off",
+    parser.add_argument("--asr-provider", choices=("off", "sarvam", "assemblyai"), default="off",
                         help="Enable optional live transcription (default off)")
     parser.add_argument("--travel-keyterms", action="store_true", help="Enable Sarvam travel keyterms")
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
@@ -193,6 +194,12 @@ def main():
         if not key:
             parser.error("SARVAM_API_KEY is missing")
         provider = SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else ())
+    elif args.asr_provider == "assemblyai":
+        env = {**dotenv_values(ROOT / ".env"), **os.environ}
+        key = env.get("ASSEMBLYAI_API_KEY") or env.get("ASSEMBLY_API_KEY")
+        if not key:
+            parser.error("ASSEMBLYAI_API_KEY is missing")
+        provider = AssemblyAIProvider(key)
     if args.vad or provider is not None:
         try:
             model = load_model()
