@@ -172,7 +172,7 @@ async def client_stream(pcm, provider, packet_ms):
     ready = asyncio.Event()
     def observe(event):
         events.append(event)
-        if event.kind == "error" or (event.kind == "status" and event.raw == "listening"):
+        if event.kind == "error" or (event.kind == "status" and event.raw == "provider_ready"):
             ready.set()
     stream = AsrStream(provider, observe, lambda name, **fields: metrics.append({"event": name, **fields}),
                        packet_ms=packet_ms)

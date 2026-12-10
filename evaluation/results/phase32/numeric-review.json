@@ -1,0 +1,398 @@
+{
+  "manifest_sha256": "6e0b36dc48e31c32c8e8f87b4c5d0dbe411dd22ddab0bb2586d802fb72a83584",
+  "policy": "Manual comparison of the final transcript to the frozen labeled values and their date, time or unit context. Word, character, and automated numeric scores are preserved.",
+  "cases": [
+    {
+      "benchmark": "clean",
+      "id": "tts-21",
+      "snr_db": null,
+      "expected": [
+        "3400",
+        "3"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-22",
+      "snr_db": null,
+      "expected": [
+        "18",
+        "7"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 2,
+      "review_note": "7:00 बजे is the same clock time as 7 बजे."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-23",
+      "snr_db": null,
+      "expected": [
+        "2800",
+        "4"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-24",
+      "snr_db": null,
+      "expected": [
+        "16",
+        "9"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 2,
+      "review_note": "16th August preserves the labeled date."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-25",
+      "snr_db": null,
+      "expected": [
+        "2",
+        "1750"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 2,
+      "review_note": "एक हज़ार सात सौ पचास preserves 1750 rupees."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-26",
+      "snr_db": null,
+      "expected": [
+        "24",
+        "11"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-27",
+      "snr_db": null,
+      "expected": [
+        "6",
+        "13"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-28",
+      "snr_db": null,
+      "expected": [
+        "5",
+        "4500"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-29",
+      "snr_db": null,
+      "expected": [
+        "8",
+        "15"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 2,
+      "review_note": "8:00 बजे is the same clock time as 8 बजे."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-30",
+      "snr_db": null,
+      "expected": [
+        "7",
+        "9200"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-31",
+      "snr_db": null,
+      "expected": [
+        "12",
+        "2"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 2,
+      "review_note": "12th October preserves the labeled date."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-32",
+      "snr_db": null,
+      "expected": [
+        "9"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-33",
+      "snr_db": null,
+      "expected": [
+        "6"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-34",
+      "snr_db": null,
+      "expected": [
+        "3100"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-35",
+      "snr_db": null,
+      "expected": [
+        "3"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-36",
+      "snr_db": null,
+      "expected": [
+        "2"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-37",
+      "snr_db": null,
+      "expected": [
+        "10"
+      ],
+      "parser_matches": 0,
+      "manual_matches": 1,
+      "review_note": "10:00 tonight preserves 10 tonight."
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-38",
+      "snr_db": null,
+      "expected": [
+        "21"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-39",
+      "snr_db": null,
+      "expected": [
+        "3"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "clean",
+      "id": "tts-40",
+      "snr_db": null,
+      "expected": [
+        "5"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-23",
+      "snr_db": 10,
+      "expected": [
+        "2800",
+        "4"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-23",
+      "snr_db": 5,
+      "expected": [
+        "2800",
+        "4"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-40",
+      "snr_db": 10,
+      "expected": [
+        "5"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-40",
+      "snr_db": 5,
+      "expected": [
+        "5"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-33",
+      "snr_db": 10,
+      "expected": [
+        "6"
+      ],
+      "parser_matches": 0,
+      "manual_matches": 1,
+      "review_note": "6:00 बजे is the same clock time as 6 बजे."
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-33",
+      "snr_db": 5,
+      "expected": [
+        "6"
+      ],
+      "parser_matches": 0,
+      "manual_matches": 1,
+      "review_note": "6:00 बजे is the same clock time as 6 बजे."
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-37",
+      "snr_db": 10,
+      "expected": [
+        "10"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-37",
+      "snr_db": 5,
+      "expected": [
+        "10"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-23",
+      "snr_db": null,
+      "expected": [
+        "2800",
+        "4"
+      ],
+      "parser_matches": 2,
+      "manual_matches": 2,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-40",
+      "snr_db": null,
+      "expected": [
+        "5"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-33",
+      "snr_db": null,
+      "expected": [
+        "6"
+      ],
+      "parser_matches": 1,
+      "manual_matches": 1,
+      "review_note": null
+    },
+    {
+      "benchmark": "noise",
+      "id": "tts-37",
+      "snr_db": null,
+      "expected": [
+        "10"
+      ],
+      "parser_matches": 0,
+      "manual_matches": 1,
+      "review_note": "10:00 tonight preserves 10 tonight."
+    }
+  ],
+  "summary": {
+    "clean/None": {
+      "recordings": 20,
+      "expected": 31,
+      "parser_matches": 25,
+      "manual_matches": 31
+    },
+    "noise/10": {
+      "recordings": 4,
+      "expected": 5,
+      "parser_matches": 4,
+      "manual_matches": 5
+    },
+    "noise/5": {
+      "recordings": 4,
+      "expected": 5,
+      "parser_matches": 4,
+      "manual_matches": 5
+    },
+    "noise/None": {
+      "recordings": 4,
+      "expected": 5,
+      "parser_matches": 4,
+      "manual_matches": 5
+    }
+  }
+}

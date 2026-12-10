@@ -35,10 +35,21 @@ function initialize() {
       if (response.ok) {
         const feed = await response.json();
         if (transcriptSession !== session) return;
-        const status = feed.error ? `Transcription unavailable (${feed.error}).` : ({
-          waiting: 'Connecting transcription. Speak when Listening appears.', listening: 'Listening', reconnecting: 'Reconnecting transcription…',
+        const startupExpired = session.startupDeadline && performance.now() > session.startupDeadline;
+        const waiting = feed.status === 'waiting' || feed.status === 'provider_ready';
+        const readyStatus = ({
+          waiting: 'Connecting ASR. Wait for Listening.',
+          provider_ready: 'ASR connected. Waiting for microphone audio…',
+          listening: session.mediaReady ? 'Listening' : 'Connecting microphone audio…',
+          reconnecting: 'Reconnecting transcription…',
           finished: 'Transcription finished',
         })[feed.status];
+        const status = feed.error === 'provider_startup_timeout'
+          ? 'ASR connection timed out. Disconnect and reconnect to retry.'
+          : feed.error ? `Transcription unavailable (${feed.error}).`
+          : waiting && startupExpired ? 'Audio startup timed out. Disconnect and reconnect to retry.'
+          : readyStatus;
+        if (feed.status === 'listening') session.startupDeadline = undefined;
         if (ui['transcript-status'].textContent !== status) ui['transcript-status'].textContent = status;
         const lines = JSON.stringify(feed.finals);
         if (lines !== session.transcriptLines) {
@@ -181,7 +192,7 @@ function initialize() {
       if (noiseMode === 'rnnoise' && session.mic.mediaStreamTrack.getSettings().noiseSuppression !== false) {
         throw new Error('RNNoise requires the browser to report noise suppression off.');
       }
-      status('Connecting…');
+      status('Microphone ready. Connecting audio…');
       const response = await fetch(`/token?${new URLSearchParams(requested)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
       const { url, token, session: id, audio, transcription } = await response.json();
@@ -200,10 +211,14 @@ function initialize() {
       room.on(RoomEvent.TrackUnsubscribed, track => track.detach().forEach(element => element.remove()));
       room.on(RoomEvent.AudioPlaybackStatusChanged, () => { ui.play.hidden = room.canPlaybackAudio; });
       room.on(RoomEvent.Reconnecting, () => {
+        session.mediaReady = false;
+        session.startupDeadline = undefined;
+        if (transcriptSession === session) ui['transcript-status'].textContent = 'Reconnecting audio…';
         status('Reconnecting…');
         report(session, 'reconnecting');
       });
       room.on(RoomEvent.Reconnected, () => {
+        session.mediaReady = true;
         status('Connected');
         report(session, 'reconnected');
       });
@@ -219,6 +234,8 @@ function initialize() {
         forceStereo: false,
       });
       if (current !== session) return;
+      session.mediaReady = true;
+      session.startupDeadline = performance.now() + 12000;
       const settings = session.mic.mediaStreamTrack.getSettings();
       session.capture = {
         noise_mode: audio.noise_mode,

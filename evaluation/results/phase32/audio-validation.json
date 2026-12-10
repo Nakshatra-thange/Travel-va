@@ -1,0 +1,807 @@
+{
+  "manifest_sha256": "6e0b36dc48e31c32c8e8f87b4c5d0dbe411dd22ddab0bb2586d802fb72a83584",
+  "pcm_rate_hz": 16000,
+  "pcm_channels": 1,
+  "utterances": [
+    {
+      "id": "human-en-0327",
+      "pcm_samples": 144960,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0345",
+      "pcm_samples": 161280,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0348",
+      "pcm_samples": 191040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0326",
+      "pcm_samples": 107520,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0356",
+      "pcm_samples": 172800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0337",
+      "pcm_samples": 95040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0342",
+      "pcm_samples": 286080,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0334",
+      "pcm_samples": 177600,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0336",
+      "pcm_samples": 149760,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0338",
+      "pcm_samples": 140800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0347",
+      "pcm_samples": 135360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0325",
+      "pcm_samples": 192000,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0321",
+      "pcm_samples": 232320,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0350",
+      "pcm_samples": 99840,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0335",
+      "pcm_samples": 322880,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0359",
+      "pcm_samples": 154880,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0352",
+      "pcm_samples": 216640,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0332",
+      "pcm_samples": 179520,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0349",
+      "pcm_samples": 143040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-en-0341",
+      "pcm_samples": 212160,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0290",
+      "pcm_samples": 122880,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0292",
+      "pcm_samples": 222720,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0305",
+      "pcm_samples": 172800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0314",
+      "pcm_samples": 215040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0294",
+      "pcm_samples": 212160,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0311",
+      "pcm_samples": 155520,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0280",
+      "pcm_samples": 150720,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0284",
+      "pcm_samples": 199680,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0293",
+      "pcm_samples": 248640,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0307",
+      "pcm_samples": 255360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0303",
+      "pcm_samples": 117120,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0283",
+      "pcm_samples": 155520,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0291",
+      "pcm_samples": 105600,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0319",
+      "pcm_samples": 213120,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0287",
+      "pcm_samples": 240000,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0304",
+      "pcm_samples": 216960,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0318",
+      "pcm_samples": 124800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0282",
+      "pcm_samples": 126720,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0289",
+      "pcm_samples": 103680,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hi-0306",
+      "pcm_samples": 218880,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0671",
+      "pcm_samples": 104800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0677",
+      "pcm_samples": 152800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0854",
+      "pcm_samples": 88800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0869",
+      "pcm_samples": 104800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": false,
+      "source_clip_fraction": 9.541984732824428e-06
+    },
+    {
+      "id": "human-hinglish-0256",
+      "pcm_samples": 120800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-1240",
+      "pcm_samples": 88800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-3102",
+      "pcm_samples": 120800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-1939",
+      "pcm_samples": 72800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0517",
+      "pcm_samples": 72800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-2324",
+      "pcm_samples": 72800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0124",
+      "pcm_samples": 104800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-0145",
+      "pcm_samples": 120800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-1471",
+      "pcm_samples": 120800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-1455",
+      "pcm_samples": 168800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-2084",
+      "pcm_samples": 72800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-2456",
+      "pcm_samples": 136800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-2213",
+      "pcm_samples": 136800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 8.04093567251462e-05
+    },
+    {
+      "id": "human-hinglish-0994",
+      "pcm_samples": 88800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": true,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "human-hinglish-2911",
+      "pcm_samples": 72800,
+      "checksum_ok": true,
+      "active_first_10ms": true,
+      "active_last_10ms": false,
+      "source_clip_fraction": 5.4945054945054945e-05
+    },
+    {
+      "id": "human-hinglish-1178",
+      "pcm_samples": 104800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-01",
+      "pcm_samples": 87040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-02",
+      "pcm_samples": 69120,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-03",
+      "pcm_samples": 74240,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-04",
+      "pcm_samples": 79360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-05",
+      "pcm_samples": 76800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-06",
+      "pcm_samples": 70400,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-07",
+      "pcm_samples": 75520,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-08",
+      "pcm_samples": 72960,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-09",
+      "pcm_samples": 87040,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-10",
+      "pcm_samples": 67840,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-11",
+      "pcm_samples": 81920,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-12",
+      "pcm_samples": 74240,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-13",
+      "pcm_samples": 76800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-14",
+      "pcm_samples": 101120,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-15",
+      "pcm_samples": 64000,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-16",
+      "pcm_samples": 76800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-17",
+      "pcm_samples": 78080,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-18",
+      "pcm_samples": 88320,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-19",
+      "pcm_samples": 69120,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-20",
+      "pcm_samples": 79360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-21",
+      "pcm_samples": 70400,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 9.46969696969697e-06
+    },
+    {
+      "id": "tts-22",
+      "pcm_samples": 51200,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-23",
+      "pcm_samples": 78080,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-24",
+      "pcm_samples": 67840,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 9.827044025157232e-06
+    },
+    {
+      "id": "tts-25",
+      "pcm_samples": 80640,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-26",
+      "pcm_samples": 60160,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-27",
+      "pcm_samples": 64000,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-28",
+      "pcm_samples": 60160,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-29",
+      "pcm_samples": 51200,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-30",
+      "pcm_samples": 67840,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 9.827044025157232e-06
+    },
+    {
+      "id": "tts-31",
+      "pcm_samples": 129280,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 1.0313531353135314e-05
+    },
+    {
+      "id": "tts-32",
+      "pcm_samples": 92160,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-33",
+      "pcm_samples": 112640,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-34",
+      "pcm_samples": 116480,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 5.7234432234432234e-06
+    },
+    {
+      "id": "tts-35",
+      "pcm_samples": 108800,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-36",
+      "pcm_samples": 99840,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-37",
+      "pcm_samples": 111360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-38",
+      "pcm_samples": 102400,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-39",
+      "pcm_samples": 103680,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    },
+    {
+      "id": "tts-40",
+      "pcm_samples": 111360,
+      "checksum_ok": true,
+      "active_first_10ms": false,
+      "active_last_10ms": false,
+      "source_clip_fraction": 0.0
+    }
+  ]
+}

@@ -74,6 +74,61 @@ class AsrTests(unittest.IsolatedAsyncioTestCase):
         await stream.close()
         self.assertEqual(events[-1].raw, "sample_discontinuity")
 
+    async def test_waits_for_provider_and_preserves_startup_pcm(self):
+        ready, ended = asyncio.Event(), asyncio.Event()
+        send_started, allow_send = asyncio.Event(), asyncio.Event()
+        sent, send_times, events = [], [], []
+
+        class DelayedProvider:
+            @asynccontextmanager
+            async def connect(self):
+                await ready.wait()
+                yield self
+
+            async def send_audio(self, pcm):
+                send_started.set()
+                await allow_send.wait()
+                sent.append(pcm)
+                send_times.append(asyncio.get_running_loop().time())
+
+            async def end(self):
+                ended.set()
+
+            async def events(self):
+                await ended.wait()
+                yield {"kind": "end"}
+
+        stream = AsrStream(DelayedProvider(), events.append, lambda *a, **k: None)
+        pcm = np.arange(3400, dtype=np.int16)
+        stream.push(PcmChunk(pcm[:3300], 16000, 0, 0))
+        await asyncio.sleep(0)
+        self.assertEqual((events, sent), ([], []))
+        ready.set()
+        await asyncio.wait_for(send_started.wait(), 1)
+        self.assertEqual([e.raw for e in events], ["provider_ready"])
+        self.assertEqual(sent, [])
+        allow_send.set()
+        stream.push(PcmChunk(pcm[3300:], 16000, 3300, 0))
+        await stream.close()
+        self.assertEqual(b"".join(sent), pcm.tobytes())
+        self.assertGreaterEqual(send_times[1] - send_times[0], .075)
+        self.assertEqual([e.raw for e in events], ["provider_ready", "listening"])
+
+    async def test_provider_startup_timeout_is_explicit(self):
+        class DelayedProvider:
+            @asynccontextmanager
+            async def connect(self):
+                await asyncio.Future()
+                yield
+
+        events = []
+        stream = AsrStream(DelayedProvider(), events.append, lambda *a, **k: None)
+        stream.STARTUP_SECONDS = .01
+        stream.push(PcmChunk(np.zeros(1600, np.int16), 16000, 0, 0))
+        await stream.close()
+        self.assertEqual([(e.kind, e.raw) for e in events], [("error", "provider_startup_timeout")])
+        self.assertEqual(stream.sent_samples, 0)
+
     async def test_auth_fails_without_retry(self):
         class Unauthenticated:
             attempts = 0
@@ -132,7 +187,7 @@ class AsrTests(unittest.IsolatedAsyncioTestCase):
         stream.push(PcmChunk(np.ones(1600, np.int16), 16000, 1600, 0))
         await stream.close()
         self.assertEqual([index for index, _ in sent], [0, 1])
-        self.assertEqual([e.raw for e in events], ["listening", "reconnecting", "listening"])
+        self.assertEqual([e.raw for e in events], ["provider_ready", "listening", "reconnecting", "provider_ready", "listening"])
 
     async def test_service_runs_detection_without_delaying_provider_pcm(self):
         from perception.service import SpeechService

@@ -1,0 +1,77 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "en-01",
+  "asr_delay_ms": 1200,
+  "wait_for_asr": false,
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": false,
+    "finals_visible": 1,
+    "raw": "CH Party Shivaji Faraj Terminus 42",
+    "error": "",
+    "finals_before_disconnect": 1
+  },
+  "events": {
+    "backend_connected": 1,
+    "process": 3,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 800,
+    "first_pcm_output": 1,
+    "vad_probability": 250,
+    "speech_start": 1,
+    "speech_activity": 132,
+    "worker_wait": 8,
+    "audio_input_levels": 8,
+    "preprocessing_latency": 8,
+    "frame_rate": 7,
+    "delivery_gaps": 8,
+    "asr_connected": 1,
+    "asr_audio_send": 80,
+    "asr_transcript": 25,
+    "backend_webrtc": 4,
+    "speech_end": 1,
+    "vad_track_end": 1,
+    "browser_disconnected": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 128000,
+  "vad_windows": 250,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 19,
+  "latency": {
+    "first_partial_since_input_ms": [
+      2744.130166
+    ],
+    "since_provider_speech_end_ms": [
+      0.299542
+    ]
+  },
+  "backend_connect_ms": [
+    2498.075791008887
+  ],
+  "asr_connect_ms": [
+    1894.0238340001088
+  ],
+  "vad_live_p95_ms": 1.04564985,
+  "process": [
+    {
+      "cpu_percent": 7.621105458004998,
+      "peak_rss_bytes": 101515264
+    },
+    {
+      "cpu_percent": 11.544386726803417,
+      "peak_rss_bytes": 101515264
+    },
+    {
+      "cpu_percent": 16.614263558455523,
+      "peak_rss_bytes": 101515264
+    }
+  ],
+  "billed_seconds": 8.0
+}

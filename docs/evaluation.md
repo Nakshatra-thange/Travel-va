@@ -197,3 +197,85 @@ Python/JavaScript regression counts progressed from 22/5 (baseline and instrumen
 ## Phase 3.1 accuracy investigation
 
 The fixture and scoring audit, direct provider controls, matched provider comparisons, preprocessing, chunking and keyterm experiments are in the [ASR investigation](asr_investigation.md). Original Phase 3 data remains immutable. Phase 3.1 operates on synthetic fixtures unless explicitly labeled otherwise. The separate consent recorder is ready for human validation.
+
+## Phase 3.2 independent ASR validation
+
+### Frozen corpus and audio validation
+
+The 100-recording v1 manifest was committed as `c3780cd` before transcription. The acquisition code used seed `320042` to shuffle dataset row pages and their rows, skipping duplicate transcripts and repeated speaker IDs where supplied. It downloaded individual audio assets through the dataset viewer. One English clip was rejected before freeze. The prior fixture prompts and scores were preserved. [Manifest](../evaluation/results/phase32/manifest-v1.json)
+
+| Source | Count | Content | License |
+| --- | ---: | --- | --- |
+| [FLEURS en-US test mirror](https://huggingface.co/datasets/Trelis/fleurs-en-test) | 20 | Human read US English | CC BY 4.0 |
+| [FLEURS hi-IN Vistaar mirror](https://huggingface.co/datasets/Trelis/vistaar-hi-fleurs-test) | 20 | Human read Hindi | CC BY 4.0 |
+| [MUCS mirror](https://huggingface.co/datasets/dianavdavidson/MUCS-Hinglish) | 20 | Human Hindi–English technical lecture segments, 20 distinct source speaker IDs | CC BY-SA 4.0 |
+| [Bulbul v4 Flash](https://docs.sarvam.ai/api/api-guides-tutorials/models/bulbul) | 40 | 20 travel entities, 10 numeric and 10 complex requests, in English, Hindi and Hinglish across three voice personas | Sarvam account terms |
+
+FLEURS is credited to Conneau et al. and uses read prompts. The English mirror was accessible while the direct FLEURS Indian English rows endpoint returned unavailable. The selected FLEURS mirrors expose no speaker identifiers. MUCS is credited to Diwan et al. Its lecture data comes from Spoken Tutorials and is licensed separately from the multilingual read portion of the event. Each chosen MUCS reference contains at least three Latin words and three Devanagari spans. Transcript review found mid-sentence switches in technical vocabulary and some segment fragments. These are source transcriptions. There was no manual re-transcription against every waveform. Common Voice and Kathbath were considered, and accessible FLEURS and MUCS subsets filled the human target. [Original MUCS dataset and license](https://navana-tech.github.io/MUCS2021/data.html)
+
+The travel prompts and labels were fixed before transcription. Bulbul was a different TTS engine from the original eSpeak NG fixtures and shares a vendor with Saaras. The holdout is independent of our tuning. Provider training overlap is unknown, and read or technical speech and a shared-vendor TTS model limit generalization to live travel calls. [Synthetic prompts](../evaluation/results/phase32/prompts.json)
+
+All 100 originals matched their checksums and decoded with FFmpeg. The human sources were 16 kHz mono and the TTS sources 24 kHz mono. Python SoXR produced 16 kHz mono signed PCM. The duration checks found no decode or conversion length mismatch, and the highest native full-scale fraction was 0.0081%. Twelve human clips had an energetic first or last 10 ms window and warrant caution about source boundaries. A boundary flag can come from speech or ambient noise. Full manual waveform and reference review would be needed to establish whether those clips cut a word. Source bytes stayed in the ignored audio cache. [Audio checks](../evaluation/results/phase32/audio-validation.json)
+
+### Scoring and timing
+
+Clean and noisy provider inputs use 320 ms leading silence, 1.2 s trailing silence and a real-time 100 ms packet schedule. Clean Sarvam and AssemblyAI start sending after the provider handshake, making first partial latency relative to the first input chunk and excluding the handshake. Finalization is observed provider speech-end to final transcript. Missing timestamps stay absent. The Chrome integration measures startup separately.
+
+Raw, normalized and ICU script-aligned scores use the Phase 3.1 alignment and normalization for both references and hypotheses. WER and CER are corpus edit totals divided by corpus reference lengths and include failed recordings as empty hypotheses when there is no final. Per-recording raw hypotheses, aligned edit operations, per-utterance rates, entity outcomes and timing live in the result files. Entity scoring uses the fixed project station and airport aliases. Numeric scoring compares ordered values against predeclared labels with the existing bounded number parser. It may miss a valid rendering and does not score calendar or clock semantics beyond the written values. Entity and numeric scores are only calculated for labeled examples. The test does not translate, correct, or adapt transcripts.
+
+The noisy subset uses two human recordings per language and four synthetic travel examples selected with the frozen seed. It adds the Phase 3.1 deterministic fan-like mixture at target SNR over the unpadded waveform, uses common headroom scaling if needed, then measures SNR after quantizing. Derived provider-input WAVs are kept in the ignored `metrics/phase32/noise/` cache, outside the original manifest. This is a controlled digital mixture and bypasses browser audio processing. It does not establish physical noise-suppression or echo cancellation performance.
+
+Bill estimates use provider-reported usage and published list rates. Unreported failure usage is unknown. The 3,072-character synthetic generation is approximately ₹6.14 at the list rate before GST. [Sarvam pricing](https://docs.sarvam.ai/api/getting-started/pricing) · [AssemblyAI model coverage and pricing](https://www.assemblyai.com/products/streaming-speech-to-text)
+
+### Sarvam clean results
+
+The original and independent datasets use different prompts, sources and speech styles. WER and CER are shown as percentages within each cohort.
+
+| Cohort | Recordings | Raw WER / CER | Normalized WER / CER | Script-aligned WER / CER |
+| --- | ---: | ---: | ---: | ---: |
+| Original eSpeak NG travel | 48 | 43.63 / 35.61 | 38.21 / 33.49 | 38.32 / 19.98 |
+| Human FLEURS English | 20 | 24.06 / 7.06 | 5.59 / 2.37 | 5.59 / 2.37 |
+| Human FLEURS Hindi | 20 | 27.21 / 24.42 | 20.30 / 22.48 | 20.61 / 12.79 |
+| Human MUCS Hinglish | 20 | 66.93 / 41.97 | 48.02 / 35.63 | 46.62 / 33.59 |
+| Synthetic travel English | 15 | 13.17 / 10.12 | 10.73 / 9.79 | 10.73 / 9.79 |
+| Synthetic travel Hindi | 13 | 16.96 / 14.72 | 15.20 / 14.48 | 13.61 / 8.67 |
+| Synthetic travel Hinglish | 12 | 11.25 / 14.36 | 10.62 / 14.52 | 10.84 / 5.11 |
+| Independent synthetic travel total | 40 | 13.81 / 12.77 | 12.13 / 12.62 | 11.74 / 7.98 |
+
+All 100 returned a final with zero provider error events. The reported 933.94 billed seconds correspond to about ₹7.63. Median first partial and provider speech-end to final were 2,156 ms and 244 ms for human recordings, and 1,333 ms and 226 ms for synthetic travel. Timing includes the sample padding and excludes preconnection. It reflects up to three concurrent streams per Sarvam job, with some overlap between the clean and noise jobs. [Clean corpus and per-utterance errors, S/D/I, timing and usage](../evaluation/results/phase32/clean.json)
+
+The fixed entity detector found 23 of 30 labeled mentions and zero false positives on labeled examples. Precision was 100%, recall 76.67% and F1 86.79%. Human review of the seven misses found six mixed-script or orthographic variants of the expected name and one misspelled airport name. Examples include `अहमदाबाद Junction` for Ahmedabad Junction and `अंतर्राष्ट्रीय` where the Hindi alias uses `अंतरराष्ट्रीय`. The automated number parser credited 25 of 31 values. Manual comparison of all 31 labeled values to the final text credited 31 of 31. The six differences are hour formatting, ordinal dates, and the Hindi words for 1,750. This small read-speech sample provides limited evidence about spontaneous corrections or ambiguous numbers. [Numeric review](../evaluation/results/phase32/numeric-review.json)
+
+### Matched fan-noise robustness
+
+Each row uses the same source recordings at all three levels. The measured mixtures were within 0.002 dB of their targets. All 20 noisy streams returned finals. Provider-reported usage for the 20 new streams was 201.84 seconds, approximately ₹1.65, with clean results reused.
+
+| Cohort | Metric | Clean | 10 dB | 5 dB |
+| --- | --- | ---: | ---: | ---: |
+| Human, six clips | Normalized WER / CER | 12.23% / 8.29% | 12.95% / 8.80% | 16.55% / 12.01% |
+| Synthetic travel, four clips | Normalized WER / CER | 9.86% / 5.93% | 5.63% / 3.86% | 5.63% / 3.86% |
+| Synthetic travel, four labeled names | Entity precision / recall / F1 | 100% / 100% / 100% | 100% / 100% / 100% | 100% / 100% / 100% |
+| Synthetic travel, five labeled values | Parser / reviewed numeric accuracy | 4/5 / 5/5 | 4/5 / 5/5 | 4/5 / 5/5 |
+
+The lower synthetic error reflects fewer edits in a four-clip sample and does not establish that added noise improves recognition. [Matched clean and noisy utterances](../evaluation/results/phase32/noise.json) · [Numeric review](../evaluation/results/phase32/numeric-review.json)
+
+### Matched AssemblyAI check
+
+Five examples per human language and five synthetic travel examples were selected from the frozen manifest with the same seed. The existing AssemblyAI 3.7 Realtime Agent adapter supported both languages and code switching. It received the same input PCM as Sarvam, verified by matching hashes, with sequential sessions and the existing single bounded retry policy.
+
+| Matched cohort | Recordings | Sarvam normalized WER / CER | AssemblyAI normalized WER / CER |
+| --- | ---: | ---: | ---: |
+| Human English | 5 | 7.87% / 1.97% | 44.09% / 37.70% |
+| Human Hindi | 5 | 18.56% / 19.22% | 18.56% / 11.19% |
+| Human Hinglish | 5 | 31.94% / 27.46% | 41.67% / 47.16% |
+| Synthetic travel | 5 | 0.00% / 0.00% | 27.78% / 32.80% |
+
+Both providers returned finals on all 20 with zero provider errors in this check. Two English AssemblyAI hypotheses largely transcribed English into Devanagari, increasing word edit counts even when the intended English words were recognizable. On the five labeled synthetic examples, strict name recall was 5/5 for Sarvam and 1/5 for AssemblyAI. Both matched the two labeled numeric values. The zero-error Sarvam synthetic subset is smaller and easier than the full 40-fixture set.
+
+Median first partial on the 15 human clips was 2,129 ms for Sarvam and 1,399 ms for AssemblyAI. On the five synthetic clips it was 2,170 ms and 707 ms respectively. These jobs ran with different concurrency. The adapter exposed no AssemblyAI speech-end timestamps for a comparable provider speech-end to final measurement. AssemblyAI reported 223 session seconds, approximately $0.028. The result shows clean finalization on these paced input streams. It does not erase the prior browser finalization failures. [Matched per-utterance results](../evaluation/results/phase32/assemblyai.json)
+
+### Regression and configuration decision
+
+All 43 Python tests and five JavaScript tests passed. The three near-start LiveKit Cloud trials used 27.59 Sarvam-billed audio seconds, about ₹0.23. Both paced trials recovered the same opening words. Full readiness evidence and its limitations are in the investigation. [Browser readiness](asr_investigation.md#browser-and-provider-readiness)
+
+Keep **Sarvam Saaras v4 realtime, auto language, codemix finals, fast partials, 100 ms packets, SoXR to 16 kHz mono, backend RNNoise off and keyterms off**. AssemblyAI remains experimental given the higher matched error and previously observed browser instability. Deepgram remains deferred.

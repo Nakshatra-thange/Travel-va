@@ -1,0 +1,115 @@
+{
+  "provider": "sarvam",
+  "fixture_id": "en-01",
+  "asr_delay_ms": 1200,
+  "wait_for_asr": false,
+  "browser": {
+    "partial_seen": true,
+    "remote_playing": false,
+    "readiness": [
+      {
+        "selector": "#status",
+        "state": "Waiting for microphone permission\u2026",
+        "time_ms": 406
+      },
+      {
+        "selector": "#status",
+        "state": "Microphone ready. Connecting audio\u2026",
+        "time_ms": 559.8999999910593
+      },
+      {
+        "selector": "#transcript-status",
+        "state": "Connecting ASR. Wait for Listening.",
+        "time_ms": 1742
+      },
+      {
+        "selector": "#status",
+        "state": "Connected",
+        "time_ms": 2469.5999999940395
+      },
+      {
+        "selector": "#transcript-status",
+        "state": "Listening",
+        "time_ms": 4471.899999991059
+      },
+      {
+        "selector": "#status",
+        "state": "Disconnected",
+        "time_ms": 12268.5
+      },
+      {
+        "selector": "#transcript-status",
+        "state": "Transcription finished",
+        "time_ms": 14514.39999999106
+      }
+    ],
+    "finals_visible": 1,
+    "raw": "Book a train from C. H. Hatrapati Shivaji Maharaj Terminus for 2 passengers.",
+    "error": "",
+    "finals_before_disconnect": 1
+  },
+  "speech_start_relative_to_asr_ready_ms": -1195.167375,
+  "events": {
+    "backend_connected": 1,
+    "browser_connected": 1,
+    "browser_capture": 1,
+    "browser_webrtc": 2,
+    "preprocessing_mode": 1,
+    "first_frame": 1,
+    "frame": 949,
+    "first_pcm_output": 1,
+    "vad_probability": 296,
+    "speech_start": 1,
+    "speech_activity": 159,
+    "process": 3,
+    "worker_wait": 10,
+    "audio_input_levels": 9,
+    "preprocessing_latency": 10,
+    "frame_rate": 9,
+    "delivery_gaps": 10,
+    "asr_connected": 1,
+    "asr_audio_send": 95,
+    "asr_transcript": 34,
+    "backend_webrtc": 4,
+    "speech_end": 1,
+    "vad_track_end": 1,
+    "browser_disconnected": 1,
+    "asr_session_end": 1,
+    "asr_audio_accounting": 1,
+    "preprocessing_end": 1
+  },
+  "samples_16k": 151840,
+  "vad_windows": 296,
+  "vad_queue_highwater": 1,
+  "asr_queue_highwater": 14,
+  "latency": {
+    "first_partial_since_input_ms": [
+      3594.498709
+    ],
+    "since_provider_speech_end_ms": [
+      207.225083
+    ]
+  },
+  "backend_connect_ms": [
+    1024.0091669984395
+  ],
+  "asr_connect_ms": [
+    1473.026708001271
+  ],
+  "vad_live_p95_ms": 1.1135481999999999,
+  "process": [
+    {
+      "cpu_percent": 10.260894122928924,
+      "peak_rss_bytes": 109232128
+    },
+    {
+      "cpu_percent": 21.195907576983828,
+      "peak_rss_bytes": 113115136
+    },
+    {
+      "cpu_percent": 20.44358057084051,
+      "peak_rss_bytes": 113115136
+    }
+  ],
+  "billed_seconds": 9.49
+}

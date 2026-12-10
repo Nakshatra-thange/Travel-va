@@ -100,6 +100,13 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
               });
               window.heard = false;
               window.hadPartial = false;
+              window.readiness = [];
+              for (const selector of ['#status', '#transcript-status']) {
+                const element = document.querySelector(selector);
+                new MutationObserver(() => window.readiness.push({
+                  selector, state: element.textContent, time_ms: performance.now()
+                })).observe(element, {childList: true});
+              }
               document.addEventListener('playing', event => {
                   if (event.target.closest('#remote')) window.heard = true;
               }, true);
@@ -139,6 +146,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
             await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
             result = await js("""({
               partial_seen: window.hadPartial, remote_playing: window.heard,
+              readiness: window.readiness,
               finals_visible: document.querySelectorAll('#transcript-final li').length,
               raw: window.oneShot ? [...document.querySelectorAll('#transcript-final li')].map(e=>e.textContent).join(' ') : undefined,
               error: document.querySelector('#error').textContent
@@ -148,13 +156,24 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
             return result
 
 
-async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True):
+async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True, asr_delay_ms=0):
     env = {**dotenv_values(ROOT / ".env"), **os.environ}
     if provider_name == "assemblyai":
         from perception.assemblyai import AssemblyAIProvider
         provider = AssemblyAIProvider(env.get("ASSEMBLYAI_API_KEY") or env.get("ASSEMBLY_API_KEY"))
     else:
         provider = SarvamProvider(env.get("SARVAM_API_KEY"))
+    if asr_delay_ms:
+        upstream = provider
+
+        class DelayedProvider:
+            @contextlib.asynccontextmanager
+            async def connect(self):
+                await asyncio.sleep(asr_delay_ms / 1000)
+                async with upstream.connect() as connection:
+                    yield connection
+
+        provider = DelayedProvider()
     voice = SpeechService(provider, load_model())
     audio = Path(tmp) / "speech.wav"
     if fixture_id is None:
@@ -234,8 +253,12 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
     assert prep["output_samples"] == asr["input_samples"] == asr["locally_sent_samples"]
     assert vad["windows"] * 512 + vad["trailing_samples"] == asr["input_samples"]
     measures = ("first_partial_since_input_ms", "since_provider_speech_end_ms")
+    first_speech = next((r["monotonic_ns"] for r in rows if r["event"] == "speech_start"), None)
+    provider_ready = next((r["monotonic_ns"] for r in rows if r["event"] == "asr_connected"), None)
+    onset_relative_ms = (first_speech - provider_ready) / 1e6 if first_speech and provider_ready else None
     return {
-        "provider": provider_name, "fixture_id": fixture_id, "browser": browser, "events": dict(events), "samples_16k": asr["input_samples"],
+        "provider": provider_name, "fixture_id": fixture_id, "asr_delay_ms": asr_delay_ms,
+        "wait_for_asr": wait_for_asr, "browser": browser, "speech_start_relative_to_asr_ready_ms": onset_relative_ms, "events": dict(events), "samples_16k": asr["input_samples"],
         "vad_windows": vad["windows"], "vad_queue_highwater": vad["queue_highwater"],
         "asr_queue_highwater": asr["queue_highwater"],
         "latency": {name: [r[name] for r in rows if name in r] for name in measures},
@@ -256,10 +279,11 @@ if __name__ == "__main__":
     parser.add_argument("--provider", choices=("sarvam", "assemblyai"), default="sarvam")
     parser.add_argument("--wait-for-asr", action="store_true")
     parser.add_argument("--no-test-tone", action="store_true")
+    parser.add_argument("--asr-delay-ms", type=int, default=0)
     options = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
-        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not options.no_test_tone), options.seconds + 70))
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not options.no_test_tone, options.asr_delay_ms), options.seconds + 70))
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

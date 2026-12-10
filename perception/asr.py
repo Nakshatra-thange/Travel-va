@@ -2,6 +2,7 @@
 
 import asyncio
 from collections import deque
+from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from time import monotonic, monotonic_ns
 from typing import AsyncContextManager, AsyncIterator, Protocol
@@ -50,6 +51,7 @@ class AsrProvider(Protocol):
 class AsrStream:
     PACKET_BYTES = 3200
     FINAL_DRAIN_SECONDS = 10
+    STARTUP_SECONDS = 3.5
 
     def __init__(self, provider, on_event, metric, capacity=40, packet_ms=100):
         if not isinstance(packet_ms, int) or not 20 <= packet_ms <= 100:
@@ -171,6 +173,7 @@ class AsrStream:
 
         async def send(connection):
             nonlocal offset, sent_end, eof
+            backlog_started = None
             while True:
                 if self.closed and self.queue.empty():
                     await asyncio.wait_for(connection.end(), 3)
@@ -183,6 +186,14 @@ class AsrStream:
                     continue
                 if offset is None:
                     offset = packet.start_sample
+                    if self.queue.qsize():
+                        # The provider expects real-time PCM. Avoid dumping the
+                        # startup backlog into its socket in one burst.
+                        backlog_started = monotonic()
+                if backlog_started is not None:
+                    delay = backlog_started + (packet.start_sample - offset) / 16000 - monotonic()
+                    if delay > 0:
+                        await asyncio.sleep(delay)
                 wait_ms = (monotonic_ns() - packet.queued_ns) / 1e6
                 self.metric("asr_audio_send", start_sample=packet.start_sample,
                             end_sample=packet.end_sample, queue_wait_ms=wait_ms, queue_depth=self.queue.qsize())
@@ -192,6 +203,8 @@ class AsrStream:
                     self.metric("asr_audio_unconfirmed", start_sample=packet.start_sample,
                                 end_sample=packet.end_sample)
                     raise
+                if sent_end is None:
+                    self.on_event(Transcript("status", "listening"))
                 sent_end = packet.end_sample
                 self.sent_samples += len(packet.pcm) // 2
 
@@ -251,9 +264,17 @@ class AsrStream:
             raise AsrError("missing_session_end")
 
         try:
-            async with self.provider.connect() as connection:
+            async with AsyncExitStack() as stack:
+                startup = asyncio.timeout(self.STARTUP_SECONDS)
+                try:
+                    async with startup:
+                        connection = await stack.enter_async_context(self.provider.connect())
+                except TimeoutError:
+                    if startup.expired():
+                        raise AsrError("provider_startup_timeout") from None
+                    raise
                 self.metric("asr_connected", elapsed_ms=(monotonic() - started) * 1000)
-                self.on_event(Transcript("status", "listening"))
+                self.on_event(Transcript("status", "provider_ready"))
                 sender = asyncio.create_task(send(connection))
                 receiver = asyncio.create_task(receive(connection))
                 try:

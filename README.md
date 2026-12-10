@@ -172,3 +172,33 @@ mkdir -p metrics/natural-audio
 ```
 
 Open `http://127.0.0.1:8090/`. Select a prompt, check the consent box, and click **Record**. Speak naturally with invented details, then stop and review the playback. Enter what you actually said, including any fillers and corrections. Download both the audio and its matching JSON, then move the pair to `metrics/natural-audio/` or another private folder. Discard the take before selecting the next prompt. The page never uploads the audio and has no automatic saving. Keep the held-out prompts out of development comparisons until the configuration is frozen.
+
+## Phase 3.2 independent ASR validation
+
+The prototype uses **Sarvam Saaras v4 realtime** with automatic language detection, codemix finals, fast partials, 100 ms packets and 16 kHz mono PCM via SoXR. Keep backend RNNoise and keyterms off for this configuration. AssemblyAI remains experimental and Deepgram is deferred.
+
+Start the server with `.venv/bin/python -m transport.server --asr-provider sarvam`. Wait for **Listening** after connecting. The backend keeps a bounded FIFO of PCM it receives during the ASR handshake and sends buffered audio at its original cadence. The browser reports a startup timeout and lets you reconnect.
+
+From the repository root, with FFmpeg, FFprobe and ICU `uconv` available:
+
+```sh
+# Optional recovery if public recordings are missing from the local cache.
+.venv/bin/python -m evaluation.independent_asr restore-public
+.venv/bin/python -m evaluation.independent_asr validate
+
+# These commands use existing cached scores or make paid requests for uncached input.
+.venv/bin/python -m evaluation.independent_asr clean
+.venv/bin/python -m evaluation.independent_asr noise
+.venv/bin/python -m evaluation.independent_asr assemblyai
+
+# Reproduce the startup check with Chrome, LiveKit Cloud and Sarvam.
+.venv/bin/python -m evaluation.perception_integration --fixture-id en-01 --seconds 1 \
+  --asr-delay-ms 1200 --no-test-tone --output metrics/phase32/readiness-repeat.json
+
+.venv/bin/python -m unittest discover -s tests -v
+node --test
+```
+
+Add `--offline` to a scoring command to reuse cached provider responses without making API calls.
+
+The [frozen manifest](evaluation/results/phase32/manifest-v1.json) records each source and checksum. Original audio lives in the ignored `metrics/phase32/audio/` cache. Preserve the 40 synthetic originals when moving the validation run to another machine. Generating audio again with a hosted model can produce different bytes. `build` is the paid acquisition command for an unfrozen workspace. It refuses to overwrite the v1 manifest. [Method and results](docs/evaluation.md#phase-32-independent-asr-validation)
