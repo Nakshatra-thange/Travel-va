@@ -1,0 +1,46 @@
+{
+  "intent_slots": {
+    "accuracy": 0.95,
+    "macro_f1": 0.9455122655122654,
+    "unknown_recall": 1.0,
+    "unknown_precision": 1.0,
+    "slots": {
+      "tp": 50,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.9615384615384616,
+      "recall": 0.9615384615384616,
+      "f1": 0.9615384615384616
+    }
+  },
+  "numeric_dates": {
+    "exact": 1.0,
+    "by_field": {
+      "arrival_time": 1.0,
+      "budget_paise": 1.0,
+      "departure_time": 1.0,
+      "passengers": 1.0,
+      "return_date": 1.0,
+      "travel_date": 1.0
+    }
+  },
+  "dialogue": {
+    "joint_goal": 0.9333333333333333,
+    "correction": 0.85,
+    "slot_preservation": 1.0,
+    "clarification": 1.0,
+    "tool_selection": 0.9,
+    "tool_arguments": 0.8571428571428571,
+    "invalid_execution_rate": 0.0
+  },
+  "tools": {
+    "failure_handling": 1.0,
+    "stale_result_rejected": true,
+    "mock_latency_ms": {
+      "p50": 0.025666,
+      "p95": 0.083208,
+      "p99": 0.1325
+    }
+  },
+  "holdout_sha256": "03efb09513fc7721ac9ed5cfc4b99df00c8ecf7bccdc515fa38b96e2e8d3afb3"
+}

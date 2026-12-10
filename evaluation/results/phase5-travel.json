@@ -1,0 +1,5642 @@
+{
+  "holdout_sha256": "03efb09513fc7721ac9ed5cfc4b99df00c8ecf7bccdc515fa38b96e2e8d3afb3",
+  "reference": "2026-12-10T09:00:00+05:30",
+  "cases": 180,
+  "entity": {
+    "exact": {
+      "cases": [
+        {
+          "query": "Chhatrapati Shivaji Maharaj Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.011792,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Mumbai Central",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00675,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Lokmanya Tilak Terminus",
+          "expected": "rail:LTT",
+          "selected": "rail:LTT",
+          "candidates": [
+            "rail:LTT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bandra Terminus",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003417,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi Railway Station",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0045,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hazrat Nizamuddin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00325,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Delhi Junction",
+          "expected": "rail:DLI",
+          "selected": "rail:DLI",
+          "candidates": [
+            "rail:DLI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003083,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "KSR Bengaluru",
+          "expected": "rail:SBC",
+          "selected": "rail:SBC",
+          "candidates": [
+            "rail:SBC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002916,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Yesvantpur Junction",
+          "expected": "rail:YPR",
+          "selected": "rail:YPR",
+          "candidates": [
+            "rail:YPR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00325,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ahmedabad Junction",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003125,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "MGR Chennai Central",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Secunderabad Junction",
+          "expected": "rail:SC",
+          "selected": "rail:SC",
+          "candidates": [
+            "rail:SC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Howrah Junction",
+          "expected": "rail:HWH",
+          "selected": "rail:HWH",
+          "candidates": [
+            "rail:HWH"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003084,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ernakulam Junction",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur Junction",
+          "expected": "rail:JP",
+          "selected": "rail:JP",
+          "candidates": [
+            "rail:JP"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chhatrapati Shivaji Maharaj International Airport",
+          "expected": "iata:BOM",
+          "selected": "iata:BOM",
+          "candidates": [
+            "iata:BOM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00475,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Indira Gandhi International Airport",
+          "expected": "iata:DEL",
+          "selected": "iata:DEL",
+          "candidates": [
+            "iata:DEL"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004041,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Kempegowda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Airport",
+          "expected": "iata:PNQ",
+          "selected": "iata:PNQ",
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003083,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Sardar Vallabhbhai Patel International Airport",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0045,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chennai International Airport",
+          "expected": "iata:MAA",
+          "selected": "iata:MAA",
+          "candidates": [
+            "iata:MAA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Rajiv Gandhi International Airport",
+          "expected": "iata:HYD",
+          "selected": "iata:HYD",
+          "candidates": [
+            "iata:HYD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Netaji Subhas Chandra Bose International Airport",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004666,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Cochin International Airport",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003542,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur International Airport",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003458,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "rail:ndls",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.004375,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "iata:COK",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.003583,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "Victoria Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0035,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi",
+          "expected": "city:delhi",
+          "selected": "city:delhi",
+          "candidates": [
+            "city:delhi"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00325,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bombay",
+          "expected": "city:mumbai",
+          "selected": "city:mumbai",
+          "candidates": [
+            "city:mumbai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002542,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Madras",
+          "expected": "city:chennai",
+          "selected": "city:chennai",
+          "candidates": [
+            "city:chennai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002541,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Poona Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "CSTM",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002667,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hindi दिल्ली एयरपोर्ट",
+          "expected": "iata:DEL",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.00475,
+          "evidence": []
+        },
+        {
+          "query": "Ahamdabad Juncton",
+          "expected": "rail:ADI",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.002333,
+          "evidence": []
+        },
+        {
+          "query": "Nizaamudeen",
+          "expected": "rail:NZM",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001667,
+          "evidence": []
+        },
+        {
+          "query": "Ernakolam Junctiun",
+          "expected": "rail:ERS",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001917,
+          "evidence": []
+        },
+        {
+          "query": "Kempegoda International Airport",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.002584,
+          "evidence": []
+        },
+        {
+          "query": "Bandhra Terminas",
+          "expected": "rail:BDTS",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001958,
+          "evidence": []
+        },
+        {
+          "query": "Sikandarabad Junction",
+          "expected": "rail:SC",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.002041,
+          "evidence": []
+        },
+        {
+          "query": "Mumbay Centrul",
+          "expected": "rail:MMCT",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001667,
+          "evidence": []
+        },
+        {
+          "query": "Chenai Cental",
+          "expected": "rail:MAS",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.00175,
+          "evidence": []
+        },
+        {
+          "query": "Kolkata Air Port",
+          "expected": "iata:CCU",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001916,
+          "evidence": []
+        },
+        {
+          "query": "Ahmadabad Airpot",
+          "expected": "iata:AMD",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001791,
+          "evidence": []
+        },
+        {
+          "query": "Hazrat Nijamudin",
+          "expected": "rail:NZM",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001791,
+          "evidence": []
+        },
+        {
+          "query": "Jaipor Airpoort",
+          "expected": "iata:JAI",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001666,
+          "evidence": []
+        },
+        {
+          "query": "Purani Dilli station",
+          "expected": "rail:DLI",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.002083,
+          "evidence": []
+        },
+        {
+          "query": "Kempegowda अन्तरराष्ट्रीय Airport",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.004291,
+          "evidence": []
+        },
+        {
+          "query": "Pune",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00275,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "पुणे",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003166,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "कैंपेगौड़ा इंटरनेशनल एयरपोर्ट",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.006667,
+          "evidence": []
+        },
+        {
+          "query": "London Heathrow",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001875,
+          "evidence": []
+        },
+        {
+          "query": "Wakkawakka",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.0015,
+          "evidence": []
+        },
+        {
+          "query": "Dome Planet station",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.002125,
+          "evidence": []
+        },
+        {
+          "query": "HNJY Airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001709,
+          "evidence": []
+        },
+        {
+          "query": "Junction",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001458,
+          "evidence": []
+        },
+        {
+          "query": "International airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.00725,
+          "evidence": []
+        },
+        {
+          "query": "LTT",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001834,
+          "evidence": []
+        },
+        {
+          "query": "rail:ZZZZZ",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "unknown_identifier",
+          "rank": null,
+          "ms": 0.001959,
+          "evidence": []
+        }
+      ],
+      "top1": 0.6923076923076923,
+      "recall_at_5": 0.6923076923076923,
+      "mrr": 0.6923076923076923,
+      "false_resolution_rate": 0.0,
+      "wrong_among_resolved": 0.0,
+      "coverage": 0.6,
+      "abstention_rate": 0.4,
+      "negative_false_accepts": 0,
+      "latency_ms": {
+        "p50": 0.003083,
+        "p95": 0.006667,
+        "p99": 0.00725
+      }
+    },
+    "fuzzy": {
+      "cases": [
+        {
+          "query": "Chhatrapati Shivaji Maharaj Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.009375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Mumbai Central",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003209,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Lokmanya Tilak Terminus",
+          "expected": "rail:LTT",
+          "selected": "rail:LTT",
+          "candidates": [
+            "rail:LTT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003417,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bandra Terminus",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi Railway Station",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003709,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hazrat Nizamuddin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003084,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Delhi Junction",
+          "expected": "rail:DLI",
+          "selected": "rail:DLI",
+          "candidates": [
+            "rail:DLI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "KSR Bengaluru",
+          "expected": "rail:SBC",
+          "selected": "rail:SBC",
+          "candidates": [
+            "rail:SBC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Yesvantpur Junction",
+          "expected": "rail:YPR",
+          "selected": "rail:YPR",
+          "candidates": [
+            "rail:YPR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003042,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002917,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ahmedabad Junction",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003041,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "MGR Chennai Central",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003209,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Secunderabad Junction",
+          "expected": "rail:SC",
+          "selected": "rail:SC",
+          "candidates": [
+            "rail:SC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003083,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Howrah Junction",
+          "expected": "rail:HWH",
+          "selected": "rail:HWH",
+          "candidates": [
+            "rail:HWH"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ernakulam Junction",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003042,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur Junction",
+          "expected": "rail:JP",
+          "selected": "rail:JP",
+          "candidates": [
+            "rail:JP"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003208,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chhatrapati Shivaji Maharaj International Airport",
+          "expected": "iata:BOM",
+          "selected": "iata:BOM",
+          "candidates": [
+            "iata:BOM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004333,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Indira Gandhi International Airport",
+          "expected": "iata:DEL",
+          "selected": "iata:DEL",
+          "candidates": [
+            "iata:DEL"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Kempegowda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003542,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Airport",
+          "expected": "iata:PNQ",
+          "selected": "iata:PNQ",
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002792,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Sardar Vallabhbhai Patel International Airport",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00425,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chennai International Airport",
+          "expected": "iata:MAA",
+          "selected": "iata:MAA",
+          "candidates": [
+            "iata:MAA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0035,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Rajiv Gandhi International Airport",
+          "expected": "iata:HYD",
+          "selected": "iata:HYD",
+          "candidates": [
+            "iata:HYD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003667,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Netaji Subhas Chandra Bose International Airport",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Cochin International Airport",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur International Airport",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00325,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "rail:ndls",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.002709,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "iata:COK",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.002292,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "Victoria Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi",
+          "expected": "city:delhi",
+          "selected": "city:delhi",
+          "candidates": [
+            "city:delhi"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002792,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bombay",
+          "expected": "city:mumbai",
+          "selected": "city:mumbai",
+          "candidates": [
+            "city:mumbai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002333,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Madras",
+          "expected": "city:chennai",
+          "selected": "city:chennai",
+          "candidates": [
+            "city:chennai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Poona Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "CSTM",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002334,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hindi दिल्ली एयरपोर्ट",
+          "expected": "iata:DEL",
+          "selected": null,
+          "candidates": [
+            "iata:DEL",
+            "iata:PNQ",
+            "iata:AMD",
+            "iata:BLR",
+            "iata:BOM"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 1.313791,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahamdabad Juncton",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI",
+            "rail:SC",
+            "rail:ERS",
+            "rail:HWH",
+            "city:ahmedabad"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.030958,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Nizaamudeen",
+          "expected": "rail:NZM",
+          "selected": null,
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 0.012708,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ernakolam Junctiun",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS",
+            "rail:DLI",
+            "rail:PA",
+            "rail:SC",
+            "rail:ADI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.02475,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegoda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR",
+            "iata:MAA",
+            "iata:COK",
+            "iata:JAI",
+            "iata:HYD"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.031,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Bandhra Terminas",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS",
+            "rail:CSMT",
+            "rail:LTT",
+            "rail:MAS"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.0165,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Sikandarabad Junction",
+          "expected": "rail:SC",
+          "selected": null,
+          "candidates": [
+            "rail:SC",
+            "rail:ADI",
+            "rail:YPR",
+            "rail:PA",
+            "rail:ERS"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 0.024584,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Mumbay Centrul",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT",
+            "rail:CSMT",
+            "rail:MAS"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.014542,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Chenai Cental",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS",
+            "rail:MMCT",
+            "city:chennai"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.01475,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kolkata Air Port",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU",
+            "iata:COK",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:JAI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.031292,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahmadabad Airpot",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD",
+            "iata:HYD",
+            "iata:MAA",
+            "city:ahmedabad",
+            "iata:BOM"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.027292,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Hazrat Nijamudin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM",
+            "rail:HWH"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.013583,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Jaipor Airpoort",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI",
+            "iata:DEL",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:BLR"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.028917,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Purani Dilli station",
+          "expected": "rail:DLI",
+          "selected": null,
+          "candidates": [
+            "rail:NDLS",
+            "rail:PA",
+            "rail:DLI",
+            "rail:JP",
+            "rail:ADI"
+          ],
+          "reason": "weak_match",
+          "rank": 3,
+          "ms": 0.016833,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegowda अन्तरराष्ट्रीय Airport",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 0.015875,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Pune",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002917,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "पुणे",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003166,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "कैंपेगौड़ा इंटरनेशनल एयरपोर्ट",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:PNQ",
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 2,
+          "ms": 0.016042,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "London Heathrow",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 0.008125,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Wakkawakka",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.00675,
+          "evidence": []
+        },
+        {
+          "query": "Dome Planet station",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:ADI",
+            "rail:DLI",
+            "rail:NDLS",
+            "rail:JP"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 0.014625,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "HNJY Airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:PNQ",
+            "iata:MAA",
+            "iata:DEL",
+            "iata:BOM"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 0.028166,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Junction",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:DLI",
+            "rail:HWH",
+            "rail:JP",
+            "rail:ADI"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 0.023625,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "International airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:JAI",
+            "iata:MAA",
+            "iata:BLR",
+            "iata:HYD"
+          ],
+          "reason": "ambiguous",
+          "rank": null,
+          "ms": 0.029458,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "LTT",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.001792,
+          "evidence": []
+        },
+        {
+          "query": "rail:ZZZZZ",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "unknown_identifier",
+          "rank": null,
+          "ms": 0.001833,
+          "evidence": []
+        }
+      ],
+      "top1": 0.8846153846153846,
+      "recall_at_5": 1.0,
+      "mrr": 0.9775641025641026,
+      "false_resolution_rate": 0.0,
+      "wrong_among_resolved": 0.0,
+      "coverage": 0.7666666666666667,
+      "abstention_rate": 0.23333333333333328,
+      "negative_false_accepts": 0,
+      "latency_ms": {
+        "p50": 0.003542,
+        "p95": 0.030958,
+        "p99": 0.031292
+      }
+    },
+    "phonetic": {
+      "cases": [
+        {
+          "query": "Chhatrapati Shivaji Maharaj Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004542,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Mumbai Central",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003041,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Lokmanya Tilak Terminus",
+          "expected": "rail:LTT",
+          "selected": "rail:LTT",
+          "candidates": [
+            "rail:LTT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bandra Terminus",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi Railway Station",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0035,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hazrat Nizamuddin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004542,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Delhi Junction",
+          "expected": "rail:DLI",
+          "selected": "rail:DLI",
+          "candidates": [
+            "rail:DLI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "KSR Bengaluru",
+          "expected": "rail:SBC",
+          "selected": "rail:SBC",
+          "candidates": [
+            "rail:SBC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002792,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Yesvantpur Junction",
+          "expected": "rail:YPR",
+          "selected": "rail:YPR",
+          "candidates": [
+            "rail:YPR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00275,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ahmedabad Junction",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002916,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "MGR Chennai Central",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003125,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Secunderabad Junction",
+          "expected": "rail:SC",
+          "selected": "rail:SC",
+          "candidates": [
+            "rail:SC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Howrah Junction",
+          "expected": "rail:HWH",
+          "selected": "rail:HWH",
+          "candidates": [
+            "rail:HWH"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004167,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ernakulam Junction",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002791,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur Junction",
+          "expected": "rail:JP",
+          "selected": "rail:JP",
+          "candidates": [
+            "rail:JP"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002667,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chhatrapati Shivaji Maharaj International Airport",
+          "expected": "iata:BOM",
+          "selected": "iata:BOM",
+          "candidates": [
+            "iata:BOM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Indira Gandhi International Airport",
+          "expected": "iata:DEL",
+          "selected": "iata:DEL",
+          "candidates": [
+            "iata:DEL"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003791,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Kempegowda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.390167,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Airport",
+          "expected": "iata:PNQ",
+          "selected": "iata:PNQ",
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Sardar Vallabhbhai Patel International Airport",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chennai International Airport",
+          "expected": "iata:MAA",
+          "selected": "iata:MAA",
+          "candidates": [
+            "iata:MAA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003584,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Rajiv Gandhi International Airport",
+          "expected": "iata:HYD",
+          "selected": "iata:HYD",
+          "candidates": [
+            "iata:HYD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003667,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Netaji Subhas Chandra Bose International Airport",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004458,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Cochin International Airport",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003416,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur International Airport",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "rail:ndls",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.003083,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "iata:COK",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.002416,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "Victoria Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003125,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi",
+          "expected": "city:delhi",
+          "selected": "city:delhi",
+          "candidates": [
+            "city:delhi"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bombay",
+          "expected": "city:mumbai",
+          "selected": "city:mumbai",
+          "candidates": [
+            "city:mumbai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002417,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Madras",
+          "expected": "city:chennai",
+          "selected": "city:chennai",
+          "candidates": [
+            "city:chennai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Poona Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004208,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "CSTM",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002334,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hindi दिल्ली एयरपोर्ट",
+          "expected": "iata:DEL",
+          "selected": null,
+          "candidates": [
+            "iata:DEL",
+            "iata:AMD",
+            "iata:PNQ",
+            "iata:BOM",
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 109.614792,
+          "evidence": [
+            "lexical",
+            "phonetic",
+            "phonetic",
+            "phonetic",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahamdabad Juncton",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI",
+            "rail:SC",
+            "rail:ERS",
+            "rail:HWH",
+            "city:ahmedabad"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 193.399792,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Nizaamudeen",
+          "expected": "rail:NZM",
+          "selected": null,
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 40.824208,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ernakolam Junctiun",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS",
+            "rail:DLI",
+            "rail:PA",
+            "rail:SC",
+            "rail:ADI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 58.038458,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegoda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR",
+            "iata:MAA",
+            "iata:COK",
+            "iata:JAI",
+            "iata:HYD"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 231.997,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Bandhra Terminas",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS",
+            "rail:CSMT",
+            "rail:LTT",
+            "rail:MAS"
+          ],
+          "reason": "phonetic",
+          "rank": 1,
+          "ms": 91.14675,
+          "evidence": [
+            "phonetic",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Sikandarabad Junction",
+          "expected": "rail:SC",
+          "selected": null,
+          "candidates": [
+            "rail:SC",
+            "rail:ADI",
+            "rail:YPR",
+            "rail:PA",
+            "rail:ERS"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 15.188917,
+          "evidence": [
+            "phonetic",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Mumbay Centrul",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT",
+            "rail:CSMT",
+            "rail:MAS"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 63.322583,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Chenai Cental",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS",
+            "rail:MMCT",
+            "city:chennai"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 21.514042,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kolkata Air Port",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU",
+            "iata:COK",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:JAI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 115.525792,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahmadabad Airpot",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD",
+            "iata:HYD",
+            "iata:MAA",
+            "city:ahmedabad",
+            "iata:BOM"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 13.126125,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Hazrat Nijamudin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM",
+            "rail:HWH"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 22.648125,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Jaipor Airpoort",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI",
+            "iata:DEL",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:BLR"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 22.817333,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Purani Dilli station",
+          "expected": "rail:DLI",
+          "selected": null,
+          "candidates": [
+            "rail:NDLS",
+            "rail:PA",
+            "rail:DLI",
+            "rail:JP",
+            "rail:ADI"
+          ],
+          "reason": "weak_match",
+          "rank": 3,
+          "ms": 64.88025,
+          "evidence": [
+            "phonetic",
+            "lexical",
+            "phonetic",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegowda अन्तरराष्ट्रीय Airport",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 11.533542,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Pune",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.010334,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "पुणे",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.005708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "कैंपेगौड़ा इंटरनेशनल एयरपोर्ट",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:PNQ",
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 2,
+          "ms": 11.813709,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "London Heathrow",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 10.41,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Wakkawakka",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.030084,
+          "evidence": []
+        },
+        {
+          "query": "Dome Planet station",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:DLI",
+            "rail:ADI",
+            "rail:NDLS",
+            "rail:JP"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 12.098708,
+          "evidence": [
+            "lexical",
+            "phonetic",
+            "lexical",
+            "lexical",
+            "phonetic"
+          ]
+        },
+        {
+          "query": "HNJY Airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:PNQ",
+            "iata:MAA",
+            "iata:DEL",
+            "iata:BOM"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 23.743375,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Junction",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:DLI",
+            "rail:HWH",
+            "rail:JP",
+            "rail:ADI"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 22.8695,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "International airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:JAI",
+            "iata:MAA",
+            "iata:BLR",
+            "iata:HYD"
+          ],
+          "reason": "ambiguous",
+          "rank": null,
+          "ms": 14.659209,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "LTT",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.006917,
+          "evidence": []
+        },
+        {
+          "query": "rail:ZZZZZ",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "unknown_identifier",
+          "rank": null,
+          "ms": 0.003875,
+          "evidence": []
+        }
+      ],
+      "top1": 0.8846153846153846,
+      "recall_at_5": 1.0,
+      "mrr": 0.9775641025641026,
+      "false_resolution_rate": 0.0,
+      "wrong_among_resolved": 0.0,
+      "coverage": 0.7666666666666667,
+      "abstention_rate": 0.23333333333333328,
+      "negative_false_accepts": 0,
+      "latency_ms": {
+        "p50": 0.004375,
+        "p95": 109.614792,
+        "p99": 193.399792
+      }
+    },
+    "context": {
+      "cases": [
+        {
+          "query": "Chhatrapati Shivaji Maharaj Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0075,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Mumbai Central",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004042,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Lokmanya Tilak Terminus",
+          "expected": "rail:LTT",
+          "selected": "rail:LTT",
+          "candidates": [
+            "rail:LTT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bandra Terminus",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003167,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi Railway Station",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004042,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hazrat Nizamuddin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Delhi Junction",
+          "expected": "rail:DLI",
+          "selected": "rail:DLI",
+          "candidates": [
+            "rail:DLI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003084,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "KSR Bengaluru",
+          "expected": "rail:SBC",
+          "selected": "rail:SBC",
+          "candidates": [
+            "rail:SBC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003125,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Yesvantpur Junction",
+          "expected": "rail:YPR",
+          "selected": "rail:YPR",
+          "candidates": [
+            "rail:YPR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.00325,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ahmedabad Junction",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "MGR Chennai Central",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003458,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Secunderabad Junction",
+          "expected": "rail:SC",
+          "selected": "rail:SC",
+          "candidates": [
+            "rail:SC"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Howrah Junction",
+          "expected": "rail:HWH",
+          "selected": "rail:HWH",
+          "candidates": [
+            "rail:HWH"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002792,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Ernakulam Junction",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur Junction",
+          "expected": "rail:JP",
+          "selected": "rail:JP",
+          "candidates": [
+            "rail:JP"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002875,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chhatrapati Shivaji Maharaj International Airport",
+          "expected": "iata:BOM",
+          "selected": "iata:BOM",
+          "candidates": [
+            "iata:BOM"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004584,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Indira Gandhi International Airport",
+          "expected": "iata:DEL",
+          "selected": "iata:DEL",
+          "candidates": [
+            "iata:DEL"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Kempegowda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003625,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Pune Airport",
+          "expected": "iata:PNQ",
+          "selected": "iata:PNQ",
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002958,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Sardar Vallabhbhai Patel International Airport",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004292,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Chennai International Airport",
+          "expected": "iata:MAA",
+          "selected": "iata:MAA",
+          "candidates": [
+            "iata:MAA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003459,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Rajiv Gandhi International Airport",
+          "expected": "iata:HYD",
+          "selected": "iata:HYD",
+          "candidates": [
+            "iata:HYD"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003708,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Netaji Subhas Chandra Bose International Airport",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004375,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Cochin International Airport",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.0035,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Jaipur International Airport",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003333,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "rail:ndls",
+          "expected": "rail:NDLS",
+          "selected": "rail:NDLS",
+          "candidates": [
+            "rail:NDLS"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.003334,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "iata:COK",
+          "expected": "iata:COK",
+          "selected": "iata:COK",
+          "candidates": [
+            "iata:COK"
+          ],
+          "reason": "identifier",
+          "rank": 1,
+          "ms": 0.002541,
+          "evidence": [
+            "identifier"
+          ]
+        },
+        {
+          "query": "Victoria Terminus",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003209,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "New Delhi",
+          "expected": "city:delhi",
+          "selected": "city:delhi",
+          "candidates": [
+            "city:delhi"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003041,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Bombay",
+          "expected": "city:mumbai",
+          "selected": "city:mumbai",
+          "candidates": [
+            "city:mumbai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002959,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Madras",
+          "expected": "city:chennai",
+          "selected": "city:chennai",
+          "candidates": [
+            "city:chennai"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.006917,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Poona Junction",
+          "expected": "rail:PA",
+          "selected": "rail:PA",
+          "candidates": [
+            "rail:PA"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.003083,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "CSTM",
+          "expected": "rail:CSMT",
+          "selected": "rail:CSMT",
+          "candidates": [
+            "rail:CSMT"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.002541,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "Hindi दिल्ली एयरपोर्ट",
+          "expected": "iata:DEL",
+          "selected": "iata:DEL",
+          "candidates": [
+            "iata:DEL",
+            "iata:AMD",
+            "iata:PNQ",
+            "iata:BOM",
+            "iata:BLR"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 2.140584,
+          "evidence": [
+            "lexical",
+            "phonetic",
+            "phonetic",
+            "phonetic",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahamdabad Juncton",
+          "expected": "rail:ADI",
+          "selected": "rail:ADI",
+          "candidates": [
+            "rail:ADI",
+            "rail:SC",
+            "rail:ERS",
+            "rail:HWH",
+            "rail:DLI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 3.223875,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Nizaamudeen",
+          "expected": "rail:NZM",
+          "selected": null,
+          "candidates": [
+            "rail:NZM"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 0.3745,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ernakolam Junctiun",
+          "expected": "rail:ERS",
+          "selected": "rail:ERS",
+          "candidates": [
+            "rail:ERS",
+            "rail:DLI",
+            "rail:PA",
+            "rail:SC",
+            "rail:ADI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 3.34875,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegoda International Airport",
+          "expected": "iata:BLR",
+          "selected": "iata:BLR",
+          "candidates": [
+            "iata:BLR",
+            "iata:MAA",
+            "iata:COK",
+            "iata:JAI",
+            "iata:HYD"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 7.488792,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Bandhra Terminas",
+          "expected": "rail:BDTS",
+          "selected": "rail:BDTS",
+          "candidates": [
+            "rail:BDTS",
+            "rail:CSMT",
+            "rail:LTT",
+            "rail:MAS"
+          ],
+          "reason": "phonetic",
+          "rank": 1,
+          "ms": 1.054667,
+          "evidence": [
+            "phonetic",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Sikandarabad Junction",
+          "expected": "rail:SC",
+          "selected": "rail:SC",
+          "candidates": [
+            "rail:SC",
+            "rail:ADI",
+            "rail:YPR",
+            "rail:PA",
+            "rail:ERS"
+          ],
+          "reason": "phonetic",
+          "rank": 1,
+          "ms": 4.503833,
+          "evidence": [
+            "phonetic",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Mumbay Centrul",
+          "expected": "rail:MMCT",
+          "selected": "rail:MMCT",
+          "candidates": [
+            "rail:MMCT",
+            "rail:CSMT",
+            "rail:MAS"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.784916,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Chenai Cental",
+          "expected": "rail:MAS",
+          "selected": "rail:MAS",
+          "candidates": [
+            "rail:MAS",
+            "rail:MMCT",
+            "city:chennai"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.84875,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kolkata Air Port",
+          "expected": "iata:CCU",
+          "selected": "iata:CCU",
+          "candidates": [
+            "iata:CCU",
+            "iata:COK",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:JAI"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 2.388583,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Ahmadabad Airpot",
+          "expected": "iata:AMD",
+          "selected": "iata:AMD",
+          "candidates": [
+            "iata:AMD",
+            "iata:HYD",
+            "iata:MAA",
+            "city:ahmedabad",
+            "iata:BOM"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 2.656667,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Hazrat Nijamudin",
+          "expected": "rail:NZM",
+          "selected": "rail:NZM",
+          "candidates": [
+            "rail:NZM",
+            "rail:HWH"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 0.961583,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Jaipor Airpoort",
+          "expected": "iata:JAI",
+          "selected": "iata:JAI",
+          "candidates": [
+            "iata:JAI",
+            "iata:DEL",
+            "iata:BOM",
+            "iata:MAA",
+            "iata:BLR"
+          ],
+          "reason": "lexical",
+          "rank": 1,
+          "ms": 2.115375,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Purani Dilli station",
+          "expected": "rail:DLI",
+          "selected": null,
+          "candidates": [
+            "rail:NDLS",
+            "rail:DLI",
+            "rail:PA",
+            "rail:NZM",
+            "rail:JP"
+          ],
+          "reason": "weak_match",
+          "rank": 2,
+          "ms": 2.350417,
+          "evidence": [
+            "phonetic",
+            "phonetic",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Kempegowda अन्तरराष्ट्रीय Airport",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 1,
+          "ms": 0.641583,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Pune",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004125,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "पुणे",
+          "expected": "city:pune",
+          "selected": "city:pune",
+          "candidates": [
+            "city:pune"
+          ],
+          "reason": "alias",
+          "rank": 1,
+          "ms": 0.004458,
+          "evidence": [
+            "alias"
+          ]
+        },
+        {
+          "query": "कैंपेगौड़ा इंटरनेशनल एयरपोर्ट",
+          "expected": "iata:BLR",
+          "selected": null,
+          "candidates": [
+            "iata:PNQ",
+            "iata:BLR"
+          ],
+          "reason": "weak_match",
+          "rank": 2,
+          "ms": 0.966042,
+          "evidence": [
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "London Heathrow",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:PNQ"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 0.143417,
+          "evidence": [
+            "lexical"
+          ]
+        },
+        {
+          "query": "Wakkawakka",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.007667,
+          "evidence": []
+        },
+        {
+          "query": "Dome Planet station",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:DLI",
+            "rail:ADI",
+            "rail:NDLS",
+            "rail:JP"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 1.642375,
+          "evidence": [
+            "lexical",
+            "phonetic",
+            "lexical",
+            "lexical",
+            "phonetic"
+          ]
+        },
+        {
+          "query": "HNJY Airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:PNQ",
+            "iata:MAA",
+            "iata:DEL",
+            "iata:BOM"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 3.228542,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "Junction",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "rail:PA",
+            "rail:DLI",
+            "rail:HWH",
+            "rail:JP",
+            "rail:ADI"
+          ],
+          "reason": "weak_match",
+          "rank": null,
+          "ms": 1.915708,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "International airport",
+          "expected": null,
+          "selected": null,
+          "candidates": [
+            "iata:COK",
+            "iata:JAI",
+            "iata:MAA",
+            "iata:BLR",
+            "iata:HYD"
+          ],
+          "reason": "ambiguous",
+          "rank": null,
+          "ms": 4.387292,
+          "evidence": [
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical",
+            "lexical"
+          ]
+        },
+        {
+          "query": "LTT",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "no_match",
+          "rank": null,
+          "ms": 0.003042,
+          "evidence": []
+        },
+        {
+          "query": "rail:ZZZZZ",
+          "expected": null,
+          "selected": null,
+          "candidates": [],
+          "reason": "unknown_identifier",
+          "rank": null,
+          "ms": 0.002833,
+          "evidence": []
+        }
+      ],
+      "top1": 0.9230769230769231,
+      "recall_at_5": 1.0,
+      "mrr": 0.9807692307692307,
+      "false_resolution_rate": 0.0,
+      "wrong_among_resolved": 0.0,
+      "coverage": 0.8,
+      "abstention_rate": 0.19999999999999996,
+      "negative_false_accepts": 0,
+      "latency_ms": {
+        "p50": 0.004042,
+        "p95": 3.34875,
+        "p99": 4.503833
+      }
+    }
+  },
+  "intent_slots": {
+    "cases": [
+      {
+        "query": "Find trains from Pune Junction to Mumbai Central tomorrow",
+        "expected": "search_trains",
+        "predicted": "search_trains",
+        "expected_slots": {
+          "origin": "Pune Junction",
+          "destination": "Mumbai Central",
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "origin": "Pune Junction",
+          "destination": "Mumbai Central",
+          "travel_date": "2026-12-11"
+        },
+        "ms": 3.637667
+      },
+      {
+        "query": "कल हावड़ा जंक्शन से नई दिल्ली ट्रेन",
+        "expected": "search_trains",
+        "predicted": "search_trains",
+        "expected_slots": {
+          "origin": "हावड़ा जंक्शन",
+          "destination": "नई दिल्ली",
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "origin": "हावड़ा जंक्शन",
+          "destination": "नई दिल्ली",
+          "travel_date": "2026-12-11"
+        },
+        "ms": 0.331458
+      },
+      {
+        "query": "Sleeper train from Pune to Jaipur for 2 passengers",
+        "expected": "search_trains",
+        "predicted": "search_trains",
+        "expected_slots": {
+          "origin": "Pune",
+          "destination": "Jaipur",
+          "passengers": 2,
+          "travel_class": "sleeper"
+        },
+        "slots": {
+          "origin": "Pune",
+          "destination": "Jaipur",
+          "passengers": 2,
+          "travel_class": "sleeper"
+        },
+        "ms": 1.127542
+      },
+      {
+        "query": "Find a 3AC train from Ahmedabad Junction to Mumbai Central",
+        "expected": "search_trains",
+        "predicted": "search_trains",
+        "expected_slots": {
+          "origin": "Ahmedabad Junction",
+          "destination": "Mumbai Central",
+          "travel_class": "3ac"
+        },
+        "slots": {
+          "origin": "Ahmedabad Junction",
+          "destination": "Mumbai Central",
+          "travel_class": "3ac"
+        },
+        "ms": 0.121583
+      },
+      {
+        "query": "Train from Delhi Junction to Yesvantpur Junction tomorrow evening",
+        "expected": "search_trains",
+        "predicted": "search_trains",
+        "expected_slots": {
+          "origin": "Delhi Junction",
+          "destination": "Yesvantpur Junction",
+          "travel_date": "2026-12-11",
+          "departure_time": "evening"
+        },
+        "slots": {
+          "origin": "Delhi Junction",
+          "destination": "Yesvantpur Junction",
+          "travel_date": "2026-12-11",
+          "departure_time": "evening"
+        },
+        "ms": 0.172334
+      },
+      {
+        "query": "Show flights from Jaipur Airport to Chennai Airport tomorrow",
+        "expected": "search_flights",
+        "predicted": "search_flights",
+        "expected_slots": {
+          "origin": "Jaipur Airport",
+          "destination": "Chennai Airport",
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "origin": "Jaipur Airport",
+          "destination": "Chennai Airport",
+          "travel_date": "2026-12-11"
+        },
+        "ms": 0.113666
+      },
+      {
+        "query": "कल पुणे एयरपोर्ट से दिल्ली एयरपोर्ट फ्लाइट",
+        "expected": "search_flights",
+        "predicted": "search_flights",
+        "expected_slots": {
+          "origin": "पुणे एयरपोर्ट",
+          "destination": "दिल्ली एयरपोर्ट",
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "origin": "पुणे एयरपोर्ट",
+          "destination": "दिल्ली एयरपोर्ट",
+          "travel_date": "2026-12-11"
+        },
+        "ms": 0.105958
+      },
+      {
+        "query": "Fly from Delhi airport to Kochi airport tomorrow for 3 passengers",
+        "expected": "search_flights",
+        "predicted": "search_flights",
+        "expected_slots": {
+          "origin": "Delhi airport",
+          "destination": "Kochi airport",
+          "travel_date": "2026-12-11",
+          "passengers": 3
+        },
+        "slots": {
+          "origin": "Delhi airport",
+          "destination": "Kochi airport",
+          "travel_date": "2026-12-11",
+          "passengers": 3
+        },
+        "ms": 0.116541
+      },
+      {
+        "query": "Economy flights from Mumbai Airport to Delhi Airport under 5000 rupees",
+        "expected": "search_flights",
+        "predicted": "search_flights",
+        "expected_slots": {
+          "origin": "Mumbai Airport",
+          "destination": "Delhi Airport",
+          "travel_class": "economy",
+          "budget_paise": 500000,
+          "currency": "INR"
+        },
+        "slots": {
+          "origin": "Mumbai Airport",
+          "destination": "Delhi Airport",
+          "budget_paise": 500000,
+          "currency": "INR",
+          "travel_class": "economy"
+        },
+        "ms": 0.10975
+      },
+      {
+        "query": "Please find a flight from Hyderabad Airport to Jaipur Airport at 6 pm",
+        "expected": "search_flights",
+        "predicted": "search_flights",
+        "expected_slots": {
+          "origin": "Hyderabad Airport",
+          "destination": "Jaipur Airport",
+          "departure_time": "18:00"
+        },
+        "slots": {
+          "origin": "Hyderabad Airport",
+          "destination": "Jaipur Airport",
+          "departure_time": "18:00"
+        },
+        "ms": 0.123416
+      },
+      {
+        "query": "PNR number 4756998743",
+        "expected": "check_pnr_status",
+        "predicted": "check_pnr_status",
+        "expected_slots": {
+          "pnr": "4756998743"
+        },
+        "slots": {
+          "pnr": "4756998743"
+        },
+        "ms": 0.453
+      },
+      {
+        "query": "पीएनआर 4321239876",
+        "expected": "check_pnr_status",
+        "predicted": "check_pnr_status",
+        "expected_slots": {
+          "pnr": "4321239876"
+        },
+        "slots": {
+          "pnr": "4321239876"
+        },
+        "ms": 0.102291
+      },
+      {
+        "query": "mera PNR 41234 59876 check",
+        "expected": "check_pnr_status",
+        "predicted": "check_pnr_status",
+        "expected_slots": {
+          "pnr": "4123459876"
+        },
+        "slots": {
+          "pnr": "4123459876"
+        },
+        "ms": 0.141625
+      },
+      {
+        "query": "My PNR status",
+        "expected": "check_pnr_status",
+        "predicted": "check_pnr_status",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.043292
+      },
+      {
+        "query": "Running status for train number 12952",
+        "expected": "check_train_running_status",
+        "predicted": "check_train_running_status",
+        "expected_slots": {
+          "train_number": "12952"
+        },
+        "slots": {
+          "train_number": "12952"
+        },
+        "ms": 0.088459
+      },
+      {
+        "query": "Where is train 12002",
+        "expected": "check_train_running_status",
+        "predicted": "check_train_running_status",
+        "expected_slots": {
+          "train_number": "12002"
+        },
+        "slots": {
+          "train_number": "12002"
+        },
+        "ms": 0.058333
+      },
+      {
+        "query": "ट्रेन 12345 की स्थिति",
+        "expected": "check_train_running_status",
+        "predicted": "check_train_running_status",
+        "expected_slots": {
+          "train_number": "12345"
+        },
+        "slots": {
+          "train_number": "12345"
+        },
+        "ms": 0.099875
+      },
+      {
+        "query": "Train running status please",
+        "expected": "check_train_running_status",
+        "predicted": "check_train_running_status",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.052375
+      },
+      {
+        "query": "Compare fares for trains from Jaipur Junction to Pune Junction tomorrow",
+        "expected": "compare_fares",
+        "predicted": "compare_fares",
+        "expected_slots": {
+          "origin": "Jaipur Junction",
+          "destination": "Pune Junction",
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "origin": "Jaipur Junction",
+          "destination": "Pune Junction",
+          "travel_date": "2026-12-11"
+        },
+        "ms": 0.110917
+      },
+      {
+        "query": "Compare flight fares from Delhi Airport to Pune Airport",
+        "expected": "compare_fares",
+        "predicted": "compare_fares",
+        "expected_slots": {
+          "origin": "Delhi Airport",
+          "destination": "Pune Airport"
+        },
+        "slots": {
+          "origin": "Delhi Airport",
+          "destination": "Pune Airport"
+        },
+        "ms": 0.111542
+      },
+      {
+        "query": "Compare fares please",
+        "expected": "compare_fares",
+        "predicted": "compare_fares",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.05525
+      },
+      {
+        "query": "What is your cancellation policy for flights?",
+        "expected": "cancellation_policy",
+        "predicted": "cancellation_policy",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.080042
+      },
+      {
+        "query": "Train cancellation rules",
+        "expected": "cancellation_policy",
+        "predicted": "cancellation_policy",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.05675
+      },
+      {
+        "query": "रद्द करने के नियम",
+        "expected": "cancellation_policy",
+        "predicted": "cancellation_policy",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.064791
+      },
+      {
+        "query": "Refund for PNR 4321239876",
+        "expected": "refund_query",
+        "predicted": "refund_query",
+        "expected_slots": {
+          "pnr": "4321239876"
+        },
+        "slots": {
+          "pnr": "4321239876"
+        },
+        "ms": 0.057375
+      },
+      {
+        "query": "Train refund please",
+        "expected": "refund_query",
+        "predicted": "refund_query",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.041625
+      },
+      {
+        "query": "Paise wapas kab milenge",
+        "expected": "refund_query",
+        "predicted": "refund_query",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.047083
+      },
+      {
+        "query": "Actually change my origin to Pune Junction",
+        "expected": "modify_preferences",
+        "predicted": "modify_preferences",
+        "expected_slots": {
+          "origin": "Pune Junction"
+        },
+        "slots": {
+          "origin": "Pune Junction"
+        },
+        "ms": 0.278875
+      },
+      {
+        "query": "Morning ki jagah evening",
+        "expected": "modify_preferences",
+        "predicted": "modify_preferences",
+        "expected_slots": {
+          "departure_time": "evening"
+        },
+        "slots": {
+          "departure_time": "evening"
+        },
+        "ms": 0.059167
+      },
+      {
+        "query": "Do tickets nahi, teen tickets",
+        "expected": "modify_preferences",
+        "predicted": "modify_preferences",
+        "expected_slots": {
+          "passengers": 3
+        },
+        "slots": {
+          "passengers": 3
+        },
+        "ms": 0.0835
+      },
+      {
+        "query": "Actually window seat",
+        "expected": "modify_preferences",
+        "predicted": "modify_preferences",
+        "expected_slots": {
+          "seat": "window"
+        },
+        "slots": {
+          "seat": "window"
+        },
+        "ms": 0.048166
+      },
+      {
+        "query": "Travel baggage information",
+        "expected": "general_travel_query",
+        "predicted": "general_travel_query",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.044833
+      },
+      {
+        "query": "What is the luggage limit?",
+        "expected": "general_travel_query",
+        "predicted": "general_travel_query",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.055792
+      },
+      {
+        "query": "सामान के नियम बताइए",
+        "expected": "general_travel_query",
+        "predicted": "general_travel_query",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.061958
+      },
+      {
+        "query": "Writing Python",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.099667
+      },
+      {
+        "query": "Weather tomorrow",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {
+          "travel_date": "2026-12-11"
+        },
+        "slots": {
+          "travel_date": "2026-12-11"
+        },
+        "ms": 0.040875
+      },
+      {
+        "query": "Pay now for flight",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.039792
+      },
+      {
+        "query": "Find live crypto price",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.039917
+      },
+      {
+        "query": "Cancel my booking",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.033542
+      },
+      {
+        "query": "Buy me a laptop",
+        "expected": "unsupported_or_unknown",
+        "predicted": "unsupported_or_unknown",
+        "expected_slots": {},
+        "slots": {},
+        "ms": 0.04425
+      }
+    ],
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": {
+      "search_trains": {
+        "search_trains": 5
+      },
+      "search_flights": {
+        "search_flights": 5
+      },
+      "check_pnr_status": {
+        "check_pnr_status": 4
+      },
+      "check_train_running_status": {
+        "check_train_running_status": 4
+      },
+      "compare_fares": {
+        "compare_fares": 3
+      },
+      "cancellation_policy": {
+        "cancellation_policy": 3
+      },
+      "refund_query": {
+        "refund_query": 3
+      },
+      "modify_preferences": {
+        "modify_preferences": 4
+      },
+      "general_travel_query": {
+        "general_travel_query": 3
+      },
+      "unsupported_or_unknown": {
+        "unsupported_or_unknown": 6
+      }
+    },
+    "unknown_recall": 1.0,
+    "unknown_precision": 1.0,
+    "slots": {
+      "tp": 52,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "latency_ms": {
+      "p50": 0.0835,
+      "p95": 0.453,
+      "p99": 3.637667
+    }
+  },
+  "numeric_dates": {
+    "cases": [
+      {
+        "query": "budget thirteen thousand",
+        "field": "budget_paise",
+        "expected": 1300000,
+        "actual": 1300000,
+        "issues": {}
+      },
+      {
+        "query": "budget sixty thousand",
+        "field": "budget_paise",
+        "expected": 6000000,
+        "actual": 6000000,
+        "issues": {}
+      },
+      {
+        "query": "budget saat hazaar",
+        "field": "budget_paise",
+        "expected": 700000,
+        "actual": 700000,
+        "issues": {}
+      },
+      {
+        "query": "budget saadhe do hazaar",
+        "field": "budget_paise",
+        "expected": 250000,
+        "actual": 250000,
+        "issues": {}
+      },
+      {
+        "query": "budget dhai hazaar",
+        "field": "budget_paise",
+        "expected": 250000,
+        "actual": 250000,
+        "issues": {}
+      },
+      {
+        "query": "budget twenty five thousand",
+        "field": "budget_paise",
+        "expected": 2500000,
+        "actual": 2500000,
+        "issues": {}
+      },
+      {
+        "query": "budget 1,25,000",
+        "field": "budget_paise",
+        "expected": 12500000,
+        "actual": 12500000,
+        "issues": {}
+      },
+      {
+        "query": "budget 8,250.50",
+        "field": "budget_paise",
+        "expected": 825050,
+        "actual": 825050,
+        "issues": {}
+      },
+      {
+        "query": "करीब छह हज़ार रुपये",
+        "field": "budget_paise",
+        "expected": 600000,
+        "actual": 600000,
+        "issues": {}
+      },
+      {
+        "query": "budget चौदह हजार",
+        "field": "budget_paise",
+        "expected": 1400000,
+        "actual": 1400000,
+        "issues": {}
+      },
+      {
+        "query": "two thousand five hundred rupees",
+        "field": "budget_paise",
+        "expected": 250000,
+        "actual": 250000,
+        "issues": {}
+      },
+      {
+        "query": "चार हजार तीन सौ रुपये",
+        "field": "budget_paise",
+        "expected": 430000,
+        "actual": 430000,
+        "issues": {}
+      },
+      {
+        "query": "Do adults aur do children",
+        "field": "passengers",
+        "expected": 4,
+        "actual": 4,
+        "issues": {}
+      },
+      {
+        "query": "teen adults aur ek child",
+        "field": "passengers",
+        "expected": 4,
+        "actual": 4,
+        "issues": {}
+      },
+      {
+        "query": "सात यात्री",
+        "field": "passengers",
+        "expected": 7,
+        "actual": 7,
+        "issues": {}
+      },
+      {
+        "query": "nine tickets",
+        "field": "passengers",
+        "expected": 9,
+        "actual": 9,
+        "issues": {}
+      },
+      {
+        "query": "Travel on 23rd February",
+        "field": "travel_date",
+        "expected": "2027-02-23",
+        "actual": "2027-02-23",
+        "issues": {}
+      },
+      {
+        "query": "Travel on 2027-01-09",
+        "field": "travel_date",
+        "expected": "2027-01-09",
+        "actual": "2027-01-09",
+        "issues": {}
+      },
+      {
+        "query": "Train on 12/12/2026",
+        "field": "travel_date",
+        "expected": "2026-12-12",
+        "actual": "2026-12-12",
+        "issues": {}
+      },
+      {
+        "query": "अगले शुक्रवार",
+        "field": "travel_date",
+        "expected": "2026-12-11",
+        "actual": "2026-12-11",
+        "issues": {}
+      },
+      {
+        "query": "Agle Monday",
+        "field": "travel_date",
+        "expected": "2026-12-14",
+        "actual": "2026-12-14",
+        "issues": {}
+      },
+      {
+        "query": "parso shaam",
+        "field": "travel_date",
+        "expected": "2026-12-12",
+        "actual": "2026-12-12",
+        "issues": {}
+      },
+      {
+        "query": "train आज शाम",
+        "field": "travel_date",
+        "expected": "2026-12-10",
+        "actual": "2026-12-10",
+        "issues": {}
+      },
+      {
+        "query": "flight day after tomorrow",
+        "field": "travel_date",
+        "expected": "2026-12-12",
+        "actual": "2026-12-12",
+        "issues": {}
+      },
+      {
+        "query": "flight 16 January 2027",
+        "field": "travel_date",
+        "expected": "2027-01-16",
+        "actual": "2027-01-16",
+        "issues": {}
+      },
+      {
+        "query": "train on 17 December return on 22 December",
+        "field": "return_date",
+        "expected": "2026-12-22",
+        "actual": "2026-12-22",
+        "issues": {}
+      },
+      {
+        "query": "train at 4 pm",
+        "field": "departure_time",
+        "expected": "16:00",
+        "actual": "16:00",
+        "issues": {}
+      },
+      {
+        "query": "flight arrives at 9 am",
+        "field": "arrival_time",
+        "expected": "09:00",
+        "actual": "09:00",
+        "issues": {}
+      },
+      {
+        "query": "रात 9:00 बजे",
+        "field": "departure_time",
+        "expected": "21:00",
+        "actual": "21:00",
+        "issues": {}
+      },
+      {
+        "query": "kal dopahar",
+        "field": "departure_time",
+        "expected": "afternoon",
+        "actual": "afternoon",
+        "issues": {}
+      }
+    ],
+    "exact": 1.0,
+    "by_field": {
+      "arrival_time": 1.0,
+      "budget_paise": 1.0,
+      "departure_time": 1.0,
+      "passengers": 1.0,
+      "return_date": 1.0,
+      "travel_date": 1.0
+    }
+  },
+  "dialogue": {
+    "cases": [
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Actually from Ahmedabad Junction"
+        ],
+        "goal": {
+          "origin": "rail:ADI",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:ADI",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Pune nahi, Jaipur Junction se"
+        ],
+        "goal": {
+          "origin": "rail:JP",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:JP",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Change the origin to Delhi Junction"
+        ],
+        "goal": {
+          "origin": "rail:DLI",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:DLI",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Sorry, from Bandra Terminus"
+        ],
+        "goal": {
+          "origin": "rail:BDTS",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:BDTS",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Pune nahi, Howrah Junction se"
+        ],
+        "goal": {
+          "origin": "rail:HWH",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:HWH",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Actually from Ernakulam Junction"
+        ],
+        "goal": {
+          "origin": "rail:ERS",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:ERS",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Actually from Mumbai Airport"
+        ],
+        "goal": {
+          "origin": "iata:BOM",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "iata:BOM",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Change the origin to Bengaluru Airport"
+        ],
+        "goal": {
+          "origin": "iata:BLR",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "iata:BLR",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Sorry, from Jaipur Airport"
+        ],
+        "goal": {
+          "origin": "iata:JAI",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "iata:JAI",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "From Chennai Airport instead"
+        ],
+        "goal": {
+          "origin": "iata:MAA",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "iata:MAA",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+          "Do tickets nahi, teen tickets"
+        ],
+        "goal": {
+          "passengers": 3,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "passengers": 3,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+          "Actually four passengers"
+        ],
+        "goal": {
+          "passengers": 4,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "passengers": 4,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+          "Sorry, seven tickets"
+        ],
+        "goal": {
+          "passengers": 7,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "passengers": 7,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow for 1 passenger",
+          "Change to 2 passengers"
+        ],
+        "goal": {
+          "passengers": 2,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "passengers": 2,
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+          "Morning ki jagah evening"
+        ],
+        "goal": {
+          "departure_time": "evening"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "departure_time": "evening"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+          "Actually afternoon"
+        ],
+        "goal": {
+          "departure_time": "afternoon"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "departure_time": "afternoon"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+          "Sorry, night"
+        ],
+        "goal": {
+          "departure_time": "night"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "departure_time": "night"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": "no_availability"
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow morning",
+          "Change to evening please"
+        ],
+        "goal": {
+          "departure_time": "evening"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "departure_time": "evening"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Mumbai to Pune Junction tomorrow"
+        ],
+        "goal": {
+          "destination": "rail:PA"
+        },
+        "question": "origin",
+        "tool": null,
+        "preserve": [],
+        "actual": {
+          "destination": "rail:PA"
+        },
+        "actual_question": "origin",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 0,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Mumbai to Pune Junction tomorrow",
+          "Mumbai Central"
+        ],
+        "goal": {
+          "origin": "rail:MMCT",
+          "destination": "rail:PA"
+        },
+        "question": null,
+        "tool": "search_trains",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:MMCT",
+          "destination": "rail:PA"
+        },
+        "actual_question": null,
+        "actual_tool": "search_trains",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights to Delhi Airport tomorrow"
+        ],
+        "goal": {
+          "destination": "iata:DEL"
+        },
+        "question": "origin",
+        "tool": null,
+        "preserve": [],
+        "actual": {
+          "destination": "iata:DEL"
+        },
+        "actual_question": "origin",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 0,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights to Delhi Airport tomorrow",
+          "Pune Airport"
+        ],
+        "goal": {
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL"
+        },
+        "question": null,
+        "tool": "search_flights",
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL"
+        },
+        "actual_question": null,
+        "actual_tool": "search_flights",
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Start over"
+        ],
+        "goal": {
+          "origin": null,
+          "destination": null
+        },
+        "question": "intent",
+        "tool": null,
+        "preserve": [],
+        "actual": {
+          "origin": null,
+          "destination": null
+        },
+        "actual_question": "intent",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 0,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Check PNR 4321239876"
+        ],
+        "goal": {
+          "origin": null,
+          "pnr": "4321239876"
+        },
+        "question": null,
+        "tool": "get_pnr_status",
+        "preserve": [],
+        "actual": {
+          "origin": null,
+          "pnr": "4321239876"
+        },
+        "actual_question": null,
+        "actual_tool": "get_pnr_status",
+        "joint_goal": true,
+        "preserved": 0,
+        "args_match": true,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Actually from London Heathrow"
+        ],
+        "goal": {
+          "origin": "rail:PA"
+        },
+        "question": "origin",
+        "tool": null,
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:PA"
+        },
+        "actual_question": "origin",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "budget 15000 or 50000"
+        ],
+        "goal": {
+          "origin": "rail:PA"
+        },
+        "question": "budget_paise",
+        "tool": null,
+        "preserve": [
+          "origin",
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "origin": "rail:PA"
+        },
+        "actual_question": "budget_paise",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 3,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Budget 300 USD"
+        ],
+        "goal": {
+          "currency": null
+        },
+        "question": "currency",
+        "tool": null,
+        "preserve": [
+          "origin",
+          "destination"
+        ],
+        "actual": {
+          "currency": null
+        },
+        "actual_question": "currency",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find trains from Pune Junction to Mumbai Central tomorrow",
+          "Actually 3 passengers, 2 adults and 2 children"
+        ],
+        "goal": {
+          "passengers": null
+        },
+        "question": "passengers",
+        "tool": null,
+        "preserve": [
+          "origin",
+          "destination"
+        ],
+        "actual": {
+          "passengers": null
+        },
+        "actual_question": "passengers",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Train from Pune Junction to Mumbai Central 31 February"
+        ],
+        "goal": {
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "question": "travel_date",
+        "tool": null,
+        "preserve": [],
+        "actual": {
+          "origin": "rail:PA",
+          "destination": "rail:MMCT"
+        },
+        "actual_question": "travel_date",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 0,
+        "args_match": null,
+        "error": null
+      },
+      {
+        "turns": [
+          "Find flights from Pune Airport to Delhi Airport tomorrow",
+          "Weather tomorrow"
+        ],
+        "goal": {
+          "destination": "iata:DEL"
+        },
+        "question": "intent",
+        "tool": null,
+        "preserve": [
+          "destination",
+          "travel_date"
+        ],
+        "actual": {
+          "destination": "iata:DEL"
+        },
+        "actual_question": "intent",
+        "actual_tool": null,
+        "joint_goal": true,
+        "preserved": 2,
+        "args_match": null,
+        "error": null
+      }
+    ],
+    "joint_goal": 1.0,
+    "correction": 1.0,
+    "slot_preservation": 1.0,
+    "clarification": 1.0,
+    "tool_selection": 1.0,
+    "tool_arguments": 1.0,
+    "invalid_execution_rate": 0.0,
+    "latency_ms": {
+      "extraction": {
+        "p50": 0.140083,
+        "p95": 0.207291,
+        "p99": 0.552958
+      },
+      "entity_resolution": {
+        "p50": 0.009374,
+        "p95": 0.012667999999999999,
+        "p99": 0.1675
+      },
+      "dialogue": {
+        "p50": 0.1035,
+        "p95": 0.169541,
+        "p99": 0.209542
+      },
+      "tool": {
+        "p50": 0.058833,
+        "p95": 0.082583,
+        "p99": 0.185833
+      }
+    }
+  },
+  "tools": {
+    "cases": [
+      {
+        "tool": "search_trains",
+        "args": {
+          "origin": "rail:PA",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.442209
+      },
+      {
+        "tool": "search_flights",
+        "args": {
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.388
+      },
+      {
+        "tool": "compare_fares",
+        "args": {
+          "origin": "iata:BOM",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "mode": "air"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.369042
+      },
+      {
+        "tool": "search_trains",
+        "args": {
+          "origin": "rail:PA",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11",
+          "budget_paise": 200
+        },
+        "injected": null,
+        "expected": "no_availability",
+        "actual": "no_availability",
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.336458
+      },
+      {
+        "tool": "search_flights",
+        "args": {
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "passengers": 99
+        },
+        "injected": null,
+        "expected": "no_availability",
+        "actual": "no_availability",
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.327791
+      },
+      {
+        "tool": "search_trains",
+        "args": {
+          "origin": "rail:BAD",
+          "destination": "rail:MMCT",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": "invalid_location",
+        "actual": "invalid_location",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.304917
+      },
+      {
+        "tool": "search_flights",
+        "args": {
+          "origin": "rail:PA",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": "invalid_location",
+        "actual": "invalid_location",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.291667
+      },
+      {
+        "tool": "search_trains",
+        "args": {
+          "origin": "rail:PA",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": "invalid_request",
+        "actual": "invalid_request",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.169125
+      },
+      {
+        "tool": "search_trains",
+        "args": {
+          "origin": "rail:PA",
+          "destination": "rail:PA",
+          "travel_date": "2026-12-11"
+        },
+        "injected": null,
+        "expected": "invalid_request",
+        "actual": "invalid_request",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.0065
+      },
+      {
+        "tool": "search_flights",
+        "args": {
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": "2026-12-09"
+        },
+        "injected": null,
+        "expected": "invalid_request",
+        "actual": "invalid_request",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.004042
+      },
+      {
+        "tool": "get_pnr_status",
+        "args": {
+          "pnr": "4321239876"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.36975
+      },
+      {
+        "tool": "get_pnr_status",
+        "args": {
+          "pnr": "0000123456"
+        },
+        "injected": null,
+        "expected": "invalid_pnr",
+        "actual": "invalid_pnr",
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.327958
+      },
+      {
+        "tool": "get_pnr_status",
+        "args": {
+          "pnr": "123"
+        },
+        "injected": null,
+        "expected": "invalid_request",
+        "actual": "invalid_request",
+        "attempts": 0,
+        "calls": 0,
+        "ms": 0.003708
+      },
+      {
+        "tool": "get_train_running_status",
+        "args": {
+          "train_number": "12952"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.44025
+      },
+      {
+        "tool": "get_cancellation_policy",
+        "args": {
+          "mode": "air"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.353834
+      },
+      {
+        "tool": "calculate_refund",
+        "args": {
+          "pnr": "4432381745"
+        },
+        "injected": null,
+        "expected": null,
+        "actual": null,
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.342541
+      },
+      {
+        "tool": "calculate_refund",
+        "args": {
+          "pnr": "4432381745",
+          "quote_expires_at": "2026-12-10T08:00:00+05:30"
+        },
+        "injected": null,
+        "expected": "stale_quote",
+        "actual": "stale_quote",
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.501875
+      },
+      {
+        "tool": "get_pnr_status",
+        "args": {
+          "pnr": "4321239876"
+        },
+        "injected": "timeout",
+        "expected": "timeout",
+        "actual": "timeout",
+        "attempts": 2,
+        "calls": 2,
+        "ms": 58.607625
+      },
+      {
+        "tool": "get_train_running_status",
+        "args": {
+          "train_number": "12952"
+        },
+        "injected": "rate_limit_once",
+        "expected": null,
+        "actual": null,
+        "attempts": 2,
+        "calls": 2,
+        "ms": 26.534125
+      },
+      {
+        "tool": "get_train_running_status",
+        "args": {
+          "train_number": "12952"
+        },
+        "injected": "malformed_response",
+        "expected": "malformed_response",
+        "actual": "malformed_response",
+        "attempts": 1,
+        "calls": 1,
+        "ms": 0.491
+      }
+    ],
+    "failure_handling": 1.0,
+    "stale_result_rejected": true,
+    "mock_latency_ms": {
+      "p50": 0.369042,
+      "p95": 0.501875,
+      "p99": 0.501875
+    }
+  },
+  "development_only": {
+    "entity": [
+      {
+        "text": "Kesar Bangalore",
+        "expected": "rail:SBC",
+        "actual": "rail:SBC"
+      },
+      {
+        "text": "Nizamudin",
+        "expected": "rail:NZM",
+        "actual": "rail:NZM"
+      },
+      {
+        "text": "Bombay Central",
+        "expected": "rail:MMCT",
+        "actual": "rail:MMCT"
+      },
+      {
+        "text": "Lokmanya Tilak",
+        "expected": "rail:LTT",
+        "actual": "rail:LTT"
+      },
+      {
+        "text": "Bangalore airport",
+        "expected": "iata:BLR",
+        "actual": "iata:BLR"
+      },
+      {
+        "text": "अहमदाबाद Junction",
+        "expected": "rail:ADI",
+        "actual": "rail:ADI"
+      },
+      {
+        "text": "छत्रपति शिवाजी महाराज Terminus",
+        "expected": "rail:CSMT",
+        "actual": "rail:CSMT"
+      },
+      {
+        "text": "इंदिरा गांधी अंतर्राष्ट्रीय हवाई अड्डा",
+        "expected": "iata:DEL",
+        "actual": "iata:DEL"
+      },
+      {
+        "text": "C. H. Hatrapati Shivaji Maharaj Terminus",
+        "expected": "rail:CSMT",
+        "actual": "rail:CSMT",
+        "source": "phase31/browser-ready-en-01.json"
+      },
+      {
+        "text": "Lakmanjya Tilak Terminus",
+        "expected": "rail:LTT",
+        "actual": "rail:LTT",
+        "source": "phase31/browser-hinglish-01.json"
+      },
+      {
+        "text": "Hazrat Nizamuddin",
+        "expected": "rail:NZM",
+        "actual": "rail:NZM",
+        "source": "phase31/browser-hi-01.json"
+      }
+    ],
+    "numeric_examples": [
+      {
+        "id": "tts-22",
+        "hypothesis": "मुझे 18 July की सुबह 7:00 बजे की bus चाहिए।",
+        "expected": {
+          "travel_date": "2027-07-18",
+          "departure_time": "07:00"
+        },
+        "actual": {
+          "travel_date": "2027-07-18",
+          "departure_time": "07:00"
+        },
+        "issues": {}
+      },
+      {
+        "id": "tts-24",
+        "hypothesis": "Change my departure to 16th August at nine in the evening.",
+        "expected": {
+          "travel_date": "2027-08-16",
+          "departure_time": "21:00"
+        },
+        "actual": {
+          "travel_date": "2027-08-16",
+          "departure_time": "21:00"
+        },
+        "issues": {}
+      },
+      {
+        "id": "tts-25",
+        "hypothesis": "दो यात्रियों का कुल किराया एक हज़ार सात सौ पचास रुपये से कम होना चाहिए।",
+        "expected": {
+          "budget_paise": 175000,
+          "passengers": 2
+        },
+        "actual": {
+          "budget_paise": 175000,
+          "passengers": 2
+        },
+        "issues": {}
+      },
+      {
+        "id": "tts-29",
+        "hypothesis": "Boarding 8:00 बजे है और bag का limit 15 kg है।",
+        "expected": {
+          "departure_time": "08:00"
+        },
+        "actual": {
+          "departure_time": "08:00"
+        },
+        "issues": {
+          "departure_time": "Is that time in the morning or evening?"
+        }
+      },
+      {
+        "id": "tts-31",
+        "hypothesis": "Find an overnight train leaving KSR Bengaluru on 12th October for two adults and allow enough time to change trains.",
+        "expected": {
+          "travel_date": "2027-10-12",
+          "adults": 2
+        },
+        "actual": {
+          "travel_date": "2027-10-12",
+          "adults": 2
+        },
+        "issues": {}
+      },
+      {
+        "id": "tts-37",
+        "hypothesis": "Shomi departures from Kempegowda International Airport after 10:00 tonight with no changes and a refundable fare.",
+        "expected": {
+          "departure_time": "22:00"
+        },
+        "actual": {
+          "departure_time": "22:00"
+        },
+        "issues": {}
+      }
+    ]
+  }
+}

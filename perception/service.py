@@ -38,12 +38,13 @@ class TranscriptFeed:
 
 
 class SpeechService:
-    def __init__(self, provider=None, vad_model=None, activity=ActivitySettings(), turns=None, turn_model=None):
+    def __init__(self, provider=None, vad_model=None, activity=ActivitySettings(), turns=None, turn_model=None, travel=None):
         self.provider = provider
         self.vad_model = vad_model
         self.activity = activity
         self.turn_settings = turns
         self.turn_model = turn_model
+        self.travel = travel
         if turns and turns.mode == "smart-turn" and turn_model is None:
             raise ValueError("Smart Turn mode requires its model")
         self.turn_gates = {}
@@ -55,10 +56,29 @@ class SpeechService:
     def open_room(self, room, emit, on_commit=None, on_interrupt=None):
         self.feeds[room] = (TranscriptFeed(), emit)
         if self.turn_settings is not None:
-            self.turns[room] = TurnManager(room, self.turn_settings, emit, on_commit, on_interrupt)
+            def committed(turn):
+                if self.travel:
+                    self.travel.commit(turn, lambda: manager.is_current(turn.generation_id))
+                if on_commit:
+                    on_commit(turn)
+
+            def interrupted(event):
+                if self.travel:
+                    self.travel.interrupt(event)
+                if on_interrupt:
+                    on_interrupt(event)
+
+            manager = TurnManager(room, self.turn_settings, emit,
+                                  committed if self.travel else on_commit,
+                                  interrupted if self.travel else on_interrupt)
+            self.turns[room] = manager
+            if self.travel:
+                self.travel.open(room)
 
     def close_room(self, room):
         self.feeds.pop(room, None)
+        if self.travel:
+            self.travel.close(room)
         manager = self.turns.pop(room, None)
         if manager:
             manager.detach(manager.track)
@@ -69,7 +89,10 @@ class SpeechService:
             return None
         snapshot = entry[0].snapshot()
         if room in self.turns:
-            snapshot["conversation"] = self.turns[room].snapshot()
+            manager = self.turns[room]
+            snapshot["conversation"] = manager.snapshot()
+            if self.travel:
+                snapshot["travel"] = self.travel.snapshot(room, manager.is_current)
         return snapshot
 
     async def __call__(self, room, track, chunk):

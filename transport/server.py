@@ -196,6 +196,7 @@ def main():
     parser.add_argument("--interrupt-ms", type=int, default=160)
     parser.add_argument("--interrupt-probability", type=float, default=.75)
     parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
+    parser.add_argument("--travel-intelligence", action="store_true", help="Enable the local simulated travel tools")
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
     parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
@@ -205,6 +206,8 @@ def main():
         parser.error("--travel-keyterms requires --asr-provider sarvam")
     if args.endpointing != "off" and (args.asr_provider != "sarvam" or args.travel_keyterms):
         parser.error("Conversational turns require Sarvam with the frozen configuration and keyterms off")
+    if args.travel_intelligence and (args.endpointing != "fixed" or args.fixed_silence_ms != 600):
+        parser.error("--travel-intelligence requires fixed 600 ms endpointing")
     if args.simulate_agent and args.endpointing == "off":
         parser.error("--simulate-agent requires conversational endpointing")
     from perception.turns import TurnSettings
@@ -222,6 +225,10 @@ def main():
             turn_model = SmartTurnModel(args.smart_turn_model or MODEL)
         except (OSError, ImportError, ValueError) as error:
             parser.error(f"Smart Turn unavailable: {error}. See the Phase 4 setup in README.md")
+    travel = None
+    if args.travel_intelligence:
+        from travel_intelligence.dialogue import LiveTravel
+        travel = LiveTravel()
     speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
@@ -241,7 +248,7 @@ def main():
             parser.error("Silero is unavailable. Install requirements and run sh scripts/install-silero.sh")
         speech = SpeechService(provider, model, ActivitySettings(
             start_threshold=args.vad_threshold, stop_threshold=min(.35, args.vad_threshold),
-        ), turns=turns, turn_model=turn_model)
+        ), turns=turns, turn_model=turn_model, travel=travel)
     try:
         config = Config.load()
     except ValueError as error:

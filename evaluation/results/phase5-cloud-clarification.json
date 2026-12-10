@@ -1,0 +1,16 @@
+{
+  "fixture": "Find flights from Pune Airport to Delhi Airport tomorrow.",
+  "committed_transcript": "Find flights from Bikaner Airport to Delhi Airport tomorrow.",
+  "clarification": {
+    "slot": "origin",
+    "question": "Which airport did you mean by Bikaner Airport?",
+    "options": [
+      "iata:JAI",
+      "iata:BLR",
+      "iata:PNQ",
+      "iata:DEL",
+      "iata:BOM"
+    ]
+  },
+  "tool_dispatched": false
+}

@@ -26,7 +26,7 @@ from transport import server
 from transport.config import Config, ROOT
 
 
-async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_disconnect=False, wait_for_asr=False, require_tone=True, turns=False):
+async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_disconnect=False, wait_for_asr=False, require_tone=True, turns=False, travel=False):
     devtools = Path(profile) / "DevToolsActivePort"
     for _ in range(100):
         if devtools.exists():
@@ -64,7 +64,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
                           permission={"name": "microphone"}, setting="granted")
             await command("Page.navigate", url=origin + "/")
             await wait_for("document.readyState === 'complete' && Boolean(window.LivekitClient)")
-            await js(f"window.oneShot = {json.dumps(one_shot)}; window.waitForAsr = {json.dumps(wait_for_asr)}; window.turnCheck = {json.dumps(turns)}")
+            await js(f"window.oneShot = {json.dumps(one_shot)}; window.waitForAsr = {json.dumps(wait_for_asr)}; window.turnCheck = {json.dumps(turns)}; window.travelCheck = {json.dumps(travel)}")
             await js("""(() => {
               Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
                 configurable: true, value: async () => {
@@ -98,15 +98,16 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
                     }
                     const status = document.querySelector(window.waitForAsr ? '#transcript-status' : '#status');
                     const target = window.waitForAsr ? 'Listening' : 'Connected';
-                    if (window.turnCheck && window.captures === 1) {
+                    if ((window.turnCheck || window.travelCheck) && window.captures === 1) {
                       source.onended = () => source.disconnect();
                       const reply = context.createBufferSource();
                       const response = await fetch('/__interrupt.wav');
                       reply.buffer = await context.decodeAudioData(await response.arrayBuffer());
                       reply.connect(destination);
-                      const diagnostics = document.querySelector('#turn-diagnostics');
+                      const diagnostics = document.querySelector(window.travelCheck ? '#travel-diagnostics' : '#turn-diagnostics');
                       const playback = new MutationObserver(() => {
-                        if (window.heard && diagnostics.textContent.includes('State: AGENT_SPEAKING')) {
+                        if (window.travelCheck ? diagnostics.textContent.includes('mock-') :
+                            window.heard && diagnostics.textContent.includes('State: AGENT_SPEAKING')) {
                           playback.disconnect();
                           window.replyInjected = true;
                           reply.start(context.currentTime + 0.1);
@@ -153,6 +154,29 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
               document.querySelector('#connect').click();
             })()""")
             await wait_for("document.querySelector('#status').textContent === 'Connected'", 20)
+            if travel:
+                await js("""(() => {
+                  window.travelResults = {};
+                  const panel = document.querySelector('#travel-diagnostics');
+                  const capture = () => {
+                    if (!panel.textContent) return;
+                    const result = JSON.parse(panel.textContent);
+                    window.travelResults[result.turn_id] = result;
+                  };
+                  new MutationObserver(capture).observe(panel, {childList: true});
+                  capture();
+                })()""")
+                try:
+                    await wait_for("Boolean(window.travelResults[2])", 27)
+                except TimeoutError as exc:
+                    raise AssertionError(await js("""({
+                      results: window.travelResults, turns: window.turns,
+                      status: document.querySelector('#turn-diagnostics').textContent
+                    })""")) from exc
+                observed = await js("({results: window.travelResults, committed: window.turns, reply_injected: window.replyInjected})")
+                await js("document.querySelector('#disconnect').click()")
+                await wait_for("document.querySelector('#transcript-status').textContent === 'Transcription finished'", 17)
+                return observed
             if turns:
                 try:
                     await wait_for("window.turns.length >= 2", 26)
@@ -232,7 +256,7 @@ async def chrome_check(profile, origin, seconds, one_shot=False, finalize_on_dis
             return result
 
 
-async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True, asr_delay_ms=0, turns=False, turn_mode="adaptive"):
+async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_asr=False, require_tone=True, asr_delay_ms=0, turns=False, turn_mode="adaptive", travel=False):
     env = {**dotenv_values(ROOT / ".env"), **os.environ}
     if provider_name == "assemblyai":
         from perception.assemblyai import AssemblyAIProvider
@@ -254,10 +278,14 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
     if turns and turn_mode == "smart-turn":
         from perception.smart_turn import SmartTurnModel
         turn_model = SmartTurnModel()
-    voice = SpeechService(provider, load_model(), turns=TurnSettings(turn_mode, 600) if turns else None,
-                          turn_model=turn_model)
+    travel_service = None
+    if travel:
+        from travel_intelligence.dialogue import LiveTravel
+        travel_service = LiveTravel()
+    voice = SpeechService(provider, load_model(), turns=TurnSettings(turn_mode, 600) if turns or travel else None,
+                          turn_model=turn_model, travel=travel_service)
     audio = Path(tmp) / "speech.wav"
-    if turns:
+    if turns or travel:
         import soxr
 
         def phrase(filename, text):
@@ -272,13 +300,18 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
                 output.setparams((1, 2, 48000, 0, "NONE", "not compressed"))
                 output.writeframes(pcm.astype("<i2", copy=False).tobytes())
 
-        head = phrase("head.wav", "I want to book a flight to")
-        end = phrase("end.wav", "Delhi tomorrow")
-        # Measure the deliberate gap from the last non-quiet edge of eSpeak output.
-        last = np.flatnonzero(np.abs(head.astype(np.int32)) > 200)[-1]
-        speech = np.concatenate((np.zeros(15360, np.int16), head[:last + 1],
-                                 np.zeros(21600, np.int16), end, np.zeros(48000, np.int16)))
-        reply = phrase("reply.wav", "Actually, three passengers please")
+        if travel:
+            request = phrase("request.wav", "Find flights from Pune airport to Delhi airport tomorrow.")
+            speech = np.pad(request, (15360, 48000))
+            reply = np.pad(phrase("reply.wav", "Actually, three passengers please."), (16000, 0))
+        else:
+            head = phrase("head.wav", "I want to book a flight to")
+            end = phrase("end.wav", "Delhi tomorrow")
+            # Measure the deliberate gap from the last non-quiet edge of eSpeak output.
+            last = np.flatnonzero(np.abs(head.astype(np.int32)) > 200)[-1]
+            speech = np.concatenate((np.zeros(15360, np.int16), head[:last + 1],
+                                     np.zeros(21600, np.int16), end, np.zeros(48000, np.int16)))
+            reply = phrase("reply.wav", "Actually, three passengers please")
         write_pcm(Path(tmp) / "interrupt.wav", np.pad(reply, (0, 48000)))
     elif fixture_id is None:
         speech = np.pad(fixtures()["clean"], (12000, 72000))
@@ -309,7 +342,7 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
         return web.FileResponse(audio)
 
     app.router.add_get("/__fixture.wav", fixture_file)
-    if turns:
+    if turns or travel:
         async def interruption_fixture(_request):
             return web.FileResponse(Path(tmp) / "interrupt.wav")
 
@@ -329,8 +362,8 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
         try:
             browser = await chrome_check(
                 profile, origin, max(seconds, len(speech) / 48000) if provider_name == "assemblyai" else seconds,
-                one_shot=fixture_id is not None or turns, finalize_on_disconnect=provider_name == "assemblyai",
-                wait_for_asr=wait_for_asr or turns, require_tone=require_tone, turns=turns,
+                one_shot=fixture_id is not None or turns or travel, finalize_on_disconnect=provider_name == "assemblyai",
+                wait_for_asr=wait_for_asr or turns or travel, require_tone=require_tone, turns=turns, travel=travel,
             )
         except Exception:
             rows = [json.loads(line) for line in metrics_path.read_text().splitlines()] if metrics_path.exists() else []
@@ -356,6 +389,20 @@ async def run(tmp, seconds, fixture_id=None, provider_name="sarvam", wait_for_as
     errors = [r for r in rows if r["event"].endswith("_error") or r["event"] in
               ("vad_queue_overflow", "metrics_dropped", "sample_discontinuity")]
     assert not errors, errors
+    if travel:
+        first, second = browser["results"]["1"], browser["results"]["2"]
+        for result, expected_passengers in ((first, 1), (second, 3)):
+            args = result["tool_arguments"]
+            assert args and args["origin"] == "iata:PNQ" and args["destination"] == "iata:DEL", browser
+            assert args["passengers"] == expected_passengers, browser
+            assert result["tool_result"]["simulated"] and result["tool_result"]["offers"], browser
+        assert first["validated_slots"]["travel_date"] == second["validated_slots"]["travel_date"]
+        assert events["turn_committed"] == 2 and browser["reply_injected"]
+        # Retain only the evidence needed to validate the synthetic smoke.
+        return dict(committed=browser["committed"], events=dict(events), results=[
+            {key: result[key] for key in ("turn_id", "generation_id", "validated_slots", "tool_arguments", "latency_ms")}
+            | {"offers": len(result["tool_result"]["offers"])} for result in (first, second)
+        ])
     if turns:
         decisions = [r for r in rows if r["event"] == "turn_decision"]
         assert events["turn_committed"] == 2 and events["turn_playback_cancelled"] == 1
@@ -421,10 +468,13 @@ if __name__ == "__main__":
     parser.add_argument("--asr-delay-ms", type=int, default=0)
     parser.add_argument("--turns", action="store_true", help="Run the turn-taking and interruption smoke")
     parser.add_argument("--turn-mode", choices=("fixed", "adaptive", "smart-turn"), default="adaptive")
+    parser.add_argument("--travel", action="store_true", help="Run the fixed-600 simulated travel smoke")
     options = parser.parse_args()
+    if options.travel and (options.turns or options.provider != "sarvam"):
+        parser.error("--travel requires Sarvam and runs separately from --turns")
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-perception-") as temp:
-        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not (options.no_test_tone or options.turns), options.asr_delay_ms, options.turns, options.turn_mode), options.seconds + 70))
+        result = asyncio.run(asyncio.wait_for(run(temp, options.seconds, options.fixture_id, options.provider, options.wait_for_asr, not (options.no_test_tone or options.turns or options.travel), options.asr_delay_ms, options.turns, "fixed" if options.travel else options.turn_mode, options.travel), options.seconds + 70))
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))

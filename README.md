@@ -250,3 +250,27 @@ curl -fL --create-dirs \
 ```
 
 [Evaluation and limitations](docs/evaluation.md#phase-4-conversational-turn-taking) · [Phase 5 event contract](ARCHITECTURE.md#phase-5-turn-and-cancellation-contract)
+
+## Phase 5 simulated travel intelligence
+
+Install the updated requirements and run the local browser app with the frozen recognizer and fixed 600 ms endpointing:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m transport.server --asr-provider sarvam --endpointing fixed \
+  --fixed-silence-ms 600 --travel-intelligence
+```
+
+In the [local browser app](http://127.0.0.1:8080/), wait for **Listening**. Say “Find flights from Pune Airport to Delhi Airport tomorrow.” Then say “Actually, three passengers, please.” The **Simulated travel result** panel shows the route, selected canonical IDs, date, passenger count, and mock offers. Asking for a train from Mumbai without naming a station should produce a clarification. All fares, availability, status and refund details are simulated. The tools cannot book, pay, or cancel.
+
+The resolver uses eSpeak NG when installed to generate IPA for fuzzy candidates. On macOS, install it with `brew install espeak-ng` if desired. Exact and lexical matching continue to work without it. To reproduce the regressions, 180-case text benchmark, and Cloud smoke:
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+node --test
+.venv/bin/python -m evaluation.travel_benchmark --output metrics/phase5-travel.json
+.venv/bin/python -m evaluation.perception_integration --travel \
+  --output metrics/phase5-cloud.json
+```
+
+The Cloud command needs Chrome, eSpeak NG, and the existing LiveKit and Sarvam credentials. It sends synthetic speech and makes live ASR calls. The text benchmark runs locally. [Evaluation and limitations](docs/evaluation.md#phase-5-travel-intelligence) · [Phase 6 structured result contract](ARCHITECTURE.md#phase-6-structured-result-contract)

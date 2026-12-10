@@ -323,3 +323,51 @@ Preliminary runs sometimes returned a substituted destination or an incomplete p
 ### Regression and integration
 
 All 53 Python and five JavaScript tests passed. New tests cover early transcripts, hold and commit transitions, duplicate finals with different provider IDs, repair candidates versus ASR revisions, timeouts, generation races, stale acoustic predictions and cancellation ownership. The original ASR configuration and startup buffer remain in use. [Reproduction commands](../README.md#phase-4-conversational-turns) · [Phase 5 turn and cancellation contract](../ARCHITECTURE.md#phase-5-turn-and-cancellation-contract)
+
+## Phase 5 travel intelligence
+
+### Registry and resolution
+
+The local directory has **36 entities** across 10 Indian cities. It contains 16 stations, 10 airports and 10 city records, with 163 normalized names, codes and aliases. Canonical railway codes come from Indian Railways and airport identifiers from the carrier's IATA-code list. The civil aviation ministry report provides official airport naming context. Historical names and Hindi, Romanized and mixed-script aliases are editorial, including explicitly reviewed ASR variants. The source pages are references for individual facts. No external database dump, artwork or article text is redistributed, and no open-data license is asserted for the source pages. [Indian Railways station directory](https://indianrailways.gov.in/station_name.pdf) · [Air India Express airport codes](https://www.airindiaexpress.com/en-in/book-flights/domestic-flights) · [Civil Aviation Ministry annual report](https://www.civilaviation.gov.in/sites/default/files/2025-03/Annual%20Report%20Civil%20Aviation%20for%20the%20year%202024-25%20English_0.pdf)
+
+Resolution checks canonical identifiers and normalized aliases, then retrieves lexical candidates with RapidFuzz and compares eSpeak NG IPA pronunciations with weighted phonetic edits. Context considers the expected entity kind, known city and the other endpoint. An unresolved city-level rail request asks which station. Airports can resolve through an unambiguous city mapping in the registry, with a clarification for Mumbai. Scores are ranking scores with no probability calibration. eSpeak NG ran natively on Apple Silicon through its CLI and is GPL-3.0-or-later. Epitran and PanPhon were reviewed for transliteration and phonological feature comparison. They were deferred because the existing eSpeak installation already provided IPA without another dependency chain. [eSpeak NG](https://github.com/espeak-ng/espeak-ng) · [Epitran](https://github.com/dmort27/epitran) · [PanPhon](https://github.com/dmort27/panphon) · [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz)
+
+The 60 entity cases contain 52 valid mentions and eight expected abstentions. Top-1 counts abstention as a miss on a valid mention. Recall@5 and reciprocal rank use the ranked candidates before abstention. Coverage is the fraction of all cases given a canonical selection.
+
+| Resolver | Top-1 | Recall@5 | MRR | Coverage | P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact aliases and identifiers | 69.2% | 69.2% | 0.692 | 60.0% | 0.007 ms |
+| Lexical fuzzy | 88.5% | 100% | 0.978 | 76.7% | 0.031 ms |
+| Lexical and phonetic | 88.5% | 100% | 0.978 | 76.7% | 109.6 ms |
+| Context reranking | 92.3% | 100% | 0.981 | 80.0% | 3.35 ms |
+
+The final stage selected 48 of 52 valid mentions and abstained on four valid and all eight negative inputs. None of the 48 selections were wrong in this set. Phonetics added no aggregate lift here. The phonetic pass includes cold eSpeak subprocesses, and the subsequent context pass reuses cached IPA. The contexts and examples cover a small part of the Indian travel domain. [Per-case decisions and timing](../evaluation/results/phase5-travel.json)
+
+### Frozen text evaluation and supervised replay
+
+The 180 authored cases were frozen in `b172597` before scoring with a December 10, 2026 reference in Asia/Kolkata. There are 60 entity, 40 intent and slot, 30 numeric and date, 30 dialogue, and 20 tool cases. Known Phase 3 examples were scored separately. The first pass identified concrete mistakes in intent priority, route extraction and bare replies to clarifications. These were fixed and replayed on the same frozen labels. The replay measures those known regressions and does not provide an independently unseen post-fix score. [Frozen cases](../evaluation/travel/holdout-v1.json) · [First-pass summary](../evaluation/results/phase5-initial-summary.json)
+
+| Metric | First pass | Final replay |
+| --- | ---: | ---: |
+| Intent accuracy / macro-F1 | 95.0% / 94.6% | 100% / 100% |
+| Micro slot precision / recall / F1 | 96.2% / 96.2% / 96.2% | 100% / 100% / 100% |
+| Numeric and date exact match | 30/30 | 30/30 |
+| Dialogue joint goal | 28/30 | 30/30 |
+| Correction accuracy | 17/20 | 20/20 |
+| Tool selection, including no dispatch | 27/30 | 30/30 |
+| Expected tool arguments | 18/21 | 21/21 |
+| Tool validation and failure handling | 20/20 | 20/20 |
+
+The six unsupported/unknown intent cases were identified on both passes. The final intent set had 52 annotated slot fields. The numeric suite includes 12 budgets, nine outbound dates, one return date, four counts and four time preferences. The final dialogue replay preserved all 59 designated slots and asked the expected clarification in 9/9 cases. None of those nine cases dispatched a tool. Tests separately verify cancellation propagation, session isolation, generation checks, quote expiry, response validation and bounded retries. A result arriving after its generation is retired is discarded.
+
+For the six previously reviewed Phase 3.2 hypotheses, downstream parsing recovered the ordinal dates, clock times and 1,750-rupee expression that the old scorer missed. The unqualified “8:00 बजे” retained the recognized hour and requested AM/PM. Those ASR transcripts did not need numeric correction. The development section also records eleven inspected entity examples, including three Phase 3.1 browser hypotheses.
+
+Across dialogue turns, median extraction, entity resolution, dialogue state update and tool time were about **0.14 / 0.009 / 0.10 / 0.06 ms**. Corresponding P95 values were **0.21 / 0.013 / 0.17 / 0.083 ms**. The separate mock validation suite ran non-injected executed requests at **0.37 ms median**, including dispatcher validation. These timings measure local processing, with many exact aliases, and exclude ASR, endpointing and browser polling. Tool suite latencies exclude deliberately injected timeout, rate-limit and malformed-response cases.
+
+### Voice integration and limits
+
+A completed headless Chrome and LiveKit Cloud smoke committed “Find flights from Pune Airport to Delhi Airport tomorrow” to a simulated `iata:PNQ` → `iata:DEL` search. The next committed turn corrected the party size from one to three while preserving both canonical endpoints and the resolved travel date. Each returned six mock offers. The two tool calls took about 0.65 ms and 0.52 ms locally. An additional replay transcribed Pune as Bikaner. The resolver asked for the origin and skipped dispatch. Earlier origin-correction clips also produced incomplete or incorrect ASR text. These are limited synthetic smoke observations, with no measured end-to-end voice accuracy or evidence of production inventory. [Passing Cloud trace](../evaluation/results/phase5-cloud.json) · [Cloud abstention trace](../evaluation/results/phase5-cloud-clarification.json)
+
+The grammar covers common English, Hindi and Hinglish travel forms, with bounded rule coverage for free-form phrasing. The directory, numeric grammar and clarification wording are India-focused. Provider substitutions that exactly match another valid identifier can require user confirmation and are outside the measured safety of the negative examples. Real schedules, route eligibility, fares, PNR data and cancellation terms are outside the mock. The evaluation does not reopen ASR or endpointing optimization. [Phase 6 result contract](../ARCHITECTURE.md#phase-6-structured-result-contract)
+
+The complete regression suite passed with **73 Python tests and five JavaScript tests**. The 20 new Python tests cover registry integrity and alias collisions, typed parsing, slot preservation and reset, ambiguity and partial-transcript guards, callback and session isolation, deterministic paired-offer budgets, and generation-scoped cancellation. [Reproduction commands](../README.md#phase-5-simulated-travel-intelligence)

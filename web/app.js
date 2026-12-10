@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -63,6 +63,16 @@ function initialize() {
         }
         ui['transcript-partial'].textContent = feed.partial?.raw ?? '';
         if (feed.conversation) renderConversation(feed.conversation);
+        if (Object.hasOwn(feed, 'travel')) {
+          ui.travel.hidden = false;
+          const travel = feed.travel;
+          const status = travel?.clarification?.question ??
+            (travel?.error ? `Simulated tool error: ${travel.error}` :
+              travel?.tool_result ? 'Simulated tool result ready' : 'Waiting for a committed travel request');
+          if (ui['travel-status'].textContent !== status) ui['travel-status'].textContent = status;
+          const details = travel ? JSON.stringify(travel, null, 2) : '';
+          if (ui['travel-diagnostics'].textContent !== details) ui['travel-diagnostics'].textContent = details;
+        }
         if (feed.status === 'finished' || feed.status === 'error') return;
       }
     } catch {
@@ -197,6 +207,9 @@ function initialize() {
     transcriptSession = undefined;
     ui.transcript.hidden = true;
     ui.conversation.hidden = true;
+    ui.travel.hidden = true;
+    ui['travel-status'].textContent = '';
+    ui['travel-diagnostics'].textContent = '';
     ui['turn-diagnostics'].textContent = '';
     ui['committed-turn'].textContent = '';
     ui['transcript-final'].replaceChildren();

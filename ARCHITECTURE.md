@@ -94,3 +94,24 @@ Register synchronous `on_commit(CommittedTurn)` and `on_interrupt(Interruption)`
 Samples are offsets from the start of that delivered microphone track. `turn_id` increases within a room and identifies a committed user turn. `generation_id` is a lease for resulting work. Check `manager.is_current(generation_id)` before accepting a delayed result, and use `start_playback(generation_id)` to transition from a committed turn. Call `playback_finished(generation_id)` when playback drains. A stale playback completion cannot override a newer turn. Room or track teardown invalidates the lease. The simulated transport implements `cancel_response(generation_id)`, which returns whether it cancelled the matching work and cleared its local queue. Future streaming generation should cancel its producer and discard queued or delayed chunks for that same lease.
 
 Travel intelligence should consume one commit per turn. A timeout, partial, missing resumed segment, or truncated history is a signal to consider clarification before acting. Repair candidates mark a possible spoken correction. Determine their meaning in Phase 5 while preserving the original evidence. Confidence is optional provider metadata. The current Sarvam path can omit it.
+
+## Travel intelligence
+
+The optional `--travel-intelligence` flag binds a `LiveTravel` adapter to the existing Phase 4 callbacks. A committed turn starts an asynchronous, room-owned job. Intent rules and typed slot extraction run first, then registry lookup and dialogue updates. Clarification blocks dispatch when required values are absent, ambiguous, conflicting, or provisional. The local registry keeps cities, railway stations, and airports as distinct records with canonical IDs, India-focused aliases, and source links.
+
+Each room owns a `TravelDialogue` with confirmed slots, unresolved mentions, pending issues, the last tool result and its generation, and bounded previous-turn references. A correction changes just its named slots. A new intent or explicit reset can clear the task. A partial transcript or a turn missing a resumed segment requires the user to repeat the request. Replacing a room job cancels its pending task. The Phase 4 generation lease is checked before state update and again before publishing tool output. The interruption callback cancels matching work, and room cleanup removes its state. Live transcripts and identifiers stay in the local transcript and diagnostic feed.
+
+The tool dispatcher validates typed arguments and canonical location kinds before execution, checks the response shape, bounds execution time, and retries once for timeouts or rate limits. Every response is simulated. Prices are integer paise. Round-trip results carry compatible partner IDs with combined budgets and chronological ordering enforced. Date resolution uses a timezone-aware reference in `Asia/Kolkata`. The benchmark injects a fixed reference. A known unqualified hour can remain visible alongside a time clarification.
+
+## Phase 6 structured result contract
+
+Supply a synchronous `on_result(StructuredResult)` to `LiveTravel` for in-process integration, or await `TravelDialogue.consume(turn, current, reference)`. The callback runs only for the latest owned job with a current Phase 4 generation. A discarded or cancelled job produces no result. The existing browser transcript endpoint exposes the latest result for diagnostics.
+
+| Field | Phase 6 use |
+| --- | --- |
+| `session_id`, `turn_id`, `generation_id`, `committed_transcript`, `reference_time` | Associate response work with the originating committed turn and reference clock. |
+| `intent`, `effective_intent`, `extraction`, `validated_slots`, `canonical_entities`, `entity_candidates` | Inspect the rule decision and slot evidence. Display confirmed names and IDs. Ranking scores are uncalibrated. A candidate alone is insufficient for tool execution. |
+| `dialogue_state`, `clarification` | Ask the provided question if clarification is present. Treat previously confirmed slots as historical where a pending adjustment is unresolved. |
+| `tool_arguments`, `tool_result`, `error`, `latency_ms` | Ground response text in the current tool result, including simulated status, offer expiry, currency and compatible itinerary partners. Use structured failures to explain why a request could not run. |
+
+Use `tool_result` on the current record for grounding. `dialogue_state.last_tool_result` is historical and carries its own generation ID. A Phase 6 generator or TTS producer should check the lease before publishing and cancel matching work on the separate Phase 4 interruption callback. This phase supplies no response generation or streaming TTS.

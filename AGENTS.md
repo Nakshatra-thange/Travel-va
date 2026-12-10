@@ -16,3 +16,7 @@
 - Scope turn and playback work to room, track and generation. Retire stale model, ASR and playback events on replacement or disconnect. Keep playback cancellation separate from conversational commit callbacks.
 - Keep ASR continuous during playback. Treat repair markers as evidence and retain original transcript text. Avoid live transcript text and audio in telemetry.
 - Report barge-in detection and cancellation separately. Distinguish server queue cancellation from audible browser cutoff, and digital replay from physical echo testing.
+
+- Keep travel entity and slot normalization downstream of the committed-turn interface. Preserve ASR transcript evidence and represent city, station and airport as distinct entities.
+- Clarify unresolved required slots and validate canonical IDs before tool execution. Use timezone-aware reference dates and integer paise for simulated fares.
+- Reject stale generations before surfacing results. Keep travel tools simulated, read-only and explicitly labeled in diagnostics and future response text.
