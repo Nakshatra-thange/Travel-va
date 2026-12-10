@@ -79,3 +79,7 @@ Production deployment would need real inventory adapters, authenticated access, 
 | 30 | What happens if provider credit runs out during an interview? | The app shows the billing status. Use the clearly labeled replay route to demonstrate previous verified events and results. |
 
 [Demo checklist](final_evaluation.md#demo-checklist)
+
+## Live data mode
+
+The validated dispatcher can now use Aviationstack for tracking and schedules and RailRadar for railway timetables. Explain that a scheduled service is useful evidence about a route and time while pricing, capacity and booking are separate capabilities. The checked RailRadar subscription restricted fare and seats. Use typed input to demonstrate the same journey and correction pipeline when speech is inconvenient, and recorded replay when services are unavailable. [Provider contracts, capability observations and demo commands](real_travel_integration.md)

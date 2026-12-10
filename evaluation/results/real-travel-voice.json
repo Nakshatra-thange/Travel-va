@@ -1,0 +1,20 @@
+{
+  "fixture": "Find trains from Mumbai Central to New Delhi Railway Station tomorrow.",
+  "capture": "synthetic Chrome microphone using eSpeak NG",
+  "asr": "Find trains from Mumbai Central to New Delhi Railway Station tomorrow.",
+  "passed": true,
+  "failure": null,
+  "checks": {
+    "canonical_route": true,
+    "real_timetable": true,
+    "fare_label": true,
+    "rendered_card": true,
+    "browser_audio": true,
+    "one_commit": true,
+    "complete_playback": true
+  },
+  "card_count": 1,
+  "provider": "railradar",
+  "provider_error": null,
+  "browser_decoded": true
+}

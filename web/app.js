@@ -116,11 +116,61 @@ function instrumentPlayback(session, element, trackSid = '') {
   }
 }
 
+
+const inr = paise => (paise / 100).toLocaleString('en-IN', {style: 'currency', currency: 'INR'});
+
+export function travelCardLines(row, source) {
+  const labels = {
+    flight_tracking: 'Real-time flight information · Aviationstack',
+    flight_schedule: 'Scheduled flight information · Aviationstack',
+    rail_schedule: 'Railway schedule · RailRadar',
+    simulated: 'Simulated inventory',
+  };
+  const type = source?.data_type;
+  const format = value => value ? new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata',
+  }).format(new Date(value)) + ' IST' : null;
+  const route = [row.origin_name ?? row.origin, row.destination_name ?? row.destination].join(' → ');
+  const fare = row.total_fare_paise ?? row.fare_paise;
+  return [
+    [row.name, row.service_number].filter(Boolean).join(' · '), route,
+    [row.origin_city, row.destination_city].filter(Boolean).join(' → '),
+    row.departure ? 'Scheduled departure ' + format(row.departure) : null,
+    row.arrival ? 'Scheduled arrival ' + format(row.arrival)
+      : row.arrival_local_time ? 'Scheduled arrival ' + row.arrival_local_time + ' local time, date unavailable' : null,
+    row.actual_departure ? 'Actual departure ' + format(row.actual_departure) : null,
+    row.actual_arrival ? 'Actual arrival ' + format(row.actual_arrival) : null,
+    row.duration_minutes ? `${row.duration_minutes} min` : null,
+    row.status ? 'Status ' + row.status : null,
+    row.requested_class ? 'Requested class ' + row.requested_class + ' · availability unverified' : row.travel_class,
+    row.passengers ? `${row.passengers} requested ${row.passengers === 1 ? 'passenger' : 'passengers'}` : null,
+    fare ? 'Total fare ' + inr(fare) : 'Fare unavailable.',
+    row.fare_per_person_paise ? 'Per passenger ' + inr(row.fare_per_person_paise) : null,
+    labels[type],
+    source?.retrieved_at ? 'Retrieved ' + format(source.retrieved_at) : null,
+  ].filter(Boolean);
+}
+
+function renderTravelCard(row, source) {
+  const card = document.createElement('details');
+  card.className = 'travel-card';
+  const [title, route, ...fields] = travelCardLines(row, source);
+  const heading = document.createElement('summary');
+  heading.textContent = [title, route].filter(Boolean).join(' — ');
+  card.append(heading);
+  for (const field of fields) {
+    const line = document.createElement('div');
+    line.textContent = field;
+    card.append(line);
+  }
+  return card;
+}
+
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics', 'text-input', 'text-submit', 'debug-recording-consent']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics', 'text-input', 'text-submit', 'debug-recording-consent', 'provider-status', 'journey-summary']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -164,7 +214,7 @@ function initialize() {
         }
         ui['transcript-partial'].textContent = feed.partial?.raw ?? '';
         if (feed.conversation) renderConversation(feed.conversation);
-        if (feed.agent) renderAgent(session, feed.agent, feed.travel, status);
+        if (feed.agent) renderAgent(session, feed.agent, feed.travel, status, feed.conversation?.generation_id);
         if (Object.hasOwn(feed, 'travel')) {
           ui.travel.hidden = false;
           const travel = feed.travel;
@@ -205,11 +255,11 @@ function initialize() {
     if (ui['committed-turn'].textContent !== text) ui['committed-turn'].textContent = text;
   }
 
-  function renderAgent(session, agent, travel, transcriptStatus) {
+  function renderAgent(session, agent, travel, transcriptStatus, currentGeneration) {
     ui.agent.hidden = false;
     const state = agent.state === 'speaking' ? 'Speaking' : agent.state === 'thinking' ? 'Thinking' : transcriptStatus;
     if (ui['agent-state'].textContent !== state) ui['agent-state'].textContent = state;
-    const history = JSON.stringify(agent.history);
+    const history = JSON.stringify([currentGeneration, agent.history]);
     if (session.agentHistory !== history) {
       session.agentHistory = history;
       const last = agent.history.at(-1);
@@ -225,10 +275,28 @@ function initialize() {
         request.dir = answer.dir = 'auto';
         const audioError = ['tts_provider_402', 'tts_http_402'].includes(turn.error)
           ? 'Sarvam billing error' : 'audio unavailable';
-        const end = turn.status === 'interrupted' ? ' (interrupted)' : turn.status === 'error' ? ` (${audioError})` : '';
+        const end = turn.status === 'interrupted' ? ' (interrupted)' : '';
         const fallback = turn.synthesis === 'local-espeak-batch' ? ' (local batch voice)' : '';
         answer.textContent = (turn.agent ?? 'Preparing a reply…') + fallback + end;
         item.append(request, answer);
+        if (turn.status === 'error') {
+          const indicator = document.createElement('small');
+          indicator.className = 'note';
+          indicator.textContent = audioError === 'Sarvam billing error' ? 'Voice unavailable · Sarvam billing' : 'Voice unavailable · reply shown above';
+          item.append(indicator);
+        }
+        if (turn.structured_cards?.length && turn.agent) {
+          const group = document.createElement('div');
+          group.className = 'travel-results';
+          const current = currentGeneration === turn.generation_id;
+          if (!current) {
+            const label = document.createElement('small');
+            label.textContent = 'Previous search';
+            group.append(label);
+          }
+          group.append(...turn.structured_cards.map(card => renderTravelCard(card, turn.source_metadata)));
+          item.append(group);
+        }
         return item;
       }));
     }
@@ -237,7 +305,21 @@ function initialize() {
       : travel?.clarification?.question ?? '';
     ui.clarification.textContent = question;
     ui.clarification.hidden = !question;
-    const offers = travel?.tool_result?.offers?.slice(0, 3) ?? [];
+    if (travel?.validated_slots) {
+      const slots = travel.validated_slots;
+      const names = travel.canonical_names ?? {};
+      const route = [names.origin, names.destination].filter(Boolean).join(' → ');
+      const parts = [route, slots.travel_date, travel.dialogue_state?.mode === 'air' ? 'Flight' :
+        travel.dialogue_state?.mode === 'rail' ? 'Train' : null,
+        route ? `${slots.passengers ?? 1} passenger(s)` : null,
+        slots.budget_paise ? `${inr(slots.budget_paise)} ${slots.budget_per_person ? 'per passenger' : 'total'}` : null,
+        slots.departure_time];
+      const summary = parts.filter(Boolean).join(' · ');
+      ui['journey-summary'].textContent = summary;
+      ui['journey-summary'].hidden = !summary;
+    }
+    const hasStructured = agent.history.some(turn => turn.structured_cards?.length);
+    const offers = hasStructured ? [] : travel?.tool_result?.offers?.slice(0, 3) ?? [];
     const offerKey = JSON.stringify(offers);
     if (session.offerKey !== offerKey) {
       session.offerKey = offerKey;
@@ -370,6 +452,8 @@ function initialize() {
     ui.travel.hidden = true;
     ui.agent.hidden = true;
     ui['agent-history'].replaceChildren();
+    ui['journey-summary'].hidden = true;
+    ui['journey-summary'].textContent = '';
     ui['response-diagnostics'].textContent = '';
     ui['offer-cards'].replaceChildren();
     ui.clarification.hidden = true;
@@ -399,11 +483,14 @@ function initialize() {
       status('Microphone ready. Connecting audio…');
       const response = await fetch(`/token?${new URLSearchParams(requested)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
-      const { url, token, session: id, audio, transcription, debug_recording: recording } = await response.json();
+      const { url, token, session: id, audio, transcription, debug_recording: recording, travel_mode: travelMode } = await response.json();
       if (!audio || Object.entries(requested).some(([name, value]) => name !== 'debug_recording' && audio[name] !== value)) {
         throw new Error('Server did not confirm the selected microphone processing settings.');
       }
       session.id = id;
+      ui['provider-status'].textContent = travelMode === 'live'
+        ? 'Aviationstack flight information and RailRadar train schedules. Ticket availability and fares are unverified.'
+        : 'Simulated travel inventory';
       session.debugRecording = recording;
       if (requested.debug_recording && !recording) error('Local recording is disabled on the server.');
       if (transcription) {

@@ -18,7 +18,10 @@ INTENT_TO_TOOL = {
 ToolName = Literal["search_trains", "search_flights", "get_pnr_status", "get_train_running_status",
                    "compare_fares", "get_cancellation_policy", "calculate_refund"]
 Failure = Literal["no_availability", "invalid_location", "invalid_pnr", "timeout",
-                  "rate_limit", "stale_quote", "malformed_response", "invalid_request", "stale_generation", "backend_error"]
+                  "rate_limit", "stale_quote", "malformed_response", "invalid_request", "stale_generation", "backend_error",
+                  "invalid_credentials", "subscription_restricted", "quota_exhausted",
+                  "unsupported_future", "unsupported_feature", "provider_unavailable",
+                  "no_matching_time", "over_budget"]
 
 
 class Request(BaseModel):
@@ -32,6 +35,7 @@ class Request(BaseModel):
     adults: int | None = Field(default=None, ge=0, le=99)
     children: int | None = Field(default=None, ge=0, le=99)
     budget_paise: int | None = Field(default=None, gt=0)
+    budget_per_person: bool | None = None
     departure_time: str | None = None
     arrival_time: str | None = None
     departure_relation: Literal["before", "after"] | None = None
@@ -117,13 +121,51 @@ class RefundQuote(BaseModel):
     currency: Literal["INR"] = "INR"
 
 
+class TravelCard(BaseModel):
+    service_number: str = Field(min_length=1, max_length=32)
+    name: str | None = Field(default=None, max_length=150)
+    origin: str
+    destination: str
+    origin_name: str | None = None
+    destination_name: str | None = None
+    origin_city: str | None = None
+    destination_city: str | None = None
+    departure: datetime | None = None
+    arrival: datetime | None = None
+    arrival_local_time: str | None = None
+    actual_departure: datetime | None = None
+    actual_arrival: datetime | None = None
+    duration_minutes: int | None = Field(default=None, gt=0)
+    status: str | None = None
+    passengers: int = Field(ge=1, le=99)
+    requested_class: str | None = None
+    fare_per_person_paise: int | None = Field(default=None, gt=0)
+    total_fare_paise: int | None = Field(default=None, gt=0)
+
+
+class TravelSource(BaseModel):
+    provider: Literal["aviationstack", "railradar"]
+    data_type: Literal["flight_tracking", "flight_schedule", "rail_schedule", "rail_running_status", "unavailable"]
+    retrieved_at: datetime
+    coverage_limited: bool = False
+    fare_unavailable: bool = True
+
+
 class ToolResult(BaseModel):
     tool: ToolName
-    simulated: Literal[True] = True
+    simulated: bool = True
+    source: TravelSource | None = None
+    cards: list[TravelCard] = Field(default_factory=list, max_length=12)
     offers: list[Offer] = Field(default_factory=list)
     detail: PNRStatus | RunningStatus | CancellationPolicy | RefundQuote | None = None
     error: Failure | None = None
     attempts: int = 1
+
+    @model_validator(mode="after")
+    def preserve_provenance(self):
+        if self.simulated and (self.source or self.cards) or not self.simulated and (not self.source or self.offers):
+            raise ValueError("Live results and simulated inventory must remain separate")
+        return self
 
 
 class ToolFailure(Exception):
@@ -213,7 +255,7 @@ class MockTravel:
                     continue
                 available = value % 55
                 total = ((280000 if air else 35000) + index*8500 + (value % 120)*100) * request.passengers
-                if available < request.passengers or request.budget_paise and total > request.budget_paise:
+                if available < request.passengers or request.budget_paise and total > request.budget_paise * (request.passengers if request.budget_per_person else 1):
                     continue
                 found.append(Offer(id=f"mock-{seed}", service_number=service, origin=origin, destination=destination, departure=departure,
                                    arrival=arrival, duration_minutes=duration, travel_class=cls,
@@ -227,7 +269,7 @@ class MockTravel:
                 for inbound in (offer for offer in offers if offer.leg == "return"):
                     if inbound.departure < outbound.arrival:
                         continue
-                    if request.budget_paise and outbound.fare_paise + inbound.fare_paise > request.budget_paise:
+                    if request.budget_paise and outbound.fare_paise + inbound.fare_paise > request.budget_paise * (request.passengers if request.budget_per_person else 1):
                         continue
                     outbound.paired_offer_ids.append(inbound.id)
                     inbound.paired_offer_ids.append(outbound.id)
@@ -244,16 +286,22 @@ class Dispatcher:
         self.backend, self.timeout = backend, timeout
         self.registry = registry or getattr(backend, "registry", None) or Registry()
 
+    def failure(self, request, code, attempts=1):
+        factory = getattr(self.backend, "failure", None)
+        if factory:
+            return factory(request, code, attempts)
+        return ToolResult(tool=request.tool, error=code, attempts=attempts)
+
     async def run(self, request, now, current):
         if not current():
-            return ToolResult(tool=request.tool, error="stale_generation", attempts=0)
+            return self.failure(request, "stale_generation", 0)
         try:
             validate_locations(self.registry, request)
         except ToolFailure as error:
-            return ToolResult(tool=request.tool, error=error.code, attempts=0)
+            return self.failure(request, error.code, 0)
         for attempt in (1, 2):
             if not current():
-                return ToolResult(tool=request.tool, error="stale_generation", attempts=attempt-1)
+                return self.failure(request, "stale_generation", attempt-1)
             try:
                 async with asyncio.timeout(self.timeout):
                     raw = await self.backend.execute(request, now)
@@ -262,10 +310,18 @@ class Dispatcher:
                               "get_cancellation_policy": CancellationPolicy, "calculate_refund": RefundQuote}
                     expected = detail.get(request.tool)
                     valid = isinstance(result.detail, expected) if expected else bool(result.offers)
+                    if not result.simulated:
+                        valid = bool(result.cards) and all(
+                            card.origin == request.origin and card.destination == request.destination
+                            and card.passengers == request.passengers for card in result.cards
+                        ) if request.origin else isinstance(result.detail, expected) if expected else False
                     if result.tool != request.tool or (not result.error and not valid):
                         raise ToolFailure("malformed_response")
                 if not current():
-                    return ToolResult(tool=request.tool, error="stale_generation", attempts=attempt)
+                    return self.failure(request, "stale_generation", attempt)
+                if (result.error == "provider_unavailable" and not result.simulated and attempt == 1):
+                    await asyncio.sleep(.15)
+                    continue
                 return result.model_copy(update={"attempts": attempt})
             except TimeoutError:
                 error = "timeout"
@@ -276,8 +332,8 @@ class Dispatcher:
             except Exception:
                 error = "backend_error"
             if not current():
-                return ToolResult(tool=request.tool, error="stale_generation", attempts=attempt)
+                return self.failure(request, "stale_generation", attempt)
             if error not in ("timeout", "rate_limit") or attempt == 2:
-                return ToolResult(tool=request.tool, error=error, attempts=attempt)
+                return self.failure(request, error, attempt)
             await asyncio.sleep(.025)
         raise AssertionError("Retry budget exhausted")

@@ -45,3 +45,16 @@ test('AGC defaults on and can be toggled while AEC and suppression stay on', () 
     });
   }
 });
+
+test('flight tracking and rail schedules show provenance and unavailable fares', async () => {
+  const { travelCardLines } = await import('../web/app.js');
+  const row = { service_number: 'AI123', name: 'Air India', origin: 'Mumbai', destination: 'Delhi', passengers: 3 };
+  const flight = travelCardLines(row, { data_type: 'flight_tracking' });
+  assert.ok(flight.includes('Real-time flight information · Aviationstack'));
+  assert.ok(flight.includes('Fare unavailable.'));
+  assert.equal(flight.some(line => /seats|book/i.test(line)), false);
+  const rail = travelCardLines({...row, service_number: '12951', name: 'Rajdhani', requested_class: '3ac'},
+    { data_type: 'rail_schedule' });
+  assert.ok(rail.includes('Railway schedule · RailRadar'));
+  assert.ok(rail.includes('Requested class 3ac · availability unverified'));
+});

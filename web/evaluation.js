@@ -54,9 +54,13 @@ async function render() {
     await Promise.all(['phase3-perception-clean', 'phase32/clean', 'phase32/assemblyai', 'phase32/noise',
       'phase32/numeric-review', 'phase4-turns', 'phase5-travel', 'phase6-grounding', 'phase6-cloud-summary',
       'phase7-cloud-summary', 'phase7-local', 'phase7-tts', 'phase8-text', 'phase8-delivery'].map(data));
-  const [final, rescue] = await Promise.all([
+  const [final, rescue, capabilities, normalized, voice, future] = await Promise.all([
     data('phase8-cloud').catch(() => null),
     data('phase81-summary').catch(() => null),
+    data('real-travel-capabilities').catch(() => null),
+    data('real-travel-normalized').catch(() => null),
+    data('real-travel-voice').catch(() => null),
+    data('real-travel-future-check').catch(() => null),
   ]);
   const o = section('overview', 'Overview',
     'Browser audio processing → WebRTC and LiveKit → SoXR → Silero and Sarvam → turn manager → travel tools → grounded text → Bulbul TTS → LiveKit playback.');
@@ -112,6 +116,18 @@ async function render() {
         group, ratio(rescue.historical_text[group].passed, row.cases), ratio(row.passed, row.cases),
       ]));
   }
+  if (capabilities) {
+    table(tr, 'Authenticated provider checks', ['Capability', 'Observed response', 'Records when reported'],
+      Object.entries(capabilities).map(([test, row]) =>
+        [label(test), row.http ? `HTTP ${row.http}${row.code ? ' · ' + row.code : ''}`
+          : label(row.status ?? row.failure ?? 'unavailable'), row.count]));
+  }
+  if (normalized) {
+    table(tr, 'Live adapter normalization · separate smoke run', ['Mode', 'Result', 'Cards', 'Source'],
+      [...Object.entries(normalized), ...(future?.future_schedule ? [['future_schedule_recheck', future.future_schedule]] : [])].map(([name, row]) =>
+        [label(name), row.error ? label(row.error) : 'Returned', row.cards, label(row.source.provider)]));
+  }
+  if (voice) tr.append(node('p', `Generated-speech RailRadar voice smoke · ${voice.passed ? 'passed' : 'failed'}.`));
   const g = section('grounding', 'Response grounding', 'Deterministic rendering handles validated searches, clarifications, PNR and tool failures. The hosted planner is optional and limited to eligible general questions.');
   table(g, 'Frozen grounding cases', ['Group', 'Passed', 'Cases'],
     Object.entries(ground.summary).map(([key, row]) => [label(key), row.passed, row.cases]));

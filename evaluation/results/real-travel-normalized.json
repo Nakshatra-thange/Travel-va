@@ -1,0 +1,50 @@
+{
+  "tracking": {
+    "error": null,
+    "source": {
+      "provider": "aviationstack",
+      "data_type": "flight_tracking",
+      "retrieved_at": "2026-12-10T13:38:00.911098Z",
+      "coverage_limited": true,
+      "fare_unavailable": true
+    },
+    "cards": 12,
+    "simulated": false,
+    "matches_route": true,
+    "all_fares_missing": true,
+    "actual_departures": 4,
+    "actual_arrivals": 0
+  },
+  "future_schedule": {
+    "error": "rate_limit",
+    "source": {
+      "provider": "aviationstack",
+      "data_type": "unavailable",
+      "retrieved_at": "2026-12-10T13:38:04.828117Z",
+      "coverage_limited": false,
+      "fare_unavailable": true
+    },
+    "cards": 0,
+    "simulated": false,
+    "matches_route": true,
+    "all_fares_missing": true,
+    "actual_departures": 0,
+    "actual_arrivals": 0
+  },
+  "rail_schedule": {
+    "error": null,
+    "source": {
+      "provider": "railradar",
+      "data_type": "rail_schedule",
+      "retrieved_at": "2026-12-10T13:38:05.895449Z",
+      "coverage_limited": false,
+      "fare_unavailable": true
+    },
+    "cards": 1,
+    "simulated": false,
+    "matches_route": true,
+    "all_fares_missing": true,
+    "actual_departures": 0,
+    "actual_arrivals": 0
+  }
+}

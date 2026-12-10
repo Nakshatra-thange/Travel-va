@@ -75,3 +75,15 @@ The Cloud command sends synthetic speech through headless Chrome, LiveKit and pa
 Late or incomplete ASR finals can trigger a repeat request even when the audio path is healthy. Code switching, accented place names and ambiguous station aliases remain the hardest inputs. The travel inventory and tool errors are simulated, and the cancellation test measures server queue clearance separately from audible speaker cutoff. The next evaluation should focus on consented conversational Hinglish, spoken station names and physical barge-in under echo and background speech. A real inventory integration would also require authentication, privacy controls, operational monitoring and provider-budget limits.
 
 [Architecture and sequence diagrams](ARCHITECTURE.md) · [Latency experiments](docs/latency_optimization.md) · [Interview guide](docs/interview_guide.md)
+
+## Live provider mode
+
+The app can display Aviationstack tracking and published schedules and RailRadar train schedules. The current provider checks did not establish ticket pricing or booking availability. The explicit mock run still uses labeled simulation.
+
+```sh
+.venv/bin/python -m transport.server --voice-agent --travel-provider live
+.venv/bin/python -m transport.server --voice-agent --travel-provider mock
+.venv/bin/python -m transport.server --replay
+```
+
+Set `AVIATIONSTACK_API_KEY` and `RAIL_RADAR_API_KEY` in the local environment for live mode. eSpeak is opt-in with `--local-tts-fallback`. If hosted speech fails, the reply stays visible as text. [Capabilities and verification commands](docs/real_travel_integration.md)

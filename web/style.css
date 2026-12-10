@@ -56,3 +56,29 @@ thead { background: var(--soft); }
 .section-links { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .replay-controls { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .replay-controls select { max-width: 100%; }
+
+.journey-summary, .travel-card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  padding: .7rem .85rem;
+}
+.travel-results {
+  margin: .6rem 0 0;
+  display: grid;
+  gap: .5rem;
+}
+.travel-card summary {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.travel-card div {
+  padding-inline-start: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.travel-card summary small {
+  display: block;
+  color: var(--muted);
+  margin-inline-start: 1rem;
+}

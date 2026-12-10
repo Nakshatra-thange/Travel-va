@@ -1,0 +1,343 @@
+{
+  "before": [
+    {
+      "text": "I want a flight from Pune tomorrow.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": "destination",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Bhopal Airport.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Actually, make it three passengers.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "They are here.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "passengers": 3
+      },
+      "clarification": "intent",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Make it an evening flight.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "My budget is 3000 per passenger, is that possible?",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": "intent",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Find a new flight from Pune to Bhopal tomorrow.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Mujhe kal Pune se Indore jaana hai, flight se.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:IDR",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Change destination to Delhi.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Change destination to Mumbai.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": "destination",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Yes, that only.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": "destination",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Change destination to Chhatrapati Shivaji Maharaj Airport.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BOM",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    }
+  ],
+  "after": [
+    {
+      "text": "I want a flight from Pune tomorrow.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": "destination",
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Bhopal Airport.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Actually, make it three passengers.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "They are here.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": null,
+      "error": null,
+      "simulated": null
+    },
+    {
+      "text": "Make it an evening flight.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "My budget is 3000 per passenger, is that possible?",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11",
+        "departure_time": "evening",
+        "passengers": 3,
+        "budget_paise": 300000,
+        "budget_per_person": true,
+        "currency": "INR"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": "no_availability",
+      "simulated": true
+    },
+    {
+      "text": "Find a new flight from Pune to Bhopal tomorrow.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BHO",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Mujhe kal Pune se Indore jaana hai, flight se.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:IDR",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Change destination to Delhi.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:DEL",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Change destination to Mumbai.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BOM",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Yes, that only.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BOM",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    },
+    {
+      "text": "Change destination to Chhatrapati Shivaji Maharaj Airport.",
+      "intent": "search_flights",
+      "slots": {
+        "origin": "iata:PNQ",
+        "destination": "iata:BOM",
+        "travel_date": "2026-12-11"
+      },
+      "clarification": null,
+      "tool": "search_flights",
+      "error": null,
+      "simulated": true
+    }
+  ]
+}

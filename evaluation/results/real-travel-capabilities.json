@@ -1,0 +1,400 @@
+{
+  "airport_PNQ": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "airport_BHO": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "airport_BOM": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "airport_DEL": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "airport_IDR": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "airline": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "live_flights": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "aircraft",
+      "airline",
+      "arrival",
+      "departure",
+      "flight",
+      "flight_date",
+      "flight_status",
+      "live"
+    ],
+    "count": 2,
+    "pagination": {
+      "limit": 2,
+      "offset": 0,
+      "count": 2,
+      "total": 341
+    },
+    "limits": {},
+    "iata": null,
+    "route": [
+      "BOM",
+      "DEL"
+    ],
+    "flight_fields": {
+      "departure": [
+        "actual",
+        "actual_runway",
+        "airport",
+        "delay",
+        "estimated",
+        "estimated_runway",
+        "gate",
+        "iata",
+        "icao",
+        "scheduled",
+        "terminal",
+        "timezone"
+      ],
+      "arrival": [
+        "actual",
+        "actual_runway",
+        "airport",
+        "baggage",
+        "delay",
+        "estimated",
+        "estimated_runway",
+        "gate",
+        "iata",
+        "icao",
+        "scheduled",
+        "terminal",
+        "timezone"
+      ],
+      "flight": [
+        "codeshared",
+        "iata",
+        "icao",
+        "number"
+      ]
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "flight_date": {
+    "http": 403,
+    "code": "function_access_restricted",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [],
+      "arrival": [],
+      "flight": []
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "future": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "aircraft",
+      "airline",
+      "arrival",
+      "codeshared",
+      "departure",
+      "flight",
+      "weekday"
+    ],
+    "count": 100,
+    "pagination": {
+      "limit": 100,
+      "offset": 0,
+      "count": 100,
+      "total": 669
+    },
+    "limits": {},
+    "iata": null,
+    "route": [
+      null,
+      null
+    ],
+    "flight_fields": {
+      "departure": [
+        "gate",
+        "iataCode",
+        "icaoCode",
+        "scheduledTime",
+        "terminal"
+      ],
+      "arrival": [
+        "gate",
+        "iataCode",
+        "icaoCode",
+        "scheduledTime",
+        "terminal"
+      ],
+      "flight": [
+        "iataNumber",
+        "icaoNumber",
+        "number"
+      ]
+    },
+    "actual_present": {
+      "departure": false,
+      "arrival": false
+    }
+  },
+  "station": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "city",
+      "code",
+      "haltCount",
+      "isActive",
+      "lat",
+      "lng",
+      "name",
+      "popularity"
+    ],
+    "count": 2,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 29,
+      "x-ratelimit-remaining-month": 499
+    },
+    "station_codes": [
+      "BPL",
+      "BPKA"
+    ]
+  },
+  "between": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "count",
+      "from",
+      "to",
+      "trains"
+    ],
+    "count": 1,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 28,
+      "x-ratelimit-remaining-month": 498
+    },
+    "row_fields": [
+      "distance",
+      "duration",
+      "from",
+      "to",
+      "totalHaltsBetween",
+      "train"
+    ]
+  },
+  "schedule": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "route",
+      "train"
+    ],
+    "count": null,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 27,
+      "x-ratelimit-remaining-month": 497
+    }
+  },
+  "running": {
+    "http": 200,
+    "code": null,
+    "fields": [
+      "currentLocation",
+      "delayMinutes",
+      "exceptions",
+      "isLive",
+      "lastUpdatedAt",
+      "nextHalt",
+      "previousHalt",
+      "route",
+      "startDate",
+      "status",
+      "trackingMode",
+      "train",
+      "trainName",
+      "trainNumber"
+    ],
+    "count": null,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 26,
+      "x-ratelimit-remaining-month": 496
+    }
+  },
+  "fare": {
+    "http": 403,
+    "code": "PLAN_UPGRADE_REQUIRED",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 25,
+      "x-ratelimit-remaining-month": 495
+    }
+  },
+  "seats": {
+    "http": 403,
+    "code": "PLAN_UPGRADE_REQUIRED",
+    "fields": [],
+    "count": null,
+    "pagination": {},
+    "limits": {
+      "x-ratelimit-limit-min": 30,
+      "x-ratelimit-limit-month": 500,
+      "x-ratelimit-remaining-min": 24,
+      "x-ratelimit-remaining-month": 495
+    }
+  },
+  "pnr": {
+    "status": "not_probed_without_consented_valid_pnr"
+  }
+}

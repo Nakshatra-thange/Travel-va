@@ -9,8 +9,9 @@ from .render import GroundedRenderer, select_language
 
 
 class VoiceAgent:
-    def __init__(self, registry, synthesizer, planner=None, default_language="en"):
+    def __init__(self, registry, synthesizer, planner=None, default_language="en", *, concise=False):
         self.renderer = GroundedRenderer(registry)
+        self.concise = concise
         self.tts, self.planner = synthesizer, planner
         self.language = default_language
         self.explicit = None
@@ -22,6 +23,9 @@ class VoiceAgent:
             "turn_id": result.turn_id, "generation_id": result.generation_id,
             "user": result.committed_transcript, "agent": None, "status": "thinking", "latency_ms": {},
         }
+        tool = result.tool_result
+        if tool and self.concise:
+            record["source_metadata"] = tool.source.model_dump(mode="json") if tool.source else {"data_type": "simulated"}
         self.history.append(record)
         self.status = "thinking"
         return record
@@ -61,8 +65,12 @@ class VoiceAgent:
             self.explicit = language
         acknowledge = preference and not result.tool_result and not result.error and (
             not result.clarification or result.clarification.slot == "intent")
-        reply = self.renderer.render(result, language, topic=topic, preference=acknowledge, fallback=fallback)
-        record.update(agent=reply.display, language=language, kind=reply.kind)
+        reply = self.renderer.render(result, language, topic=topic, preference=acknowledge, fallback=fallback, concise=self.concise)
+        record.update(agent=reply.display_text, language=language, kind=reply.kind)
+        tool = result.tool_result
+        if self.concise and tool and reply.kind in ("grounded", "live_provider"):
+            rows = tool.cards if not tool.simulated else tool.offers[:3]
+            record["structured_cards"] = [row.model_dump(mode="json") for row in rows]
         record["latency_ms"]["response_text"] = (monotonic()-start)*1000
         emit("voice_text_ready", language=language, kind=reply.kind, characters=sum(map(len, reply.speech)),
              duration_ms=record["latency_ms"]["response_text"])

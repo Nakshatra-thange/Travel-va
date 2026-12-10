@@ -159,7 +159,7 @@ INJECT = """
   const history = document.querySelector('#agent-history');
   new MutationObserver(() => {
     window.test.progress = Array.from(history.children).map(el => el.textContent);
-    window.test.responses = Array.from(history.children).map(el => el.lastElementChild?.textContent);
+    window.test.responses = Array.from(history.children).map(el => el.children[1]?.textContent);
   }).observe(history, {childList: true});
   document.querySelector('#aec').checked = false;
   document.querySelector('#ns').value = 'off';

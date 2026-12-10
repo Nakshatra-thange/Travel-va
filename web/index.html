@@ -16,7 +16,7 @@
     </header>
     <div class="hero">
       <h1>Plan a trip by voice.</h1>
-      <p>Ask about flights or trains in English, Hindi or Hinglish. All inventory and fares are simulated.</p>
+      <p>Ask about flights or trains in English, Hindi or Hinglish. Connect to see which travel data is available for this session.</p>
     </div>
     <section class="connection panel" aria-label="Microphone and audio connection">
     <p id="status" role="status">Disconnected</p>
@@ -38,6 +38,8 @@
       <section id="agent" hidden aria-labelledby="agent-heading">
         <h3 id="agent-heading">Conversation</h3>
         <p id="agent-state" role="status"></p>
+        <p id="provider-status" class="note"></p>
+        <p id="journey-summary" class="journey-summary" hidden></p>
         <ol id="agent-history"></ol>
         <p id="clarification" hidden></p>
         <ul id="offer-cards"></ul>

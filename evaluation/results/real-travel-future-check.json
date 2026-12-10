@@ -1,0 +1,18 @@
+{
+  "future_schedule": {
+    "error": null,
+    "source": {
+      "provider": "aviationstack",
+      "data_type": "flight_schedule",
+      "retrieved_at": "2026-12-10T13:42:38.638519Z",
+      "coverage_limited": true,
+      "fare_unavailable": true
+    },
+    "cards": 12,
+    "simulated": false,
+    "matches_route": true,
+    "all_fares_missing": true,
+    "actual_departures": 0,
+    "actual_arrivals": 0
+  }
+}

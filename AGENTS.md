@@ -26,3 +26,5 @@
 
 - Preserve the fixed 600 ms conversational baseline and treat provider VAD changes and transcript timeouts as separate controls. Log sample-clock positions and monotonic stage durations separately. Report browser-decoded PCM independently of server publication and queue clearance.
 - Keep speculative searches behind explicit configuration. Use committed input for publication and require a current generation and identical validated request before draft reuse. Keep room TTS sockets and warmup tasks bounded and stop retrying a room's known provider billing failure.
+
+- Keep travel-provider availability, schedules, tracking and simulated quotes distinct. Never fill missing live fields with mock values. Keep authenticated capability smoke runs separate from routine tests and preserve historical evaluation files.

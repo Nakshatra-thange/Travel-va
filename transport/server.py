@@ -79,6 +79,9 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
+            live_provider = getattr(speech.travel, "provider", None) if speech is not None else None
+            if live_provider is not None:
+                await live_provider.close()
             process.cancel()
             await asyncio.gather(process, return_exceptions=True)
             await metrics.queue.put(None)
@@ -153,7 +156,7 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None and speech.provider is not None, "debug_recording": session_debug is not None},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None and speech.provider is not None, "debug_recording": session_debug is not None, "travel_mode": ("live" if speech and speech.travel and speech.travel.provider else "mock")},
             headers={"Cache-Control": "no-store"},
         )
 
@@ -321,6 +324,8 @@ def main():
     parser.add_argument("--interrupt-ms", type=int, default=160)
     parser.add_argument("--interrupt-probability", type=float, default=.75)
     parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
+    parser.add_argument("--travel-provider", choices=("mock", "live"), default="mock")
+    parser.add_argument("--local-tts-fallback", action="store_true", help="Explicitly allow local eSpeak diagnostic fallback")
     parser.add_argument("--voice-agent", action="store_true", help="Enable the complete simulated travel voice agent")
     parser.add_argument("--response-language", choices=("auto", "en", "hi", "hinglish"), default="auto")
     parser.add_argument("--no-llm", action="store_true", help="Skip the optional hosted general-question classifier")
@@ -380,7 +385,20 @@ def main():
     travel = None
     if args.travel_intelligence:
         from travel_intelligence.dialogue import LiveTravel
-        travel = LiveTravel(phonetic=args.experimental_phonetics, speculate=args.speculate_search)
+        factory = None
+        if args.travel_provider == "live":
+            from travel_intelligence.providers import LiveProviders
+            config_values = {**dotenv_values(ROOT / ".env"), **os.environ}
+            aviation = config_values.get("AVIATIONSTACK_API_KEY")
+            rail = config_values.get("RAIL_RADAR_API_KEY")
+            if not aviation or not rail:
+                parser.error("Live travel requires AVIATIONSTACK_API_KEY and RAIL_RADAR_API_KEY")
+            if args.speculate_search:
+                parser.error("Live provider requests require committed turns")
+            factory = lambda registry: LiveProviders(registry, aviation, rail)
+        travel = LiveTravel(phonetic=args.experimental_phonetics, speculate=args.speculate_search, provider_factory=factory)
+    elif args.travel_provider == "live":
+        parser.error("Live travel requires --voice-agent or --travel-intelligence")
     speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
@@ -417,11 +435,11 @@ def main():
         llm_key = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
         planner = OpenRouterPlanner(llm_key) if llm_key and not args.no_llm else None
 
-        executable = None if args.no_local_tts_fallback else shutil.which("espeak-ng")
+        executable = shutil.which("espeak-ng") if args.local_tts_fallback and not args.no_local_tts_fallback else None
 
         def voice_factory(registry):
             local = LocalSynthesizer(executable) if executable else None
-            agent = VoiceAgent(registry, FallbackSynthesizer(SarvamSynthesizer(key), local), planner)
+            agent = VoiceAgent(registry, FallbackSynthesizer(SarvamSynthesizer(key), local, retry_transient=True), planner, concise=True)
             if args.response_language != "auto":
                 agent.explicit = agent.language = args.response_language
             return agent

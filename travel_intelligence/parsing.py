@@ -52,6 +52,7 @@ class Slots(BaseModel):
     adults: int | None = Field(default=None, ge=0, le=99)
     children: int | None = Field(default=None, ge=0, le=99)
     budget_paise: int | None = Field(default=None, ge=1)
+    budget_per_person: bool | None = None
     currency: str | None = None
     travel_class: str | None = None
     seat: str | None = None
@@ -320,7 +321,7 @@ def extract(text, registry, reference: datetime, repair_markers=()):
                 put(key, value, match[1].strip(), match.start(1))
 
     def money(value, start, end):
-        return (bool(re.search(r"(?:budget|under|below|up to|maximum|बजट|₹|inr|rs\.?)\s*$", text[:start], re.I))
+        return (bool(re.search(r"(?:budget(?:\s+(?:is|of|to))?|under|below|up to|maximum|बजट|₹|inr|rs\.?)\s*$", text[:start], re.I))
                 or bool(re.match(r"\s*(?:rupees?|inr|rs\.?\b|रुपये|रुपए|रुपया)", text[end:], re.I)))
 
     for value, start, end in numbers(text):
@@ -338,6 +339,11 @@ def extract(text, registry, reference: datetime, repair_markers=()):
             elif value > 0 and value*100 == int(value*100):
                 put("budget_paise", int(value*100), text[start:end], start)
                 put("currency", "INR", text[start:end], start)
+                scope = re.search(r"per (?:passenger|person|ticket)|each|प्रति यात्री", text[end:end+45], re.I)
+                if scope:
+                    put("budget_per_person", True, scope.group(), end+scope.start())
+                elif re.search(r"total|overall|कुल", text[max(0,start-24):end+30], re.I):
+                    put("budget_per_person", False, text[start:end], start)
             else:
                 issues["budget_paise"] = "What is your budget in rupees?"
             continue

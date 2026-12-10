@@ -55,7 +55,7 @@ RAILS = (
     ("JP", "Jaipur Junction", "jaipur", "Jaipur station|जयपुर जंक्शन"),
 )
 AIRPORTS = (
-    ("BOM", "Chhatrapati Shivaji Maharaj International Airport", "mumbai", "Mumbai Airport|Bombay Airport|मुंबई एयरपोर्ट"),
+    ("BOM", "Chhatrapati Shivaji Maharaj International Airport", "mumbai", "Mumbai Airport|Bombay Airport|Chhatrapati Shivaji Airport|Chhatrapati Shivaji Maharaj Airport|Mumbai International Airport|छत्रपति शिवाजी महाराज एयरपोर्ट|मुंबई एयरपोर्ट"),
     ("DEL", "Indira Gandhi International Airport", "delhi", "IGI|Delhi airport|दिल्ली एयरपोर्ट"),
     ("BLR", "Kempegowda International Airport", "bengaluru", "Bangalore airport|Bangalore international airport|बेंगलुरु एयरपोर्ट"),
     ("PNQ", "Pune Airport", "pune", "Lohegaon Airport|पुणे एयरपोर्ट"),

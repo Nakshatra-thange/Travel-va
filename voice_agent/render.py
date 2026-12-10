@@ -119,6 +119,14 @@ class Reply:
     speech: tuple[str, ...]
     kind: str
 
+    @property
+    def display_text(self):
+        return self.display
+
+    @property
+    def spoken_text(self):
+        return " ".join(self.speech)
+
 
 TOPICS = {
     "baggage": ("Check your carrier's baggage allowance for your route and fare.",
@@ -223,11 +231,11 @@ def grounded(result):
                     or offer.duration_minutes * 60 != (offer.arrival - offer.departure).total_seconds()
                     or offer.seats_available < request.passengers or offer.expires_at <= result.reference_time
                     or offer.expires_at <= offer.quoted_at
-                    or request.budget_paise and offer.fare_paise > request.budget_paise):
+                    or request.budget_paise and offer.fare_paise > request.budget_paise * (request.passengers if request.budget_per_person else 1)):
                 return False
             if request.return_date and (not offer.paired_offer_ids or any(
                 partner not in by_id or by_id[partner].leg == offer.leg
-                or (request.budget_paise and offer.fare_paise + by_id[partner].fare_paise > request.budget_paise)
+                or (request.budget_paise and offer.fare_paise + by_id[partner].fare_paise > request.budget_paise * (request.passengers if request.budget_per_person else 1))
                 or (by_id[partner].departure < offer.arrival if outbound else offer.departure < by_id[partner].arrival)
                 for partner in offer.paired_offer_ids
             )):
@@ -269,10 +277,58 @@ class GroundedRenderer:
             value = re.sub(r"\b[A-Z]{2,5}\b", lambda match: " ".join(match.group()), value)
         return value
 
-    def render(self, result, language, *, topic=None, preference=False, fallback=False):
+    def render(self, result, language, *, topic=None, preference=False, fallback=False, concise=False):
         def text(parts, kind):
             return Reply(result.session_id, result.turn_id, result.generation_id, language, " ".join(parts), tuple(parts), kind)
 
+        tool = result.tool_result
+        if result.intent.confidence == "unrelated":
+            return text((pick(language, "I’ll keep your current journey. Tell me if you want to change anything.",
+                              "मैं आपकी मौजूदा यात्रा रखूँगा। कोई बदलाव चाहिए तो बताइए।",
+                              "Main current journey rakhunga. Koi change chahiye toh bataiye."),), "unrelated")
+        if tool and not tool.simulated:
+            provider = "Aviationstack" if tool.source.provider == "aviationstack" else "RailRadar"
+            errors = {
+                "unsupported_future": "I can check real-time flight information, but I don't have future ticket availability for that date.",
+                "unsupported_feature": "This information is unavailable from my current travel provider.",
+                "invalid_credentials": "This travel provider is unavailable. Its credentials need to be checked.",
+                "subscription_restricted": "This information isn't included in the current provider subscription.",
+                "quota_exhausted": "This travel provider has reached its monthly request limit.",
+                "rate_limit": "This travel provider is busy. Please try again in a minute.",
+                "timeout": "The travel provider took too long to reply. Please try again.",
+                "no_matching_time": "The provider returned no results matching your requested time in the checked data.",
+                "no_availability": "The provider returned no matching records for this route and date.",
+            }
+            if tool.error:
+                if tool.error == "no_availability" and tool.source.coverage_limited:
+                    return text(("I found no matching records in the provider pages I checked. Results may be incomplete.",), "tool_error")
+                return text((errors.get(tool.error, "I couldn't verify a travel result from the provider."),), "tool_error")
+            if tool.cards:
+                n = len(tool.cards)
+                kind = {"flight_tracking": "tracked flights", "flight_schedule": "scheduled flights",
+                        "rail_schedule": "scheduled trains"}[tool.source.data_type]
+                if n == 1:
+                    kind = kind.removesuffix("s")
+                display = f"{n} {kind} from {provider}. Fare unavailable from this provider."
+                if tool.source.coverage_limited:
+                    display += " The results cover part of the provider data."
+                if result.validated_slots.travel_class:
+                    display += " Class requested. Match and availability are unverified."
+                if result.validated_slots.budget_paise:
+                    spoken = pick(language, "I've noted your budget. My provider doesn't include ticket prices for this search.",
+                                  "मैंने आपका बजट नोट किया है। इस खोज के लिए टिकट का किराया उपलब्ध नहीं है।",
+                                  "Budget note kar liya hai. Is search ke liye ticket price available nahi hai.")
+                else:
+                    spoken = pick(language, f"I found {number(n, language)} {kind}. Details are on your screen. Fares are unavailable.",
+                                  f"{number(n, language)} परिणाम मिले। विवरण स्क्रीन पर हैं। किराया उपलब्ध नहीं है।",
+                                  f"{number(n, language)} {kind} mile. Details screen par hain. Fare available nahi hai.")
+                return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
+                             (spoken,), "live_provider")
+            if isinstance(tool.detail, RunningStatus):
+                delay = tool.detail.delay_minutes
+                phrase = (f"RailRadar reports a delay of {number(delay, language)} minutes." if delay > 0
+                          else "RailRadar reports no delay for this service.")
+                return text((phrase,), "live_provider")
         if preference:
             return text((pick(language, "I'll reply in English.", "मैं हिंदी में जवाब दूँगा।", "Main Hinglish mein reply karunga."),), "language")
         if result.clarification:
@@ -286,6 +342,12 @@ class GroundedRenderer:
             prompt = clarification_prompt(slot, language, attempts=attempts, exhausted=clarification.exhausted)
             options = [self.registry.entities[key] for key in clarification.options[:3]
                        if key in self.registry.entities]
+            if concise and len(options) == 1 and clarification.candidates_from_evidence and not clarification.exhausted:
+                entity = options[0]
+                city = self.registry.entities.get("city:"+entity.city)
+                name = (city.name + " Airport") if city and entity.kind == "airport" else entity.name
+                return text((pick(language, f"Do you mean {name}?", f"क्या आपका मतलब {name} है?",
+                                  f"Kya aapka matlab {name} hai?"),), "clarification")
             if options and slot in ("origin", "destination") and clarification.candidates_from_evidence:
                 names = [self.name(entity.id, language, True) for entity in options]
                 candidate_note = pick(language, "Supported candidates:", "समर्थित संभावित स्थान:", "Supported candidates:")
@@ -302,8 +364,18 @@ class GroundedRenderer:
         try:
             if not grounded(result):
                 raise ValueError("invalid result")
-            return Reply(result.session_id, result.turn_id, result.generation_id, language,
-                         " ".join(self.facts(result, language, False)), self.facts(result, language, True), "grounded")
+            displayed = " ".join(self.facts(result, language, False))
+            if concise and result.tool_result.offers:
+                offer = min((row for row in result.tool_result.offers if row.leg == "outbound"),
+                            key=lambda row: (row.fare_paise, row.departure))
+                price = money(offer.fare_paise, language, True)
+                when = clock(offer.departure, language, True)
+                spoken = pick(language, f"One simulated option leaves at {when}. Its total fare is {price}.",
+                              f"एक सिम्युलेटेड विकल्प {when} पर है। कुल किराया {price} है।",
+                              f"Ek simulated option {when} par hai. Total fare {price} hai.")
+                return Reply(result.session_id, result.turn_id, result.generation_id, language, displayed, (spoken,), "grounded")
+            return Reply(result.session_id, result.turn_id, result.generation_id, language, displayed,
+                         self.facts(result, language, True), "grounded")
         except (ValueError, TypeError, KeyError):
             return text((pick(language, *ERRORS["failure"]),), "invalid_result")
 

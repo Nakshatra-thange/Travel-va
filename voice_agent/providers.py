@@ -296,8 +296,9 @@ class FallbackSynthesizer:
 
     sample_rate = RATE
 
-    def __init__(self, primary, fallback=None):
+    def __init__(self, primary, fallback=None, *, retry_transient=False):
         self.primary, self.fallback = primary, fallback
+        self.retry_transient = retry_transient
         self.source = "sarvam-websocket"
         self.fallback_reason = None
         if fallback and fallback.sample_rate != primary.sample_rate:
@@ -315,16 +316,26 @@ class FallbackSynthesizer:
 
         self.source, self.fallback_reason = "sarvam-websocket", None
         delivered = False
-        try:
-            async with aclosing(self.primary.audio(parts, language)) as stream:
-                async for pcm in stream:
-                    delivered = True
-                    yield pcm
-            return
-        except (ProviderError, TimeoutError) as error:
-            if delivered or not self.fallback:
-                raise
-            self.fallback_reason = str(error) if isinstance(error, ProviderError) else "timeout"
+        for attempt in range(2 if self.retry_transient else 1):
+            try:
+                async with aclosing(self.primary.audio(parts, language)) as stream:
+                    async for pcm in stream:
+                        delivered = True
+                        yield pcm
+                return
+            except (ProviderError, TimeoutError) as error:
+                if delivered:
+                    raise
+                reason = str(error) if isinstance(error, ProviderError) else "timeout"
+                transient = reason in {"timeout", "tts_http_502", "tts_http_503", "tts_http_504",
+                                       "tts_closed_without_final"}
+                if self.retry_transient and not attempt and transient:
+                    await asyncio.sleep(.15)
+                    continue
+                if not self.fallback:
+                    raise
+                self.fallback_reason = reason
+                break
         self.source = "local-espeak-batch"
         async with aclosing(self.fallback.audio(parts, language)) as stream:
             async for pcm in stream:
