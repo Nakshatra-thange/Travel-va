@@ -181,6 +181,7 @@ class AsrStream:
             backlog_started = None
             while True:
                 if self.closed and self.queue.empty():
+                    self.metric("asr_finalize_request", reason="session_end", last_packet_end_sample=sent_end)
                     await asyncio.wait_for(connection.end(), 3)
                     eof = True
                     return
@@ -199,15 +200,17 @@ class AsrStream:
                     delay = backlog_started + (packet.start_sample - offset) / 16000 - monotonic()
                     if delay > 0:
                         await asyncio.sleep(delay)
-                wait_ms = (monotonic_ns() - packet.queued_ns) / 1e6
-                self.metric("asr_audio_send", start_sample=packet.start_sample,
-                            end_sample=packet.end_sample, queue_wait_ms=wait_ms, queue_depth=self.queue.qsize())
+                submitting = monotonic_ns()
+                wait_ms = (submitting - packet.queued_ns) / 1e6
                 try:
                     await asyncio.wait_for(connection.send_audio(packet.pcm), 3)
                 except (Exception, asyncio.CancelledError):
                     self.metric("asr_audio_unconfirmed", start_sample=packet.start_sample,
                                 end_sample=packet.end_sample)
                     raise
+                self.metric("asr_audio_send", start_sample=packet.start_sample,
+                            end_sample=packet.end_sample, queue_wait_ms=wait_ms, queue_depth=self.queue.qsize(),
+                            submission_ms=(monotonic_ns() - submitting) / 1e6)
                 if sent_end is None:
                     self.on_event(Transcript("status", "listening"))
                 sent_end = packet.end_sample
@@ -223,6 +226,7 @@ class AsrStream:
                     previous_partial_text = None
                 elif kind == "speech_end":
                     provider_speech_end = monotonic_ns()
+                    self.metric("asr_provider_speech_end", last_packet_end_sample=sent_end)
                 elif kind in ("partial", "final"):
                     raw = message["text"]
                     if not raw.strip():
@@ -242,7 +246,7 @@ class AsrStream:
                     else:
                         previous_partial_text = raw
                     now = monotonic_ns()
-                    timings = {}
+                    timings = {"last_packet_end_sample": sent_end}
                     if kind == "partial":
                         if not self.first_partial and self.first_input_ns is not None:
                             timings["first_partial_since_input_ms"] = (now - self.first_input_ns) / 1e6

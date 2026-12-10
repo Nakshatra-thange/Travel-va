@@ -23,3 +23,6 @@
 
 - Ground spoken and displayed travel facts in the current validated tool response. Keep numeric normalization deterministic and simulated-data disclosure explicit.
 - Keep hosted plans schema-bound and separate from business logic. Cancel stale planner, TTS and playback work on generation changes, and distinguish queued PCM from browser decoding and physical output.
+
+- Preserve the fixed 600 ms conversational baseline and treat provider VAD changes and transcript timeouts as separate controls. Log sample-clock positions and monotonic stage durations separately. Report browser-decoded PCM independently of server publication and queue clearance.
+- Keep speculative searches behind explicit configuration. Use committed input for publication and require a current generation and identical validated request before draft reuse. Keep room TTS sockets and warmup tasks bounded and stop retrying a room's known provider billing failure.

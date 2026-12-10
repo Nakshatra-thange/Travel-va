@@ -411,3 +411,7 @@ The hosted baggage plan took 1,443 ms to its first token and 1,466 ms to complet
 The six successful Cloud cases reported 152.25 billed ASR seconds, approximately **₹1.24** at ₹0.49/min. The 1,941 submitted TTS characters before inter-fragment spaces estimate **₹3.88** at ₹2/1,000 characters. This is an estimate, including text submitted for the interrupted generation. The single hosted Cloud planner request reported **$0.0000087** for 51 tokens. These amounts exclude failed/preliminary runs, test fixture generation, additional probes, any account discounts and tax. [Sarvam list pricing](https://docs.sarvam.ai/api/getting-started/pricing) · [Exact verification commands](../README.md#phase-6-complete-voice-agent)
 
 The final regression runs passed **85 Python tests and five JavaScript tests**. The new tests cover frozen fact checks, locale and identifier rendering, planner schema rejection, persistent streaming and retirement on abort, stale-frame prevention, and the local fallback. The earlier ASR and turn-taking regressions ran alongside these tests.
+
+## Phase 7 latency and reliability
+
+Sarvam ASR and hosted TTS worked again on the fresh recheck. The archived Phase 6 reference remains 2.45 seconds at the median from synthetic speech end to decoded browser audio. The Phase 7 runs observed late or incomplete transcripts and variable synthesis timing. Report actual Cloud passes alongside the matched local search timings and modeled endpointing results. [Phase 7 report, comparisons and reproduction commands](latency_optimization.md)

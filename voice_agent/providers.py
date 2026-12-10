@@ -119,18 +119,42 @@ class SarvamSynthesizer:
         self.http = self.socket = None
         self.configured = None
         self.busy = False
+        self.billing_error = None
+        self.connection_reused = False
+        self.connect_lock = asyncio.Lock()
+        self.last_used = 0.0
 
     async def connection(self):
-        if self.socket and not self.socket.closed:
+        async with self.connect_lock:
+            return await self.open_socket()
+
+    async def open_socket(self):
+        if self.billing_error:
+            raise ProviderError(self.billing_error)
+        self.connection_reused = bool(self.socket and not self.socket.closed and monotonic()-self.last_used < 45)
+        if self.connection_reused:
             return self.socket
         await self.close()
         self.http = aiohttp.ClientSession()
-        async with asyncio.timeout(4):
-            self.socket = await self.http.ws_connect(
-                self.url, params={"model": TTS_MODEL, "send_completion_event": "true"},
-                headers={"api-subscription-key": self.key}, max_msg_size=384_000,
-            )
+        try:
+            async with asyncio.timeout(4):
+                self.socket = await self.http.ws_connect(
+                    self.url, params={"model": TTS_MODEL, "send_completion_event": "true"},
+                    headers={"api-subscription-key": self.key}, max_msg_size=384_000,
+                )
+        except aiohttp.WSServerHandshakeError as error:
+            if error.status == 402:
+                self.billing_error = "tts_http_402"
+            await self.close()
+            raise ProviderError(f"tts_http_{error.status}") from None
+        except BaseException:
+            await self.close()
+            raise
+        self.last_used = monotonic()
         return self.socket
+
+    async def preconnect(self):
+        await self.connection()
 
     async def audio(self, parts, language):
         if self.busy:
@@ -139,6 +163,7 @@ class SarvamSynthesizer:
             raise ProviderError("tts_text_limit")
         self.busy = True
         completed = False
+        ws = None
         try:
             ws = await self.connection()
             if language != self.configured:
@@ -174,16 +199,17 @@ class SarvamSynthesizer:
                     if not total or total % 2:
                         raise ProviderError("tts_invalid_pcm")
                     completed = True
+                    self.last_used = monotonic()
                     return
                 elif item.get("type") == "error":
                     code = data.get("code")
+                    if code == 402:
+                        self.billing_error = "tts_provider_402"
                     raise ProviderError(f"tts_provider_{code}" if type(code) is int else "tts_provider_error")
-        except aiohttp.WSServerHandshakeError as error:
-            raise ProviderError(f"tts_http_{error.status}") from None
         except (aiohttp.ClientError, ValueError, KeyError, TypeError) as error:
             raise ProviderError("tts_invalid_stream") from error
         finally:
-            if not completed:
+            if not completed and ws is not None:
                 await self.close()
             self.busy = False
 
@@ -211,12 +237,6 @@ class LocalSynthesizer:
         self.executable = executable
 
     async def audio(self, parts, language):
-        import io
-        import wave
-
-        import numpy as np
-        import soxr
-
         text = " ".join(parts).strip()
         if not text or len(text) > 1500:
             raise ProviderError("local_tts_text_limit")
@@ -242,6 +262,18 @@ class LocalSynthesizer:
             raise
         if child.returncode or len(wav) > 4_500_000:
             raise ProviderError("local_tts_failed")
+        converted = await asyncio.to_thread(self.decode, wav)
+        for offset in range(0, len(converted), 4800):
+            yield converted[offset:offset+4800]
+
+    @staticmethod
+    def decode(wav):
+        import io
+        import wave
+
+        import numpy as np
+        import soxr
+
         try:
             with wave.open(io.BytesIO(wav)) as source:
                 if (source.getnchannels(), source.getsampwidth()) != (1, 2):
@@ -253,9 +285,7 @@ class LocalSynthesizer:
         if not pcm.size or pcm.size > native_rate*45:
             raise ProviderError("local_tts_audio_limit")
         resampler = soxr.ResampleStream(native_rate, RATE, 1, dtype="int16", quality="LQ")
-        converted = resampler.resample_chunk(pcm, last=True).astype("<i2", copy=False).tobytes()
-        for offset in range(0, len(converted), 4800):
-            yield converted[offset:offset+4800]
+        return resampler.resample_chunk(pcm, last=True).astype("<i2", copy=False).tobytes()
 
     async def close(self):
         pass
@@ -272,6 +302,13 @@ class FallbackSynthesizer:
         self.fallback_reason = None
         if fallback and fallback.sample_rate != primary.sample_rate:
             raise ValueError("TTS sample rates must agree")
+
+    async def preconnect(self):
+        await self.primary.preconnect()
+
+    @property
+    def connection_reused(self):
+        return self.source == "sarvam-websocket" and getattr(self.primary, "connection_reused", False)
 
     async def audio(self, parts, language):
         from contextlib import aclosing

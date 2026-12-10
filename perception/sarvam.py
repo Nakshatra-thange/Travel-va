@@ -14,7 +14,8 @@ ENDPOINT = "wss://api.sarvam.ai/speech-to-text-realtime/ws"
 
 
 class SarvamProvider:
-    def __init__(self, key, language="auto", mode="codemix", keyterms=(), endpoint=ENDPOINT, stream_type="fast"):
+    def __init__(self, key, language="auto", mode="codemix", keyterms=(), endpoint=ENDPOINT, stream_type="fast",
+                 silence_duration_ms=None):
         if not key:
             raise ValueError("SARVAM_API_KEY is required for Sarvam ASR")
         if mode not in ("codemix", "transcribe", "translit", "verbatim"):
@@ -27,6 +28,10 @@ class SarvamProvider:
             "stream_type": stream_type, "sample_rate": "16000", "encoding": "linear16",
             "return_timestamps": "true", "endpointing": "vad",
         }
+        if silence_duration_ms is not None:
+            if silence_duration_ms not in (800, 1000):
+                raise ValueError("Experimental Sarvam silence must be 800 or 1000 ms")
+            self.query["silence_duration_ms"] = silence_duration_ms
         if keyterms:
             if len(keyterms) > 50 or any(not term or len(term) > 64 for term in keyterms):
                 raise ValueError("Invalid Sarvam keyterms")

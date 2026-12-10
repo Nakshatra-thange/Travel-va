@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "phrase": 0,
+      "mode": "cold",
+      "first_audio_ms": 959.8168749944307,
+      "complete_ms": 2052.610166996601,
+      "setup_ms": null,
+      "pcm_seconds": 9.64,
+      "chunks": 8,
+      "reused": false
+    },
+    {
+      "phrase": 0,
+      "mode": "preconnected",
+      "first_audio_ms": 150.39054199587554,
+      "complete_ms": 1528.3585829893127,
+      "setup_ms": 182.0967920066323,
+      "pcm_seconds": 9.56,
+      "chunks": 8,
+      "reused": true
+    },
+    {
+      "phrase": 0,
+      "mode": "reused",
+      "first_audio_ms": 426.0384579974925,
+      "complete_ms": 1480.803124999511,
+      "setup_ms": null,
+      "pcm_seconds": 10.6,
+      "chunks": 8,
+      "reused": true
+    },
+    {
+      "phrase": 1,
+      "mode": "cold",
+      "first_audio_ms": 346.8697499920381,
+      "complete_ms": 443.00512499467004,
+      "setup_ms": null,
+      "pcm_seconds": 1.46,
+      "chunks": 3,
+      "reused": false
+    },
+    {
+      "phrase": 1,
+      "mode": "preconnected",
+      "first_audio_ms": 154.59337500215042,
+      "complete_ms": 308.95487499947194,
+      "setup_ms": 207.9019579978194,
+      "pcm_seconds": 1.54,
+      "chunks": 3,
+      "reused": true
+    },
+    {
+      "phrase": 1,
+      "mode": "reused",
+      "first_audio_ms": 125.77279200195335,
+      "complete_ms": 219.74404199863784,
+      "setup_ms": null,
+      "pcm_seconds": 1.38,
+      "chunks": 3,
+      "reused": true
+    },
+    {
+      "phrase": 2,
+      "mode": "cold",
+      "first_audio_ms": 423.23374999978114,
+      "complete_ms": 923.258208000334,
+      "setup_ms": null,
+      "pcm_seconds": 5.96,
+      "chunks": 7,
+      "reused": false
+    },
+    {
+      "phrase": 2,
+      "mode": "preconnected",
+      "first_audio_ms": 173.60270899371244,
+      "complete_ms": 758.1076249916805,
+      "setup_ms": 161.55112499836832,
+      "pcm_seconds": 5.88,
+      "chunks": 7,
+      "reused": true
+    },
+    {
+      "phrase": 2,
+      "mode": "reused",
+      "first_audio_ms": 108.13245800090954,
+      "complete_ms": 2254.505541000981,
+      "setup_ms": null,
+      "pcm_seconds": 6.44,
+      "chunks": 7,
+      "reused": true
+    }
+  ],
+  "first_audio_ms": {
+    "cold": {
+      "p50": 423.23374999978114,
+      "p95": 906.1585624949657,
+      "p99": 949.0852124945377
+    },
+    "preconnected": {
+      "p50": 154.59337500215042,
+      "p95": 171.70177559455624,
+      "p99": 173.2225223138812
+    },
+    "reused": {
+      "p50": 125.77279200195335,
+      "p95": 396.0118913979386,
+      "p99": 420.03314467758173
+    }
+  }
+}

@@ -111,12 +111,33 @@ class StreamingAdapterTests(unittest.IsolatedAsyncioTestCase):
                         pass
                     self.assertEqual(len(connected), 2)
                 else:
+                    await synth.preconnect()
+                    self.assertEqual(received, [])
                     for language in ("en", "hi"):
                         self.assertEqual([len(chunk) async for chunk in synth.audio(("One.", "Two."), language)], [480])
                     self.assertEqual(len(connected), 1)
+                    self.assertTrue(synth.connection_reused)
                     self.assertEqual(received, ["config", "text", "text", "flush"]*2)
             finally:
                 await synth.close()
+
+    async def test_room_does_not_repeat_tts_billing_failure(self):
+        count = 0
+
+        async def billing_failure(request):
+            nonlocal count
+            count += 1
+            raise web.HTTPPaymentRequired()
+
+        app = web.Application()
+        app.router.add_get("/", billing_failure)
+        async with TestServer(app) as server:
+            synth = SarvamSynthesizer("test-key", str(server.make_url("/")))
+            for _ in range(2):
+                with self.assertRaisesRegex(ProviderError, "tts_http_402"):
+                    _ = [chunk async for chunk in synth.audio(("One.",), "en")]
+                self.assertIsNone(synth.http)
+            self.assertEqual(count, 1)
 
     async def test_real_streaming_protocol_and_socket_reuse(self):
         await self.run_stream()
@@ -167,6 +188,11 @@ class StreamingAdapterTests(unittest.IsolatedAsyncioTestCase):
 
 class PlaybackTests(unittest.IsolatedAsyncioTestCase):
     async def test_generation_cancellation_clears_audio_and_rejects_late_chunks(self):
+        for attempt in range(12):
+            with self.subTest(attempt=attempt):
+                await self.check_interruption()
+
+    async def check_interruption(self):
         submitted = asyncio.Event()
         no_more = asyncio.Event()
         source_cleared = []

@@ -1,0 +1,1343 @@
+{
+  "english-flight": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 10529.800000011921,
+        "last_ms": 30909.90000000596,
+        "max_rms": 0.6639812323720277
+      }
+    ],
+    "injected": [
+      {
+        "started": 4859.100000008941,
+        "duration_ms": 3497.165532879819
+      }
+    ],
+    "fixture_speech_end_ms": [
+      3194.3333333333335
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 24064,
+        "speech_end_sample": 23552,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2305.251167
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 71168,
+        "speech_end_sample": 61440,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5246.024208
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 77824,
+        "speech_end_sample": 61440,
+        "delay_ms": 1024.0,
+        "room_clock_ms": 5675.309542
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 80896,
+        "speech_end_sample": 61440,
+        "delay_ms": 1216.0,
+        "room_clock_ms": 5847.86325
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 84480,
+        "speech_end_sample": 61440,
+        "delay_ms": 1440.0,
+        "room_clock_ms": 6089.249125
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 10048,
+        "end_sample": 80000,
+        "last_packet_end_sample": 84800,
+        "final_since_input_ms": 5283.469209,
+        "since_provider_speech_end_ms": 253.668625,
+        "room_clock_ms": 6089.272167
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 84480,
+        "speech_end_sample": 61440,
+        "delay_ms": 1440.0,
+        "room_clock_ms": 6089.418625
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 6089.48825
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 4.738125,
+          "entity_resolution": 0.042083,
+          "dialogue": 1.3931669999999998,
+          "tool": 0.64975
+        },
+        "speech_end_sample": 61440,
+        "decision_sample": 84480,
+        "room_clock_ms": 6097.553292,
+        "travel_stage_room_clock_ms": {
+          "extraction_start": 6090.24825,
+          "extraction_complete": 6094.990917,
+          "dialogue_start": 6094.991792,
+          "entity_origin_start": 6096.315083,
+          "entity_origin_complete": 6096.347917,
+          "entity_destination_start": 6096.359625,
+          "entity_destination_complete": 6096.369458,
+          "dialogue_complete": 6096.426125,
+          "tool_start": 6096.690292,
+          "tool_complete": 6097.081125
+        }
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 314,
+        "duration_ms": 0.8776670001680031,
+        "room_clock_ms": 6098.447167
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6098.453125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6547.109042
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 448.645584,
+        "synthesis": "sarvam-websocket",
+        "fallback_reason": null,
+        "room_clock_ms": 6547.125625
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6606.591583
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 509.619083,
+        "room_clock_ms": 6607.17125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 430.731041,
+        "room_clock_ms": 6977.838417
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.738625,
+        "room_clock_ms": 7299.628708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2558.44175,
+        "room_clock_ms": 9858.015708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 99840,
+        "gap_ms": 2561.313875,
+        "room_clock_ms": 12419.351167
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2078.836834,
+        "room_clock_ms": 14498.165458
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 421.203125,
+        "room_clock_ms": 14919.388042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.877458,
+        "room_clock_ms": 15240.272542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2559.691042,
+        "room_clock_ms": 17799.957
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 99840,
+        "gap_ms": 2559.648458,
+        "room_clock_ms": 20359.621458
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2079.306,
+        "room_clock_ms": 22438.900667
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 420.381417,
+        "room_clock_ms": 22859.303625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.414291,
+        "room_clock_ms": 23179.722583
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 53760,
+        "gap_ms": 2559.697417,
+        "room_clock_ms": 25739.39725
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 20760.857667,
+        "audio_seconds": 20.3,
+        "chunks": 14,
+        "realtime_factor": 1.0227023481280788,
+        "room_clock_ms": 26859.341167
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 2030,
+        "room_clock_ms": 26906.742667
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 2030,
+        "room_clock_ms": 26959.618
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 26.82,
+        "billed_session_seconds": null,
+        "room_clock_ms": 27660.387333
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights from Pune Airport to Delhi Airport tomorrow.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "Find flights from Pune Airport to Delhi Airport tomorrow.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 2,919 for 1 passenger."
+    ]
+  },
+  "hindi-flight": {
+    "pass_checks": false,
+    "failure": "AssertionError",
+    "visible_conversation": [
+      "The flight from Pune airport to Delhi airport tomCould you repeat the complete request?"
+    ],
+    "browser_pcm": [
+      {
+        "first_ms": 17085.29999999702,
+        "last_ms": 18284.69999998808,
+        "max_rms": 0.24699308513786314
+      }
+    ],
+    "events": {
+      "backend_connected": 1,
+      "browser_connected": 1,
+      "browser_capture": 1,
+      "browser_webrtc": 4,
+      "preprocessing_mode": 1,
+      "first_frame": 1,
+      "frame": 1611,
+      "first_pcm_output": 1,
+      "vad_probability": 503,
+      "asr_connected": 1,
+      "asr_audio_send": 162,
+      "worker_wait": 17,
+      "audio_input_levels": 16,
+      "preprocessing_latency": 17,
+      "frame_rate": 16,
+      "delivery_gaps": 17,
+      "turn_speech_start": 1,
+      "speech_start": 1,
+      "speech_activity": 114,
+      "asr_transcript": 25,
+      "turn_stable_partial": 4,
+      "backend_webrtc": 12,
+      "turn_decision": 7,
+      "speech_end": 1,
+      "turn_committed": 1,
+      "voice_response_started": 1,
+      "voice_text_ready": 1,
+      "voice_tts_request": 1,
+      "asr_provider_speech_end": 1,
+      "turn_transcript_late": 1,
+      "voice_tts_chunk": 3,
+      "voice_tts_first_audio": 1,
+      "voice_track_published": 1,
+      "voice_first_frame_accepted": 1,
+      "voice_tts_complete": 1,
+      "voice_local_playout_drained": 1,
+      "voice_response_retired": 1,
+      "browser_disconnected": 1,
+      "asr_finalize_request": 1,
+      "vad_track_end": 1,
+      "asr_session_end": 1,
+      "asr_audio_accounting": 1,
+      "preprocessing_end": 1,
+      "backend_disconnected": 1
+    },
+    "errors": []
+  },
+  "missing-origin": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 8126.20000000298,
+        "last_ms": 9485.59999999404,
+        "max_rms": 0.2590492584709586
+      }
+    ],
+    "injected": [
+      {
+        "started": 1910.0999999940395,
+        "duration_ms": 2550.1814058956916
+      }
+    ],
+    "fixture_speech_end_ms": [
+      2247.1666666666665
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 22528,
+        "speech_end_sample": 22016,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2093.520416
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 55808,
+        "speech_end_sample": 46080,
+        "delay_ms": 608.0,
+        "room_clock_ms": 4174.946083
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 61952,
+        "speech_end_sample": 46080,
+        "delay_ms": 992.0,
+        "room_clock_ms": 4565.757791
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 67584,
+        "speech_end_sample": 46080,
+        "delay_ms": 1344.0,
+        "room_clock_ms": 4904.978333
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 68608,
+        "speech_end_sample": 46080,
+        "delay_ms": 1408.0,
+        "room_clock_ms": 5003.7665
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 8512,
+        "end_sample": 64000,
+        "last_packet_end_sample": 68800,
+        "final_since_input_ms": 4422.810042,
+        "since_provider_speech_end_ms": 245.581583,
+        "room_clock_ms": 5114.414208
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 70656,
+        "speech_end_sample": 46080,
+        "delay_ms": 1536.0,
+        "room_clock_ms": 5114.812875
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 5115.004333
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 4.998708,
+          "entity_resolution": 0.078416,
+          "dialogue": 1.0062499999999999,
+          "tool": 0.0
+        },
+        "speech_end_sample": 46080,
+        "decision_sample": 70656,
+        "room_clock_ms": 5121.734375,
+        "travel_stage_room_clock_ms": {
+          "extraction_start": 5115.241333,
+          "extraction_complete": 5120.242958,
+          "dialogue_start": 5120.2455,
+          "entity_destination_start": 5120.881875,
+          "entity_destination_complete": 5120.960916,
+          "dialogue_complete": 5121.327666
+        }
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "clarification",
+        "characters": 27,
+        "duration_ms": 0.11550000635907054,
+        "room_clock_ms": 5121.921125
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 5121.938375
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6840.721541
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 1718.768167,
+        "synthesis": "sarvam-websocket",
+        "fallback_reason": null,
+        "room_clock_ms": 6840.747166
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6917.372041
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 1796.388084,
+        "room_clock_ms": 6918.105291
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 450.825416,
+        "room_clock_ms": 7291.538625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 42240,
+        "gap_ms": 321.983875,
+        "room_clock_ms": 7613.54175
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 3374.999625,
+        "audio_seconds": 1.62,
+        "chunks": 3,
+        "realtime_factor": 2.083333101851852,
+        "room_clock_ms": 8497.014875
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 162,
+        "room_clock_ms": 8537.763625
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 162,
+        "room_clock_ms": 8589.712791
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 7.98,
+        "billed_session_seconds": null,
+        "room_clock_ms": 8949.010708
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights to Delhi Airport tomorrow.",
+        "clarification": {
+          "slot": "origin",
+          "question": "Where are you leaving from?",
+          "options": []
+        },
+        "tool_arguments": null,
+        "offers": 0
+      }
+    ],
+    "visible_conversation": [
+      "Find flights to Delhi Airport tomorrow.Where are you leaving from?"
+    ]
+  },
+  "correction": {
+    "pass_checks": false,
+    "failure": "AssertionError",
+    "visible_conversation": [
+      "I mean, evenCould you repeat the complete request?",
+      "Actually, 3 passengers, please.I can help with simulated flights, trains, fares, and travel status. What would you like to check?"
+    ],
+    "browser_pcm": [
+      {
+        "first_ms": 8501.79999999702,
+        "last_ms": 10281.29999999702,
+        "max_rms": 0.31145323010926856
+      },
+      {
+        "first_ms": 15300.79999999702,
+        "last_ms": 21021.29999999702,
+        "max_rms": 0.25802374495259905
+      }
+    ],
+    "events": {
+      "backend_connected": 1,
+      "browser_connected": 1,
+      "browser_capture": 1,
+      "browser_webrtc": 5,
+      "preprocessing_mode": 1,
+      "first_frame": 1,
+      "frame": 2027,
+      "first_pcm_output": 1,
+      "vad_probability": 633,
+      "asr_connected": 1,
+      "asr_audio_send": 203,
+      "turn_speech_start": 2,
+      "speech_start": 2,
+      "speech_activity": 142,
+      "worker_wait": 21,
+      "audio_input_levels": 20,
+      "preprocessing_latency": 21,
+      "frame_rate": 20,
+      "delivery_gaps": 21,
+      "turn_decision": 10,
+      "asr_transcript": 24,
+      "turn_stable_partial": 5,
+      "speech_end": 2,
+      "backend_webrtc": 15,
+      "asr_provider_speech_end": 2,
+      "turn_committed": 2,
+      "voice_response_started": 2,
+      "voice_text_ready": 2,
+      "voice_tts_request": 2,
+      "voice_tts_chunk": 8,
+      "voice_tts_first_audio": 2,
+      "turn_transcript_late": 1,
+      "voice_track_published": 2,
+      "voice_first_frame_accepted": 2,
+      "voice_tts_complete": 2,
+      "voice_local_playout_drained": 2,
+      "voice_response_retired": 2,
+      "browser_disconnected": 1,
+      "asr_finalize_request": 1,
+      "vad_track_end": 1,
+      "asr_session_end": 1,
+      "asr_audio_accounting": 1,
+      "preprocessing_end": 1,
+      "backend_disconnected": 1
+    },
+    "errors": []
+  },
+  "barge-in": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 7517.300000011921,
+        "last_ms": 8437.20000000298,
+        "max_rms": 0.29806969710211817
+      },
+      {
+        "first_ms": 12425.20000000298,
+        "last_ms": 31565.60000000894,
+        "max_rms": 0.2996133758133971
+      }
+    ],
+    "injected": [
+      {
+        "started": 1937.9000000059605,
+        "duration_ms": 3497.165532879819
+      },
+      {
+        "started": 7564.4000000059605,
+        "duration_ms": 2505.283446712018
+      }
+    ],
+    "fixture_speech_end_ms": [
+      3194.3333333333335,
+      2204.2291666666665
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 29696,
+        "speech_end_sample": 29184,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2510.9535
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 71168,
+        "speech_end_sample": 61440,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5120.759541
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 76800,
+        "speech_end_sample": 61440,
+        "delay_ms": 960.0,
+        "room_clock_ms": 5476.603041
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 78848,
+        "speech_end_sample": 61440,
+        "delay_ms": 1088.0,
+        "room_clock_ms": 5590.827166
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 9024,
+        "end_sample": 80000,
+        "last_packet_end_sample": 83200,
+        "final_since_input_ms": 5245.919958,
+        "since_provider_speech_end_ms": 205.273041,
+        "room_clock_ms": 5926.495166
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 83968,
+        "speech_end_sample": 61440,
+        "delay_ms": 1408.0,
+        "room_clock_ms": 5926.799416
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 5926.967
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 1.43575,
+          "entity_resolution": 2.739375,
+          "dialogue": 1.3373749999999998,
+          "tool": 0.960792
+        },
+        "speech_end_sample": 61440,
+        "decision_sample": 83968,
+        "room_clock_ms": 5934.787,
+        "travel_stage_room_clock_ms": {
+          "extraction_start": 5927.319333,
+          "extraction_complete": 5928.761791,
+          "dialogue_start": 5928.764541,
+          "entity_origin_start": 5929.358291,
+          "entity_origin_complete": 5932.063,
+          "entity_destination_start": 5932.579208,
+          "entity_destination_complete": 5932.615208,
+          "dialogue_complete": 5932.839166,
+          "tool_start": 5933.402541,
+          "tool_complete": 5933.806333
+        }
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 314,
+        "duration_ms": 0.26620800781529397,
+        "room_clock_ms": 5935.092125
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 5935.103125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6303.721958
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 368.612375,
+        "synthesis": "sarvam-websocket",
+        "fallback_reason": null,
+        "room_clock_ms": 6303.736083
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6356.789791
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 422.790791,
+        "room_clock_ms": 6357.57825
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 431.703583,
+        "room_clock_ms": 6735.430291
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.025459,
+        "room_clock_ms": 7056.459583
+      },
+      {
+        "event": "turn_interrupted",
+        "generation_id": 1,
+        "sample": 104960,
+        "onset_sample": 102400,
+        "confirmation_ms": 160.0,
+        "room_clock_ms": 7220.753583
+      },
+      {
+        "event": "turn_playback_cancelled",
+        "generation_id": 1,
+        "cancellation_ms": 0.154208,
+        "frames_submitted": 91,
+        "last_voice_submit_relative_ms": -5.524583,
+        "room_clock_ms": 7220.944458
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 108544,
+        "speech_end_sample": 108032,
+        "delay_ms": 32.0,
+        "room_clock_ms": 7442.777625
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "interrupted",
+        "frame_count": 91,
+        "room_clock_ms": 7616.306625
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 146944,
+        "speech_end_sample": 137216,
+        "delay_ms": 608.0,
+        "room_clock_ms": 9841.466708
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 148992,
+        "speech_end_sample": 137216,
+        "delay_ms": 736.0,
+        "room_clock_ms": 9990.351541
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 154624,
+        "speech_end_sample": 137216,
+        "delay_ms": 1088.0,
+        "room_clock_ms": 10332.460791
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 157696,
+        "speech_end_sample": 137216,
+        "delay_ms": 1280.0,
+        "room_clock_ms": 10538.188375
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 97600,
+        "end_sample": 155200,
+        "last_packet_end_sample": 158400,
+        "final_since_input_ms": 9979.90525,
+        "since_provider_speech_end_ms": 239.395042,
+        "room_clock_ms": 10660.467583
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 159744,
+        "speech_end_sample": 137216,
+        "delay_ms": 1408.0,
+        "room_clock_ms": 10660.6025
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 2,
+        "generation_id": 2,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 10660.678416
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 2,
+        "generation_id": 2,
+        "travel_latency_ms": {
+          "extraction": 0.94325,
+          "entity_resolution": 0.0,
+          "dialogue": 0.735709,
+          "tool": 0.648625
+        },
+        "speech_end_sample": 137216,
+        "decision_sample": 159744,
+        "room_clock_ms": 10663.884166,
+        "travel_stage_room_clock_ms": {
+          "extraction_start": 10660.84925,
+          "extraction_complete": 10661.793333,
+          "dialogue_start": 10661.7945,
+          "dialogue_complete": 10662.528625,
+          "tool_start": 10662.617625,
+          "tool_complete": 10663.208458
+        }
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 2,
+        "generation_id": 2,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 323,
+        "duration_ms": 0.2296250022482127,
+        "room_clock_ms": 10664.146166
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 10664.157708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 11149.134916
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 2,
+        "generation_id": 2,
+        "request_ms": 484.973792,
+        "synthesis": "sarvam-websocket",
+        "fallback_reason": null,
+        "room_clock_ms": 11149.145041
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 11254.536333
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 2,
+        "generation_id": 2,
+        "response_ms": 591.01325,
+        "room_clock_ms": 11254.888833
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 480.895792,
+        "room_clock_ms": 11630.04
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 321.310916,
+        "room_clock_ms": 11951.346958
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2560.272167,
+        "room_clock_ms": 14511.647416
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 57600,
+        "gap_ms": 2558.897417,
+        "room_clock_ms": 17070.510708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 1200.18775,
+        "room_clock_ms": 18270.722791
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 419.90075,
+        "room_clock_ms": 18690.618458
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 320.709916,
+        "room_clock_ms": 19011.32175
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2560.268792,
+        "room_clock_ms": 21571.599125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 80640,
+        "gap_ms": 2558.987792,
+        "room_clock_ms": 24130.573041
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 1680.121625,
+        "room_clock_ms": 25810.695083
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 421.436541,
+        "room_clock_ms": 26232.130333
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 320.0675,
+        "room_clock_ms": 26552.200791
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 69120,
+        "gap_ms": 2558.281917,
+        "room_clock_ms": 29110.487
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 2,
+        "generation_id": 2,
+        "duration_ms": 19886.766417,
+        "audio_seconds": 19.34,
+        "chunks": 14,
+        "realtime_factor": 1.028271272854188,
+        "room_clock_ms": 30550.970375
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 2,
+        "generation_id": 2,
+        "frame_count": 1934,
+        "room_clock_ms": 30595.110958
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 2,
+        "generation_id": 2,
+        "status": "complete",
+        "frame_count": 1934,
+        "room_clock_ms": 30648.597833
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 30.1,
+        "billed_session_seconds": null,
+        "room_clock_ms": 30909.704541
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights from Bunder Airport to Delhi Airport tomorrow.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      },
+      {
+        "turn": 2,
+        "transcript": "Actually, 3 passengers, please.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 3,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "Find flights from Bunder Airport to Delhi Airport tomorrow.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 2,919 for 1 passenger. (interrupted)",
+      "Actually, 3 passengers, please.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 8,757 for 3 passengers."
+    ]
+  },
+  "general-llm": {
+    "pass_checks": false,
+    "failure": "AssertionError",
+    "visible_conversation": [
+      "However,Could you repeat the complete request?"
+    ],
+    "browser_pcm": [
+      {
+        "first_ms": 7779.5999999940395,
+        "last_ms": 9399.20000000298,
+        "max_rms": 0.21885264900421952
+      }
+    ],
+    "events": {
+      "backend_connected": 1,
+      "browser_connected": 1,
+      "browser_capture": 1,
+      "browser_webrtc": 2,
+      "preprocessing_mode": 1,
+      "first_frame": 1,
+      "frame": 835,
+      "first_pcm_output": 1,
+      "vad_probability": 260,
+      "asr_connected": 1,
+      "asr_audio_send": 84,
+      "worker_wait": 9,
+      "audio_input_levels": 8,
+      "preprocessing_latency": 9,
+      "frame_rate": 8,
+      "delivery_gaps": 9,
+      "turn_speech_start": 1,
+      "speech_start": 1,
+      "speech_activity": 39,
+      "turn_decision": 5,
+      "speech_end": 1,
+      "asr_transcript": 3,
+      "turn_stable_partial": 1,
+      "turn_committed": 1,
+      "voice_response_started": 1,
+      "voice_text_ready": 1,
+      "voice_tts_request": 1,
+      "backend_webrtc": 4,
+      "voice_tts_chunk": 3,
+      "voice_tts_first_audio": 1,
+      "voice_track_published": 1,
+      "voice_first_frame_accepted": 1,
+      "asr_provider_speech_end": 1,
+      "turn_transcript_late": 1,
+      "voice_tts_complete": 1,
+      "voice_local_playout_drained": 1,
+      "voice_response_retired": 1,
+      "browser_disconnected": 1,
+      "vad_track_end": 1,
+      "asr_finalize_request": 1,
+      "asr_session_end": 1,
+      "asr_audio_accounting": 1,
+      "preprocessing_end": 1
+    },
+    "errors": []
+  }
+}

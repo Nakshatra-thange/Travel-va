@@ -80,7 +80,7 @@ class SpeechService:
                                   interrupted if self.travel else on_interrupt)
             self.turns[room] = manager
             if self.travel:
-                self.travel.open(room, on_travel_result)
+                self.travel.open(room, on_travel_result, emit)
 
     def close_room(self, room):
         self.feeds.pop(room, None)
@@ -112,6 +112,8 @@ class SpeechService:
         manager = self.turns.get(room)
         if manager and key not in self.detectors and key not in self.streams:
             manager.attach(track)
+            if self.travel:
+                self.travel.invalidate_draft(room, manager.generation)
             feed = TranscriptFeed()
             self.feeds[room] = (feed, emit)
 
@@ -121,6 +123,8 @@ class SpeechService:
             feed.publish(event)
             if manager:
                 manager.accept(track, event)
+                if self.travel and event.kind == "partial" and manager.transcript.partial:
+                    self.travel.invalidate_draft(room, manager.generation, manager.transcript.partial.raw)
 
         def metric(event, **fields):
             emit(event, track_sid=track, **fields)
@@ -140,8 +144,15 @@ class SpeechService:
                 def window_ready(window):
                     previous = manager.generation
                     manager.observe(track, window)
-                    if manager.generation != previous and (handler := self.generation_handlers.get(room)):
-                        handler(manager.generation)
+                    if manager.generation != previous:
+                        if self.travel:
+                            self.travel.invalidate_draft(room, manager.generation)
+                        if handler := self.generation_handlers.get(room):
+                            handler(manager.generation)
+                    if stable := manager.take_stable_partial():
+                        if self.travel:
+                            generation = manager.generation
+                            self.travel.stage(room, generation, stable, lambda: manager.is_current(generation))
                     if gate:
                         gate.observe(window)
 
@@ -155,6 +166,8 @@ class SpeechService:
         manager = self.turns.get(room)
         if manager and manager.track == track:
             manager.detach(track)
+            if self.travel:
+                self.travel.invalidate_draft(room, manager.generation)
         await asyncio.gather(*(item.close() for item in (stream, detector) if item is not None))
         gate = self.turn_gates.pop((room, track), None)
         if gate:

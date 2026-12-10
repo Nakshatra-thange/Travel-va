@@ -160,6 +160,7 @@ class TurnManager:
         self.sample = self.floor = 0
         self.probability = self.prediction = None
         self.last_decision = None
+        self.stable_revision = None
         self.candidate = self.start = self.end = self.resume_sample = None
         self.voiced_samples = 0
         self.transcript = TranscriptAccumulator()
@@ -283,8 +284,22 @@ class TurnManager:
             return
         self.candidate = None
         if self.start is not None:
+            if self.state == State.USER_SPEAKING:
+                self.emit("turn_vad_speech_end", generation_id=self.generation,
+                          sample=self.sample, speech_end_sample=self.end)
             self.state = State.POSSIBLE_END
             self.decide()
+
+    def take_stable_partial(self):
+        revision = self.transcript.revision_sample
+        key = (self.generation, revision)
+        if (self.start is None or self.transcript.partial is None or revision is None
+                or self.sample - revision < 3200 or key == self.stable_revision):
+            return None
+        self.stable_revision = key
+        self.emit("turn_stable_partial", generation_id=self.generation, sample=self.sample,
+                  revision_sample=revision, speech_end_candidate_sample=self.end)
+        return self.transcript.partial.raw
 
     def prediction_is_current(self, track, anchor):
         return (self.track == track and self.state == State.POSSIBLE_END
@@ -358,7 +373,7 @@ class TurnManager:
         delay = (self.sample - self.end) / SAMPLES_PER_MS
         self.last_decision = Decision(action, reason, self.sample, delay)
         self.emit("turn_decision", turn_id=self.turn_id, generation_id=self.generation, action=action,
-                  reason=reason, sample=self.sample, delay_ms=delay)
+                  reason=reason, sample=self.sample, speech_end_sample=self.end, delay_ms=delay)
 
     def retire(self):
         self.floor = self.sample

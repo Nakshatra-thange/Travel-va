@@ -304,3 +304,9 @@ node --test
 ```
 
 The final command uses headless Chrome and synthetic speech and makes paid Cloud requests. Add `--case barge-in` for only the interruption scenario. The local benchmark uses no APIs unless `--live` is passed. [Results and verification limits](docs/evaluation.md#phase-6-grounded-streaming-voice-agent)
+
+## Phase 7 latency and reliability
+
+Run the prototype with `.venv/bin/python -m transport.server --voice-agent`. The defaults use Sarvam provider-side VAD, fixed 600 ms conversational silence, an 1,800 ms transcript timeout and room-local TTS socket reuse. The browser still waits for **Listening** before the microphone-to-ASR path is ready.
+
+The local matched benchmark runs without API calls. The Cloud comparison and direct TTS timing commands use the existing credentials and synthetic speech. The results include fresh provider availability, regressions and the settings behind each run. [Phase 7 report and commands](docs/latency_optimization.md)

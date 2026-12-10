@@ -48,7 +48,7 @@ async def local_only(request, handler):
 
 
 def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
-               session_factory=Session, on_audio=None, speech=None, voice_factory=None):
+               session_factory=Session, on_audio=None, speech=None, voice_factory=None, preconnect_tts=False):
     if simulated_agent and (speech is None or speech.turn_settings is None):
         raise ValueError("Simulated playback requires conversational turns")
     if voice_factory and (not speech or not speech.travel or not speech.turn_settings or simulated_agent):
@@ -116,6 +116,7 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
         if speech is not None:
             if voice_factory:
                 session.voice_agent = voice_factory(speech.travel.registry)
+                session.preconnect_tts = preconnect_tts
                 speech.open_room(name, session.emit, on_commit=session.voice_turn_committed,
                                  on_interrupt=session.interrupt_response, on_travel_result=session.schedule_voice, agent_snapshot=session.voice_agent.snapshot,
                                  on_generation=session.voice_generation_changed)
@@ -201,6 +202,7 @@ def main():
     parser.add_argument("--endpointing", choices=("off", "fixed", "adaptive", "smart-turn"), default="off")
     parser.add_argument("--smart-turn-model", type=Path)
     parser.add_argument("--fixed-silence-ms", type=int, choices=(200, 400, 600, 800), default=600)
+    parser.add_argument("--turn-timeout-ms", type=int, default=1800)
     parser.add_argument("--interrupt-ms", type=int, default=160)
     parser.add_argument("--interrupt-probability", type=float, default=.75)
     parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
@@ -208,6 +210,11 @@ def main():
     parser.add_argument("--response-language", choices=("auto", "en", "hi", "hinglish"), default="auto")
     parser.add_argument("--no-llm", action="store_true", help="Skip the optional hosted general-question classifier")
     parser.add_argument("--experimental-phonetics", action="store_true")
+    parser.add_argument("--experimental-asr-vad-ms", type=int, choices=(800, 1000),
+                        help="Experimental Sarvam server VAD silence override")
+    parser.add_argument("--speculate-search", action="store_true",
+                        help="Prepare optional speculative read-only travel searches")
+    parser.add_argument("--preconnect-tts", action="store_true", help="Open a TTS socket when the LiveKit room connects")
     parser.add_argument("--no-local-tts-fallback", action="store_true")
     parser.add_argument("--travel-intelligence", action="store_true", help="Enable the local simulated travel tools")
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
@@ -226,13 +233,17 @@ def main():
         parser.error("Conversational turns require Sarvam with the frozen configuration and keyterms off")
     if args.travel_intelligence and (args.endpointing != "fixed" or args.fixed_silence_ms != 600):
         parser.error("--travel-intelligence requires fixed 600 ms endpointing")
+    if args.speculate_search and not args.travel_intelligence:
+        parser.error("--speculate-search requires travel intelligence")
+    if args.experimental_asr_vad_ms and args.asr_provider != "sarvam":
+        parser.error("--experimental-asr-vad-ms requires Sarvam")
     if args.simulate_agent and args.endpointing == "off":
         parser.error("--simulate-agent requires conversational endpointing")
     from perception.turns import TurnSettings
     turns = None
     if args.endpointing != "off":
         try:
-            turns = TurnSettings(args.endpointing, args.fixed_silence_ms,
+            turns = TurnSettings(args.endpointing, args.fixed_silence_ms, timeout_ms=args.turn_timeout_ms,
                                  interrupt_ms=args.interrupt_ms, interrupt_probability=args.interrupt_probability)
         except ValueError as error:
             parser.error(str(error))
@@ -246,13 +257,14 @@ def main():
     travel = None
     if args.travel_intelligence:
         from travel_intelligence.dialogue import LiveTravel
-        travel = LiveTravel(phonetic=args.experimental_phonetics)
+        travel = LiveTravel(phonetic=args.experimental_phonetics, speculate=args.speculate_search)
     speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
         if not key:
             parser.error("SARVAM_API_KEY is missing")
-        provider = SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else ())
+        provider = SarvamProvider(key, keyterms=keyterms() if args.travel_keyterms else (),
+                                  silence_duration_ms=args.experimental_asr_vad_ms)
     elif args.asr_provider == "assemblyai":
         env = {**dotenv_values(ROOT / ".env"), **os.environ}
         key = env.get("ASSEMBLYAI_API_KEY") or env.get("ASSEMBLY_API_KEY")
@@ -273,6 +285,8 @@ def main():
         parser.exit(2, f"{error}\n")
     if not (ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js").is_file():
         parser.exit(2, "Browser SDK missing. Run npm ci first.\n")
+    if args.preconnect_tts and not args.voice_agent:
+        parser.error("--preconnect-tts requires --voice-agent")
     voice_factory = None
     if args.voice_agent:
         from voice_agent.orchestrator import VoiceAgent
@@ -290,8 +304,9 @@ def main():
             return agent
 
     logging.getLogger("livekit").setLevel(logging.ERROR)
-    web.run_app(create_app(config, tone=args.test_tone, simulated_agent=args.simulate_agent, speech=speech, voice_factory=voice_factory), host="127.0.0.1", port=8080,
-                access_log=None, shutdown_timeout=5)
+    app = create_app(config, tone=args.test_tone, simulated_agent=args.simulate_agent,
+                     speech=speech, voice_factory=voice_factory, preconnect_tts=args.preconnect_tts)
+    web.run_app(app, host="127.0.0.1", port=8080, access_log=None, shutdown_timeout=5)
 
 
 if __name__ == "__main__":

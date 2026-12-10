@@ -209,18 +209,10 @@ def check(case, browser, rows, fixture_ends):
                     and row["generation_id"] == cancel["generation_id"]]
         assert retired["status"] == "interrupted" and retired["frame_count"] == cancel["frames_submitted"]
         assert cancel["last_voice_submit_relative_ms"] <= 0
-    names = ("turn_decision", "turn_committed", "asr_transcript", "voice_response_started", "voice_text_ready",
-             "voice_llm_complete", "voice_tts_request", "voice_tts_first_audio", "voice_tts_chunk",
-             "voice_tts_complete", "voice_track_published", "voice_first_frame_accepted",
-             "voice_local_playout_drained", "voice_response_retired", "turn_interrupted",
-             "turn_playback_cancelled", "asr_session_end")
-    anchor = rows[0]["monotonic_ns"]
-    events = [{k: v for k, v in row.items() if k not in ("room", "utc", "monotonic_ns", "track_sid", "travel_stage_clock_ns")}
-              | {"room_clock_ms": (row["monotonic_ns"]-anchor)/1e6}
-              | ({"travel_stage_room_clock_ms": {k:(v-anchor)/1e6 for k,v in row["travel_stage_clock_ns"].items()}}
-                 if "travel_stage_clock_ns" in row else {})
-              for row in rows if row["event"] in names and (
-                  row["event"] != "asr_transcript" or row.get("kind") == "final")]
+    retired = [row["status"] for row in rows if row["event"] == "voice_response_retired"]
+    expected = ["interrupted", "complete"] if case == "barge-in" else ["complete"] * len(SCENARIOS[case])
+    assert retired == expected
+    events = timing_events(rows)
     return dict(pass_checks=True, fixture_source="Bulbul v4 Flash" if case == "hindi-flight" else "eSpeak NG", browser_pcm=browser["decoded"], injected=browser["injections"],
                 fixture_speech_end_ms=fixture_ends, events=events,
                 responses=[dict(turn=int(key), transcript=value["committed_transcript"],
@@ -230,11 +222,30 @@ def check(case, browser, rows, fixture_ends):
                 visible_conversation=browser["progress"])
 
 
-async def run(directory, cases):
+def timing_events(rows):
+    if not rows:
+        return []
+    names = ("turn_decision", "turn_committed", "asr_transcript", "voice_response_started", "voice_text_ready",
+             "voice_llm_complete", "voice_tts_request", "voice_tts_first_audio", "voice_tts_chunk",
+             "voice_tts_complete", "voice_track_published", "voice_first_frame_accepted",
+             "voice_local_playout_drained", "voice_response_retired", "turn_interrupted",
+             "turn_playback_cancelled", "asr_session_end", "asr_audio_send", "asr_provider_speech_end",
+             "asr_finalize_request", "turn_stable_partial", "turn_vad_speech_end",
+             "travel_speculation_issued", "travel_speculation_outcome", "voice_llm_request", "turn_transcript_late", "speech_end", "voice_response_error", "voice_tts_preconnected", "voice_tts_preconnect_failed", "asr_audio_accounting", "vad_track_end", "worker_wait")
+    anchor = rows[0]["monotonic_ns"]
+    return [{k: v for k, v in row.items() if k not in ("room", "utc", "monotonic_ns", "track_sid", "travel_stage_clock_ns")}
+              | {"room_clock_ms": (row["monotonic_ns"]-anchor)/1e6}
+              | ({"travel_stage_room_clock_ms": {k:(v-anchor)/1e6 for k,v in row["travel_stage_clock_ns"].items()}}
+                 if "travel_stage_clock_ns" in row else {})
+              for row in rows if row["event"] in names and (
+                  row["event"] != "asr_transcript" or row.get("kind") == "final")]
+
+
+async def run(directory, cases, silence_ms=None, speculate=False, turn_timeout_ms=1800, preconnect_tts=False):
     env = {**dotenv_values(ROOT/".env"), **os.environ}
-    asr = SarvamProvider(env["SARVAM_API_KEY"])
+    asr = SarvamProvider(env["SARVAM_API_KEY"], silence_duration_ms=silence_ms)
     planner = OpenRouterPlanner(env["OPENROUTER_API_KEY"]) if env.get("OPENROUTER_API_KEY") else None
-    speech = SpeechService(asr, load_model(), turns=TurnSettings("fixed", 600), travel=LiveTravel())
+    speech = SpeechService(asr, load_model(), turns=TurnSettings("fixed", 600, timeout_ms=turn_timeout_ms), travel=LiveTravel(speculate=speculate))
     metrics_path = directory / "metrics.jsonl"
 
     @web.middleware
@@ -248,7 +259,7 @@ async def run(directory, cases):
     original_middleware = server.local_only
     server.local_only = loopback
     try:
-        app = server.create_app(Config.load(), speech=speech, metrics_path=metrics_path,
+        app = server.create_app(Config.load(), speech=speech, metrics_path=metrics_path, preconnect_tts=preconnect_tts,
                                 voice_factory=lambda registry: VoiceAgent(registry, SarvamSynthesizer(env["SARVAM_API_KEY"]), planner))
     finally:
         server.local_only = original_middleware
@@ -332,7 +343,8 @@ async def run(directory, cases):
                 fail = type(error).__name__
         out[case] = dict(pass_checks=False, failure=fail, visible_conversation=browser["progress"],
                          browser_pcm=browser["decoded"],
-                         events=dict(Counter(row["event"] for row in matches)),
+                         events=timing_events(matches), event_counts=dict(Counter(row["event"] for row in matches)),
+                         fixture_speech_end_ms=ends[i], injected=browser["injections"],
                          errors=[{k: row[k] for k in ("event","reason","error_type") if k in row}
                                  for row in matches if row["event"].endswith("_error")])
     return out
@@ -341,11 +353,16 @@ async def run(directory, cases):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", action="append", choices=tuple(SCENARIOS))
+    parser.add_argument("--asr-vad-ms", type=int, choices=(800, 1000))
+    parser.add_argument("--speculate-search", action="store_true")
+    parser.add_argument("--turn-timeout-ms", type=int, default=1800)
+    parser.add_argument("--preconnect-tts", action="store_true")
     parser.add_argument("--output", type=Path, default=Path("evaluation/results/phase6-cloud.json"))
     args = parser.parse_args()
     logging.getLogger("livekit").setLevel(logging.CRITICAL)
     with tempfile.TemporaryDirectory(prefix="voice-a-agent-") as temp:
-        result = asyncio.run(run(Path(temp), args.case or list(SCENARIOS)))
+        result = asyncio.run(run(Path(temp), args.case or list(SCENARIOS), args.asr_vad_ms, args.speculate_search,
+                                 args.turn_timeout_ms, args.preconnect_tts))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
     raise SystemExit(any(not row["pass_checks"] for row in result.values()))

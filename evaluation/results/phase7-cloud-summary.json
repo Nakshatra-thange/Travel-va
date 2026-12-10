@@ -1,0 +1,1192 @@
+{
+  "arms": {
+    "baseline": {
+      "passed": 3,
+      "scenarios": {
+        "english-flight": true,
+        "hindi-flight": false,
+        "missing-origin": true,
+        "correction": false,
+        "barge-in": true,
+        "general-llm": false
+      },
+      "response_status": {
+        "complete": 3,
+        "interrupted": 1
+      },
+      "eot_reasons": {
+        "fixed_silence": 4
+      },
+      "latency_ms": {
+        "vad_sample_end_to_commit": {
+          "n": 4,
+          "p50": 1424.0,
+          "p95": 1521.6,
+          "p99": 1533.12
+        },
+        "asr_final_to_commit": {
+          "n": 4,
+          "p50": 0.22535400000015215,
+          "p95": 0.3845044499995765,
+          "p99": 0.3958344899994972
+        },
+        "response_text": {
+          "n": 4,
+          "p50": 0.24791650503175333,
+          "p95": 0.7859481513150965,
+          "p99": 0.8593232303974218
+        },
+        "tts_request_to_pcm": {
+          "n": 4,
+          "p50": 466.809688,
+          "p95": 1533.6990107499996,
+          "p99": 1681.7543357499997
+        },
+        "tts_stream_complete_with_playback": {
+          "n": 3,
+          "p50": 19886.766417,
+          "p95": 20673.448542,
+          "p99": 20743.375842
+        },
+        "extraction": {
+          "n": 4,
+          "p50": 3.0869375000000003,
+          "p95": 4.9596205499999995,
+          "p99": 4.99089051
+        },
+        "entity_resolution": {
+          "n": 4,
+          "p50": 0.0602495,
+          "p95": 2.340231149999999,
+          "p99": 2.6595462299999992
+        },
+        "dialogue": {
+          "n": 4,
+          "p50": 1.1718124999999997,
+          "p95": 1.3847981999999999,
+          "p99": 1.3914932399999997
+        },
+        "tool": {
+          "n": 4,
+          "p50": 0.6491875,
+          "p95": 0.9141356999999999,
+          "p99": 0.9514607399999999
+        },
+        "first_tts_pcm_to_published_track": {
+          "n": 4,
+          "p50": 68.0454165000001,
+          "p95": 101.07632945000013,
+          "p99": 104.52829949000022
+        },
+        "fixture_end_to_decoded": {
+          "n": 4,
+          "p50": 2566.46875,
+          "p95": 3772.0789583404858,
+          "p99": 3929.562458341916
+        },
+        "barge_confirmation": {
+          "n": 1,
+          "p50": 160.0,
+          "p95": 160.0,
+          "p99": 160.0
+        },
+        "server_queue_clear": {
+          "n": 1,
+          "p50": 0.154208,
+          "p95": 0.154208,
+          "p99": 0.154208
+        }
+      },
+      "costs": {
+        "reported_asr_seconds": 64.9,
+        "asr_sessions_with_usage": 3.0,
+        "rendered_tts_characters_estimate": 978.0,
+        "estimated_sarvam_asr_inr": 0.5300166666666667,
+        "estimated_sarvam_tts_inr": 1.956
+      }
+    },
+    "experimental": {
+      "passed": 4,
+      "scenarios": {
+        "english-flight": false,
+        "hindi-flight": true,
+        "missing-origin": true,
+        "correction": false,
+        "barge-in": true,
+        "general-llm": true
+      },
+      "response_status": {
+        "error": 1,
+        "complete": 4,
+        "interrupted": 1
+      },
+      "eot_reasons": {
+        "fixed_silence": 6
+      },
+      "latency_ms": {
+        "vad_sample_end_to_commit": {
+          "n": 5,
+          "p50": 1344.0,
+          "p95": 1555.2,
+          "p99": 1565.44
+        },
+        "asr_final_to_commit": {
+          "n": 5,
+          "p50": 0.2382080000006681,
+          "p95": 0.5132994000003236,
+          "p99": 0.5460926800003654
+        },
+        "speech_packet_submission_to_commit": {
+          "n": 5,
+          "p50": 1261.9626250000001,
+          "p95": 1376.0596250000003,
+          "p99": 1377.1418250000004
+        },
+        "asr_queue_wait": {
+          "n": 825,
+          "p50": 108.326542,
+          "p95": 143.2241666,
+          "p99": 144.37102399999998
+        },
+        "asr_socket_submission": {
+          "n": 825,
+          "p50": 0.29,
+          "p95": 0.5383168,
+          "p99": 0.86802992
+        },
+        "response_text": {
+          "n": 5,
+          "p50": 0.2876670041587204,
+          "p95": 1379.817257999093,
+          "p99": 1655.7038179977098
+        },
+        "tts_request_to_pcm": {
+          "n": 5,
+          "p50": 434.556083,
+          "p95": 706.2733416,
+          "p99": 706.90196832
+        },
+        "tts_stream_complete_with_playback": {
+          "n": 4,
+          "p50": 12233.251978999999,
+          "p95": 26344.9315607,
+          "p99": 27155.886045739997
+        },
+        "extraction": {
+          "n": 5,
+          "p50": 0.946292,
+          "p95": 2.7322413999999995,
+          "p99": 3.0743146799999996
+        },
+        "entity_resolution": {
+          "n": 5,
+          "p50": 0.080209,
+          "p95": 0.1019832,
+          "p99": 0.10219663999999999
+        },
+        "dialogue": {
+          "n": 5,
+          "p50": 0.969041,
+          "p95": 1.0556996,
+          "p99": 1.0589063200000002
+        },
+        "tool": {
+          "n": 5,
+          "p50": 0.338625,
+          "p95": 0.8588412,
+          "p99": 0.91510104
+        },
+        "first_tts_pcm_to_published_track": {
+          "n": 5,
+          "p50": 59.36387500000092,
+          "p95": 88.15061700000005,
+          "p99": 92.001057
+        },
+        "fixture_end_to_decoded": {
+          "n": 5,
+          "p50": 2444.933333342274,
+          "p95": 4350.599166662494,
+          "p99": 4434.34983332773
+        },
+        "barge_confirmation": {
+          "n": 1,
+          "p50": 160.0,
+          "p95": 160.0,
+          "p99": 160.0
+        },
+        "server_queue_clear": {
+          "n": 1,
+          "p50": 0.054625,
+          "p95": 0.054625,
+          "p99": 0.054625
+        },
+        "llm_first_token": {
+          "n": 1,
+          "p50": 1502.8720420086756,
+          "p95": 1502.8720420086756,
+          "p99": 1502.8720420086756
+        },
+        "llm_complete": {
+          "n": 1,
+          "p50": 1723.924125006306,
+          "p95": 1723.924125006306,
+          "p99": 1723.924125006306
+        }
+      },
+      "costs": {
+        "reported_asr_seconds": 108.82000000000001,
+        "asr_sessions_with_usage": 5.0,
+        "rendered_tts_characters_estimate": 1301.0,
+        "reported_openrouter_usd": 8.7e-06,
+        "estimated_sarvam_asr_inr": 0.8886966666666667,
+        "estimated_sarvam_tts_inr": 2.602
+      }
+    },
+    "reliability": {
+      "passed": 4,
+      "scenarios": {
+        "english-flight": true,
+        "hindi-flight": false,
+        "missing-origin": true,
+        "correction": true,
+        "barge-in": false,
+        "general-llm": true
+      },
+      "response_status": {
+        "complete": 8
+      },
+      "eot_reasons": {
+        "fixed_silence": 7,
+        "timeout_without_resumed_segment": 1
+      },
+      "latency_ms": {
+        "vad_sample_end_to_commit": {
+          "n": 5,
+          "p50": 1440.0,
+          "p95": 1644.8,
+          "p99": 1685.76
+        },
+        "asr_final_to_commit": {
+          "n": 5,
+          "p50": 0.17258399999991525,
+          "p95": 0.3772751999998945,
+          "p99": 0.41698863999979946
+        },
+        "speech_packet_submission_to_commit": {
+          "n": 5,
+          "p50": 1401.368125,
+          "p95": 1416.6734418,
+          "p99": 1417.63278836
+        },
+        "asr_queue_wait": {
+          "n": 916,
+          "p50": 0.08775,
+          "p95": 248.8014275,
+          "p99": 250.4759688
+        },
+        "asr_socket_submission": {
+          "n": 916,
+          "p50": 0.29152100000000003,
+          "p95": 0.5434585,
+          "p99": 0.8523938000000011
+        },
+        "response_text": {
+          "n": 5,
+          "p50": 0.3754170029424131,
+          "p95": 1219.0293755993478,
+          "p99": 1462.6618423179025
+        },
+        "tts_request_to_pcm": {
+          "n": 5,
+          "p50": 170.590834,
+          "p95": 192.9005752,
+          "p99": 196.48664864
+        },
+        "tts_stream_complete_with_playback": {
+          "n": 5,
+          "p50": 19357.409125,
+          "p95": 20730.7448164,
+          "p99": 20906.43742968
+        },
+        "extraction": {
+          "n": 5,
+          "p50": 2.235417,
+          "p95": 15.0877916,
+          "p99": 16.35115832
+        },
+        "entity_resolution": {
+          "n": 5,
+          "p50": 0.041583,
+          "p95": 0.0749256,
+          "p99": 0.07585232
+        },
+        "dialogue": {
+          "n": 5,
+          "p50": 0.829374,
+          "p95": 2.6991832,
+          "p99": 3.00613664
+        },
+        "tool": {
+          "n": 5,
+          "p50": 0.464792,
+          "p95": 0.9655414,
+          "p99": 1.00177468
+        },
+        "first_tts_pcm_to_published_track": {
+          "n": 5,
+          "p50": 61.70041599999968,
+          "p95": 75.39225000000042,
+          "p99": 76.8876500000005
+        },
+        "fixture_end_to_decoded": {
+          "n": 5,
+          "p50": 2195.0708333303533,
+          "p95": 3706.563333334525,
+          "p99": 4007.862666666905
+        },
+        "llm_first_token": {
+          "n": 1,
+          "p50": 1292.7765829954296,
+          "p95": 1292.7765829954296,
+          "p99": 1292.7765829954296
+        },
+        "llm_complete": {
+          "n": 1,
+          "p50": 1523.0123749934137,
+          "p95": 1523.0123749934137,
+          "p99": 1523.0123749934137
+        }
+      },
+      "costs": {
+        "reported_asr_seconds": 120.28999999999999,
+        "asr_sessions_with_usage": 6.0,
+        "rendered_tts_characters_estimate": 1133.0,
+        "reported_openrouter_usd": 8.7e-06,
+        "estimated_sarvam_asr_inr": 0.9823683333333333,
+        "estimated_sarvam_tts_inr": 2.266
+      }
+    },
+    "preconnect": {
+      "passed": 2,
+      "scenarios": {
+        "english-flight": true,
+        "missing-origin": false,
+        "barge-in": true
+      },
+      "response_status": {
+        "complete": 3,
+        "interrupted": 1
+      },
+      "eot_reasons": {
+        "fixed_silence": 3,
+        "timeout_without_resumed_segment": 1
+      },
+      "latency_ms": {
+        "vad_sample_end_to_commit": {
+          "n": 3,
+          "p50": 1536.0,
+          "p95": 1593.6,
+          "p99": 1598.72
+        },
+        "asr_final_to_commit": {
+          "n": 3,
+          "p50": 0.33100000000013097,
+          "p95": 0.3382746999998744,
+          "p99": 0.33892133999985163
+        },
+        "speech_packet_submission_to_commit": {
+          "n": 3,
+          "p50": 1420.3980410000004,
+          "p95": 1455.4289291,
+          "p99": 1458.54278582
+        },
+        "asr_queue_wait": {
+          "n": 637,
+          "p50": 118.174583,
+          "p95": 129.81624979999998,
+          "p99": 130.58865688
+        },
+        "asr_socket_submission": {
+          "n": 637,
+          "p50": 0.308125,
+          "p95": 0.5485579999999994,
+          "p99": 0.9107232399999992
+        },
+        "response_text": {
+          "n": 3,
+          "p50": 0.30495799728669226,
+          "p95": 0.9834463940933346,
+          "p99": 1.0437564738094807
+        },
+        "tts_request_to_pcm": {
+          "n": 3,
+          "p50": 214.180416,
+          "p95": 2021.9399162999998,
+          "p99": 2182.62964966
+        },
+        "tts_stream_complete_with_playback": {
+          "n": 2,
+          "p50": 23017.726583,
+          "p95": 26020.105433,
+          "p99": 26286.983553000002
+        },
+        "extraction": {
+          "n": 3,
+          "p50": 3.489667,
+          "p95": 8.679742000000001,
+          "p99": 9.141082
+        },
+        "entity_resolution": {
+          "n": 3,
+          "p50": 0.0685,
+          "p95": 0.3349756,
+          "p99": 0.35866232000000003
+        },
+        "dialogue": {
+          "n": 3,
+          "p50": 0.916625,
+          "p95": 5.328049699999999,
+          "p99": 5.720176339999999
+        },
+        "tool": {
+          "n": 3,
+          "p50": 0.518375,
+          "p95": 1.3234619,
+          "p99": 1.39502518
+        },
+        "first_tts_pcm_to_published_track": {
+          "n": 3,
+          "p50": 65.08316599999944,
+          "p95": 131.36497909999989,
+          "p99": 137.25669581999992
+        },
+        "fixture_end_to_decoded": {
+          "n": 3,
+          "p50": 2739.066666657726,
+          "p95": 6349.780416668455,
+          "p99": 6670.732750002742
+        },
+        "barge_confirmation": {
+          "n": 1,
+          "p50": 160.0,
+          "p95": 160.0,
+          "p99": 160.0
+        },
+        "server_queue_clear": {
+          "n": 1,
+          "p50": 0.066459,
+          "p95": 0.066459,
+          "p99": 0.066459
+        }
+      },
+      "costs": {
+        "reported_asr_seconds": 79.96000000000001,
+        "asr_sessions_with_usage": 3.0,
+        "rendered_tts_characters_estimate": 989.0,
+        "estimated_sarvam_asr_inr": 0.6530066666666667,
+        "estimated_sarvam_tts_inr": 1.978
+      }
+    }
+  },
+  "baseline_pairs": {
+    "experimental": {
+      "cases": [
+        "barge-in",
+        "missing-origin"
+      ],
+      "before": {
+        "passed": 2,
+        "scenarios": {
+          "missing-origin": true,
+          "barge-in": true
+        },
+        "response_status": {
+          "complete": 2,
+          "interrupted": 1
+        },
+        "eot_reasons": {
+          "fixed_silence": 3
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 3,
+            "p50": 1408.0,
+            "p95": 1523.2,
+            "p99": 1533.44
+          },
+          "asr_final_to_commit": {
+            "n": 3,
+            "p50": 0.30425000000013824,
+            "p95": 0.3892252999995435,
+            "p99": 0.39677865999949063
+          },
+          "response_text": {
+            "n": 3,
+            "p50": 0.2296250022482127,
+            "p95": 0.26254970725858584,
+            "p99": 0.26547634770395234
+          },
+          "tts_request_to_pcm": {
+            "n": 3,
+            "p50": 484.973792,
+            "p95": 1595.3887295,
+            "p99": 1694.0922795
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 11630.883021,
+            "p95": 19061.1780774,
+            "p99": 19721.64874908
+          },
+          "extraction": {
+            "n": 3,
+            "p50": 1.43575,
+            "p95": 4.642412199999999,
+            "p99": 4.927448839999999
+          },
+          "entity_resolution": {
+            "n": 3,
+            "p50": 0.078416,
+            "p95": 2.4732790999999996,
+            "p99": 2.6861558199999997
+          },
+          "dialogue": {
+            "n": 3,
+            "p50": 1.0062499999999999,
+            "p95": 1.3042624999999997,
+            "p99": 1.3307524999999998
+          },
+          "tool": {
+            "n": 3,
+            "p50": 0.648625,
+            "p95": 0.9295753,
+            "p99": 0.9545486599999999
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 3,
+            "p50": 76.62487499999952,
+            "p95": 102.51465030000017,
+            "p99": 104.81596366000024
+          },
+          "fixture_end_to_decoded": {
+            "n": 3,
+            "p50": 2656.5708333303533,
+            "p95": 3837.697083341082,
+            "p99": 3942.6860833420355
+          },
+          "barge_confirmation": {
+            "n": 1,
+            "p50": 160.0,
+            "p95": 160.0,
+            "p99": 160.0
+          },
+          "server_queue_clear": {
+            "n": 1,
+            "p50": 0.154208,
+            "p95": 0.154208,
+            "p99": 0.154208
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 38.08,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 664.0,
+          "estimated_sarvam_asr_inr": 0.31098666666666663,
+          "estimated_sarvam_tts_inr": 1.328
+        }
+      },
+      "after": {
+        "passed": 2,
+        "scenarios": {
+          "missing-origin": true,
+          "barge-in": true
+        },
+        "response_status": {
+          "complete": 2,
+          "interrupted": 1
+        },
+        "eot_reasons": {
+          "fixed_silence": 3
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 3,
+            "p50": 1216.0,
+            "p95": 1331.2,
+            "p99": 1341.44
+          },
+          "asr_final_to_commit": {
+            "n": 3,
+            "p50": 0.2382080000006681,
+            "p95": 0.3382205000001704,
+            "p99": 0.34711050000012617
+          },
+          "speech_packet_submission_to_commit": {
+            "n": 3,
+            "p50": 1188.7747500000005,
+            "p95": 1254.6438375000002,
+            "p99": 1260.4988675000002
+          },
+          "asr_queue_wait": {
+            "n": 377,
+            "p50": 0.075333,
+            "p95": 0.17462499999999997,
+            "p99": 0.334548240000001
+          },
+          "asr_socket_submission": {
+            "n": 377,
+            "p50": 0.266875,
+            "p95": 0.5060493999999996,
+            "p99": 0.7261550000000004
+          },
+          "response_text": {
+            "n": 3,
+            "p50": 0.2715419977903366,
+            "p95": 0.3731664051883854,
+            "p99": 0.38219968584598973
+          },
+          "tts_request_to_pcm": {
+            "n": 3,
+            "p50": 369.07075,
+            "p95": 669.7242622,
+            "p99": 696.44901884
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 11428.2765625,
+            "p95": 19683.431218749996,
+            "p99": 20417.222743749997
+          },
+          "extraction": {
+            "n": 3,
+            "p50": 0.946292,
+            "p95": 1.0143167000000002,
+            "p99": 1.02036334
+          },
+          "entity_resolution": {
+            "n": 3,
+            "p50": 0.100916,
+            "p95": 0.10211659999999999,
+            "p99": 0.10222331999999999
+          },
+          "dialogue": {
+            "n": 3,
+            "p50": 0.9241250000000001,
+            "p95": 1.0461497000000002,
+            "p99": 1.0569963400000002
+          },
+          "tool": {
+            "n": 3,
+            "p50": 0.338625,
+            "p95": 0.8701118999999999,
+            "p99": 0.91735518
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 3,
+            "p50": 51.245458000001236,
+            "p95": 58.55203330000095,
+            "p99": 59.20150666000092
+          },
+          "fixture_end_to_decoded": {
+            "n": 3,
+            "p50": 2282.8666666696467,
+            "p95": 2428.7266666750115,
+            "p99": 2441.6920000088217
+          },
+          "barge_confirmation": {
+            "n": 1,
+            "p50": 160.0,
+            "p95": 160.0,
+            "p99": 160.0
+          },
+          "server_queue_clear": {
+            "n": 1,
+            "p50": 0.054625,
+            "p95": 0.054625,
+            "p99": 0.054625
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 37.61,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 664.0,
+          "estimated_sarvam_asr_inr": 0.3071483333333333,
+          "estimated_sarvam_tts_inr": 1.328
+        }
+      }
+    },
+    "reliability": {
+      "cases": [
+        "english-flight",
+        "missing-origin"
+      ],
+      "before": {
+        "passed": 2,
+        "scenarios": {
+          "english-flight": true,
+          "missing-origin": true
+        },
+        "response_status": {
+          "complete": 2
+        },
+        "eot_reasons": {
+          "fixed_silence": 2
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 2,
+            "p50": 1488.0,
+            "p95": 1531.2,
+            "p99": 1535.04
+          },
+          "asr_final_to_commit": {
+            "n": 2,
+            "p50": 0.27256249999982174,
+            "p95": 0.38605654999951183,
+            "p99": 0.3961449099994843
+          },
+          "response_text": {
+            "n": 2,
+            "p50": 0.49658350326353684,
+            "p95": 0.8395586504775565,
+            "p99": 0.8700453302299138
+          },
+          "tts_request_to_pcm": {
+            "n": 2,
+            "p50": 1083.7068755,
+            "p95": 1655.2620378499998,
+            "p99": 1706.0669411699998
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 12067.928646,
+            "p95": 19891.5647649,
+            "p99": 20586.99908658
+          },
+          "extraction": {
+            "n": 2,
+            "p50": 4.8684165,
+            "p95": 4.985678849999999,
+            "p99": 4.9961021699999995
+          },
+          "entity_resolution": {
+            "n": 2,
+            "p50": 0.0602495,
+            "p95": 0.07659935,
+            "p99": 0.07805267
+          },
+          "dialogue": {
+            "n": 2,
+            "p50": 1.1997084999999998,
+            "p95": 1.3738211499999997,
+            "p99": 1.3892978299999998
+          },
+          "tool": {
+            "n": 2,
+            "p50": 0.324875,
+            "p95": 0.6172625,
+            "p99": 0.6432525
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 2,
+            "p50": 68.0454165000001,
+            "p95": 75.76692914999958,
+            "p99": 76.45328582999953
+          },
+          "fixture_end_to_decoded": {
+            "n": 2,
+            "p50": 3222.6500000059605,
+            "p95": 3894.3050000086428,
+            "p99": 3954.007666675548
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 34.8,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 341.0,
+          "estimated_sarvam_asr_inr": 0.2842,
+          "estimated_sarvam_tts_inr": 0.682
+        }
+      },
+      "after": {
+        "passed": 2,
+        "scenarios": {
+          "english-flight": true,
+          "missing-origin": true
+        },
+        "response_status": {
+          "complete": 2
+        },
+        "eot_reasons": {
+          "fixed_silence": 2
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 2,
+            "p50": 1408.0,
+            "p95": 1436.8,
+            "p99": 1439.36
+          },
+          "asr_final_to_commit": {
+            "n": 2,
+            "p50": 0.13943700000027093,
+            "p95": 0.1747809000003599,
+            "p99": 0.1779225800003678
+          },
+          "speech_packet_submission_to_commit": {
+            "n": 2,
+            "p50": 1374.1311875000001,
+            "p95": 1413.49848125,
+            "p99": 1416.99779625
+          },
+          "asr_queue_wait": {
+            "n": 316,
+            "p50": 0.076,
+            "p95": 0.231271,
+            "p99": 0.6178813500000019
+          },
+          "asr_socket_submission": {
+            "n": 316,
+            "p50": 0.234771,
+            "p95": 0.49612525,
+            "p99": 0.7721937500000032
+          },
+          "response_text": {
+            "n": 2,
+            "p50": 0.4573545011226088,
+            "p95": 0.8260732560302131,
+            "p99": 0.8588482564664446
+          },
+          "tts_request_to_pcm": {
+            "n": 2,
+            "p50": 165.3726875,
+            "p95": 174.01045595000002,
+            "p99": 174.77825759
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 10552.187021,
+            "p95": 18476.886914599996,
+            "p99": 19181.30468292
+          },
+          "extraction": {
+            "n": 2,
+            "p50": 9.4512085,
+            "p95": 15.945420850000001,
+            "p99": 16.52268417
+          },
+          "entity_resolution": {
+            "n": 2,
+            "p50": 0.0559375,
+            "p95": 0.06885654999999999,
+            "p99": 0.07000490999999999
+          },
+          "dialogue": {
+            "n": 2,
+            "p50": 1.7921875,
+            "p95": 2.95380625,
+            "p99": 3.05706125
+          },
+          "tool": {
+            "n": 2,
+            "p50": 0.5054165,
+            "p95": 0.9602913500000001,
+            "p99": 1.00072467
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 2,
+            "p50": 69.4809580000001,
+            "p95": 76.48344580000048,
+            "p99": 77.10588916000052
+          },
+          "fixture_end_to_decoded": {
+            "n": 2,
+            "p50": 2165.2000000029802,
+            "p95": 2196.5800000056624,
+            "p99": 2199.369333339234
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 31.51,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 341.0,
+          "estimated_sarvam_asr_inr": 0.2573316666666667,
+          "estimated_sarvam_tts_inr": 0.682
+        }
+      }
+    },
+    "preconnect": {
+      "cases": [
+        "barge-in",
+        "english-flight"
+      ],
+      "before": {
+        "passed": 2,
+        "scenarios": {
+          "english-flight": true,
+          "barge-in": true
+        },
+        "response_status": {
+          "complete": 2,
+          "interrupted": 1
+        },
+        "eot_reasons": {
+          "fixed_silence": 3
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 3,
+            "p50": 1408.0,
+            "p95": 1436.8,
+            "p99": 1439.36
+          },
+          "asr_final_to_commit": {
+            "n": 3,
+            "p50": 0.14645800000016607,
+            "p95": 0.288470800000141,
+            "p99": 0.3010941600001388
+          },
+          "response_text": {
+            "n": 3,
+            "p50": 0.26620800781529397,
+            "p95": 0.8165211009327322,
+            "p99": 0.865437820320949
+          },
+          "tts_request_to_pcm": {
+            "n": 3,
+            "p50": 448.645584,
+            "p95": 481.3409712,
+            "p99": 484.24722784
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 20323.812041999998,
+            "p95": 20717.1531045,
+            "p99": 20752.1167545
+          },
+          "extraction": {
+            "n": 3,
+            "p50": 1.43575,
+            "p95": 4.4078875,
+            "p99": 4.6720775
+          },
+          "entity_resolution": {
+            "n": 3,
+            "p50": 0.042083,
+            "p95": 2.4696457999999994,
+            "p99": 2.68542916
+          },
+          "dialogue": {
+            "n": 3,
+            "p50": 1.3373749999999998,
+            "p95": 1.3875877999999997,
+            "p99": 1.3920511599999998
+          },
+          "tool": {
+            "n": 3,
+            "p50": 0.64975,
+            "p95": 0.9296878,
+            "p99": 0.95457116
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 3,
+            "p50": 59.46595800000068,
+            "p95": 100.79875860000028,
+            "p99": 104.47278532000026
+          },
+          "fixture_end_to_decoded": {
+            "n": 3,
+            "p50": 2476.3666666696467,
+            "p95": 2638.5504166642827,
+            "p99": 2652.9667499971392
+          },
+          "barge_confirmation": {
+            "n": 1,
+            "p50": 160.0,
+            "p95": 160.0,
+            "p99": 160.0
+          },
+          "server_queue_clear": {
+            "n": 1,
+            "p50": 0.154208,
+            "p95": 0.154208,
+            "p99": 0.154208
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 56.92,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 951.0,
+          "estimated_sarvam_asr_inr": 0.46484666666666663,
+          "estimated_sarvam_tts_inr": 1.9020000000000001
+        }
+      },
+      "after": {
+        "passed": 2,
+        "scenarios": {
+          "english-flight": true,
+          "barge-in": true
+        },
+        "response_status": {
+          "complete": 2,
+          "interrupted": 1
+        },
+        "eot_reasons": {
+          "fixed_silence": 3
+        },
+        "latency_ms": {
+          "vad_sample_end_to_commit": {
+            "n": 3,
+            "p50": 1536.0,
+            "p95": 1593.6,
+            "p99": 1598.72
+          },
+          "asr_final_to_commit": {
+            "n": 3,
+            "p50": 0.33100000000013097,
+            "p95": 0.3382746999998744,
+            "p99": 0.33892133999985163
+          },
+          "speech_packet_submission_to_commit": {
+            "n": 3,
+            "p50": 1420.3980410000004,
+            "p95": 1455.4289291,
+            "p99": 1458.54278582
+          },
+          "asr_queue_wait": {
+            "n": 637,
+            "p50": 118.174583,
+            "p95": 129.81624979999998,
+            "p99": 130.58865688
+          },
+          "asr_socket_submission": {
+            "n": 637,
+            "p50": 0.308125,
+            "p95": 0.5485579999999994,
+            "p99": 0.9107232399999992
+          },
+          "response_text": {
+            "n": 3,
+            "p50": 0.30495799728669226,
+            "p95": 0.9834463940933346,
+            "p99": 1.0437564738094807
+          },
+          "tts_request_to_pcm": {
+            "n": 3,
+            "p50": 214.180416,
+            "p95": 2021.9399162999998,
+            "p99": 2182.62964966
+          },
+          "tts_stream_complete_with_playback": {
+            "n": 2,
+            "p50": 23017.726583,
+            "p95": 26020.105433,
+            "p99": 26286.983553000002
+          },
+          "extraction": {
+            "n": 3,
+            "p50": 3.489667,
+            "p95": 8.679742000000001,
+            "p99": 9.141082
+          },
+          "entity_resolution": {
+            "n": 3,
+            "p50": 0.0685,
+            "p95": 0.3349756,
+            "p99": 0.35866232000000003
+          },
+          "dialogue": {
+            "n": 3,
+            "p50": 0.916625,
+            "p95": 5.328049699999999,
+            "p99": 5.720176339999999
+          },
+          "tool": {
+            "n": 3,
+            "p50": 0.518375,
+            "p95": 1.3234619,
+            "p99": 1.39502518
+          },
+          "first_tts_pcm_to_published_track": {
+            "n": 3,
+            "p50": 65.08316599999944,
+            "p95": 131.36497909999989,
+            "p99": 137.25669581999992
+          },
+          "fixture_end_to_decoded": {
+            "n": 3,
+            "p50": 2739.066666657726,
+            "p95": 6349.780416668455,
+            "p99": 6670.732750002742
+          },
+          "barge_confirmation": {
+            "n": 1,
+            "p50": 160.0,
+            "p95": 160.0,
+            "p99": 160.0
+          },
+          "server_queue_clear": {
+            "n": 1,
+            "p50": 0.066459,
+            "p95": 0.066459,
+            "p99": 0.066459
+          }
+        },
+        "costs": {
+          "reported_asr_seconds": 63.57,
+          "asr_sessions_with_usage": 2.0,
+          "rendered_tts_characters_estimate": 951.0,
+          "estimated_sarvam_asr_inr": 0.519155,
+          "estimated_sarvam_tts_inr": 1.9020000000000001
+        }
+      }
+    }
+  },
+  "matched_names": [],
+  "matched": {
+    "baseline": {
+      "passed": 0,
+      "scenarios": {},
+      "response_status": {},
+      "eot_reasons": {},
+      "latency_ms": {},
+      "costs": {
+        "estimated_sarvam_asr_inr": null,
+        "estimated_sarvam_tts_inr": null
+      }
+    },
+    "experimental": {
+      "passed": 0,
+      "scenarios": {},
+      "response_status": {},
+      "eot_reasons": {},
+      "latency_ms": {},
+      "costs": {
+        "estimated_sarvam_asr_inr": null,
+        "estimated_sarvam_tts_inr": null
+      }
+    },
+    "reliability": {
+      "passed": 0,
+      "scenarios": {},
+      "response_status": {},
+      "eot_reasons": {},
+      "latency_ms": {},
+      "costs": {
+        "estimated_sarvam_asr_inr": null,
+        "estimated_sarvam_tts_inr": null
+      }
+    },
+    "preconnect": {
+      "passed": 0,
+      "scenarios": {},
+      "response_status": {},
+      "eot_reasons": {},
+      "latency_ms": {},
+      "costs": {
+        "estimated_sarvam_asr_inr": null,
+        "estimated_sarvam_tts_inr": null
+      }
+    }
+  }
+}

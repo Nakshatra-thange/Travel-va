@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, ValidationError
 from .parsing import Extraction, Intent, IST, Slots, extract
 from .registry import Registry, normalize
 from .tools import Dispatcher, INTENT_TO_TOOL, MockTravel, Request, ToolResult
+from .speculation import SearchDraft, request_for
 
 
 class Clarification(BaseModel):
@@ -80,9 +81,9 @@ class TravelDialogue:
         self.state = DialogueState(session_id=session_id)
         self.result = None
 
-    def apply(self, turn, parsed, now, stage_clock=None):
+    def apply(self, turn, parsed, now, stage_clock=None, previous=None):
         resolution_ms = 0.0
-        previous = self.state
+        previous = previous if previous is not None else self.state
         recognized = parsed.intent.name
         previous_turns = [*previous.previous_turns, previous.turn_id][-12:] if previous.turn_id else []
         if (getattr(turn, "reason", "") == "timeout_without_resumed_segment"
@@ -253,7 +254,7 @@ class TravelDialogue:
             clarification = Clarification(slot="intent", question=QUESTIONS["intent"])
         return state, candidates, clarification, resolution_ms
 
-    async def consume(self, turn, current, reference=None):
+    async def consume(self, turn, current, reference=None, draft=None):
         if (turn.session_id != self.state.session_id or not current()
                 or turn.turn_id <= self.state.turn_id or turn.generation_id <= self.state.generation_id):
             return None
@@ -283,22 +284,20 @@ class TravelDialogue:
         tool_ms = 0.0
         tool = INTENT_TO_TOOL.get(state.intent)
         if tool and not clarification:
-            values = state.confirmed.model_dump(exclude_none=True, exclude={"currency"})
-            if tool not in ("search_trains", "search_flights", "compare_fares"):
-                relevant = {"get_pnr_status": "pnr", "calculate_refund": "pnr",
-                            "get_train_running_status": "train_number"}.get(tool)
-                values = {relevant: values[relevant]} if relevant in values else {}
             started = perf_counter_ns()
             try:
-                request = Request(tool=tool, mode=state.mode, **values)
+                request = request_for(state)
             except ValidationError:
                 error = "invalid_request"
                 clarification = Clarification(slot="request", question="Could you confirm the route, dates and passenger counts?")
             else:
                 stage_clock["tool_start"] = monotonic_ns()
-                result = await self.dispatcher.run(request, now, current)
+                if draft:
+                    result = await draft.for_final(request, turn.generation_id, now, current)
+                if result is None and current():
+                    result = await self.dispatcher.run(request, now, current)
                 stage_clock["tool_complete"] = monotonic_ns()
-                error = result.error
+                error = result.error if result else None
             tool_ms = (perf_counter_ns()-started)/1e6
         if not current() or self.state is not state:
             return None
@@ -324,17 +323,38 @@ class TravelDialogue:
 class LiveTravel:
     """Phase 4 callback adapter. One cancellable job per room."""
 
-    def __init__(self, on_result=None, *, phonetic=False):
+    def __init__(self, on_result=None, *, phonetic=False, speculate=False):
         self.registry = Registry(phonetic=phonetic)
         self.on_result = on_result
         self.dialogues = {}
         self.tasks = {}
         self.response_handlers = {}
+        self.speculate = speculate
+        self.drafts = {}
+        self.emitters = {}
 
-    def open(self, room, on_result=None):
+    def open(self, room, on_result=None, emit=None):
         self.dialogues[room] = TravelDialogue(room, self.registry)
+        if self.speculate and emit:
+            self.emitters[room] = emit
         if on_result:
             self.response_handlers[room] = on_result
+
+    def invalidate_draft(self, room, generation, replacement=None):
+        draft = self.drafts.get(room)
+        if not draft:
+            return
+        if generation != draft.generation or (replacement is not None and normalize(replacement) != draft.text):
+            self.drafts.pop(room).discard("stale_generation" if generation != draft.generation else "revised_partial")
+
+    def stage(self, room, generation, raw, current, reference=None):
+        if not self.speculate or room not in self.dialogues or not current():
+            return
+        self.invalidate_draft(room, generation, raw)
+        if room not in self.drafts:
+            emit = self.emitters.get(room, lambda *a, **kw: None)
+            self.drafts[room] = SearchDraft(self.dialogues[room], generation, raw,
+                                          reference or datetime.now(IST), current, emit)
 
     def commit(self, turn, current):
         room = turn.session_id
@@ -344,9 +364,23 @@ class LiveTravel:
         if old:
             old[1].cancel()
         dialogue = self.dialogues[room]
-        task = asyncio.create_task(dialogue.consume(turn, current))
+        draft = self.drafts.pop(room, None)
+
+        async def consume():
+            try:
+                return await dialogue.consume(turn, current, draft=draft)
+            finally:
+                if draft and draft.outcome is None:
+                    draft.discard("unused_at_commit")
+
+        task = asyncio.create_task(consume())
         self.tasks[room] = (turn.generation_id, task)
-        task.add_done_callback(lambda done: self.finished(room, done, current))
+        def done(completed):
+            if draft and draft.outcome is None:
+                draft.discard("cancelled_at_commit")
+            self.finished(room, completed, current)
+
+        task.add_done_callback(done)
 
     def finished(self, room, task, current):
         existing = self.tasks.get(room)
@@ -361,11 +395,18 @@ class LiveTravel:
             handler(result)
 
     def interrupt(self, event):
+        draft = self.drafts.get(event.session_id)
+        if draft and draft.generation == event.generation_id:
+            self.drafts.pop(event.session_id).discard("interrupted")
         job = self.tasks.get(event.session_id)
         if job and job[0] == event.generation_id:
             job[1].cancel()
 
     def close(self, room):
+        draft = self.drafts.pop(room, None)
+        if draft:
+            draft.discard("room_closed")
+        self.emitters.pop(room, None)
         job = self.tasks.pop(room, None)
         if job:
             job[1].cancel()

@@ -61,6 +61,8 @@ class Session:
         self.tone_enabled = tone
         self.simulated_agent = False
         self.voice_agent = None
+        self.preconnect_tts = False
+        self.tts_warm_task = None
         self.pending_voice = None
         self.voice_last_frame_ns = None
         self.voice_frames = 0
@@ -242,6 +244,21 @@ class Session:
         token = self.config.token(self.name, "receiver-" + self.name, publish=self.tone_enabled or self.simulated_agent or self.voice_agent is not None)
         await asyncio.wait_for(self.room.connect(self.config.url, token), 15)
         self.emit("backend_connected", elapsed_ms=(time.monotonic() - started) * 1000)
+        if self.voice_agent and self.preconnect_tts:
+            self.tts_warm_task = asyncio.create_task(self.warm_tts())
+
+    async def warm_tts(self):
+        from aiohttp import ClientError
+        from voice_agent.providers import ProviderError
+
+        started = time.monotonic()
+        try:
+            await self.voice_agent.tts.preconnect()
+        except (ProviderError, TimeoutError, OSError, ClientError) as error:
+            self.emit("voice_tts_preconnect_failed",
+                      reason=str(error) if isinstance(error, ProviderError) else type(error).__name__)
+        else:
+            self.emit("voice_tts_preconnected", elapsed_ms=(time.monotonic()-started)*1000)
 
     async def wait(self):
         joined = asyncio.create_task(self.joined.wait())
@@ -417,7 +434,7 @@ class Session:
                 rate = agent.tts.sample_rate
                 frame_samples = rate // 100
                 frame_bytes = frame_samples * 2
-                buffer = bytearray()
+                remainder = b""
                 chunk_total = audio_bytes = 0
                 tts_begin = time.monotonic_ns()
                 previous_chunk = None
@@ -446,7 +463,8 @@ class Session:
                             record["latency_ms"]["tts_first_audio"] = (now-tts_begin)/1e6
                             record["synthesis"] = getattr(agent.tts, "source", "sarvam-websocket")
                             emit("voice_tts_first_audio", request_ms=record["latency_ms"]["tts_first_audio"],
-                                 synthesis=record["synthesis"], fallback_reason=getattr(agent.tts, "fallback_reason", None))
+                                 synthesis=record["synthesis"], fallback_reason=getattr(agent.tts, "fallback_reason", None),
+                                 connection_reused=getattr(agent.tts, "connection_reused", None))
                             source = self.response_source = rtc.AudioSource(rate, 1, queue_size_ms=40)
                             track = rtc.LocalAudioTrack.create_audio_track(f"agent-voice-{generation}", source)
                             publication = await self.room.local_participant.publish_track(
@@ -454,23 +472,24 @@ class Session:
                             if not current() or not manager.start_playback(generation):
                                 return
                             emit("voice_track_published")
-                        buffer.extend(chunk)
-                        offset = 0
-                        while len(buffer)-offset >= frame_bytes:
+                        # Carry only the incomplete frame across provider chunks.
+                        if remainder:
+                            chunk = remainder + chunk
+                        complete = len(chunk) // frame_bytes * frame_bytes
+                        for offset in range(0, complete, frame_bytes):
                             if not current():
                                 return
-                            await push(bytes(buffer[offset:offset+frame_bytes]))
-                            offset += frame_bytes
-                        del buffer[:offset]
-                if not source or not audio_bytes or len(buffer) % 2:
+                            await push(chunk[offset:offset+frame_bytes])
+                        remainder = chunk[complete:]
+                if not source or not audio_bytes or len(remainder) % 2:
                     raise ProviderError("tts_invalid_pcm")
                 elapsed = (time.monotonic_ns()-tts_begin)/1e6
                 duration = audio_bytes/(2*rate)
                 record["latency_ms"]["tts_stream_complete"] = elapsed
                 emit("voice_tts_complete", duration_ms=elapsed, audio_seconds=duration, chunks=chunk_total,
                      realtime_factor=elapsed/(duration*1000))
-                if buffer and current():
-                    await push(bytes(buffer))
+                if remainder and current():
+                    await push(remainder)
                 if current():
                     await source.wait_for_playout()
                     if current():
@@ -507,6 +526,9 @@ class Session:
     async def close(self):
         self.closing = True
         self.pending_voice = None
+        if self.tts_warm_task:
+            self.tts_warm_task.cancel()
+            await asyncio.gather(self.tts_warm_task, return_exceptions=True)
         await self.stop_response()
         if self.voice_agent:
             await self.voice_agent.tts.close()

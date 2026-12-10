@@ -26,6 +26,38 @@ class TurnTests(unittest.TestCase):
     def final(self, text, key, end=None):
         self.book.accept("mic", Transcript("final", text, end_sample=end or self.book.sample, event_id=key))
 
+    def test_longer_buffer_accepts_late_final_without_delaying_a_timely_final(self):
+        self.book.settings = TurnSettings("fixed", 600, timeout_ms=2400)
+        self.frames(20, .95)
+        end = self.book.sample
+        self.book.accept("mic", Transcript("partial", "Find flights from"))
+        self.frames(65, .01)
+        self.assertEqual(self.committed, [])
+        self.final("Find flights from Pune to Delhi tomorrow", "late", end=end)
+        self.frames(20, .01)
+        turn, = self.committed
+        self.assertFalse(turn.used_partial)
+        self.assertLess(turn.decision_sample - end, 2400*16)
+
+        self.frames(20, .95)
+        end = self.book.sample
+        self.final("Show evening departures", "timely", end=end)
+        self.frames(21, .01)
+        self.assertEqual(len(self.committed), 2)
+        self.assertEqual(self.committed[-1].decision_sample - end, 19*512)
+
+    def test_stable_partial_emits_once_until_revision(self):
+        self.frames(20, .95)
+        self.book.accept("mic", Transcript("partial", "Find flights"))
+        self.frames(6, .03)
+        self.assertIsNone(self.book.take_stable_partial())
+        self.frames(1, .03)
+        self.assertEqual(self.book.take_stable_partial(), "Find flights")
+        self.assertIsNone(self.book.take_stable_partial())
+        self.book.accept("mic", Transcript("partial", "Find flights tomorrow"))
+        self.frames(7, .03)
+        self.assertEqual(self.book.take_stable_partial(), "Find flights tomorrow")
+
     def test_provider_final_does_not_commit_while_speaking(self):
         self.frames(20, .95)
         self.final("Book my flight", "a")
