@@ -1,0 +1,2407 @@
+{
+  "english-flight": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 8087.5999999940395,
+        "last_ms": 28186.59999999404,
+        "max_rms": 0.31020767592493514
+      }
+    ],
+    "injected": [
+      {
+        "started": 2532.2999999970198,
+        "duration_ms": 3497.165532879819
+      }
+    ],
+    "fixture_speech_end_ms": [
+      3194.3333333333335
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 27648,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2430.6605
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 72192,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5212.60275
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 78336,
+        "delay_ms": 992.0,
+        "room_clock_ms": 5605.84725
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 80896,
+        "delay_ms": 1152.0,
+        "room_clock_ms": 5750.499958
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 10048,
+        "end_sample": 81600,
+        "final_since_input_ms": 5358.345416,
+        "since_provider_speech_end_ms": 206.825416,
+        "room_clock_ms": 6069.041041
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 85504,
+        "delay_ms": 1440.0,
+        "room_clock_ms": 6069.401375
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 6069.621791
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 8.680291,
+          "entity_resolution": 0.073458,
+          "dialogue": 2.004376,
+          "tool": 0.358042
+        },
+        "room_clock_ms": 6082.049083
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 315,
+        "duration_ms": 1.0873749997699633,
+        "room_clock_ms": 6083.168791
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6083.1815
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6398.897833
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 315.710833,
+        "room_clock_ms": 6398.921833
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6451.874916
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 370.421875,
+        "room_clock_ms": 6452.475541
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 431.449709,
+        "room_clock_ms": 6830.351458
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.3195,
+        "room_clock_ms": 7151.673
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2570.11225,
+        "room_clock_ms": 9721.826875
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 99840,
+        "gap_ms": 2549.632625,
+        "room_clock_ms": 12271.445958
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2079.343041,
+        "room_clock_ms": 14350.770958
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 419.23425,
+        "room_clock_ms": 14770.023291
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.165667,
+        "room_clock_ms": 15091.181666
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2559.849542,
+        "room_clock_ms": 17651.010291
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 99840,
+        "gap_ms": 2559.931666,
+        "room_clock_ms": 20210.9715
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2078.906292,
+        "room_clock_ms": 22289.851125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 420.758417,
+        "room_clock_ms": 22710.619458
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.981625,
+        "room_clock_ms": 23031.600625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 42240,
+        "gap_ms": 2558.559666,
+        "room_clock_ms": 25590.156041
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 20386.735708,
+        "audio_seconds": 20.06,
+        "chunks": 14,
+        "realtime_factor": 1.0162879216350946,
+        "room_clock_ms": 26469.956041
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 2006,
+        "room_clock_ms": 26512.212166
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 2006,
+        "room_clock_ms": 26564.516708
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 26.21,
+        "billed_session_seconds": null,
+        "room_clock_ms": 31990.2355
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights from Pune Airport to Delhi Airport tomorrow.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "Find flights from Pune Airport to Delhi Airport tomorrow.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 2,919 for 1 passengers."
+    ]
+  },
+  "missing-origin": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 8619.70000000298,
+        "last_ms": 9939.40000000596,
+        "max_rms": 0.27929306861668907
+      }
+    ],
+    "injected": [
+      {
+        "started": 3499.9000000059605,
+        "duration_ms": 2550.1814058956916
+      }
+    ],
+    "fixture_speech_end_ms": [
+      2247.1666666666665
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 28160,
+        "delay_ms": 32.0,
+        "room_clock_ms": 3524.416458
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 61440,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5606.369791
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 62976,
+        "delay_ms": 704.0,
+        "room_clock_ms": 5695.001375
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 62976,
+        "delay_ms": 704.0,
+        "room_clock_ms": 5710.945625
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 65024,
+        "delay_ms": 832.0,
+        "room_clock_ms": 5833.924375
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 76800,
+        "delay_ms": 1568.0,
+        "room_clock_ms": 6571.871875
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 13632,
+        "end_sample": 70400,
+        "final_since_input_ms": 4788.848833,
+        "since_provider_speech_end_ms": 249.034875,
+        "room_clock_ms": 6572.184375
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 76800,
+        "delay_ms": 1568.0,
+        "room_clock_ms": 6572.417333
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 6572.547291
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 7.280958,
+          "entity_resolution": 0.102166,
+          "dialogue": 0.9268339999999999,
+          "tool": 0.0
+        },
+        "room_clock_ms": 6581.720666
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "clarification",
+        "characters": 27,
+        "duration_ms": 0.09358400711789727,
+        "room_clock_ms": 6581.887666
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6581.901416
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 7000.457958
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 418.532375,
+        "room_clock_ms": 7000.493458
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 7078.45175
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 497.509958,
+        "room_clock_ms": 7079.213166
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 452.447167,
+        "room_clock_ms": 7452.889708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 42240,
+        "gap_ms": 331.685125,
+        "room_clock_ms": 7784.595083
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 2070.754792,
+        "audio_seconds": 1.62,
+        "chunks": 3,
+        "realtime_factor": 1.2782436987654322,
+        "room_clock_ms": 8652.679875
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 162,
+        "room_clock_ms": 8699.253875
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 162,
+        "room_clock_ms": 8751.93925
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 7.23,
+        "billed_session_seconds": null,
+        "room_clock_ms": 9219.148916
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights to Delhi Airport tomorrow.",
+        "clarification": {
+          "slot": "origin",
+          "question": "Where are you leaving from?",
+          "options": []
+        },
+        "tool_arguments": null,
+        "offers": 0
+      }
+    ],
+    "visible_conversation": [
+      "Find flights to Delhi Airport tomorrow.Where are you leaving from?"
+    ]
+  },
+  "correction": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 7282.699999988079,
+        "last_ms": 27602.69999998808,
+        "max_rms": 0.3041603672473185
+      },
+      {
+        "first_ms": 32265.59999999404,
+        "last_ms": 52665,
+        "max_rms": 0.2980391340510539
+      }
+    ],
+    "injected": [
+      {
+        "started": 1675,
+        "duration_ms": 3497.165532879819
+      },
+      {
+        "started": 27654.39999999106,
+        "duration_ms": 2505.283446712018
+      }
+    ],
+    "fixture_speech_end_ms": [
+      3194.3333333333335,
+      2204.2291666666665
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 22016,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2030.04375
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 69632,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5019.799625
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 69632,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5024.065584
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 71680,
+        "delay_ms": 736.0,
+        "room_clock_ms": 5128.426042
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 75264,
+        "delay_ms": 960.0,
+        "room_clock_ms": 5372.853459
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 77312,
+        "delay_ms": 1088.0,
+        "room_clock_ms": 5485.006292
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 8000,
+        "end_sample": 78400,
+        "final_since_input_ms": 5243.961042,
+        "since_provider_speech_end_ms": 275.380875,
+        "room_clock_ms": 5911.550125
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 83968,
+        "delay_ms": 1504.0,
+        "room_clock_ms": 5911.965167
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 5912.23275
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 1.715042,
+          "entity_resolution": 0.10500100000000001,
+          "dialogue": 0.834749,
+          "tool": 0.701
+        },
+        "room_clock_ms": 5916.653459
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 315,
+        "duration_ms": 0.40216700290329754,
+        "room_clock_ms": 5917.125959
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 5917.145667
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6267.407834
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 350.236875,
+        "room_clock_ms": 6267.434209
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6332.262584
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 416.595208,
+        "room_clock_ms": 6333.24475
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 441.582792,
+        "room_clock_ms": 6708.968709
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.18975,
+        "room_clock_ms": 7029.16425
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2560.259916,
+        "room_clock_ms": 9589.450959
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 84480,
+        "gap_ms": 2559.814084,
+        "room_clock_ms": 12149.25425
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 1758.84375,
+        "room_clock_ms": 13908.072084
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 420.81025,
+        "room_clock_ms": 14328.880209
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.47225,
+        "room_clock_ms": 14649.353334
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2560.680791,
+        "room_clock_ms": 17210.059042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 107520,
+        "gap_ms": 2559.647542,
+        "room_clock_ms": 19769.703042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2238.828625,
+        "room_clock_ms": 22008.519709
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 419.918,
+        "room_clock_ms": 22428.428584
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.326792,
+        "room_clock_ms": 22749.770875
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 61440,
+        "gap_ms": 2558.892708,
+        "room_clock_ms": 25308.6595
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 20671.305792,
+        "audio_seconds": 20.3,
+        "chunks": 14,
+        "realtime_factor": 1.0182909257142856,
+        "room_clock_ms": 26588.477084
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 2030,
+        "room_clock_ms": 26632.598584
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 2030,
+        "room_clock_ms": 26685.188792
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 444416,
+        "delay_ms": 32.0,
+        "room_clock_ms": 28430.374209
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_resumed_segment",
+        "sample": 476672,
+        "delay_ms": 608.0,
+        "room_clock_ms": 30440.149042
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 477696,
+        "delay_ms": 672.0,
+        "room_clock_ms": 30545.274584
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_resumed_segment",
+        "sample": 480768,
+        "delay_ms": 864.0,
+        "room_clock_ms": 30698.783959
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 486400,
+        "delay_ms": 1216.0,
+        "room_clock_ms": 31075.418125
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 426816,
+        "end_sample": 484800,
+        "final_since_input_ms": 30428.428708,
+        "since_provider_speech_end_ms": 114.835333,
+        "room_clock_ms": 31096.045375
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 486400,
+        "delay_ms": 1216.0,
+        "room_clock_ms": 31096.522167
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 2,
+        "generation_id": 2,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 31096.698709
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 2,
+        "generation_id": 2,
+        "travel_latency_ms": {
+          "extraction": 6.004541,
+          "entity_resolution": 0.0,
+          "dialogue": 1.697708,
+          "tool": 0.571875
+        },
+        "room_clock_ms": 31106.153042
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 2,
+        "generation_id": 2,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 323,
+        "duration_ms": 0.3671669983305037,
+        "room_clock_ms": 31106.570834
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 31106.589
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 31217.990417
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 2,
+        "generation_id": 2,
+        "request_ms": 111.37325,
+        "room_clock_ms": 31218.016667
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 31309.112167
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 2,
+        "generation_id": 2,
+        "response_ms": 204.221917,
+        "room_clock_ms": 31310.368167
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 471.460791,
+        "room_clock_ms": 31689.439417
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 320.737125,
+        "room_clock_ms": 32010.170125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2559.900709,
+        "room_clock_ms": 34570.093042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 103680,
+        "gap_ms": 2560.868291,
+        "room_clock_ms": 37130.95825
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 2158.890375,
+        "room_clock_ms": 39289.839125
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 419.885459,
+        "room_clock_ms": 39709.722542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 321.339416,
+        "room_clock_ms": 40031.069709
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2558.873667,
+        "room_clock_ms": 42589.918
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 99840,
+        "gap_ms": 2560.936708,
+        "room_clock_ms": 45150.869625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 2080.296209,
+        "room_clock_ms": 47231.15575
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 418.34075,
+        "room_clock_ms": 47649.493542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 321.419458,
+        "room_clock_ms": 47970.926709
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 61440,
+        "gap_ms": 2558.35425,
+        "room_clock_ms": 50529.276875
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 2,
+        "generation_id": 2,
+        "duration_ms": 20702.698416,
+        "audio_seconds": 20.54,
+        "chunks": 14,
+        "realtime_factor": 1.007921052385589,
+        "room_clock_ms": 51809.29725
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 2,
+        "generation_id": 2,
+        "frame_count": 2054,
+        "room_clock_ms": 51850.78525
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 2,
+        "generation_id": 2,
+        "status": "complete",
+        "frame_count": 2054,
+        "room_clock_ms": 51909.292167
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 51.4,
+        "billed_session_seconds": null,
+        "room_clock_ms": 52186.514417
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights from Pune Airport to Delhi Airport tomorrow.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      },
+      {
+        "turn": 2,
+        "transcript": "Actually, 3 passengers, please.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 3,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "Find flights from Pune Airport to Delhi Airport tomorrow.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 2,919 for 1 passengers.",
+      "Actually, 3 passengers, please.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 8,757 for 3 passengers."
+    ]
+  },
+  "barge-in": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 7571.79999999702,
+        "last_ms": 8430.699999988079,
+        "max_rms": 0.2741615466652499
+      },
+      {
+        "first_ms": 12321.5,
+        "last_ms": 32021.09999999404,
+        "max_rms": 0.293529340436033
+      }
+    ],
+    "injected": [
+      {
+        "started": 1854.5999999940395,
+        "duration_ms": 3497.165532879819
+      },
+      {
+        "started": 7640.79999999702,
+        "duration_ms": 2505.283446712018
+      }
+    ],
+    "fixture_speech_end_ms": [
+      3194.3333333333335,
+      2204.2291666666665
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 28160,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2337.6425
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 73216,
+        "delay_ms": 608.0,
+        "room_clock_ms": 5178.483959
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 73728,
+        "delay_ms": 640.0,
+        "room_clock_ms": 5273.398959
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 77312,
+        "delay_ms": 864.0,
+        "room_clock_ms": 5408.87725
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 77312,
+        "delay_ms": 864.0,
+        "room_clock_ms": 5412.531042
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 83456,
+        "delay_ms": 1248.0,
+        "room_clock_ms": 5809.837417
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 11584,
+        "end_sample": 81600,
+        "final_since_input_ms": 5520.373625,
+        "since_provider_speech_end_ms": 261.5995,
+        "room_clock_ms": 6118.35325
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 88064,
+        "delay_ms": 1536.0,
+        "room_clock_ms": 6118.6945
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 6118.925667
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 1.775541,
+          "entity_resolution": 0.10075,
+          "dialogue": 0.958875,
+          "tool": 0.647375
+        },
+        "room_clock_ms": 6123.511917
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 315,
+        "duration_ms": 0.29733299743384123,
+        "room_clock_ms": 6123.856625
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6123.867834
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6486.257959
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 362.374167,
+        "room_clock_ms": 6486.285542
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6539.858
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 416.781125,
+        "room_clock_ms": 6540.290625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 431.681583,
+        "room_clock_ms": 6917.934334
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.289209,
+        "room_clock_ms": 7238.236792
+      },
+      {
+        "event": "turn_interrupted",
+        "generation_id": 1,
+        "sample": 109568,
+        "onset_sample": 107008,
+        "confirmation_ms": 160.0,
+        "room_clock_ms": 7438.049
+      },
+      {
+        "event": "turn_playback_cancelled",
+        "generation_id": 1,
+        "cancellation_ms": 0.084917,
+        "frames_submitted": 95,
+        "last_voice_submit_relative_ms": -1.339541,
+        "room_clock_ms": 7438.159417
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "interrupted",
+        "frame_count": 95,
+        "room_clock_ms": 7750.830834
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 118272,
+        "delay_ms": 32.0,
+        "room_clock_ms": 7978.779084
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 149504,
+        "delay_ms": 608.0,
+        "room_clock_ms": 9943.943084
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 152576,
+        "delay_ms": 800.0,
+        "room_clock_ms": 10130.411959
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 156160,
+        "delay_ms": 1024.0,
+        "room_clock_ms": 10349.767709
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 158208,
+        "delay_ms": 1152.0,
+        "room_clock_ms": 10492.817042
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 160256,
+        "delay_ms": 1280.0,
+        "room_clock_ms": 10607.14925
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 102208,
+        "end_sample": 158400,
+        "final_since_input_ms": 10291.804667,
+        "since_provider_speech_end_ms": 244.003334,
+        "room_clock_ms": 10889.765167
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 2,
+        "generation_id": 2,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 164864,
+        "delay_ms": 1568.0,
+        "room_clock_ms": 10889.934292
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 2,
+        "generation_id": 2,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 10890.018375
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 2,
+        "generation_id": 2,
+        "travel_latency_ms": {
+          "extraction": 1.53825,
+          "entity_resolution": 0.0,
+          "dialogue": 0.561833,
+          "tool": 0.300041
+        },
+        "room_clock_ms": 10893.301709
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 2,
+        "generation_id": 2,
+        "language": "en",
+        "kind": "grounded",
+        "characters": 323,
+        "duration_ms": 0.18341699615120888,
+        "room_clock_ms": 10893.516084
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 10893.53025
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 11240.288334
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 2,
+        "generation_id": 2,
+        "request_ms": 346.742542,
+        "room_clock_ms": 11240.314459
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 2,
+        "generation_id": 2,
+        "room_clock_ms": 11296.420167
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 2,
+        "generation_id": 2,
+        "response_ms": 404.274542,
+        "room_clock_ms": 11297.581959
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 432.068333,
+        "room_clock_ms": 11672.355375
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 319.502917,
+        "room_clock_ms": 11991.864917
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2561.1705,
+        "room_clock_ms": 14553.024834
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 88320,
+        "gap_ms": 2559.060292,
+        "room_clock_ms": 17112.107375
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 1839.836041,
+        "room_clock_ms": 18951.913084
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 420.478334,
+        "room_clock_ms": 19372.404834
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 320.818375,
+        "room_clock_ms": 19693.216042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 2559.082166,
+        "room_clock_ms": 22252.290625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 72960,
+        "gap_ms": 2559.895084,
+        "room_clock_ms": 24812.1925
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 20160,
+        "gap_ms": 1519.255958,
+        "room_clock_ms": 26331.441375
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 15360,
+        "gap_ms": 420.516792,
+        "room_clock_ms": 26751.975042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 122880,
+        "gap_ms": 320.5065,
+        "room_clock_ms": 27072.464459
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 2,
+        "generation_id": 2,
+        "bytes": 72960,
+        "gap_ms": 2559.312375,
+        "room_clock_ms": 29631.778417
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 2,
+        "generation_id": 2,
+        "duration_ms": 20257.987792,
+        "audio_seconds": 19.9,
+        "chunks": 14,
+        "realtime_factor": 1.017989336281407,
+        "room_clock_ms": 31151.533959
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 2,
+        "generation_id": 2,
+        "frame_count": 1990,
+        "room_clock_ms": 31196.762792
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 2,
+        "generation_id": 2,
+        "status": "complete",
+        "frame_count": 1990,
+        "room_clock_ms": 31248.101167
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 30.95,
+        "billed_session_seconds": null,
+        "room_clock_ms": 31734.543625
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "Find flights from Pune Airport to Delhi Airport tomorrow.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      },
+      {
+        "turn": 2,
+        "transcript": "Actually, 3 passengers, please.",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 3,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "Find flights from Pune Airport to Delhi Airport tomorrow.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 2,919 for 1 passengers. (interrupted)",
+      "Actually, 3 passengers, please.A simulated option from Pune Airport to Indira Gandhi International Airport on 2026-12-11. Service SIM7359 departs at 06:45 and arrives at 08:42. The fare is INR 8,757 for 3 passengers."
+    ]
+  },
+  "general-llm": {
+    "pass_checks": true,
+    "fixture_source": "eSpeak NG",
+    "browser_pcm": [
+      {
+        "first_ms": 7145.4000000059605,
+        "last_ms": 10564.5,
+        "max_rms": 0.23458336307979472
+      }
+    ],
+    "injected": [
+      {
+        "started": 1487.5999999940395,
+        "duration_ms": 1885.328798185941
+      }
+    ],
+    "fixture_speech_end_ms": [
+      1584.3125
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 35840,
+        "delay_ms": 32.0,
+        "room_clock_ms": 2841.2815
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 45056,
+        "delay_ms": 608.0,
+        "room_clock_ms": 3422.998
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 48128,
+        "delay_ms": 800.0,
+        "room_clock_ms": 3616.173292
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 51200,
+        "delay_ms": 992.0,
+        "room_clock_ms": 3791.209958
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 8512,
+        "end_sample": 52800,
+        "final_since_input_ms": 3894.518917,
+        "since_provider_speech_end_ms": 457.86025,
+        "room_clock_ms": 4505.544792
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 61952,
+        "delay_ms": 1664.0,
+        "room_clock_ms": 4505.653042
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 4505.712375
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 0.596458,
+          "entity_resolution": 0.0,
+          "dialogue": 0.380959,
+          "tool": 0.0
+        },
+        "room_clock_ms": 4506.959792
+      },
+      {
+        "event": "voice_llm_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "first_token_ms": 1443.0731660104357,
+        "duration_ms": 1465.7458750007208,
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 12,
+          "total_tokens": 51,
+          "cost": 8.7e-06
+        },
+        "room_clock_ms": 5972.989917
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "en",
+        "kind": "general",
+        "characters": 63,
+        "duration_ms": 1466.0420830041403,
+        "room_clock_ms": 5973.031667
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 5973.038208
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 6278.715708
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 305.6625,
+        "room_clock_ms": 6278.742333
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6358.17625
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 1853.446333,
+        "room_clock_ms": 6360.413667
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 450.706709,
+        "room_clock_ms": 6729.420708
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 360.533833,
+        "room_clock_ms": 7089.954625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 3840,
+        "gap_ms": 2520.036875,
+        "room_clock_ms": 9609.992292
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 3716.856292,
+        "audio_seconds": 3.38,
+        "chunks": 4,
+        "realtime_factor": 1.099661624852071,
+        "room_clock_ms": 9689.913708
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 338,
+        "room_clock_ms": 9738.908
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 338,
+        "room_clock_ms": 9791.607083
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 9.82,
+        "billed_session_seconds": null,
+        "room_clock_ms": 11155.113833
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "What is the baggage allowance?",
+        "clarification": {
+          "slot": "intent",
+          "question": "Would you like to search for a train or a flight?",
+          "options": []
+        },
+        "tool_arguments": null,
+        "offers": 0
+      }
+    ],
+    "visible_conversation": [
+      "What is the baggage allowance?Check your carrier's baggage allowance for your route and fare."
+    ]
+  },
+  "hinglish-flight": {
+    "pass_checks": true,
+    "fixture_source": "Bulbul v4 Flash",
+    "browser_pcm": [
+      {
+        "first_ms": 9126,
+        "last_ms": 28545.5,
+        "max_rms": 0.28488210023647487
+      }
+    ],
+    "injected": [
+      {
+        "started": 2626.2999999970198,
+        "duration_ms": 4269.977324263038
+      }
+    ],
+    "fixture_speech_end_ms": [
+      4162.75
+    ],
+    "events": [
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "fixed_silence",
+        "sample": 76288,
+        "delay_ms": 32.0,
+        "room_clock_ms": 5545.288
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "recent_asr_revision",
+        "sample": 85504,
+        "delay_ms": 608.0,
+        "room_clock_ms": 6125.274792
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "HOLD",
+        "reason": "awaiting_provider_final",
+        "sample": 86528,
+        "delay_ms": 672.0,
+        "room_clock_ms": 6185.669292
+      },
+      {
+        "event": "asr_transcript",
+        "kind": "final",
+        "start_sample": 9536,
+        "end_sample": 94400,
+        "final_since_input_ms": 6197.713292,
+        "since_provider_speech_end_ms": 274.193292,
+        "room_clock_ms": 6982.366167
+      },
+      {
+        "event": "turn_decision",
+        "turn_id": 1,
+        "generation_id": 1,
+        "action": "EOT",
+        "reason": "fixed_silence",
+        "sample": 98816,
+        "delay_ms": 1440.0,
+        "room_clock_ms": 6982.798375
+      },
+      {
+        "event": "turn_committed",
+        "turn_id": 1,
+        "generation_id": 1,
+        "used_partial": false,
+        "repairs": 0,
+        "history_truncated": false,
+        "room_clock_ms": 6982.951875
+      },
+      {
+        "event": "voice_response_started",
+        "turn_id": 1,
+        "generation_id": 1,
+        "travel_latency_ms": {
+          "extraction": 7.412625,
+          "entity_resolution": 0.046458,
+          "dialogue": 3.298042,
+          "tool": 2.19025
+        },
+        "room_clock_ms": 6996.993084
+      },
+      {
+        "event": "voice_text_ready",
+        "turn_id": 1,
+        "generation_id": 1,
+        "language": "hinglish",
+        "kind": "grounded",
+        "characters": 260,
+        "duration_ms": 1.1106669990113005,
+        "room_clock_ms": 6998.12125
+      },
+      {
+        "event": "voice_tts_request",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 6998.127625
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": null,
+        "room_clock_ms": 7324.893584
+      },
+      {
+        "event": "voice_tts_first_audio",
+        "turn_id": 1,
+        "generation_id": 1,
+        "request_ms": 326.706375,
+        "room_clock_ms": 7325.09925
+      },
+      {
+        "event": "voice_track_published",
+        "turn_id": 1,
+        "generation_id": 1,
+        "room_clock_ms": 7380.8675
+      },
+      {
+        "event": "voice_first_frame_accepted",
+        "turn_id": 1,
+        "generation_id": 1,
+        "response_ms": 384.170584,
+        "room_clock_ms": 7381.165542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 431.921959,
+        "room_clock_ms": 7756.768875
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 321.436416,
+        "room_clock_ms": 8078.203334
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2559.53625,
+        "room_clock_ms": 10637.736542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 92160,
+        "gap_ms": 2561.051084,
+        "room_clock_ms": 13198.808042
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 1919.28375,
+        "room_clock_ms": 15118.12675
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 419.940375,
+        "room_clock_ms": 15538.024667
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.463708,
+        "room_clock_ms": 15858.5215
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 2560.222792,
+        "room_clock_ms": 18418.701834
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 103680,
+        "gap_ms": 2559.739416,
+        "room_clock_ms": 20978.523542
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 20160,
+        "gap_ms": 2159.185875,
+        "room_clock_ms": 23137.638959
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 420.529584,
+        "room_clock_ms": 23558.176959
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 122880,
+        "gap_ms": 320.3705,
+        "room_clock_ms": 23878.541792
+      },
+      {
+        "event": "voice_tts_chunk",
+        "turn_id": 1,
+        "generation_id": 1,
+        "bytes": 15360,
+        "gap_ms": 2559.316666,
+        "room_clock_ms": 26437.850459
+      },
+      {
+        "event": "voice_tts_complete",
+        "turn_id": 1,
+        "generation_id": 1,
+        "duration_ms": 19759.477375,
+        "audio_seconds": 19.42,
+        "chunks": 14,
+        "realtime_factor": 1.0174808123069001,
+        "room_clock_ms": 26757.64975
+      },
+      {
+        "event": "voice_local_playout_drained",
+        "turn_id": 1,
+        "generation_id": 1,
+        "frame_count": 1942,
+        "room_clock_ms": 26802.1365
+      },
+      {
+        "event": "voice_response_retired",
+        "turn_id": 1,
+        "generation_id": 1,
+        "status": "complete",
+        "frame_count": 1942,
+        "room_clock_ms": 26855.309
+      },
+      {
+        "event": "asr_session_end",
+        "billed_audio_seconds": 26.64,
+        "billed_session_seconds": null,
+        "room_clock_ms": 28088.31175
+      }
+    ],
+    "responses": [
+      {
+        "turn": 1,
+        "transcript": "मुझे flights from Pune airport to Delhi airport tomorrow चाहिए।",
+        "clarification": null,
+        "tool_arguments": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:DEL",
+          "travel_date": "2026-12-11",
+          "return_date": null,
+          "passengers": 1,
+          "adults": null,
+          "children": null,
+          "budget_paise": null,
+          "departure_time": null,
+          "arrival_time": null,
+          "departure_relation": null,
+          "arrival_relation": null,
+          "travel_class": null,
+          "seat": null,
+          "train_number": null,
+          "flight_number": null,
+          "pnr": null,
+          "mode": "air",
+          "quote_expires_at": null
+        },
+        "offers": 6
+      }
+    ],
+    "visible_conversation": [
+      "मुझे flights from Pune airport to Delhi airport tomorrow चाहिए।2026-12-11 ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service SIM7359, 06:45 niklegi aur 08:42 pahunchegi. 1 passengers ka fare INR 2,919 hai."
+    ]
+  },
+  "initial-hindi-trial": {
+    "pass_checks": false,
+    "failure": "AssertionError",
+    "visible_conversation": [
+      "Pune Airport. PuneCould you repeat the complete request?"
+    ],
+    "browser_pcm": [
+      {
+        "first_ms": 10210.20000000298,
+        "last_ms": 13289.70000000298,
+        "max_rms": 0.2955392239677451
+      }
+    ],
+    "events": {
+      "backend_connected": 1,
+      "browser_connected": 1,
+      "browser_capture": 1,
+      "browser_webrtc": 3,
+      "preprocessing_mode": 1,
+      "first_frame": 1,
+      "frame": 1095,
+      "first_pcm_output": 1,
+      "vad_probability": 342,
+      "asr_connected": 1,
+      "asr_audio_send": 110,
+      "worker_wait": 11,
+      "audio_input_levels": 10,
+      "preprocessing_latency": 11,
+      "frame_rate": 10,
+      "delivery_gaps": 11,
+      "turn_speech_start": 1,
+      "speech_start": 1,
+      "speech_activity": 95,
+      "asr_transcript": 9,
+      "turn_decision": 8,
+      "backend_webrtc": 8,
+      "speech_end": 1,
+      "turn_committed": 1,
+      "voice_response_started": 1,
+      "voice_text_ready": 1,
+      "voice_tts_request": 1,
+      "voice_tts_chunk": 3,
+      "voice_tts_first_audio": 1,
+      "voice_track_published": 1,
+      "voice_first_frame_accepted": 1,
+      "turn_transcript_late": 1,
+      "voice_tts_complete": 1,
+      "voice_local_playout_drained": 1,
+      "voice_response_retired": 1,
+      "browser_disconnected": 1,
+      "vad_track_end": 1,
+      "asr_session_end": 1,
+      "asr_audio_accounting": 1,
+      "preprocessing_end": 1
+    },
+    "errors": []
+  },
+  "post-success-account-recheck": {
+    "barge-in": {
+      "pass_checks": false,
+      "failure": "TimeoutError",
+      "visible_conversation": [],
+      "browser_pcm": [],
+      "events": {
+        "backend_connected": 1,
+        "browser_connected": 1,
+        "browser_capture": 1,
+        "browser_webrtc": 4,
+        "preprocessing_mode": 1,
+        "first_frame": 1,
+        "frame": 1876,
+        "first_pcm_output": 1,
+        "vad_probability": 586,
+        "asr_connected": 1,
+        "asr_audio_send": 1,
+        "asr_connection_interrupted": 1,
+        "asr_error": 1,
+        "worker_wait": 19,
+        "audio_input_levels": 18,
+        "preprocessing_latency": 19,
+        "frame_rate": 18,
+        "delivery_gaps": 19,
+        "backend_webrtc": 11,
+        "browser_disconnected": 1,
+        "asr_audio_accounting": 1,
+        "vad_track_end": 1,
+        "preprocessing_end": 1
+      },
+      "errors": [
+        {
+          "event": "asr_error",
+          "reason": "provider_402"
+        }
+      ]
+    },
+    "english-flight": {
+      "pass_checks": false,
+      "failure": "TimeoutError",
+      "visible_conversation": [],
+      "browser_pcm": [],
+      "events": {
+        "backend_connected": 1,
+        "browser_connected": 1,
+        "browser_capture": 1,
+        "browser_webrtc": 4,
+        "preprocessing_mode": 1,
+        "first_frame": 1,
+        "frame": 1805,
+        "first_pcm_output": 1,
+        "vad_probability": 564,
+        "asr_connected": 1,
+        "asr_audio_send": 1,
+        "asr_connection_interrupted": 1,
+        "asr_error": 1,
+        "worker_wait": 19,
+        "audio_input_levels": 18,
+        "preprocessing_latency": 19,
+        "frame_rate": 17,
+        "delivery_gaps": 18,
+        "backend_webrtc": 12,
+        "asr_audio_accounting": 1,
+        "vad_track_end": 1,
+        "preprocessing_end": 1,
+        "browser_disconnected": 1,
+        "backend_disconnected": 1
+      },
+      "errors": [
+        {
+          "event": "asr_error",
+          "reason": "provider_402"
+        }
+      ]
+    }
+  }
+}

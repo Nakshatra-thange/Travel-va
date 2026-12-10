@@ -138,10 +138,11 @@ def phonetic_similarity(left, right):
 
 
 class Registry:
-    def __init__(self, records=None):
+    def __init__(self, records=None, *, phonetic=False):
         self.entities = {}
         self.aliases = defaultdict(list)
         self.phonemes = {}
+        self.use_phonetic = phonetic
         for entity in catalog() if records is None else records:
             if entity.id in self.entities:
                 raise ValueError(f"Duplicate ID {entity.id}")
@@ -177,7 +178,7 @@ class Registry:
         if not exact and stage != "exact" and len(query) >= 4:
             choices = process.extract(query, list(self.aliases), scorer=fuzz.ratio, limit=20, score_cutoff=51)
         candidates = {}
-        query_ipa = ipa(query) if choices and not exact and stage in ("phonetic", "context") else None
+        query_ipa = ipa(query) if choices and not exact and (stage == "phonetic" or stage == "context" and self.use_phonetic) else None
         for alias, lexical, _ in choices:
             phonetic = None
             if query_ipa:

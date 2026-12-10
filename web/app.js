@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -46,6 +46,7 @@ function initialize() {
         })[feed.status];
         const status = feed.error === 'provider_startup_timeout'
           ? 'ASR connection timed out. Disconnect and reconnect to retry.'
+          : feed.error === 'provider_402' ? 'Sarvam returned 402. Check the account billing, then reconnect.'
           : feed.error ? `Transcription unavailable (${feed.error}).`
           : waiting && startupExpired ? 'Audio startup timed out. Disconnect and reconnect to retry.'
           : readyStatus;
@@ -63,6 +64,7 @@ function initialize() {
         }
         ui['transcript-partial'].textContent = feed.partial?.raw ?? '';
         if (feed.conversation) renderConversation(feed.conversation);
+        if (feed.agent) renderAgent(session, feed.agent, feed.travel, status);
         if (Object.hasOwn(feed, 'travel')) {
           ui.travel.hidden = false;
           const travel = feed.travel;
@@ -100,6 +102,41 @@ function initialize() {
     const last = turn.committed;
     const text = last ? `Committed turn ${last.turn_id} · ${last.transcript}` : '';
     if (ui['committed-turn'].textContent !== text) ui['committed-turn'].textContent = text;
+  }
+
+  function renderAgent(session, agent, travel, transcriptStatus) {
+    ui.agent.hidden = false;
+    const state = agent.state === 'speaking' ? 'Speaking' : agent.state === 'thinking' ? 'Thinking' : transcriptStatus;
+    if (ui['agent-state'].textContent !== state) ui['agent-state'].textContent = state;
+    const history = JSON.stringify(agent.history);
+    if (session.agentHistory !== history) {
+      session.agentHistory = history;
+      ui['agent-history'].replaceChildren(...agent.history.map(turn => {
+        const item = document.createElement('li');
+        const request = document.createElement('p');
+        const answer = document.createElement('p');
+        request.textContent = turn.user;
+        request.dir = answer.dir = 'auto';
+        const end = turn.status === 'interrupted' ? ' (interrupted)' : turn.status === 'error' ? ' (audio unavailable)' : '';
+        const fallback = turn.synthesis === 'local-espeak-batch' ? ' (local batch voice)' : '';
+        answer.textContent = (turn.agent ?? 'Preparing a reply…') + fallback + end;
+        item.append(request, answer);
+        return item;
+      }));
+    }
+    const offers = travel?.tool_result?.offers?.slice(0, 3) ?? [];
+    const offerKey = JSON.stringify(offers);
+    if (session.offerKey !== offerKey) {
+      session.offerKey = offerKey;
+      ui['offer-cards'].replaceChildren(...offers.map(offer => {
+        const card = document.createElement('li');
+        const fare = (offer.fare_paise / 100).toLocaleString('en-IN', {
+          style: 'currency', currency: offer.currency,
+        });
+        card.textContent = `Simulated · ${offer.origin} → ${offer.destination} · ${offer.departure.slice(0, 10)} ${offer.departure.slice(11, 16)} · ${offer.travel_class} · ${fare} · ${offer.seats_available} seats`;
+        return card;
+      }));
+    }
   }
 
   function error(message) {
@@ -208,6 +245,9 @@ function initialize() {
     ui.transcript.hidden = true;
     ui.conversation.hidden = true;
     ui.travel.hidden = true;
+    ui.agent.hidden = true;
+    ui['agent-history'].replaceChildren();
+    ui['offer-cards'].replaceChildren();
     ui['travel-status'].textContent = '';
     ui['travel-diagnostics'].textContent = '';
     ui['turn-diagnostics'].textContent = '';

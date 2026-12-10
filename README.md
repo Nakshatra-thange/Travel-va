@@ -263,7 +263,7 @@ Install the updated requirements and run the local browser app with the frozen r
 
 In the [local browser app](http://127.0.0.1:8080/), wait for **Listening**. Say “Find flights from Pune Airport to Delhi Airport tomorrow.” Then say “Actually, three passengers, please.” The **Simulated travel result** panel shows the route, selected canonical IDs, date, passenger count, and mock offers. Asking for a train from Mumbai without naming a station should produce a clarification. All fares, availability, status and refund details are simulated. The tools cannot book, pay, or cancel.
 
-The resolver uses eSpeak NG when installed to generate IPA for fuzzy candidates. On macOS, install it with `brew install espeak-ng` if desired. Exact and lexical matching continue to work without it. To reproduce the regressions, 180-case text benchmark, and Cloud smoke:
+The default resolver combines exact aliases, lexical matching and context. Pass `--experimental-phonetics` to enable eSpeak NG IPA matching when installed. To reproduce the regressions, 180-case text benchmark, and Cloud smoke:
 
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
@@ -274,3 +274,33 @@ node --test
 ```
 
 The Cloud command needs Chrome, eSpeak NG, and the existing LiveKit and Sarvam credentials. It sends synthetic speech and makes live ASR calls. The text benchmark runs locally. [Evaluation and limitations](docs/evaluation.md#phase-5-travel-intelligence) · [Phase 6 structured result contract](ARCHITECTURE.md#phase-6-structured-result-contract)
+
+## Phase 6 complete voice agent
+
+Set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `SARVAM_API_KEY` in `.env` using [.env.example](.env.example). Add `OPENROUTER_API_KEY` optionally for structured general-question response selection. The Sarvam account must have usable service credit for the live microphone path.
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+npm ci
+.venv/bin/python -m transport.server --voice-agent
+```
+
+Open [the local browser app](http://127.0.0.1:8080/), click **Connect**, allow microphone capture, and wait for **Listening**.
+
+1. Say “Find flights from Pune Airport to Delhi Airport tomorrow.” The response and offer cards are labeled simulated.
+2. Say “Actually, three passengers, please.” The party size changes while the route and date stay in context. Try speaking during the first reply to interrupt it.
+3. Start a fresh connection and say “Find flights to Delhi Airport tomorrow.” Expect a spoken origin clarification.
+4. Say “Please reply in Hindi” to pin the room's response language, or start with `--response-language hi` or `--response-language hinglish`. The default uses transcript cues and the previous turn's language.
+
+Use `--no-llm` for wholly deterministic replies. If `espeak-ng` is installed, a Sarvam TTS failure before any audio reaches playback can use a labeled local batch voice. Use `--no-local-tts-fallback` to disable it. This fallback supplies speech synthesis only. The live ASR provider and fixed 600 ms turn policy are unchanged.
+
+Run the exact verification commands from the repository root:
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+node --test
+.venv/bin/python -m evaluation.voice_benchmark --output metrics/phase6-grounding.json
+.venv/bin/python -m evaluation.voice_integration --output metrics/phase6-cloud.json
+```
+
+The final command uses headless Chrome and synthetic speech and makes paid Cloud requests. Add `--case barge-in` for only the interruption scenario. The local benchmark uses no APIs unless `--live` is passed. [Results and verification limits](docs/evaluation.md#phase-6-grounded-streaming-voice-agent)

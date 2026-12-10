@@ -1,0 +1,56 @@
+{
+  "initial_live_pcm24k_probe": [
+    {
+      "language": "en",
+      "chunks": 3,
+      "samples": 38880,
+      "first_audio_ms": 458,
+      "rms_pcm16": 3862.32
+    },
+    {
+      "language": "hi",
+      "chunks": 3,
+      "samples": 48480,
+      "first_audio_ms": 155,
+      "rms_pcm16": 4647.17
+    },
+    {
+      "language": "hinglish",
+      "chunks": 3,
+      "samples": 48480,
+      "first_audio_ms": 134,
+      "rms_pcm16": 4106.08
+    }
+  ],
+  "later_recheck": {
+    "tts": [
+      {
+        "language": "en",
+        "success": false,
+        "error": "tts_provider_402"
+      },
+      {
+        "language": "hi",
+        "success": false,
+        "error": "tts_provider_402"
+      },
+      {
+        "language": "hinglish",
+        "success": false,
+        "error": "tts_provider_402"
+      }
+    ],
+    "llm": {
+      "topic": "documents",
+      "first_token_ms": 1208.2432079914724,
+      "completion_ms": 1450.1347920013359,
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 11,
+        "total_tokens": 51,
+        "cost": 8.4e-06
+      }
+    }
+  },
+  "note": "Initial times were logged to the nearest millisecond. Later account recheck returned 402 for Sarvam."
+}

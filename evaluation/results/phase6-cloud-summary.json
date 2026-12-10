@@ -1,0 +1,146 @@
+{
+  "speech_end_to_eot_sample_ms": {
+    "n": 8,
+    "min": 1216.0,
+    "p50": 1520.0,
+    "max": 1664.0
+  },
+  "last_asr_final_to_turn_decision_ms": {
+    "n": 8,
+    "min": 0.10825000000022555,
+    "p50": 0.35079199999972843,
+    "max": 0.4767919999976584
+  },
+  "extraction_ms": {
+    "n": 8,
+    "min": 0.596458,
+    "p50": 3.890041,
+    "max": 8.680291
+  },
+  "entity_resolution_ms": {
+    "n": 5,
+    "min": 0.046458,
+    "p50": 0.10075,
+    "max": 0.10500100000000001
+  },
+  "dialogue_ms": {
+    "n": 8,
+    "min": 0.380959,
+    "p50": 0.9428544999999999,
+    "max": 3.298042
+  },
+  "tool_ms": {
+    "n": 6,
+    "min": 0.300041,
+    "p50": 0.6096250000000001,
+    "max": 2.19025
+  },
+  "tts_characters_before_inter_sentence_spaces": {
+    "n": 8,
+    "min": 27,
+    "p50": 315.0,
+    "max": 323
+  },
+  "tts_chunk_bytes": {
+    "n": 80,
+    "min": 3840,
+    "p50": 51840.0,
+    "max": 122880,
+    "p95": 122880.0,
+    "p99": 122880.0
+  },
+  "tts_first_audio_ms": {
+    "n": 8,
+    "min": 111.37325,
+    "p50": 336.72445849999997,
+    "max": 418.532375
+  },
+  "response_result_to_local_first_frame_ms": {
+    "n": 8,
+    "min": 204.221917,
+    "p50": 410.43487500000003,
+    "max": 1853.446333
+  },
+  "tts_chunk_delivery_with_playback_backpressure_ms": {
+    "n": 72,
+    "min": 319.502917,
+    "p50": 995.3583745,
+    "max": 2570.11225,
+    "p95": 2560.8990786500003,
+    "p99": 2563.7636075
+  },
+  "tts_stream_complete_with_playback_backpressure_ms": {
+    "n": 7,
+    "min": 2070.754792,
+    "p50": 20257.987792,
+    "max": 20702.698416
+  },
+  "tts_completed_pcm_seconds": {
+    "n": 7,
+    "min": 1.62,
+    "p50": 19.9,
+    "max": 20.54
+  },
+  "tts_observed_realtime_factor": {
+    "n": 7,
+    "min": 1.007921052385589,
+    "p50": 1.017989336281407,
+    "max": 1.2782436987654322
+  },
+  "asr_billed_seconds": {
+    "n": 6,
+    "min": 7.23,
+    "p50": 26.425,
+    "max": 51.4
+  },
+  "fixture_speech_end_to_browser_pcm_detection_ms": {
+    "n": 8,
+    "min": 2336.9500000029802,
+    "p50": 2444.9187499955297,
+    "max": 4073.487500011921
+  },
+  "browser_pcm_peak_rms": {
+    "n": 8,
+    "min": 0.23458336307979472,
+    "p50": 0.2892057203362539,
+    "max": 0.31020767592493514
+  },
+  "llm_reported_cost_usd": {
+    "n": 1,
+    "min": 8.7e-06,
+    "p50": 8.7e-06,
+    "max": 8.7e-06
+  },
+  "llm_first_token_ms": {
+    "n": 1,
+    "min": 1443.0731660104357,
+    "p50": 1443.0731660104357,
+    "max": 1443.0731660104357
+  },
+  "llm_complete_ms": {
+    "n": 1,
+    "min": 1465.7458750007208,
+    "p50": 1465.7458750007208,
+    "max": 1465.7458750007208
+  },
+  "barge_in": {
+    "server": {
+      "event": "turn_playback_cancelled",
+      "generation_id": 1,
+      "cancellation_ms": 0.084917,
+      "frames_submitted": 95,
+      "last_voice_submit_relative_ms": -1.339541,
+      "room_clock_ms": 7438.159417
+    },
+    "browser_last_old_voice_non_silent_relative_to_second_injection_ms": 789.8999999910593,
+    "browser_poll_interval_ms": 20,
+    "browser_metric_is_not_audible_cutoff": true
+  },
+  "estimated_passing_cloud_cost": {
+    "asr_billed_seconds": 152.25,
+    "asr_inr_at_point49_per_minute": 1.243375,
+    "tts_characters_excluding_inserted_spaces": 1941,
+    "tts_estimated_inr_at_2_per_1000_characters": 3.882,
+    "llm_reported_usd": 8.7e-06
+  }
+}

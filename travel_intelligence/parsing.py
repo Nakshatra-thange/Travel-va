@@ -214,7 +214,7 @@ def route_text(raw):
     # Constrain fuzzy retrieval to a route phrase, never the entire transcript.
     head = WORD_AFTER_ROUTE.split(raw, 1)[0]
     head = re.split(r"[,;!?।]|\s+(?=\d)", head, maxsplit=1)[0]
-    head = re.sub(r"\s+(?:ट्रेन|फ्लाइट|उड़ान)$", "", head.strip())
+    head = re.sub(r"\s+(?:ट्रेन|फ्लाइट|उड़ान|flights?|trains?)$", "", head.strip(), flags=re.I)
     return re.sub(r"\b(?:station|airport)\s+ke liye$", "", head, flags=re.I).strip(" .:-")
 
 

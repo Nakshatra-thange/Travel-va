@@ -3,6 +3,7 @@ import asyncio
 import logging
 import math
 import os
+import shutil
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -47,9 +48,11 @@ async def local_only(request, handler):
 
 
 def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
-               session_factory=Session, on_audio=None, speech=None):
+               session_factory=Session, on_audio=None, speech=None, voice_factory=None):
     if simulated_agent and (speech is None or speech.turn_settings is None):
         raise ValueError("Simulated playback requires conversational turns")
+    if voice_factory and (not speech or not speech.travel or not speech.turn_settings or simulated_agent):
+        raise ValueError("Synthesized playback requires travel turns and exclusive playback ownership")
     if speech is not None and on_audio is not None:
         raise ValueError("Provide one audio consumer")
     app = web.Application(middlewares=[local_only], client_max_size=4096)
@@ -111,7 +114,12 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
         identity = "browser-" + uuid.uuid4().hex
         session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=speech if speech is not None else on_audio)
         if speech is not None:
-            if simulated_agent:
+            if voice_factory:
+                session.voice_agent = voice_factory(speech.travel.registry)
+                speech.open_room(name, session.emit, on_commit=session.voice_turn_committed,
+                                 on_interrupt=session.interrupt_response, on_travel_result=session.schedule_voice, agent_snapshot=session.voice_agent.snapshot,
+                                 on_generation=session.voice_generation_changed)
+            elif simulated_agent:
                 session.simulated_agent = True
                 speech.open_room(name, session.emit, session.schedule_response, session.interrupt_response)
             else:
@@ -196,10 +204,20 @@ def main():
     parser.add_argument("--interrupt-ms", type=int, default=160)
     parser.add_argument("--interrupt-probability", type=float, default=.75)
     parser.add_argument("--simulate-agent", action="store_true", help="Play a cancellable test tone after each committed turn")
+    parser.add_argument("--voice-agent", action="store_true", help="Enable the complete simulated travel voice agent")
+    parser.add_argument("--response-language", choices=("auto", "en", "hi", "hinglish"), default="auto")
+    parser.add_argument("--no-llm", action="store_true", help="Skip the optional hosted general-question classifier")
+    parser.add_argument("--experimental-phonetics", action="store_true")
+    parser.add_argument("--no-local-tts-fallback", action="store_true")
     parser.add_argument("--travel-intelligence", action="store_true", help="Enable the local simulated travel tools")
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
     parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
+    if args.voice_agent:
+        if (args.asr_provider not in ("off", "sarvam") or args.endpointing not in ("off", "fixed")
+                or args.fixed_silence_ms != 600 or args.travel_keyterms or args.simulate_agent or args.test_tone):
+            parser.error("--voice-agent uses the frozen Sarvam and fixed 600 ms configuration")
+        args.asr_provider, args.endpointing, args.travel_intelligence = "sarvam", "fixed", True
     if not 0 <= args.vad_threshold <= 1:
         parser.error("--vad-threshold must be between zero and one")
     if args.travel_keyterms and args.asr_provider != "sarvam":
@@ -228,7 +246,7 @@ def main():
     travel = None
     if args.travel_intelligence:
         from travel_intelligence.dialogue import LiveTravel
-        travel = LiveTravel()
+        travel = LiveTravel(phonetic=args.experimental_phonetics)
     speech = provider = None
     if args.asr_provider == "sarvam":
         key = os.environ.get("SARVAM_API_KEY") or dotenv_values(ROOT / ".env").get("SARVAM_API_KEY")
@@ -255,8 +273,24 @@ def main():
         parser.exit(2, f"{error}\n")
     if not (ROOT / "node_modules/livekit-client/dist/livekit-client.umd.js").is_file():
         parser.exit(2, "Browser SDK missing. Run npm ci first.\n")
+    voice_factory = None
+    if args.voice_agent:
+        from voice_agent.orchestrator import VoiceAgent
+        from voice_agent.providers import FallbackSynthesizer, LocalSynthesizer, OpenRouterPlanner, SarvamSynthesizer
+        llm_key = os.environ.get("OPENROUTER_API_KEY") or dotenv_values(ROOT / ".env").get("OPENROUTER_API_KEY")
+        planner = OpenRouterPlanner(llm_key) if llm_key and not args.no_llm else None
+
+        executable = None if args.no_local_tts_fallback else shutil.which("espeak-ng")
+
+        def voice_factory(registry):
+            local = LocalSynthesizer(executable) if executable else None
+            agent = VoiceAgent(registry, FallbackSynthesizer(SarvamSynthesizer(key), local), planner)
+            if args.response_language != "auto":
+                agent.explicit = agent.language = args.response_language
+            return agent
+
     logging.getLogger("livekit").setLevel(logging.ERROR)
-    web.run_app(create_app(config, tone=args.test_tone, simulated_agent=args.simulate_agent, speech=speech), host="127.0.0.1", port=8080,
+    web.run_app(create_app(config, tone=args.test_tone, simulated_agent=args.simulate_agent, speech=speech, voice_factory=voice_factory), host="127.0.0.1", port=8080,
                 access_log=None, shutdown_timeout=5)
 
 

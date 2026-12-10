@@ -2,7 +2,7 @@
 
 from dataclasses import asdict
 from datetime import datetime
-from time import perf_counter_ns
+from time import monotonic_ns, perf_counter_ns
 import asyncio
 import re
 from typing import Literal
@@ -57,6 +57,7 @@ class StructuredResult(BaseModel):
     tool_result: ToolResult | None = None
     error: str | None = None
     latency_ms: dict[str, float]
+    stage_clock_ns: dict[str, int] = Field(default_factory=dict)
 
 
 ENTITY_SLOT = ("origin", "destination")
@@ -79,7 +80,7 @@ class TravelDialogue:
         self.state = DialogueState(session_id=session_id)
         self.result = None
 
-    def apply(self, turn, parsed, now):
+    def apply(self, turn, parsed, now, stage_clock=None):
         resolution_ms = 0.0
         previous = self.state
         recognized = parsed.intent.name
@@ -175,12 +176,16 @@ class TravelDialogue:
                     state.evidence[key] = parsed.evidence.get(key, turn.transcript)
                 continue
             started = perf_counter_ns()
+            if stage_clock is not None:
+                stage_clock[f"entity_{key}_start"] = monotonic_ns()
             other = "origin" if key == "destination" else "destination"
             context_id = confirmed.get(key)
             context = self.registry.entities.get(context_id)
             result = self.registry.resolve(value, kind=kind, city=context.city if context else None,
                                            exclude=confirmed.get(other))
             resolution_ms += (perf_counter_ns() - started) / 1e6
+            if stage_clock is not None:
+                stage_clock[f"entity_{key}_complete"] = monotonic_ns()
             candidates[key] = [asdict(candidate) for candidate in result.candidates]
             identifier = result.selected
             if identifier and kind and self.registry.entities[identifier].kind == "city":
@@ -256,13 +261,17 @@ class TravelDialogue:
         if reference.tzinfo is None:
             raise ValueError("reference must be timezone aware")
         now = reference.astimezone(IST)
+        stage_clock = {"extraction_start": monotonic_ns()}
         started = perf_counter_ns()
         parsed = await asyncio.to_thread(extract, turn.transcript, self.registry, now, turn.repairs)
         parse_ms = (perf_counter_ns()-started)/1e6
+        stage_clock["extraction_complete"] = monotonic_ns()
         if not current():
             return None
         started = perf_counter_ns()
-        state, candidates, clarification, entity_ms = await asyncio.to_thread(self.apply, turn, parsed, now)
+        stage_clock["dialogue_start"] = monotonic_ns()
+        state, candidates, clarification, entity_ms = await asyncio.to_thread(self.apply, turn, parsed, now, stage_clock)
+        stage_clock["dialogue_complete"] = monotonic_ns()
         if (not current() or turn.turn_id <= self.state.turn_id
                 or turn.generation_id <= self.state.generation_id):
             return None
@@ -286,7 +295,9 @@ class TravelDialogue:
                 error = "invalid_request"
                 clarification = Clarification(slot="request", question="Could you confirm the route, dates and passenger counts?")
             else:
+                stage_clock["tool_start"] = monotonic_ns()
                 result = await self.dispatcher.run(request, now, current)
+                stage_clock["tool_complete"] = monotonic_ns()
                 error = result.error
             tool_ms = (perf_counter_ns()-started)/1e6
         if not current() or self.state is not state:
@@ -303,7 +314,7 @@ class TravelDialogue:
             extraction=parsed, validated_slots=slots, entity_candidates=candidates,
             canonical_entities={key: getattr(slots, key) for key in ENTITY_SLOT if getattr(slots, key)},
             dialogue_state=state.model_copy(deep=True), clarification=clarification,
-            tool_arguments=request, tool_result=result, error=error,
+            tool_arguments=request, tool_result=result, error=error, stage_clock_ns=stage_clock,
             latency_ms={"extraction": parse_ms, "entity_resolution": entity_ms, "dialogue": max(0, dialogue_ms),
                         "tool": tool_ms},
         )
@@ -313,14 +324,17 @@ class TravelDialogue:
 class LiveTravel:
     """Phase 4 callback adapter. One cancellable job per room."""
 
-    def __init__(self, on_result=None):
-        self.registry = Registry()
+    def __init__(self, on_result=None, *, phonetic=False):
+        self.registry = Registry(phonetic=phonetic)
         self.on_result = on_result
         self.dialogues = {}
         self.tasks = {}
+        self.response_handlers = {}
 
-    def open(self, room):
+    def open(self, room, on_result=None):
         self.dialogues[room] = TravelDialogue(room, self.registry)
+        if on_result:
+            self.response_handlers[room] = on_result
 
     def commit(self, turn, current):
         room = turn.session_id
@@ -342,8 +356,9 @@ class LiveTravel:
         if task.cancelled() or task.exception() is not None:
             return
         result = task.result()
-        if self.on_result and owns_job and result and current():
-            self.on_result(result)
+        handler = self.response_handlers.get(room, self.on_result)
+        if handler and owns_job and result and current():
+            handler(result)
 
     def interrupt(self, event):
         job = self.tasks.get(event.session_id)
@@ -355,6 +370,7 @@ class LiveTravel:
         if job:
             job[1].cancel()
         self.dialogues.pop(room, None)
+        self.response_handlers.pop(room, None)
 
     def snapshot(self, room, current):
         dialogue = self.dialogues.get(room)

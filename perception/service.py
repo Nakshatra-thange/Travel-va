@@ -52,9 +52,16 @@ class SpeechService:
         self.detectors = {}
         self.feeds = {}
         self.streams = {}
+        self.agent_snapshots = {}
+        self.generation_handlers = {}
 
-    def open_room(self, room, emit, on_commit=None, on_interrupt=None):
+    def open_room(self, room, emit, on_commit=None, on_interrupt=None, on_travel_result=None,
+                  agent_snapshot=None, on_generation=None):
         self.feeds[room] = (TranscriptFeed(), emit)
+        if agent_snapshot:
+            self.agent_snapshots[room] = agent_snapshot
+        if on_generation:
+            self.generation_handlers[room] = on_generation
         if self.turn_settings is not None:
             def committed(turn):
                 if self.travel:
@@ -73,10 +80,12 @@ class SpeechService:
                                   interrupted if self.travel else on_interrupt)
             self.turns[room] = manager
             if self.travel:
-                self.travel.open(room)
+                self.travel.open(room, on_travel_result)
 
     def close_room(self, room):
         self.feeds.pop(room, None)
+        self.agent_snapshots.pop(room, None)
+        self.generation_handlers.pop(room, None)
         if self.travel:
             self.travel.close(room)
         manager = self.turns.pop(room, None)
@@ -93,6 +102,8 @@ class SpeechService:
             snapshot["conversation"] = manager.snapshot()
             if self.travel:
                 snapshot["travel"] = self.travel.snapshot(room, manager.is_current)
+        if room in self.agent_snapshots:
+            snapshot["agent"] = self.agent_snapshots[room]()
         return snapshot
 
     async def __call__(self, room, track, chunk):
@@ -127,7 +138,10 @@ class SpeechService:
                     self.turn_gates[key] = gate = SmartTurnGate(track, manager, self.turn_model, metric)
 
                 def window_ready(window):
+                    previous = manager.generation
                     manager.observe(track, window)
+                    if manager.generation != previous and (handler := self.generation_handlers.get(room)):
+                        handler(manager.generation)
                     if gate:
                         gate.observe(window)
 

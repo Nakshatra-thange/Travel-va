@@ -20,3 +20,6 @@
 - Keep travel entity and slot normalization downstream of the committed-turn interface. Preserve ASR transcript evidence and represent city, station and airport as distinct entities.
 - Clarify unresolved required slots and validate canonical IDs before tool execution. Use timezone-aware reference dates and integer paise for simulated fares.
 - Reject stale generations before surfacing results. Keep travel tools simulated, read-only and explicitly labeled in diagnostics and future response text.
+
+- Ground spoken and displayed travel facts in the current validated tool response. Keep numeric normalization deterministic and simulated-data disclosure explicit.
+- Keep hosted plans schema-bound and separate from business logic. Cancel stale planner, TTS and playback work on generation changes, and distinguish queued PCM from browser decoding and physical output.

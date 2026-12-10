@@ -371,3 +371,43 @@ A completed headless Chrome and LiveKit Cloud smoke committed “Find flights fr
 The grammar covers common English, Hindi and Hinglish travel forms, with bounded rule coverage for free-form phrasing. The directory, numeric grammar and clarification wording are India-focused. Provider substitutions that exactly match another valid identifier can require user confirmation and are outside the measured safety of the negative examples. Real schedules, route eligibility, fares, PNR data and cancellation terms are outside the mock. The evaluation does not reopen ASR or endpointing optimization. [Phase 6 result contract](../ARCHITECTURE.md#phase-6-structured-result-contract)
 
 The complete regression suite passed with **73 Python tests and five JavaScript tests**. The 20 new Python tests cover registry integrity and alias collisions, typed parsing, slot preservation and reset, ambiguity and partial-transcript guards, callback and session isolation, deterministic paired-offer budgets, and generation-scoped cancellation. [Reproduction commands](../README.md#phase-5-simulated-travel-intelligence)
+
+## Phase 6 grounded streaming voice agent
+
+### Provider and grounding checks
+
+The optional hosted planner is OpenRouter `google/gemini-2.5-flash-lite` using the documented streaming Chat Completions API and a strict Pydantic topic schema. Travel offers, PNR and running status, refunds, cancellation policy, missing information, errors, and clarifications use deterministic text. The planner can select only a short prewritten general travel reply. It receives no tool schema, travel offers or prices. An invalid plan, timeout or provider failure falls back to fixed text. [OpenRouter model and pricing](https://openrouter.ai/google/gemini-2.5-flash-lite)
+
+Sarvam `bulbul:v4-flash` produces incremental 24 kHz mono PCM16 through its WebSocket. The verified personas are `simran_en_customer` for English, `amit_hi_conversational` for Hindi and `ishita_enhi_customer` for Hinglish. The initial standalone live probe received three chunks for each language and measured 458, 155 and 134 ms to first audio, respectively. A connection is reusable within a room and is retired when its active flush is cancelled. The optional local eSpeak batch fallback can synthesize and resample before any hosted audio has been emitted. It cannot supply microphone transcription. [Sarvam voice catalog](https://docs.sarvam.ai/api/api-guides-tutorials/models/bulbul) · [Streaming protocol](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/streaming-api/web-socket) · [Provider probe results](../evaluation/results/phase6-provider-probes.json)
+
+The 42-case text suite was frozen at `a3aebb6`. All 42 passed. Display facts matched on 16/16 labeled responses, and numeric speech strings matched on 17/17, including individual PNR digits. All seven inconsistent or unsupported tool results were rejected, all three injected planner failures returned deterministic fallbacks, and both cancellation and stale-work cases passed. Zero cases emitted the unsupported claims tested. The scoring predicate for the simulated label was made case-insensitive to count sentence-initial “Simulated.” The fixture labels stayed frozen. This is text evidence for rendering values such as INR 4,250, dates, times and passenger counts. It does not independently score spoken pronunciation or number recognition. [Frozen fixture](../evaluation/voice/holdout-v1.json) · [Grounding results](../evaluation/results/phase6-grounding.json)
+
+### Full voice path and cancellation
+
+Chrome decoded non-silent synthesized audio in six successful synthetic Cloud checks. The five required scenarios were an English flight search, a Hinglish flight search, a missing-origin clarification, a correction preserving route and date, and interruption during streamed speech. A sixth run used the hosted planner for a baggage question. The Hinglish fixture was synthesized using Bulbul, and the others used eSpeak NG. An earlier pure-Hindi run received incomplete ASR text and played a clarification. The browser runs used synthetic microphone injection with capture enhancements disabled for the test. Production capture settings remain configurable. [Scenario events, browser measurements, and failed rechecks](../evaluation/results/phase6-cloud.json)
+
+During barge-in, generation 1 was interrupted by a passenger correction. Its first candidate speech sample was preserved, confirmation took **160 ms**, and the server cleared the queue in **0.085 ms**. The last submitted frame was **1.34 ms before confirmation**. The old generation retired with the same 95 submitted frames recorded at cancellation, and generation 2 returned the corrected result. The browser last observed non-silent PCM from the old stream about 790 ms after injection of the second fixture, which includes the fixture's leading silence and receiver buffering. This browser measurement is not an audible speaker cutoff. Physical echo rejection remains unverified.
+
+An initial LiveKit publish attempt used an unspecified source and was rejected by the existing microphone-source token limit. The successful runs used the required source without broadening grants. After the passing runs, Sarvam returned **402** on both ASR and TTS rechecks. No additional hosted result was obtained after that point. The local batch TTS fallback was verified with real eSpeak PCM behind an injected 402, and the cancellation test verified that partial hosted output is never replayed with fallback. Fresh full live runs require resolving the Sarvam account condition.
+
+### Latency and cost
+
+The following measurements use the successful synthetic Cloud runs. Medians and ranges are used for the small per-turn samples. The two chunk metrics have enough observations for upper percentiles. The browser estimate uses the fixture waveform's last energetic sample and the first non-silent Chrome analyser reading on the same browser clock.
+
+| Stage | N | P50 | Range |
+| --- | ---: | ---: | ---: |
+| Detected speech end to turn decision, sample clock | 8 | 1,520 ms | 1,216–1,664 ms |
+| Last ASR final before the corresponding turn decision | 8 | 0.35 ms | 0.11–0.48 ms |
+| Intent and slot extraction | 8 | 3.89 ms | 0.60–8.68 ms |
+| Entity resolution when performed | 5 | 0.10 ms | 0.05–0.11 ms |
+| Dialogue processing outside entity resolution | 8 | 0.94 ms | 0.38–3.30 ms |
+| Mock tool validation and execution when performed | 6 | 0.61 ms | 0.30–2.19 ms |
+| Bulbul request to first audio | 8 | 337 ms | 111–419 ms |
+| Structured result to first locally accepted LiveKit frame | 8 | 410 ms | 204–1,853 ms |
+| Fixture speech end to browser non-silent PCM | 8 | 2,445 ms | 2,337–4,073 ms |
+
+The hosted baggage plan took 1,443 ms to its first token and 1,466 ms to completion. Seven synthesized streams reached their completion event. The median audio duration was 19.90 s and observed stream-to-completion real-time factor was 1.018. These include the playback bridge's backpressure, so they describe consumption in the integrated pipeline. Across 80 chunks, sizes were 3,840–122,880 bytes. Across 72 inter-chunk intervals, P50/P95/P99 were 995/2,561/2,564 ms, also including playback pacing. Browser PCM RMS peaks were 0.235–0.310 full scale. Stages can overlap and should not be summed. Successful traces carry room-local relative timings. The current instrumented path also records extraction, entity, tool and dialogue stamps on a common server monotonic clock, with the delivered activity time remaining on the sample clock. The post-instrumentation Cloud recheck could not populate those newer fields because the recognizer returned 402. [Machine-readable latency summary](../evaluation/results/phase6-cloud-summary.json)
+
+The six successful Cloud cases reported 152.25 billed ASR seconds, approximately **₹1.24** at ₹0.49/min. The 1,941 submitted TTS characters before inter-fragment spaces estimate **₹3.88** at ₹2/1,000 characters. This is an estimate, including text submitted for the interrupted generation. The single hosted Cloud planner request reported **$0.0000087** for 51 tokens. These amounts exclude failed/preliminary runs, test fixture generation, additional probes, any account discounts and tax. [Sarvam list pricing](https://docs.sarvam.ai/api/getting-started/pricing) · [Exact verification commands](../README.md#phase-6-complete-voice-agent)
+
+The final regression runs passed **85 Python tests and five JavaScript tests**. The new tests cover frozen fact checks, locale and identifier rendering, planner schema rejection, persistent streaming and retirement on abort, stale-frame prevention, and the local fallback. The earlier ASR and turn-taking regressions ran alongside these tests.

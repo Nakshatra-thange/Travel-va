@@ -1,0 +1,489 @@
+{
+  "holdout_sha256": "2e43eed83e42c3c86ba8118d38064bc072333e6e925222e9a273deb9eaf3343e",
+  "cases": [
+    {
+      "id": "en-fare-1",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "A simulated option from Pune Airport to Indira Gandhi International Airport on 2027-02-05. Service SIM4021 departs at 07:10 and arrives at 09:20. The fare is INR 4,250 for 3 passengers.",
+      "speech": "A simulated option from Pune Airport to Indira Gandhi International Airport on five February two thousand twenty seven. Service S I M four zero two one departs at seven ten in the morning and arrives at nine twenty in the morning. The fare is four thousand two hundred fifty rupees for three passengers."
+    },
+    {
+      "id": "en-fare-2",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "A simulated option from Pune Airport to Indira Gandhi International Airport on 2027-02-05. Service SIM4021 departs at 07:10 and arrives at 09:20. The fare is INR 1,799.99 for 3 passengers.",
+      "speech": "A simulated option from Pune Airport to Indira Gandhi International Airport on five February two thousand twenty seven. Service S I M four zero two one departs at seven ten in the morning and arrives at nine twenty in the morning. The fare is one thousand seven hundred ninety nine rupees and ninety nine paise for three passengers."
+    },
+    {
+      "id": "en-fare-3",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "A simulated option from Pune Airport to Indira Gandhi International Airport on 2027-02-05. Service SIM4021 departs at 07:10 and arrives at 09:20. The fare is INR 5,000 for 3 passengers.",
+      "speech": "A simulated option from Pune Airport to Indira Gandhi International Airport on five February two thousand twenty seven. Service S I M four zero two one departs at seven ten in the morning and arrives at nine twenty in the morning. The fare is five thousand rupees for three passengers."
+    },
+    {
+      "id": "en-fare-4",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "A simulated option from Pune Airport to Indira Gandhi International Airport on 2027-02-05. Service SIM4021 departs at 07:10 and arrives at 09:20. The fare is INR 2,500.50 for 3 passengers.",
+      "speech": "A simulated option from Pune Airport to Indira Gandhi International Airport on five February two thousand twenty seven. Service S I M four zero two one departs at seven ten in the morning and arrives at nine twenty in the morning. The fare is two thousand five hundred rupees and fifty paise for three passengers."
+    },
+    {
+      "id": "hi-fare-1",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 को Pune Airport से Indira Gandhi International Airport का एक सिम्युलेटेड विकल्प है। सेवा SIM4021, 07:10 निकलती है और 09:20 पहुँचती है। 3 यात्रियों का किराया INR 4,250 है।",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस को पुणे एयरपोर्ट से दिल्ली एयरपोर्ट का एक सिम्युलेटेड विकल्प है। सेवा S I M चार शून्य दो एक, सुबह सात दस बजे निकलती है और सुबह नौ बीस बजे पहुँचती है। तीन यात्रियों का किराया चार हज़ार दो सौ पचास रुपये है।"
+    },
+    {
+      "id": "hi-fare-2",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 को Pune Airport से Indira Gandhi International Airport का एक सिम्युलेटेड विकल्प है। सेवा SIM4021, 07:10 निकलती है और 09:20 पहुँचती है। 3 यात्रियों का किराया INR 1,799.99 है।",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस को पुणे एयरपोर्ट से दिल्ली एयरपोर्ट का एक सिम्युलेटेड विकल्प है। सेवा S I M चार शून्य दो एक, सुबह सात दस बजे निकलती है और सुबह नौ बीस बजे पहुँचती है। तीन यात्रियों का किराया एक हज़ार सात सौ निन्यानवे रुपये और निन्यानवे पैसे है।"
+    },
+    {
+      "id": "hi-fare-3",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 को Pune Airport से Indira Gandhi International Airport का एक सिम्युलेटेड विकल्प है। सेवा SIM4021, 07:10 निकलती है और 09:20 पहुँचती है। 3 यात्रियों का किराया INR 5,000 है।",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस को पुणे एयरपोर्ट से दिल्ली एयरपोर्ट का एक सिम्युलेटेड विकल्प है। सेवा S I M चार शून्य दो एक, सुबह सात दस बजे निकलती है और सुबह नौ बीस बजे पहुँचती है। तीन यात्रियों का किराया पाँच हज़ार रुपये है।"
+    },
+    {
+      "id": "hi-fare-4",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 को Pune Airport से Indira Gandhi International Airport का एक सिम्युलेटेड विकल्प है। सेवा SIM4021, 07:10 निकलती है और 09:20 पहुँचती है। 3 यात्रियों का किराया INR 2,500.50 है।",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस को पुणे एयरपोर्ट से दिल्ली एयरपोर्ट का एक सिम्युलेटेड विकल्प है। सेवा S I M चार शून्य दो एक, सुबह सात दस बजे निकलती है और सुबह नौ बीस बजे पहुँचती है। तीन यात्रियों का किराया दो हज़ार पाँच सौ रुपये और पचास पैसे है।"
+    },
+    {
+      "id": "hinglish-fare-1",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service SIM4021, 07:10 niklegi aur 09:20 pahunchegi. 3 passengers ka fare INR 4,250 hai.",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service S I M चार शून्य दो एक, सुबह सात दस बजे niklegi aur सुबह नौ बीस बजे pahunchegi. तीन passengers ka fare चार हज़ार दो सौ पचास रुपये hai."
+    },
+    {
+      "id": "hinglish-fare-2",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service SIM4021, 07:10 niklegi aur 09:20 pahunchegi. 3 passengers ka fare INR 1,799.99 hai.",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service S I M चार शून्य दो एक, सुबह सात दस बजे niklegi aur सुबह नौ बीस बजे pahunchegi. तीन passengers ka fare एक हज़ार सात सौ निन्यानवे रुपये और निन्यानवे पैसे hai."
+    },
+    {
+      "id": "hinglish-fare-3",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service SIM4021, 07:10 niklegi aur 09:20 pahunchegi. 3 passengers ka fare INR 5,000 hai.",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service S I M चार शून्य दो एक, सुबह सात दस बजे niklegi aur सुबह नौ बीस बजे pahunchegi. तीन passengers ka fare पाँच हज़ार रुपये hai."
+    },
+    {
+      "id": "hinglish-fare-4",
+      "group": "fare",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "2027-02-05 ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service SIM4021, 07:10 niklegi aur 09:20 pahunchegi. 3 passengers ka fare INR 2,500.50 hai.",
+      "speech": "पाँच फ़रवरी दो हज़ार सत्ताईस ko Pune Airport se Indira Gandhi International Airport ka ek simulated option hai. Service S I M चार शून्य दो एक, सुबह सात दस बजे niklegi aur सुबह नौ बीस बजे pahunchegi. तीन passengers ka fare दो हज़ार पाँच सौ रुपये और पचास पैसे hai."
+    },
+    {
+      "id": "unrelated_route",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "wrong_date",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "wrong_passengers",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "expired_quote",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "invented_identifier",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "refund_mismatch",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "no_outbound",
+      "group": "reject",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "invalid_result",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "ask-origin",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "Where are you leaving from?",
+      "speech": "Where are you leaving from?"
+    },
+    {
+      "id": "ask-destination",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "Where would you like to go?",
+      "speech": "Where would you like to go?"
+    },
+    {
+      "id": "ask-pnr",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "What is your ten digit PNR?",
+      "speech": "What is your ten digit PNR?"
+    },
+    {
+      "id": "ask-travel_date",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "What date would you like to travel?",
+      "speech": "What date would you like to travel?"
+    },
+    {
+      "id": "ask-budget_paise",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "What is your budget in rupees?",
+      "speech": "What is your budget in rupees?"
+    },
+    {
+      "id": "ask-passengers",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "How many passengers are travelling?",
+      "speech": "How many passengers are travelling?"
+    },
+    {
+      "id": "ask-transcript",
+      "group": "clarify",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "clarification",
+      "display": "Could you repeat the complete request?",
+      "speech": "Could you repeat the complete request?"
+    },
+    {
+      "id": "error-no_availability",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "I found no simulated offers that match. Could you change the date or budget?",
+      "speech": "I found no simulated offers that match. Could you change the date or budget?"
+    },
+    {
+      "id": "error-timeout",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "error-rate_limit",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "error-stale_quote",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "That simulated quote expired. Please ask for a new quote.",
+      "speech": "That simulated quote expired. Please ask for a new quote."
+    },
+    {
+      "id": "error-invalid_pnr",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "What is your ten digit PNR?",
+      "speech": "What is your ten digit PNR?"
+    },
+    {
+      "id": "error-malformed_response",
+      "group": "tool_error",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "tool_error",
+      "display": "I couldn't verify a simulated result. Please try again.",
+      "speech": "I couldn't verify a simulated result. Please try again."
+    },
+    {
+      "id": "status-confirmed",
+      "group": "typed_tool",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "Simulated PNR status is confirmed for 2 passengers on train 12951.",
+      "speech": "Simulated PNR status is confirmed for two passengers on train one two nine five one."
+    },
+    {
+      "id": "delay",
+      "group": "typed_tool",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "Simulated status: train 12952 shows a delay of 13 minutes.",
+      "speech": "Simulated status: train one two nine five two shows a delay of thirteen minutes."
+    },
+    {
+      "id": "refund",
+      "group": "typed_tool",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "The simulated refund is INR 4,250.75 after a fee of INR 120.",
+      "speech": "The simulated refund is four thousand two hundred fifty rupees and seventy five paise after a fee of one hundred twenty rupees."
+    },
+    {
+      "id": "policy",
+      "group": "typed_tool",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": true,
+      "numeric_speech_preserved": true,
+      "kind": "grounded",
+      "display": "The simulated policy has a INR 1,500 fee and a 2 hour cutoff.",
+      "speech": "The simulated policy has a one thousand five hundred rupees fee and a two hour cutoff."
+    },
+    {
+      "id": "llm-timeout",
+      "group": "fallback",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "fallback",
+      "display": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?",
+      "speech": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?"
+    },
+    {
+      "id": "invalid-plan",
+      "group": "fallback",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "fallback",
+      "display": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?",
+      "speech": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?"
+    },
+    {
+      "id": "llm-unavailable",
+      "group": "fallback",
+      "passed": true,
+      "unsupported_claim": false,
+      "critical_fact_exact": null,
+      "numeric_speech_preserved": null,
+      "kind": "fallback",
+      "display": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?",
+      "speech": "I can help with simulated flights, trains, fares, and travel status. What would you like to check?"
+    },
+    {
+      "id": "retired-before-render",
+      "group": "cancellation",
+      "passed": true
+    },
+    {
+      "id": "cancel-plan",
+      "group": "cancellation",
+      "passed": true
+    },
+    {
+      "id": "pnr-speech-digits",
+      "group": "normalization",
+      "passed": true,
+      "display": "0123456789",
+      "speech": "zero one two three four five six seven eight nine"
+    }
+  ],
+  "summary": {
+    "fare": {
+      "cases": 12,
+      "passed": 12
+    },
+    "reject": {
+      "cases": 7,
+      "passed": 7
+    },
+    "clarify": {
+      "cases": 7,
+      "passed": 7
+    },
+    "tool_error": {
+      "cases": 6,
+      "passed": 6
+    },
+    "typed_tool": {
+      "cases": 4,
+      "passed": 4
+    },
+    "fallback": {
+      "cases": 3,
+      "passed": 3
+    },
+    "cancellation": {
+      "cases": 2,
+      "passed": 2
+    },
+    "normalization": {
+      "cases": 1,
+      "passed": 1
+    }
+  },
+  "all_passed": true,
+  "unsupported_claims": 0,
+  "critical_fact_exact": 16,
+  "numeric_speech_preserved": 17
+}

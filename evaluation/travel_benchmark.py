@@ -235,7 +235,7 @@ def development(registry):
 
 async def run(path):
     data = json.loads(path.read_text())
-    registry = Registry()
+    registry = Registry(phonetic=True)
     reference = datetime.fromisoformat(data["reference"])
     return dict(holdout_sha256=sha256(path.read_bytes()).hexdigest(), reference=data["reference"],
                 cases=sum(len(data[k]) for k in ("entity","intent_slots","numeric_dates","dialogue","tools")),
