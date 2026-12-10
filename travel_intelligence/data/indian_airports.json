@@ -1,0 +1,3210 @@
+{
+  "provenance": {
+    "source": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "license": "Public domain; no permission required",
+    "license_reference": "https://ourairports.com/about.html",
+    "retrieved": "2026-12-10",
+    "scope": "Indian airports with IATA codes; OurAirports small/medium/large airport records",
+    "notes": "Generated snapshot. Curated aliases are merged at runtime. Railway stations and city identifiers are maintained separately."
+  },
+  "records": [
+    {
+      "id": "iata:AGR",
+      "name": "Agra Airport / Agra Air Force Station",
+      "kind": "airport",
+      "city": "agra",
+      "aliases": [
+        "AGR",
+        "Agra",
+        "Agra Airport",
+        "Kheria Airport",
+        "Pandit Deen Dayal Upadhyay Airport",
+        "RAF Agra"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26537; ident=VIAG; IATA=AGR; ICAO=VIAG; GPS=VIAG)",
+      "iata_code": "AGR",
+      "icao_code": "VIAG",
+      "gps_code": "VIAG",
+      "ident": "VIAG",
+      "municipality": "Agra",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Agra_Airport"
+    },
+    {
+      "id": "iata:AGX",
+      "name": "Agatti Airport",
+      "kind": "airport",
+      "city": "agatti",
+      "aliases": [
+        "Agatti",
+        "AGX"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26602; ident=VOAT; IATA=AGX; ICAO=VOAT; GPS=VOAT)",
+      "iata_code": "AGX",
+      "icao_code": "VOAT",
+      "gps_code": "VOAT",
+      "ident": "VOAT",
+      "municipality": "Agatti",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Agatti_Aerodrome"
+    },
+    {
+      "id": "iata:AHA",
+      "name": "Maa Mahamaya Airport",
+      "kind": "airport",
+      "city": "ambikapur",
+      "aliases": [
+        "AHA",
+        "Ambikapur",
+        "Ambikapur Airport",
+        "Darima"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=598586; ident=IN-0393; IATA=AHA; ICAO=VEAP; GPS=)",
+      "iata_code": "AHA",
+      "icao_code": "VEAP",
+      "gps_code": "",
+      "ident": "IN-0393",
+      "municipality": "Ambikapur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Maa_Mahamaya_Airport"
+    },
+    {
+      "id": "iata:AIP",
+      "name": "Adampur Airport",
+      "kind": "airport",
+      "city": "adampur",
+      "aliases": [
+        "Adampur",
+        "Adampur Air Force Station",
+        "AIP"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26542; ident=VIAX; IATA=AIP; ICAO=VIAX; GPS=VIAX)",
+      "iata_code": "AIP",
+      "icao_code": "VIAX",
+      "gps_code": "VIAX",
+      "ident": "VIAX",
+      "municipality": "Adampur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Adampur_Air_Force_Base"
+    },
+    {
+      "id": "iata:AJL",
+      "name": "Lengpui Airport",
+      "kind": "airport",
+      "city": "aizawl-lengpui",
+      "aliases": [
+        "Aizawl (Lengpui)",
+        "Aizawl (Lengpui) Airport",
+        "AJL"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26510; ident=VELP; IATA=AJL; ICAO=VELP; GPS=VELP)",
+      "iata_code": "AJL",
+      "icao_code": "VELP",
+      "gps_code": "VELP",
+      "ident": "VELP",
+      "municipality": "Aizawl (Lengpui)",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lengpui_Airport"
+    },
+    {
+      "id": "iata:AKD",
+      "name": "Akola Airport",
+      "kind": "airport",
+      "city": "akola",
+      "aliases": [
+        "AKD",
+        "Akola",
+        "Shioni Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26432; ident=VAAK; IATA=AKD; ICAO=VAAK; GPS=VAAK)",
+      "iata_code": "AKD",
+      "icao_code": "VAAK",
+      "gps_code": "VAAK",
+      "ident": "VAAK",
+      "municipality": "Akola",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Akola_Airport"
+    },
+    {
+      "id": "iata:AMD",
+      "name": "Sardar Vallabh Patel International Airport",
+      "kind": "airport",
+      "city": "ahmedabad",
+      "aliases": [
+        "Ahmedabad",
+        "Ahmedabad Airport",
+        "AMD",
+        "Gandhinagar Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26431; ident=VAAH; IATA=AMD; ICAO=VAAH; GPS=VAAH)",
+      "iata_code": "AMD",
+      "icao_code": "VAAH",
+      "gps_code": "VAAH",
+      "ident": "VAAH",
+      "municipality": "Ahmedabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sardar_Vallabhbhai_Patel_International_Airport"
+    },
+    {
+      "id": "iata:ATQ",
+      "name": "Sri Guru Ram Das Ji International Airport",
+      "kind": "airport",
+      "city": "amritsar",
+      "aliases": [
+        "Amritsar",
+        "Amritsar Air Force Station",
+        "Amritsar Airport",
+        "ATQ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26540; ident=VIAR; IATA=ATQ; ICAO=VIAR; GPS=VIAR)",
+      "iata_code": "ATQ",
+      "icao_code": "VIAR",
+      "gps_code": "VIAR",
+      "ident": "VIAR",
+      "municipality": "Amritsar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sri_Guru_Ram_Dass_Jee_International_Airport"
+    },
+    {
+      "id": "iata:AVR",
+      "name": "Amravati  Airport",
+      "kind": "airport",
+      "city": "amravati",
+      "aliases": [
+        "Amravati",
+        "Amravati Airport",
+        "AVR"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=299082; ident=IN-0065; IATA=AVR; ICAO=VAAM; GPS=VAAM)",
+      "iata_code": "AVR",
+      "icao_code": "VAAM",
+      "gps_code": "VAAM",
+      "ident": "IN-0065",
+      "municipality": "Amravati",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Amravati_Airport"
+    },
+    {
+      "id": "iata:AYJ",
+      "name": "Maharshi Valmiki International Airport",
+      "kind": "airport",
+      "city": "faizabad",
+      "aliases": [
+        "AYJ",
+        "Faizabad",
+        "Faizabad Airport",
+        "Maharishi Valmiki International"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=46512; ident=IN-0025; IATA=AYJ; ICAO=VEAY; GPS=VEAY)",
+      "iata_code": "AYJ",
+      "icao_code": "VEAY",
+      "gps_code": "VEAY",
+      "ident": "IN-0025",
+      "municipality": "Faizabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ayodhya_Airport"
+    },
+    {
+      "id": "iata:AZH",
+      "name": "Azamgarh Airport",
+      "kind": "airport",
+      "city": "azamgarh",
+      "aliases": [
+        "Azamgarh",
+        "AZH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=525150; ident=VEAH; IATA=AZH; ICAO=; GPS=VEAH)",
+      "iata_code": "AZH",
+      "icao_code": "",
+      "gps_code": "VEAH",
+      "ident": "VEAH",
+      "municipality": "Azamgarh",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Azamgarh_Airport"
+    },
+    {
+      "id": "iata:BBI",
+      "name": "Biju Patnaik International Airport",
+      "kind": "airport",
+      "city": "bhubaneswar",
+      "aliases": [
+        "BBI",
+        "Bhubaneswar",
+        "Bhubaneswar Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26494; ident=VEBS; IATA=BBI; ICAO=VEBS; GPS=VEBS)",
+      "iata_code": "BBI",
+      "icao_code": "VEBS",
+      "gps_code": "VEBS",
+      "ident": "VEBS",
+      "municipality": "Bhubaneswar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Biju_Patnaik_Airport"
+    },
+    {
+      "id": "iata:BDQ",
+      "name": "Vadodara International Airport",
+      "kind": "airport",
+      "city": "vadodara",
+      "aliases": [
+        "BDQ",
+        "Civil Airport Harni",
+        "Vadodara",
+        "Vadodara Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26438; ident=VABO; IATA=BDQ; ICAO=VABO; GPS=VABO)",
+      "iata_code": "BDQ",
+      "icao_code": "VABO",
+      "gps_code": "VABO",
+      "ident": "VABO",
+      "municipality": "Vadodara",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vadodara_Airport"
+    },
+    {
+      "id": "iata:BEK",
+      "name": "Bareilly Air Force Station",
+      "kind": "airport",
+      "city": "bareilly",
+      "aliases": [
+        "Bareilly",
+        "Bareilly Airport",
+        "BEK",
+        "Trishul Air Base"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26549; ident=VIBY; IATA=BEK; ICAO=VIBY; GPS=VIBY)",
+      "iata_code": "BEK",
+      "icao_code": "VIBY",
+      "gps_code": "VIBY",
+      "ident": "VIBY",
+      "municipality": "Bareilly",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Trishul_Air-base"
+    },
+    {
+      "id": "iata:BEP",
+      "name": "Bellary Airport",
+      "kind": "airport",
+      "city": "bellary",
+      "aliases": [
+        "Bellary",
+        "BEP",
+        "Jindal Vijayanagar",
+        "Vijaynagar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26604; ident=VOBI; IATA=BEP; ICAO=VOBI; GPS=VOBI)",
+      "iata_code": "BEP",
+      "icao_code": "VOBI",
+      "gps_code": "VOBI",
+      "ident": "VOBI",
+      "municipality": "Bellary",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bellary_Airport"
+    },
+    {
+      "id": "iata:BHJ",
+      "name": "Bhuj Airport",
+      "kind": "airport",
+      "city": "bhuj",
+      "aliases": [
+        "BHJ",
+        "Bhuj",
+        "Bhuj Rudra Mata Air Force Station",
+        "Shyamji Krishna Verma"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26436; ident=VABJ; IATA=BHJ; ICAO=VABJ; GPS=VABJ)",
+      "iata_code": "BHJ",
+      "icao_code": "VABJ",
+      "gps_code": "VABJ",
+      "ident": "VABJ",
+      "municipality": "Bhuj",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bhuj_Airport"
+    },
+    {
+      "id": "iata:BHO",
+      "name": "Raja Bhoj Airport",
+      "kind": "airport",
+      "city": "bhopal",
+      "aliases": [
+        "BHO",
+        "Bhopal",
+        "Bhopal Airport",
+        "Bhopal International Airport",
+        "Raja Bhoj International Airport",
+        "भोपाल एयरपोर्ट",
+        "भोपाल हवाई अड्डा",
+        "राजा भोज हवाई अड्डा"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26439; ident=VABP; IATA=BHO; ICAO=VABP; GPS=VABP)",
+      "iata_code": "BHO",
+      "icao_code": "VABP",
+      "gps_code": "VABP",
+      "ident": "VABP",
+      "municipality": "Bhopal",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bhopal_Airport"
+    },
+    {
+      "id": "iata:BHU",
+      "name": "Bhavnagar Airport",
+      "kind": "airport",
+      "city": "bhavnagar",
+      "aliases": [
+        "Bhavnagar",
+        "BHU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26440; ident=VABV; IATA=BHU; ICAO=VABV; GPS=VABV)",
+      "iata_code": "BHU",
+      "icao_code": "VABV",
+      "gps_code": "VABV",
+      "ident": "VABV",
+      "municipality": "Bhavnagar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bhavnagar_Airport"
+    },
+    {
+      "id": "iata:BKB",
+      "name": "Nal Airport",
+      "kind": "airport",
+      "city": "bikaner",
+      "aliases": [
+        "Bikaner",
+        "Bikaner Airport",
+        "BKB",
+        "Nal Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26543; ident=VIBK; IATA=BKB; ICAO=VIBK; GPS=VIBK)",
+      "iata_code": "BKB",
+      "icao_code": "VIBK",
+      "gps_code": "VIBK",
+      "ident": "VIBK",
+      "municipality": "Bikaner",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bikaner_Airport"
+    },
+    {
+      "id": "iata:BLR",
+      "name": "Kempegowda International Airport Bengaluru",
+      "kind": "airport",
+      "city": "bengaluru",
+      "aliases": [
+        "Bangalore",
+        "Bangalore Airport",
+        "Bengaluru",
+        "Bengaluru Airport",
+        "BLR",
+        "Kempegowda International Airport",
+        "बेंगलुरु एयरपोर्ट"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=35145; ident=VOBL; IATA=BLR; ICAO=VOBL; GPS=VOBL)",
+      "iata_code": "BLR",
+      "icao_code": "VOBL",
+      "gps_code": "VOBL",
+      "ident": "VOBL",
+      "municipality": "Bengaluru",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kempegowda_International_Airport"
+    },
+    {
+      "id": "iata:BOM",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "kind": "airport",
+      "city": "mumbai",
+      "aliases": [
+        "BOM",
+        "Bombay",
+        "Bombay Airport",
+        "Mumbai",
+        "Mumbai Airport",
+        "Sahar International Airport",
+        "मुंबई एयरपोर्ट"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26434; ident=VABB; IATA=BOM; ICAO=VABB; GPS=VABB)",
+      "iata_code": "BOM",
+      "icao_code": "VABB",
+      "gps_code": "VABB",
+      "ident": "VABB",
+      "municipality": "Mumbai",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_International_Airport"
+    },
+    {
+      "id": "iata:BPM",
+      "name": "Begumpet Airport",
+      "kind": "airport",
+      "city": "hyderabad",
+      "aliases": [
+        "Begumpet Air Force Station",
+        "BPM",
+        "HYD",
+        "Hyderabad",
+        "Hyderabad Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26615; ident=VOHY; IATA=BPM; ICAO=VOHY; GPS=VOHY)",
+      "iata_code": "BPM",
+      "icao_code": "VOHY",
+      "gps_code": "VOHY",
+      "ident": "VOHY",
+      "municipality": "Hyderabad",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Begumpet_Airport"
+    },
+    {
+      "id": "iata:BUP",
+      "name": "Bhatinda Air Force Station",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "BUP"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26547; ident=VIBT; IATA=BUP; ICAO=VIBT; GPS=VIBT)",
+      "iata_code": "BUP",
+      "icao_code": "VIBT",
+      "gps_code": "VIBT",
+      "ident": "VIBT",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bathinda_Airport"
+    },
+    {
+      "id": "iata:CBD",
+      "name": "Car Nicobar Air Force Base",
+      "kind": "airport",
+      "city": "iaf-camp",
+      "aliases": [
+        "Carnicobar",
+        "CBD",
+        "IAF Camp",
+        "IAF Camp Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26612; ident=VOCX; IATA=CBD; ICAO=VOCX; GPS=VOCX)",
+      "iata_code": "CBD",
+      "icao_code": "VOCX",
+      "gps_code": "VOCX",
+      "ident": "VOCX",
+      "municipality": "IAF Camp",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Car_Nicobar_Air_Force_Base"
+    },
+    {
+      "id": "iata:CCJ",
+      "name": "Calicut International Airport",
+      "kind": "airport",
+      "city": "kozhikode",
+      "aliases": [
+        "Calicut",
+        "Calicut Airport",
+        "CCJ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26610; ident=VOCL; IATA=CCJ; ICAO=VOCL; GPS=VOCL)",
+      "iata_code": "CCJ",
+      "icao_code": "VOCL",
+      "gps_code": "VOCL",
+      "ident": "VOCL",
+      "municipality": "Calicut",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Calicut_International_Airport"
+    },
+    {
+      "id": "iata:CCU",
+      "name": "Netaji Subhash Chandra Bose International Airport",
+      "kind": "airport",
+      "city": "kolkata",
+      "aliases": [
+        "Calcutta",
+        "CCU",
+        "Dum Dum Air Force Station",
+        "Kolkata",
+        "Kolkata Airport",
+        "Kolkatta"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26496; ident=VECC; IATA=CCU; ICAO=VECC; GPS=VECC)",
+      "iata_code": "CCU",
+      "icao_code": "VECC",
+      "gps_code": "VECC",
+      "ident": "VECC",
+      "municipality": "Kolkata",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Netaji_Subhash_Chandra_Bose_International_Airport"
+    },
+    {
+      "id": "iata:CDP",
+      "name": "Kadapa Airport",
+      "kind": "airport",
+      "city": "kadapa",
+      "aliases": [
+        "CDP",
+        "Cuddapah",
+        "Kadapa"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26611; ident=VOCP; IATA=CDP; ICAO=VOCP; GPS=VOCP)",
+      "iata_code": "CDP",
+      "icao_code": "VOCP",
+      "gps_code": "VOCP",
+      "ident": "VOCP",
+      "municipality": "Kadapa",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kadapa_Airport"
+    },
+    {
+      "id": "iata:CJB",
+      "name": "Coimbatore International Airport",
+      "kind": "airport",
+      "city": "coimbatore",
+      "aliases": [
+        "CJB",
+        "Coimbatore",
+        "Coimbatore Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26607; ident=VOCB; IATA=CJB; ICAO=VOCB; GPS=VOCB)",
+      "iata_code": "CJB",
+      "icao_code": "VOCB",
+      "gps_code": "VOCB",
+      "ident": "VOCB",
+      "municipality": "Coimbatore",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Coimbatore_Airport"
+    },
+    {
+      "id": "iata:CNN",
+      "name": "Kannur International Airport",
+      "kind": "airport",
+      "city": "kannur",
+      "aliases": [
+        "CNN",
+        "Kannur",
+        "Kannur Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=329504; ident=VOKN; IATA=CNN; ICAO=VOKN; GPS=VOKN)",
+      "iata_code": "CNN",
+      "icao_code": "VOKN",
+      "gps_code": "VOKN",
+      "ident": "VOKN",
+      "municipality": "Kannur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kannur_International_Airport"
+    },
+    {
+      "id": "iata:COH",
+      "name": "Cooch Behar Airport",
+      "kind": "airport",
+      "city": "cooch-behar",
+      "aliases": [
+        "COH",
+        "Cooch Behar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26497; ident=VECO; IATA=COH; ICAO=VECO; GPS=VECO)",
+      "iata_code": "COH",
+      "icao_code": "VECO",
+      "gps_code": "VECO",
+      "ident": "VECO",
+      "municipality": "Cooch Behar",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cooch_Behar_Airport"
+    },
+    {
+      "id": "iata:COK",
+      "name": "Cochin International Airport",
+      "kind": "airport",
+      "city": "kochi",
+      "aliases": [
+        "Cochin",
+        "COK",
+        "Kochi",
+        "Kochi Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26609; ident=VOCI; IATA=COK; ICAO=VOCI; GPS=VOCI)",
+      "iata_code": "COK",
+      "icao_code": "VOCI",
+      "gps_code": "VOCI",
+      "ident": "VOCI",
+      "municipality": "Kochi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Cochin_International_Airport"
+    },
+    {
+      "id": "iata:CWK",
+      "name": "Chitrakoot Airport",
+      "kind": "airport",
+      "city": "chitrakoot",
+      "aliases": [
+        "Chitrakoot",
+        "CWK"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=525147; ident=VECT; IATA=CWK; ICAO=; GPS=VECT)",
+      "iata_code": "CWK",
+      "icao_code": "",
+      "gps_code": "VECT",
+      "ident": "VECT",
+      "municipality": "Chitrakoot",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chitrakoot_Airport"
+    },
+    {
+      "id": "iata:DBD",
+      "name": "Dhanbad Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "DBD"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26498; ident=VEDB; IATA=DBD; ICAO=VEDB; GPS=VEDB)",
+      "iata_code": "DBD",
+      "icao_code": "VEDB",
+      "gps_code": "VEDB",
+      "ident": "VEDB",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dhanbad_Airport"
+    },
+    {
+      "id": "iata:DBR",
+      "name": "Darbhanga Airport",
+      "kind": "airport",
+      "city": "darbhanga",
+      "aliases": [
+        "Darbhanga",
+        "DBR"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3319; ident=VEDH; IATA=DBR; ICAO=VEDH; GPS=VEDH)",
+      "iata_code": "DBR",
+      "icao_code": "VEDH",
+      "gps_code": "VEDH",
+      "ident": "VEDH",
+      "municipality": "Darbhanga",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Darbhanga_Airport"
+    },
+    {
+      "id": "iata:DED",
+      "name": "Dehradun Jolly Grant Airport",
+      "kind": "airport",
+      "city": "dehradun-jauligrant",
+      "aliases": [
+        "DED",
+        "Dehradun (Jauligrant)",
+        "Dehradun (Jauligrant) Airport",
+        "Jauligrant",
+        "Jolly Grant"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26554; ident=VIDN; IATA=DED; ICAO=VIDN; GPS=VIDN)",
+      "iata_code": "DED",
+      "icao_code": "VIDN",
+      "gps_code": "VIDN",
+      "ident": "VIDN",
+      "municipality": "Dehradun (Jauligrant)",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jolly_Grant_Airport"
+    },
+    {
+      "id": "iata:DEL",
+      "name": "Indira Gandhi International Airport",
+      "kind": "airport",
+      "city": "delhi",
+      "aliases": [
+        "DEL",
+        "Delhi Airport",
+        "New Delhi",
+        "New Delhi Airport",
+        "Palam Air Force Station",
+        "दिल्ली एयरपोर्ट"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26555; ident=VIDP; IATA=DEL; ICAO=VIDP; GPS=VIDP)",
+      "iata_code": "DEL",
+      "icao_code": "VIDP",
+      "gps_code": "VIDP",
+      "ident": "VIDP",
+      "municipality": "New Delhi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport"
+    },
+    {
+      "id": "iata:DEP",
+      "name": "Daporijo Airport",
+      "kind": "airport",
+      "city": "daporijo",
+      "aliases": [
+        "DAE",
+        "Daparizo",
+        "Daporijo",
+        "DEP",
+        "Deparijo",
+        "Deparizo"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=44474; ident=VEDZ; IATA=DEP; ICAO=VEDZ; GPS=VEDZ)",
+      "iata_code": "DEP",
+      "icao_code": "VEDZ",
+      "gps_code": "VEDZ",
+      "ident": "VEDZ",
+      "municipality": "Daporijo",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Daporijo_Airport"
+    },
+    {
+      "id": "iata:DGH",
+      "name": "Deoghar Airport",
+      "kind": "airport",
+      "city": "deoghar",
+      "aliases": [
+        "Deoghar",
+        "DGH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=312234; ident=VEDO; IATA=DGH; ICAO=VEDO; GPS=VEDO)",
+      "iata_code": "DGH",
+      "icao_code": "VEDO",
+      "gps_code": "VEDO",
+      "ident": "VEDO",
+      "municipality": "Deoghar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Deoghar_Airport"
+    },
+    {
+      "id": "iata:DHM",
+      "name": "Kangra Airport",
+      "kind": "airport",
+      "city": "kangra",
+      "aliases": [
+        "Dharamshala",
+        "DHM",
+        "Gaggal",
+        "Kangra"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26557; ident=VIGG; IATA=DHM; ICAO=VIGG; GPS=VIGG)",
+      "iata_code": "DHM",
+      "icao_code": "VIGG",
+      "gps_code": "VIGG",
+      "ident": "VIGG",
+      "municipality": "Kangra",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kangra_Airport"
+    },
+    {
+      "id": "iata:DIB",
+      "name": "Dibrugarh Airport",
+      "kind": "airport",
+      "city": "dibrugarh",
+      "aliases": [
+        "DIB",
+        "Dibrugarh",
+        "Mohanbari Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26512; ident=VEMN; IATA=DIB; ICAO=VEMN; GPS=VEMN)",
+      "iata_code": "DIB",
+      "icao_code": "VEMN",
+      "gps_code": "VEMN",
+      "ident": "VEMN",
+      "municipality": "Dibrugarh",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dibrugarh_Airport"
+    },
+    {
+      "id": "iata:DIU",
+      "name": "Diu Airport",
+      "kind": "airport",
+      "city": "diu",
+      "aliases": [
+        "DIU",
+        "Diu",
+        "VA1P"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3296; ident=VA1P; IATA=DIU; ICAO=VADU; GPS=VADU)",
+      "iata_code": "DIU",
+      "icao_code": "VADU",
+      "gps_code": "VADU",
+      "ident": "VA1P",
+      "municipality": "Diu",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Diu_Airport"
+    },
+    {
+      "id": "iata:DMU",
+      "name": "Dimapur Airport",
+      "kind": "airport",
+      "city": "dimapur",
+      "aliases": [
+        "Dimapur",
+        "DMU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26513; ident=VEMR; IATA=DMU; ICAO=VEMR; GPS=VEMR)",
+      "iata_code": "DMU",
+      "icao_code": "VEMR",
+      "gps_code": "VEMR",
+      "ident": "VEMR",
+      "municipality": "Dimapur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dimapur_Airport"
+    },
+    {
+      "id": "iata:DPP",
+      "name": "Datia Airport",
+      "kind": "airport",
+      "city": "datia",
+      "aliases": [
+        "Airports in Madhya Pradesh",
+        "Datia",
+        "Datia airport",
+        "DPP"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=611452; ident=IN-0410; IATA=DPP; ICAO=VIDT; GPS=)",
+      "iata_code": "DPP",
+      "icao_code": "VIDT",
+      "gps_code": "",
+      "ident": "IN-0410",
+      "municipality": "Datia",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Datia_Airport"
+    },
+    {
+      "id": "iata:DXN",
+      "name": "Noida International Airport",
+      "kind": "airport",
+      "city": "gautam-buddha-nagar",
+      "aliases": [
+        "DXN",
+        "Gautam Buddha Nagar",
+        "Gautam Buddha Nagar Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=597786; ident=IN-0392; IATA=DXN; ICAO=VIND; GPS=VIND)",
+      "iata_code": "DXN",
+      "icao_code": "VIND",
+      "gps_code": "VIND",
+      "ident": "IN-0392",
+      "municipality": "Gautam Buddha Nagar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Noida_International_Airport"
+    },
+    {
+      "id": "iata:GAU",
+      "name": "Lokpriya Gopinath Bordoloi International Airport",
+      "kind": "airport",
+      "city": "guwahati",
+      "aliases": [
+        "Borjhar Airport",
+        "GAU",
+        "Guwahati",
+        "Guwahati Airport",
+        "Mountain Shadow Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26501; ident=VEGT; IATA=GAU; ICAO=VEGT; GPS=VEGT)",
+      "iata_code": "GAU",
+      "icao_code": "VEGT",
+      "gps_code": "VEGT",
+      "ident": "VEGT",
+      "municipality": "Guwahati",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lokpriya_Gopinath_Bordoloi_International_Airport"
+    },
+    {
+      "id": "iata:GAY",
+      "name": "Gaya Airport",
+      "kind": "airport",
+      "city": "gaya",
+      "aliases": [
+        "GAY",
+        "Gaya"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26502; ident=VEGY; IATA=GAY; ICAO=VEGY; GPS=VEGY)",
+      "iata_code": "GAY",
+      "icao_code": "VEGY",
+      "gps_code": "VEGY",
+      "ident": "VEGY",
+      "municipality": "Gaya",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gaya_Airport"
+    },
+    {
+      "id": "iata:GBI",
+      "name": "Kalaburagi Airport",
+      "kind": "airport",
+      "city": "kalaburagi",
+      "aliases": [
+        "GBI",
+        "Gulbarga",
+        "Kalaburagi"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=506610; ident=VOGB; IATA=GBI; ICAO=VOGB; GPS=VOGB)",
+      "iata_code": "GBI",
+      "icao_code": "VOGB",
+      "gps_code": "VOGB",
+      "ident": "VOGB",
+      "municipality": "Kalaburagi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kalaburagi_Airport"
+    },
+    {
+      "id": "iata:GDB",
+      "name": "Gondia Airport",
+      "kind": "airport",
+      "city": "gondia",
+      "aliases": [
+        "Birsi",
+        "GDB",
+        "Gondia"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3299; ident=VA2C; IATA=GDB; ICAO=VAGD; GPS=VAGD)",
+      "iata_code": "GDB",
+      "icao_code": "VAGD",
+      "gps_code": "VAGD",
+      "ident": "VA2C",
+      "municipality": "Gondia",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gondia_Airport"
+    },
+    {
+      "id": "iata:GOI",
+      "name": "Goa Dabolim International Airport",
+      "kind": "airport",
+      "city": "vasco-da-gama",
+      "aliases": [
+        "Dabolim Navy Airbase",
+        "Goa Airport",
+        "GOI",
+        "Vasco da Gama",
+        "Vasco da Gama Airport",
+        "दाबोळी विमानतळ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26444; ident=VOGO; IATA=GOI; ICAO=VOGO; GPS=VOGO)",
+      "iata_code": "GOI",
+      "icao_code": "VOGO",
+      "gps_code": "VOGO",
+      "ident": "VOGO",
+      "municipality": "Vasco da Gama",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dabolim_Airport"
+    },
+    {
+      "id": "iata:GOP",
+      "name": "Gorakhpur Airport",
+      "kind": "airport",
+      "city": "gorakhpur",
+      "aliases": [
+        "GOP",
+        "Gorakhpur",
+        "Gorakhpur Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26500; ident=VEGK; IATA=GOP; ICAO=VEGK; GPS=VEGK)",
+      "iata_code": "GOP",
+      "icao_code": "VEGK",
+      "gps_code": "VEGK",
+      "ident": "VEGK",
+      "municipality": "Gorakhpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gorakhpur_Airport"
+    },
+    {
+      "id": "iata:GOX",
+      "name": "Manohar International Airport",
+      "kind": "airport",
+      "city": "mopa",
+      "aliases": [
+        "GOX",
+        "Mopa",
+        "Mopa Airport",
+        "Mopa International"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=342094; ident=VOGA; IATA=GOX; ICAO=VOGA; GPS=VOGA)",
+      "iata_code": "GOX",
+      "icao_code": "VOGA",
+      "gps_code": "VOGA",
+      "ident": "VOGA",
+      "municipality": "Mopa",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Manohar_International_Airport"
+    },
+    {
+      "id": "iata:GUX",
+      "name": "Guna Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "GUX"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26443; ident=VAGN; IATA=GUX; ICAO=VAGN; GPS=VAGN)",
+      "iata_code": "GUX",
+      "icao_code": "VAGN",
+      "gps_code": "VAGN",
+      "ident": "VAGN",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": ""
+    },
+    {
+      "id": "iata:GWL",
+      "name": "Gwalior Airport",
+      "kind": "airport",
+      "city": "gwalior",
+      "aliases": [
+        "Gwalior",
+        "GWL",
+        "Maharajpur Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26558; ident=VIGR; IATA=GWL; ICAO=VIGR; GPS=VIGR)",
+      "iata_code": "GWL",
+      "icao_code": "VIGR",
+      "gps_code": "VIGR",
+      "ident": "VIGR",
+      "municipality": "Gwalior",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Gwalior_Airport"
+    },
+    {
+      "id": "iata:HBX",
+      "name": "Hubballi Airport",
+      "kind": "airport",
+      "city": "hubballi",
+      "aliases": [
+        "HBX",
+        "Hubballi",
+        "Hubli",
+        "VAHB"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26445; ident=VAHB; IATA=HBX; ICAO=VOHB; GPS=VOHB)",
+      "iata_code": "HBX",
+      "icao_code": "VOHB",
+      "gps_code": "VOHB",
+      "ident": "VAHB",
+      "municipality": "Hubballi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hubli_Airport"
+    },
+    {
+      "id": "iata:HDO",
+      "name": "Hindon Airport / Hindon Air Force Station",
+      "kind": "airport",
+      "city": "ghaziabad",
+      "aliases": [
+        "Ghaziabad",
+        "Ghaziabad Airport",
+        "HDO"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26556; ident=VIDX; IATA=HDO; ICAO=VIDX; GPS=VIDX)",
+      "iata_code": "HDO",
+      "icao_code": "VIDX",
+      "gps_code": "VIDX",
+      "ident": "VIDX",
+      "municipality": "Ghaziabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hindon_Airport"
+    },
+    {
+      "id": "iata:HGI",
+      "name": "Itanagar Donyi Polo Hollongi Airport",
+      "kind": "airport",
+      "city": "hollongi",
+      "aliases": [
+        "HGI",
+        "Hollongi",
+        "Hollongi Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=354546; ident=IN-0308; IATA=HGI; ICAO=VEHO; GPS=VEHO)",
+      "iata_code": "HGI",
+      "icao_code": "VEHO",
+      "gps_code": "VEHO",
+      "ident": "IN-0308",
+      "municipality": "Hollongi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Itanagar_Airport"
+    },
+    {
+      "id": "iata:HJR",
+      "name": "Khajuraho Airport",
+      "kind": "airport",
+      "city": "khajuraho",
+      "aliases": [
+        "HJR",
+        "Khajuraho",
+        "VAKJ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26450; ident=VAKJ; IATA=HJR; ICAO=VEKO; GPS=VEKO)",
+      "iata_code": "HJR",
+      "icao_code": "VEKO",
+      "gps_code": "VEKO",
+      "ident": "VAKJ",
+      "municipality": "Khajuraho",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Khajuraho_Airport"
+    },
+    {
+      "id": "iata:HRH",
+      "name": "Aligarh Airport",
+      "kind": "airport",
+      "city": "aligarh",
+      "aliases": [
+        "Aligarh",
+        "Dhanipur",
+        "HRH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=298454; ident=VIAH; IATA=HRH; ICAO=VIAH; GPS=VIAH)",
+      "iata_code": "HRH",
+      "icao_code": "VIAH",
+      "gps_code": "VIAH",
+      "ident": "VIAH",
+      "municipality": "Aligarh",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Aligarh_Airport"
+    },
+    {
+      "id": "iata:HSR",
+      "name": "Rajkot International Airport",
+      "kind": "airport",
+      "city": "rajkot",
+      "aliases": [
+        "Hirasar Airport",
+        "HSR",
+        "Rajkot",
+        "Rajkot Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=512065; ident=VAHS; IATA=HSR; ICAO=VAHS; GPS=VAHS)",
+      "iata_code": "HSR",
+      "icao_code": "VAHS",
+      "gps_code": "VAHS",
+      "ident": "VAHS",
+      "municipality": "Rajkot",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rajkot_International_Airport"
+    },
+    {
+      "id": "iata:HSS",
+      "name": "Maharaja Agrasen International Airport",
+      "kind": "airport",
+      "city": "hisar",
+      "aliases": [
+        "Hisar",
+        "Hisar Airport",
+        "HSS"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26559; ident=VIHR; IATA=HSS; ICAO=VIHR; GPS=VIHR)",
+      "iata_code": "HSS",
+      "icao_code": "VIHR",
+      "gps_code": "VIHR",
+      "ident": "VIHR",
+      "municipality": "Hisar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Hisar_Airport"
+    },
+    {
+      "id": "iata:HWR",
+      "name": "Halwara International Airport",
+      "kind": "airport",
+      "city": "halwara",
+      "aliases": [
+        "Halwara",
+        "Halwara Air Force Station",
+        "Halwara Airport",
+        "HWR",
+        "Ludhiana International Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26560; ident=VIHX; IATA=HWR; ICAO=VIHX; GPS=VIHX)",
+      "iata_code": "HWR",
+      "icao_code": "VIHX",
+      "gps_code": "VIHX",
+      "ident": "VIHX",
+      "municipality": "Halwara",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ludhiana_Halwara_International_Airport"
+    },
+    {
+      "id": "iata:HYD",
+      "name": "Rajiv Gandhi International Airport",
+      "kind": "airport",
+      "city": "hyderabad",
+      "aliases": [
+        "HYD",
+        "Hyderabad",
+        "Hyderabad Airport",
+        "Shamshabad"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=35141; ident=VOHS; IATA=HYD; ICAO=VOHS; GPS=VOHS)",
+      "iata_code": "HYD",
+      "icao_code": "VOHS",
+      "gps_code": "VOHS",
+      "ident": "VOHS",
+      "municipality": "Hyderabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_International_Airport"
+    },
+    {
+      "id": "iata:IDR",
+      "name": "Devi Ahilya Bai Holkar International Airport",
+      "kind": "airport",
+      "city": "indore",
+      "aliases": [
+        "IDR",
+        "Indore",
+        "Indore Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26446; ident=VAID; IATA=IDR; ICAO=VAID; GPS=VAID)",
+      "iata_code": "IDR",
+      "icao_code": "VAID",
+      "gps_code": "VAID",
+      "ident": "VAID",
+      "municipality": "Indore",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Devi_Ahilyabai_Holkar_International_Airport"
+    },
+    {
+      "id": "iata:IMF",
+      "name": "Bir Tikendrajit International Airport",
+      "kind": "airport",
+      "city": "imphal",
+      "aliases": [
+        "IMF",
+        "Imphal",
+        "Imphal Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26504; ident=VEIM; IATA=IMF; ICAO=VEIM; GPS=VEIM)",
+      "iata_code": "IMF",
+      "icao_code": "VEIM",
+      "gps_code": "VEIM",
+      "ident": "VEIM",
+      "municipality": "Imphal",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Imphal_Airport"
+    },
+    {
+      "id": "iata:ISK",
+      "name": "Nashik International Airport",
+      "kind": "airport",
+      "city": "nashik",
+      "aliases": [
+        "ISK",
+        "Nashik",
+        "Nashik Airport",
+        "VA35"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3301; ident=VAOZ; IATA=ISK; ICAO=VAOZ; GPS=VAOZ)",
+      "iata_code": "ISK",
+      "icao_code": "VAOZ",
+      "gps_code": "VAOZ",
+      "ident": "VAOZ",
+      "municipality": "Nashik",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nashik_Airport"
+    },
+    {
+      "id": "iata:IXA",
+      "name": "Agartala - Maharaja Bir Bikram Airport",
+      "kind": "airport",
+      "city": "agartala",
+      "aliases": [
+        "Agartala",
+        "Agartala Air Force Station",
+        "Agartala Airport",
+        "IXA",
+        "Singerbhil Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26489; ident=VEAT; IATA=IXA; ICAO=VEAT; GPS=VEAT)",
+      "iata_code": "IXA",
+      "icao_code": "VEAT",
+      "gps_code": "VEAT",
+      "ident": "VEAT",
+      "municipality": "Agartala",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Agartala_Airport"
+    },
+    {
+      "id": "iata:IXB",
+      "name": "Bagdogra Airport",
+      "kind": "airport",
+      "city": "siliguri",
+      "aliases": [
+        "Bagdogra Air Force Station",
+        "IXB",
+        "Siliguri",
+        "Siliguri Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26491; ident=VEBD; IATA=IXB; ICAO=VEBD; GPS=VEBD)",
+      "iata_code": "IXB",
+      "icao_code": "VEBD",
+      "gps_code": "VEBD",
+      "ident": "VEBD",
+      "municipality": "Siliguri",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bagdogra_Airport"
+    },
+    {
+      "id": "iata:IXC",
+      "name": "Shaheed Bhagat Singh International Airport",
+      "kind": "airport",
+      "city": "chandigarh",
+      "aliases": [
+        "Chandigarh",
+        "Chandigarh Air Force Station",
+        "Chandigarh Airport",
+        "IXC"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26550; ident=VICG; IATA=IXC; ICAO=VICG; GPS=VICG)",
+      "iata_code": "IXC",
+      "icao_code": "VICG",
+      "gps_code": "VICG",
+      "ident": "VICG",
+      "municipality": "Chandigarh",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chandigarh_Airport"
+    },
+    {
+      "id": "iata:IXD",
+      "name": "Prayagraj Airport",
+      "kind": "airport",
+      "city": "prayagraj",
+      "aliases": [
+        "Allahabad",
+        "Allahabad Airport",
+        "Allahabad Bamrauli Airport",
+        "Bamrauli Air Force Station",
+        "IXD",
+        "VIAL"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26538; ident=VIAL; IATA=IXD; ICAO=VEAB; GPS=VEAB)",
+      "iata_code": "IXD",
+      "icao_code": "VEAB",
+      "gps_code": "VEAB",
+      "ident": "VIAL",
+      "municipality": "Allahabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Prayagraj_Airport"
+    },
+    {
+      "id": "iata:IXE",
+      "name": "Mangaluru International Airport",
+      "kind": "airport",
+      "city": "mangaluru",
+      "aliases": [
+        "Bajpe Airport",
+        "IXE",
+        "Mangaluru",
+        "Mangaluru Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26617; ident=VOML; IATA=IXE; ICAO=VOML; GPS=VOML)",
+      "iata_code": "IXE",
+      "icao_code": "VOML",
+      "gps_code": "VOML",
+      "ident": "VOML",
+      "municipality": "Mangaluru",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mangalore_International_Airport"
+    },
+    {
+      "id": "iata:IXG",
+      "name": "Belagavi Airport",
+      "kind": "airport",
+      "city": "belgaum",
+      "aliases": [
+        "Belgaum",
+        "Belgaum Airport",
+        "IXG",
+        "VABM"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26437; ident=VABM; IATA=IXG; ICAO=VOBM; GPS=VOBM)",
+      "iata_code": "IXG",
+      "icao_code": "VOBM",
+      "gps_code": "VOBM",
+      "ident": "VABM",
+      "municipality": "Belgaum",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Belgaum_Airport"
+    },
+    {
+      "id": "iata:IXH",
+      "name": "Kailashahar Airport",
+      "kind": "airport",
+      "city": "kailashahar",
+      "aliases": [
+        "IXH",
+        "Kailashahar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26508; ident=VEKR; IATA=IXH; ICAO=VEKR; GPS=VEKR)",
+      "iata_code": "IXH",
+      "icao_code": "VEKR",
+      "gps_code": "VEKR",
+      "ident": "VEKR",
+      "municipality": "Kailashahar",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kailashahar_Airport"
+    },
+    {
+      "id": "iata:IXI",
+      "name": "Lilabari North Lakhimpur Airport",
+      "kind": "airport",
+      "city": "lilabari",
+      "aliases": [
+        "IXI",
+        "Lilabari",
+        "Lilabari Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26511; ident=VELR; IATA=IXI; ICAO=VELR; GPS=VELR)",
+      "iata_code": "IXI",
+      "icao_code": "VELR",
+      "gps_code": "VELR",
+      "ident": "VELR",
+      "municipality": "Lilabari",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lilabari_Airport"
+    },
+    {
+      "id": "iata:IXJ",
+      "name": "Jammu Airport",
+      "kind": "airport",
+      "city": "jammu",
+      "aliases": [
+        "IXJ",
+        "Jammu",
+        "Satwari Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26565; ident=VIJU; IATA=IXJ; ICAO=VIJU; GPS=VIJU)",
+      "iata_code": "IXJ",
+      "icao_code": "VIJU",
+      "gps_code": "VIJU",
+      "ident": "VIJU",
+      "municipality": "Jammu",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jammu_Airport"
+    },
+    {
+      "id": "iata:IXK",
+      "name": "Keshod Airport",
+      "kind": "airport",
+      "city": "keshod",
+      "aliases": [
+        "IXK",
+        "Keshod"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26452; ident=VAKS; IATA=IXK; ICAO=VAKS; GPS=VAKS)",
+      "iata_code": "IXK",
+      "icao_code": "VAKS",
+      "gps_code": "VAKS",
+      "ident": "VAKS",
+      "municipality": "Keshod",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Keshod_Airport"
+    },
+    {
+      "id": "iata:IXL",
+      "name": "Leh Kushok Bakula Rimpochee Airport",
+      "kind": "airport",
+      "city": "leh",
+      "aliases": [
+        "IXL",
+        "Leh",
+        "Leh Air Force Station",
+        "Leh Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26569; ident=VILH; IATA=IXL; ICAO=VILH; GPS=VILH)",
+      "iata_code": "IXL",
+      "icao_code": "VILH",
+      "gps_code": "VILH",
+      "ident": "VILH",
+      "municipality": "Leh",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Leh_Kushok_Bakula_Rimpochee_Airport"
+    },
+    {
+      "id": "iata:IXM",
+      "name": "Madurai Airport",
+      "kind": "airport",
+      "city": "madurai",
+      "aliases": [
+        "IXM",
+        "Madurai",
+        "Madurai Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26616; ident=VOMD; IATA=IXM; ICAO=VOMD; GPS=VOMD)",
+      "iata_code": "IXM",
+      "icao_code": "VOMD",
+      "gps_code": "VOMD",
+      "ident": "VOMD",
+      "municipality": "Madurai",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Madurai_Airport"
+    },
+    {
+      "id": "iata:IXN",
+      "name": "Khowai Airport",
+      "kind": "airport",
+      "city": "khowai",
+      "aliases": [
+        "IXN",
+        "Khowai"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=31691; ident=VEKW; IATA=IXN; ICAO=VEKW; GPS=VEKW)",
+      "iata_code": "IXN",
+      "icao_code": "VEKW",
+      "gps_code": "VEKW",
+      "ident": "VEKW",
+      "municipality": "Khowai",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Khowai_Airport"
+    },
+    {
+      "id": "iata:IXP",
+      "name": "Pathankot Airport",
+      "kind": "airport",
+      "city": "pathankot",
+      "aliases": [
+        "IXP",
+        "Pathankot"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26571; ident=VIPK; IATA=IXP; ICAO=VIPK; GPS=VIPK)",
+      "iata_code": "IXP",
+      "icao_code": "VIPK",
+      "gps_code": "VIPK",
+      "ident": "VIPK",
+      "municipality": "Pathankot",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pathankot_Airport"
+    },
+    {
+      "id": "iata:IXQ",
+      "name": "Kamalpur Airport",
+      "kind": "airport",
+      "city": "manik-bhandar",
+      "aliases": [
+        "IXQ",
+        "Manik Bhandar",
+        "Manik Bhandar Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=30005; ident=VEKM; IATA=IXQ; ICAO=VEKM; GPS=VEKM)",
+      "iata_code": "IXQ",
+      "icao_code": "VEKM",
+      "gps_code": "VEKM",
+      "ident": "VEKM",
+      "municipality": "Manik Bhandar",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kamalpur_Airport"
+    },
+    {
+      "id": "iata:IXR",
+      "name": "Birsa Munda Airport",
+      "kind": "airport",
+      "city": "ranchi",
+      "aliases": [
+        "IXR",
+        "Ranchi",
+        "Ranchi Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26519; ident=VERC; IATA=IXR; ICAO=VERC; GPS=VERC)",
+      "iata_code": "IXR",
+      "icao_code": "VERC",
+      "gps_code": "VERC",
+      "ident": "VERC",
+      "municipality": "Ranchi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Birsa_Munda_Airport"
+    },
+    {
+      "id": "iata:IXS",
+      "name": "Silchar Airport",
+      "kind": "airport",
+      "city": "silchar",
+      "aliases": [
+        "IXS",
+        "Kumbhigram Air Force Station",
+        "Silchar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26509; ident=VEKU; IATA=IXS; ICAO=VEKU; GPS=VEKU)",
+      "iata_code": "IXS",
+      "icao_code": "VEKU",
+      "gps_code": "VEKU",
+      "ident": "VEKU",
+      "municipality": "Silchar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Silchar_Airport"
+    },
+    {
+      "id": "iata:IXT",
+      "name": "Pasighat Airport",
+      "kind": "airport",
+      "city": "pasighat",
+      "aliases": [
+        "IXT",
+        "Pasighat"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=31692; ident=VEPG; IATA=IXT; ICAO=VEPG; GPS=VEPG)",
+      "iata_code": "IXT",
+      "icao_code": "VEPG",
+      "gps_code": "VEPG",
+      "ident": "VEPG",
+      "municipality": "Pasighat",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pasighat_Airport"
+    },
+    {
+      "id": "iata:IXU",
+      "name": "Aurangabad Airport",
+      "kind": "airport",
+      "city": "aurangabad",
+      "aliases": [
+        "Aurangabad",
+        "Chhatrapati Sambhajinagar",
+        "Chikkalthana Airport",
+        "IXU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26433; ident=VAAU; IATA=IXU; ICAO=VAAU; GPS=VAAU)",
+      "iata_code": "IXU",
+      "icao_code": "VAAU",
+      "gps_code": "VAAU",
+      "ident": "VAAU",
+      "municipality": "Aurangabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Aurangabad_Airport"
+    },
+    {
+      "id": "iata:IXV",
+      "name": "Along Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "IXV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26488; ident=VEAN; IATA=IXV; ICAO=VEAN; GPS=VEAN)",
+      "iata_code": "IXV",
+      "icao_code": "VEAN",
+      "gps_code": "VEAN",
+      "ident": "VEAN",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Along_Airport"
+    },
+    {
+      "id": "iata:IXW",
+      "name": "Sonari Airport",
+      "kind": "airport",
+      "city": "jamshedpur",
+      "aliases": [
+        "IXW",
+        "Jamshedpur",
+        "Jamshedpur Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26506; ident=VEJS; IATA=IXW; ICAO=VEJS; GPS=VEJS)",
+      "iata_code": "IXW",
+      "icao_code": "VEJS",
+      "gps_code": "VEJS",
+      "ident": "VEJS",
+      "municipality": "Jamshedpur",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sonari_Airport"
+    },
+    {
+      "id": "iata:IXX",
+      "name": "Bidar Airport / Bidar Air Force Station",
+      "kind": "airport",
+      "city": "bidar",
+      "aliases": [
+        "Bidar",
+        "Bidar Airport",
+        "IXX"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26605; ident=VOBR; IATA=IXX; ICAO=VOBR; GPS=VOBR)",
+      "iata_code": "IXX",
+      "icao_code": "VOBR",
+      "gps_code": "VOBR",
+      "ident": "VOBR",
+      "municipality": "Bidar",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bidar_Airport"
+    },
+    {
+      "id": "iata:IXY",
+      "name": "Kandla Airport",
+      "kind": "airport",
+      "city": "kandla",
+      "aliases": [
+        "IXY",
+        "Kandla"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26449; ident=VAKE; IATA=IXY; ICAO=VAKE; GPS=VAKE)",
+      "iata_code": "IXY",
+      "icao_code": "VAKE",
+      "gps_code": "VAKE",
+      "ident": "VAKE",
+      "municipality": "Kandla",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kandla_Airport"
+    },
+    {
+      "id": "iata:IXZ",
+      "name": "Veer Savarkar International Airport / INS Utkrosh",
+      "kind": "airport",
+      "city": "port-blair",
+      "aliases": [
+        "IXZ",
+        "Port Blair",
+        "Port Blair Air Force Station",
+        "Port Blair Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26620; ident=VOPB; IATA=IXZ; ICAO=VOPB; GPS=VOPB)",
+      "iata_code": "IXZ",
+      "icao_code": "VOPB",
+      "gps_code": "VOPB",
+      "ident": "VOPB",
+      "municipality": "Port Blair",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Veer_Savarkar_International_Airport"
+    },
+    {
+      "id": "iata:JAI",
+      "name": "Jaipur International Airport",
+      "kind": "airport",
+      "city": "jaipur",
+      "aliases": [
+        "JAI",
+        "Jaipur",
+        "Jaipur Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26563; ident=VIJP; IATA=JAI; ICAO=VIJP; GPS=VIJP)",
+      "iata_code": "JAI",
+      "icao_code": "VIJP",
+      "gps_code": "VIJP",
+      "ident": "VIJP",
+      "municipality": "Jaipur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jaipur_International_Airport"
+    },
+    {
+      "id": "iata:JDH",
+      "name": "Jodhpur Airport",
+      "kind": "airport",
+      "city": "jodhpur",
+      "aliases": [
+        "JDH",
+        "Jodhpur",
+        "Jodhpur Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26562; ident=VIJO; IATA=JDH; ICAO=VIJO; GPS=VIJO)",
+      "iata_code": "JDH",
+      "icao_code": "VIJO",
+      "gps_code": "VIJO",
+      "ident": "VIJO",
+      "municipality": "Jodhpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jodhpur_Airport"
+    },
+    {
+      "id": "iata:JGA",
+      "name": "Jamnagar Airport",
+      "kind": "airport",
+      "city": "jamnagar",
+      "aliases": [
+        "Jamnagar",
+        "Jamnagar Air Force Station",
+        "JGA"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26448; ident=VAJM; IATA=JGA; ICAO=VAJM; GPS=VAJM)",
+      "iata_code": "JGA",
+      "icao_code": "VAJM",
+      "gps_code": "VAJM",
+      "ident": "VAJM",
+      "municipality": "Jamnagar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jamnagar_Airport"
+    },
+    {
+      "id": "iata:JGB",
+      "name": "Jagdalpur Airport",
+      "kind": "airport",
+      "city": "jagdalpur",
+      "aliases": [
+        "Jagdalpur",
+        "JGB"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=31698; ident=IN-JGB; IATA=JGB; ICAO=VEJR; GPS=VEJR)",
+      "iata_code": "JGB",
+      "icao_code": "VEJR",
+      "gps_code": "VEJR",
+      "ident": "IN-JGB",
+      "municipality": "Jagdalpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jagdalpur_Airport"
+    },
+    {
+      "id": "iata:JLG",
+      "name": "Jalgaon Airport",
+      "kind": "airport",
+      "city": "jalgaon",
+      "aliases": [
+        "Jalgaon",
+        "JLG",
+        "VA47"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3303; ident=VAJL; IATA=JLG; ICAO=VAJL; GPS=VAJL)",
+      "iata_code": "JLG",
+      "icao_code": "VAJL",
+      "gps_code": "VAJL",
+      "ident": "VAJL",
+      "municipality": "Jalgaon",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jalgaon_Airport"
+    },
+    {
+      "id": "iata:JLR",
+      "name": "Jabalpur Airport",
+      "kind": "airport",
+      "city": "jabalpur",
+      "aliases": [
+        "Jabalpur",
+        "JLR"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26447; ident=VAJB; IATA=JLR; ICAO=VAJB; GPS=VAJB)",
+      "iata_code": "JLR",
+      "icao_code": "VAJB",
+      "gps_code": "VAJB",
+      "ident": "VAJB",
+      "municipality": "Jabalpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jabalpur_Airport"
+    },
+    {
+      "id": "iata:JRG",
+      "name": "Jharsuguda Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "JRG"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26505; ident=VEJH; IATA=JRG; ICAO=VEJH; GPS=VEJH)",
+      "iata_code": "JRG",
+      "icao_code": "VEJH",
+      "gps_code": "VEJH",
+      "ident": "VEJH",
+      "municipality": "",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jharsuguda_Airport"
+    },
+    {
+      "id": "iata:JRH",
+      "name": "Jorhat Airport",
+      "kind": "airport",
+      "city": "jorhat",
+      "aliases": [
+        "Jorhat",
+        "Jorhat Air Force Station",
+        "JRH",
+        "Rowriah Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26507; ident=VEJT; IATA=JRH; ICAO=VEJT; GPS=VEJT)",
+      "iata_code": "JRH",
+      "icao_code": "VEJT",
+      "gps_code": "VEJT",
+      "ident": "VEJT",
+      "municipality": "Jorhat",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jorhat_Airport"
+    },
+    {
+      "id": "iata:JSA",
+      "name": "Jaisalmer Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "Jaisalmer Air Force Station",
+        "JSA"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26564; ident=VIJR; IATA=JSA; ICAO=VIJR; GPS=VIJR)",
+      "iata_code": "JSA",
+      "icao_code": "VIJR",
+      "gps_code": "VIJR",
+      "ident": "VIJR",
+      "municipality": "",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jaisalmer_Airport"
+    },
+    {
+      "id": "iata:KBK",
+      "name": "Kushinagar International Airport",
+      "kind": "airport",
+      "city": "kushinagar",
+      "aliases": [
+        "KBK",
+        "Kushinagar",
+        "Kushinagar Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=350147; ident=VEKI; IATA=KBK; ICAO=VEKI; GPS=VEKI)",
+      "iata_code": "KBK",
+      "icao_code": "VEKI",
+      "gps_code": "VEKI",
+      "ident": "VEKI",
+      "municipality": "Kushinagar",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kushinagar_International_Airport"
+    },
+    {
+      "id": "iata:KJB",
+      "name": "Kurnool Airport",
+      "kind": "airport",
+      "city": "orvakal",
+      "aliases": [
+        "KJB",
+        "Orvakal",
+        "Orvakal Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=340146; ident=VOKU; IATA=KJB; ICAO=VOKU; GPS=VOKU)",
+      "iata_code": "KJB",
+      "icao_code": "VOKU",
+      "gps_code": "VOKU",
+      "ident": "VOKU",
+      "municipality": "Orvakal",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kurnool_Airport"
+    },
+    {
+      "id": "iata:KLH",
+      "name": "Kolhapur Airport",
+      "kind": "airport",
+      "city": "kolhapur",
+      "aliases": [
+        "KLH",
+        "Kolhapur"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26451; ident=VAKP; IATA=KLH; ICAO=VAKP; GPS=VAKP)",
+      "iata_code": "KLH",
+      "icao_code": "VAKP",
+      "gps_code": "VAKP",
+      "ident": "VAKP",
+      "municipality": "Kolhapur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kolhapur_Airport"
+    },
+    {
+      "id": "iata:KNU",
+      "name": "Kanpur Airport",
+      "kind": "airport",
+      "city": "kanpur",
+      "aliases": [
+        "Chakeri Air Force Station",
+        "Ganesh Shankar Vidyarthi Airport",
+        "Kanpur",
+        "KNU",
+        "VECX (IAF Stn)",
+        "VICX"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26551; ident=VICX; IATA=KNU; ICAO=VECX; GPS=VEKA)",
+      "iata_code": "KNU",
+      "icao_code": "VECX",
+      "gps_code": "VEKA",
+      "ident": "VICX",
+      "municipality": "Kanpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kanpur_Airport"
+    },
+    {
+      "id": "iata:KQH",
+      "name": "Kishangarh Airport Ajmer",
+      "kind": "airport",
+      "city": "ajmer-kishangarh",
+      "aliases": [
+        "Ajmer (Kishangarh)",
+        "Ajmer (Kishangarh) Airport",
+        "KQH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=327453; ident=VIKG; IATA=KQH; ICAO=VIKG; GPS=VIKG)",
+      "iata_code": "KQH",
+      "icao_code": "VIKG",
+      "gps_code": "VIKG",
+      "ident": "VIKG",
+      "municipality": "Ajmer (Kishangarh)",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kishangarh_Airport"
+    },
+    {
+      "id": "iata:KTU",
+      "name": "Kota Airport",
+      "kind": "airport",
+      "city": "kota",
+      "aliases": [
+        "Kota",
+        "KTU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26567; ident=VIKO; IATA=KTU; ICAO=VIKO; GPS=VIKO)",
+      "iata_code": "KTU",
+      "icao_code": "VIKO",
+      "gps_code": "VIKO",
+      "ident": "VIKO",
+      "municipality": "Kota",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kota_Airport"
+    },
+    {
+      "id": "iata:KUU",
+      "name": "Kullu Manali Airport",
+      "kind": "airport",
+      "city": "bhuntar",
+      "aliases": [
+        "Bhuntar",
+        "Bhuntar Airport",
+        "KUU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26546; ident=VIBR; IATA=KUU; ICAO=VIBR; GPS=VIBR)",
+      "iata_code": "KUU",
+      "icao_code": "VIBR",
+      "gps_code": "VIBR",
+      "ident": "VIBR",
+      "municipality": "Bhuntar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kullu%E2%80%93Manali_Airport"
+    },
+    {
+      "id": "iata:LDA",
+      "name": "Malda Airport",
+      "kind": "airport",
+      "city": "malda",
+      "aliases": [
+        "English Bazar",
+        "LDA",
+        "Malda"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=31799; ident=VEMH; IATA=LDA; ICAO=VEMH; GPS=VEMH)",
+      "iata_code": "LDA",
+      "icao_code": "VEMH",
+      "gps_code": "VEMH",
+      "ident": "VEMH",
+      "municipality": "Malda",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Malda_Airport"
+    },
+    {
+      "id": "iata:LKO",
+      "name": "Chaudhary Charan Singh International Airport",
+      "kind": "airport",
+      "city": "lucknow",
+      "aliases": [
+        "Amausi International Airport",
+        "LKO",
+        "Lucknow",
+        "Lucknow Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26570; ident=VILK; IATA=LKO; ICAO=VILK; GPS=VILK)",
+      "iata_code": "LKO",
+      "icao_code": "VILK",
+      "gps_code": "VILK",
+      "ident": "VILK",
+      "municipality": "Lucknow",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Amausi_Airport"
+    },
+    {
+      "id": "iata:LTU",
+      "name": "Murod Kond Airport",
+      "kind": "airport",
+      "city": "latur",
+      "aliases": [
+        "Latur",
+        "Latur Airport",
+        "LTU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3341; ident=VALT; IATA=LTU; ICAO=VALT; GPS=VALT)",
+      "iata_code": "LTU",
+      "icao_code": "VALT",
+      "gps_code": "VALT",
+      "ident": "VALT",
+      "municipality": "Latur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Latur_Airport"
+    },
+    {
+      "id": "iata:LUH",
+      "name": "Ludhiana Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "LUH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26568; ident=VILD; IATA=LUH; ICAO=VILD; GPS=VILD)",
+      "iata_code": "LUH",
+      "icao_code": "VILD",
+      "gps_code": "VILD",
+      "ident": "VILD",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sahnewal_Airport"
+    },
+    {
+      "id": "iata:MAA",
+      "name": "Chennai International Airport",
+      "kind": "airport",
+      "city": "chennai",
+      "aliases": [
+        "Chennai",
+        "Chennai Airport",
+        "MAA",
+        "Madras"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26618; ident=VOMM; IATA=MAA; ICAO=VOMM; GPS=VOMM)",
+      "iata_code": "MAA",
+      "icao_code": "VOMM",
+      "gps_code": "VOMM",
+      "ident": "VOMM",
+      "municipality": "Chennai",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Chennai_International_Airport"
+    },
+    {
+      "id": "iata:MYQ",
+      "name": "Mysore Airport",
+      "kind": "airport",
+      "city": "mysore",
+      "aliases": [
+        "Mandakalli airport",
+        "MYQ",
+        "Mysore",
+        "Mysuru"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=31996; ident=VOMY; IATA=MYQ; ICAO=VOMY; GPS=VOMY)",
+      "iata_code": "MYQ",
+      "icao_code": "VOMY",
+      "gps_code": "VOMY",
+      "ident": "VOMY",
+      "municipality": "Mysore",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Mysore_Airport"
+    },
+    {
+      "id": "iata:MZS",
+      "name": "Moradabad Airport",
+      "kind": "airport",
+      "city": "moradabad",
+      "aliases": [
+        "Moradabad",
+        "MZS"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=558007; ident=VIMB; IATA=MZS; ICAO=VIMB; GPS=VIMB)",
+      "iata_code": "MZS",
+      "icao_code": "VIMB",
+      "gps_code": "VIMB",
+      "ident": "VIMB",
+      "municipality": "Moradabad",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Moradabad_Airport"
+    },
+    {
+      "id": "iata:MZU",
+      "name": "Muzaffarpur Airport",
+      "kind": "airport",
+      "city": "muzaffarpur",
+      "aliases": [
+        "Muzaffarpur",
+        "MZU"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26514; ident=VEMZ; IATA=MZU; ICAO=VEMZ; GPS=VEMZ)",
+      "iata_code": "MZU",
+      "icao_code": "VEMZ",
+      "gps_code": "VEMZ",
+      "ident": "VEMZ",
+      "municipality": "Muzaffarpur",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Muzaffarpur_Airport"
+    },
+    {
+      "id": "iata:NAG",
+      "name": "Dr. Babasaheb Ambedkar International Airport",
+      "kind": "airport",
+      "city": "nagpur",
+      "aliases": [
+        "NAG",
+        "Nagpur",
+        "Nagpur Airport",
+        "Sonegaon Air Force Station",
+        "Sonegaon Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26453; ident=VANP; IATA=NAG; ICAO=VANP; GPS=VANP)",
+      "iata_code": "NAG",
+      "icao_code": "VANP",
+      "gps_code": "VANP",
+      "ident": "VANP",
+      "municipality": "Nagpur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Dr._Babasaheb_Ambedkar_International_Airport"
+    },
+    {
+      "id": "iata:NDC",
+      "name": "Nanded Airport",
+      "kind": "airport",
+      "city": "nanded",
+      "aliases": [
+        "Nanded",
+        "NDC"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=30180; ident=VAND; IATA=NDC; ICAO=VAND; GPS=VOND)",
+      "iata_code": "NDC",
+      "icao_code": "VAND",
+      "gps_code": "VOND",
+      "ident": "VAND",
+      "municipality": "Nanded",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Nanded_Airport"
+    },
+    {
+      "id": "iata:NMB",
+      "name": "Daman Airport",
+      "kind": "airport",
+      "city": "daman",
+      "aliases": [
+        "Daman",
+        "NMB"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26441; ident=VADN; IATA=NMB; ICAO=VADN; GPS=VADN)",
+      "iata_code": "NMB",
+      "icao_code": "VADN",
+      "gps_code": "VADN",
+      "ident": "VADN",
+      "municipality": "Daman",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Daman_Airport"
+    },
+    {
+      "id": "iata:NMI",
+      "name": "Navi Mumbai International Airport",
+      "kind": "airport",
+      "city": "navi-mumbai",
+      "aliases": [
+        "D. B. Patil",
+        "Navi Mumbai",
+        "Navi Mumbai Airport",
+        "new airport",
+        "NMI"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=342093; ident=IN-0276; IATA=NMI; ICAO=VANM; GPS=VANM)",
+      "iata_code": "NMI",
+      "icao_code": "VANM",
+      "gps_code": "VANM",
+      "ident": "IN-0276",
+      "municipality": "Navi Mumbai",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Navi_Mumbai_International_Airport"
+    },
+    {
+      "id": "iata:NVY",
+      "name": "Neyveli Airport",
+      "kind": "airport",
+      "city": "neyveli",
+      "aliases": [
+        "Neyveli",
+        "NVY"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=42723; ident=VONV; IATA=NVY; ICAO=VONV; GPS=VONV)",
+      "iata_code": "NVY",
+      "icao_code": "VONV",
+      "gps_code": "VONV",
+      "ident": "VONV",
+      "municipality": "Neyveli",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Neyveli_Airport"
+    },
+    {
+      "id": "iata:PAB",
+      "name": "Bilaspur Airport",
+      "kind": "airport",
+      "city": "bilaspur",
+      "aliases": [
+        "Bilaspur",
+        "PAB",
+        "VABI"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26435; ident=VEBU; IATA=PAB; ICAO=VEBU; GPS=VEBU)",
+      "iata_code": "PAB",
+      "icao_code": "VEBU",
+      "gps_code": "VEBU",
+      "ident": "VEBU",
+      "municipality": "Bilaspur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Bilaspur_Airport"
+    },
+    {
+      "id": "iata:PAT",
+      "name": "Jay Prakash Narayan Airport",
+      "kind": "airport",
+      "city": "patna",
+      "aliases": [
+        "Lok Nayah Jayprakash",
+        "PAT",
+        "Patna",
+        "Patna Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26517; ident=VEPT; IATA=PAT; ICAO=VEPT; GPS=VEPT)",
+      "iata_code": "PAT",
+      "icao_code": "VEPT",
+      "gps_code": "VEPT",
+      "ident": "VEPT",
+      "municipality": "Patna",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jay_Prakash_Narayan_Airport"
+    },
+    {
+      "id": "iata:PBD",
+      "name": "Porbandar Airport",
+      "kind": "airport",
+      "city": "porbandar",
+      "aliases": [
+        "PBD",
+        "Porbandar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26456; ident=VAPR; IATA=PBD; ICAO=VAPR; GPS=VAPR)",
+      "iata_code": "PBD",
+      "icao_code": "VAPR",
+      "gps_code": "VAPR",
+      "ident": "VAPR",
+      "municipality": "Porbandar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Porbandar_Airport"
+    },
+    {
+      "id": "iata:PGH",
+      "name": "Pantnagar Airport",
+      "kind": "airport",
+      "city": "pantnagar",
+      "aliases": [
+        "Panthnagar",
+        "Pantnagar",
+        "PGH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26573; ident=VIPT; IATA=PGH; ICAO=VIPT; GPS=VIPT)",
+      "iata_code": "PGH",
+      "icao_code": "VIPT",
+      "gps_code": "VIPT",
+      "ident": "VIPT",
+      "municipality": "Pantnagar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pantnagar_Airport"
+    },
+    {
+      "id": "iata:PNQ",
+      "name": "Pune Airport",
+      "kind": "airport",
+      "city": "pune",
+      "aliases": [
+        "Lohegaon Air Force Station",
+        "Lohegaon Airport",
+        "PNQ",
+        "Pune",
+        "Pune International Airport",
+        "पुणे एयरपोर्ट",
+        "पुणे हवाई अड्डा"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26455; ident=VAPO; IATA=PNQ; ICAO=VAPO; GPS=VAPO)",
+      "iata_code": "PNQ",
+      "icao_code": "VAPO",
+      "gps_code": "VAPO",
+      "ident": "VAPO",
+      "municipality": "Pune",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pune_Airport"
+    },
+    {
+      "id": "iata:PNY",
+      "name": "Pondicherry Airport",
+      "kind": "airport",
+      "city": "puducherry-pondicherry",
+      "aliases": [
+        "PNY",
+        "Puducherry (Pondicherry)",
+        "Puducherry (Pondicherry) Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26621; ident=VOPC; IATA=PNY; ICAO=VOPC; GPS=VOPC)",
+      "iata_code": "PNY",
+      "icao_code": "VOPC",
+      "gps_code": "VOPC",
+      "ident": "VOPC",
+      "municipality": "Puducherry (Pondicherry)",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pondicherry_Airport"
+    },
+    {
+      "id": "iata:PUT",
+      "name": "Sri Sathya Sai Airport",
+      "kind": "airport",
+      "city": "puttaparthi",
+      "aliases": [
+        "PUT",
+        "Puttaparthi",
+        "Puttaparthi Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26622; ident=VOPN; IATA=PUT; ICAO=VOPN; GPS=VOPN)",
+      "iata_code": "PUT",
+      "icao_code": "VOPN",
+      "gps_code": "VOPN",
+      "ident": "VOPN",
+      "municipality": "Puttaparthi",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sri_Sathya_Sai_Airport"
+    },
+    {
+      "id": "iata:PYB",
+      "name": "Jeypore Airport",
+      "kind": "airport",
+      "city": "jeypore",
+      "aliases": [
+        "Jaypur",
+        "Jeypore",
+        "Jeypur",
+        "PYB"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=32183; ident=VEJP; IATA=PYB; ICAO=VEJP; GPS=VEJP)",
+      "iata_code": "PYB",
+      "icao_code": "VEJP",
+      "gps_code": "VEJP",
+      "ident": "VEJP",
+      "municipality": "Jeypore",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jeypore_Airport"
+    },
+    {
+      "id": "iata:PYG",
+      "name": "Pakyong Airport",
+      "kind": "airport",
+      "city": "pakyong",
+      "aliases": [
+        "Pakyong",
+        "PYG"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=44362; ident=IN-0012; IATA=PYG; ICAO=VEPY; GPS=VEPY)",
+      "iata_code": "PYG",
+      "icao_code": "VEPY",
+      "gps_code": "VEPY",
+      "ident": "IN-0012",
+      "municipality": "Pakyong",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Pakyong_Airport"
+    },
+    {
+      "id": "iata:RAJ",
+      "name": "Rajkot Airport",
+      "kind": "airport",
+      "city": "rajkot",
+      "aliases": [
+        "RAJ",
+        "Rajkot"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26458; ident=VARK; IATA=RAJ; ICAO=VARK; GPS=VARK)",
+      "iata_code": "RAJ",
+      "icao_code": "VARK",
+      "gps_code": "VARK",
+      "ident": "VARK",
+      "municipality": "Rajkot",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rajkot_Airport"
+    },
+    {
+      "id": "iata:RDP",
+      "name": "Kazi Nazrul Islam Airport",
+      "kind": "airport",
+      "city": "durgapur",
+      "aliases": [
+        "Andal Airport",
+        "Durgapur",
+        "Durgapur Airport",
+        "RDP"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=317982; ident=VEDG; IATA=RDP; ICAO=VEDG; GPS=VEDG)",
+      "iata_code": "RDP",
+      "icao_code": "VEDG",
+      "gps_code": "VEDG",
+      "ident": "VEDG",
+      "municipality": "Durgapur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Kazi_Nazrul_Islam_Airport"
+    },
+    {
+      "id": "iata:REW",
+      "name": "Rewa Airport, Chorhata, REWA",
+      "kind": "airport",
+      "city": "rewa",
+      "aliases": [
+        "REW",
+        "Rewa",
+        "Rewa Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3288; ident=VA1G; IATA=REW; ICAO=VERW; GPS=VA1G)",
+      "iata_code": "REW",
+      "icao_code": "VERW",
+      "gps_code": "VA1G",
+      "ident": "VA1G",
+      "municipality": "Rewa",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rewa_Airport"
+    },
+    {
+      "id": "iata:RGH",
+      "name": "Balurghat Airport",
+      "kind": "airport",
+      "city": "balurghat",
+      "aliases": [
+        "Balurghat",
+        "RGH"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=32206; ident=VEBG; IATA=RGH; ICAO=VEBG; GPS=VEBG)",
+      "iata_code": "RGH",
+      "icao_code": "VEBG",
+      "gps_code": "VEBG",
+      "ident": "VEBG",
+      "municipality": "Balurghat",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Balurghat_Airport"
+    },
+    {
+      "id": "iata:RJA",
+      "name": "Rajahmundry Airport",
+      "kind": "airport",
+      "city": "madhurapudi",
+      "aliases": [
+        "Madhurapudi",
+        "Madhurapudi Airport",
+        "RJA"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26623; ident=VORY; IATA=RJA; ICAO=VORY; GPS=VORY)",
+      "iata_code": "RJA",
+      "icao_code": "VORY",
+      "gps_code": "VORY",
+      "ident": "VORY",
+      "municipality": "Madhurapudi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rajahmundry_Airport"
+    },
+    {
+      "id": "iata:RJI",
+      "name": "Rajouri Airport",
+      "kind": "airport",
+      "city": "rajouri",
+      "aliases": [
+        "Rajauri",
+        "Rajouri",
+        "RJI"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=32215; ident=IN-RJI; IATA=RJI; ICAO=; GPS=)",
+      "iata_code": "RJI",
+      "icao_code": "",
+      "gps_code": "",
+      "ident": "IN-RJI",
+      "municipality": "Rajouri",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rajouri_Airport"
+    },
+    {
+      "id": "iata:RMD",
+      "name": "Basanth Nagar Airport",
+      "kind": "airport",
+      "city": "ramagundam",
+      "aliases": [
+        "Ramagundam",
+        "Ramagundam Airport",
+        "RMD"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=313997; ident=VORG; IATA=RMD; ICAO=VORG; GPS=VORG)",
+      "iata_code": "RMD",
+      "icao_code": "VORG",
+      "gps_code": "VORG",
+      "ident": "VORG",
+      "municipality": "Ramagundam",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ramagundam_Airport"
+    },
+    {
+      "id": "iata:RPR",
+      "name": "Swami Vivekananda Airport",
+      "kind": "airport",
+      "city": "raipur",
+      "aliases": [
+        "Mana Airport",
+        "Raipur",
+        "Raipur Airport",
+        "RPR",
+        "VARP"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26459; ident=VARP; IATA=RPR; ICAO=VERP; GPS=VERP)",
+      "iata_code": "RPR",
+      "icao_code": "VERP",
+      "gps_code": "VERP",
+      "ident": "VARP",
+      "municipality": "Raipur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Swami_Vivekananda_Airport"
+    },
+    {
+      "id": "iata:RQY",
+      "name": "Rashtrakavi Kuvempu Airport",
+      "kind": "airport",
+      "city": "shimoga",
+      "aliases": [
+        "RQY",
+        "Shimoga",
+        "Shimoga Airport",
+        "Shivamogga",
+        "Sogane"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=354545; ident=IN-0301; IATA=RQY; ICAO=VOSH; GPS=VOSH)",
+      "iata_code": "RQY",
+      "icao_code": "VOSH",
+      "gps_code": "VOSH",
+      "ident": "IN-0301",
+      "municipality": "Shimoga",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shivamogga_Airport"
+    },
+    {
+      "id": "iata:RRK",
+      "name": "Rourkela Airport",
+      "kind": "airport",
+      "city": "rourkela",
+      "aliases": [
+        "Rourkela",
+        "RRK"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26520; ident=VERK; IATA=RRK; ICAO=VERK; GPS=VERK)",
+      "iata_code": "RRK",
+      "icao_code": "VERK",
+      "gps_code": "VERK",
+      "ident": "VERK",
+      "municipality": "Rourkela",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rourkela_Airport"
+    },
+    {
+      "id": "iata:RTC",
+      "name": "Ratnagiri Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "RTC"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26457; ident=VARG; IATA=RTC; ICAO=VARG; GPS=VARG)",
+      "iata_code": "RTC",
+      "icao_code": "VARG",
+      "gps_code": "VARG",
+      "ident": "VARG",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Ratnagiri_Airport"
+    },
+    {
+      "id": "iata:RUP",
+      "name": "Rupsi Airport",
+      "kind": "airport",
+      "city": "rupsi",
+      "aliases": [
+        "RUP",
+        "Rupsi"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=30356; ident=VERU; IATA=RUP; ICAO=VERU; GPS=VERU)",
+      "iata_code": "RUP",
+      "icao_code": "VERU",
+      "gps_code": "VERU",
+      "ident": "VERU",
+      "municipality": "Rupsi",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Rupsi_Airport"
+    },
+    {
+      "id": "iata:SAG",
+      "name": "Shirdi International Airport",
+      "kind": "airport",
+      "city": "kakadi",
+      "aliases": [
+        "Ahmednagar",
+        "Kakadi",
+        "Kakadi Airport",
+        "SAG",
+        "Saibaba"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=327452; ident=VASD; IATA=SAG; ICAO=VASD; GPS=VASD)",
+      "iata_code": "SAG",
+      "icao_code": "VASD",
+      "gps_code": "VASD",
+      "ident": "VASD",
+      "municipality": "Kakadi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shirdi_Airport"
+    },
+    {
+      "id": "iata:SDW",
+      "name": "Sindhudurg Airport",
+      "kind": "airport",
+      "city": "chipi",
+      "aliases": [
+        "Chipi",
+        "Chipi Airport",
+        "SDW",
+        "VA85"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=331218; ident=IN-0107; IATA=SDW; ICAO=VOSR; GPS=VOSR)",
+      "iata_code": "SDW",
+      "icao_code": "VOSR",
+      "gps_code": "VOSR",
+      "ident": "IN-0107",
+      "municipality": "Chipi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sindhudurg_Airport"
+    },
+    {
+      "id": "iata:SHL",
+      "name": "Shillong Airport",
+      "kind": "airport",
+      "city": "shillong",
+      "aliases": [
+        "Barapani Air Force Station",
+        "Barapani Airport",
+        "Shillong",
+        "SHL",
+        "Umroi Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26492; ident=VEBI; IATA=SHL; ICAO=VEBI; GPS=VEBI)",
+      "iata_code": "SHL",
+      "icao_code": "VEBI",
+      "gps_code": "VEBI",
+      "ident": "VEBI",
+      "municipality": "Shillong",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shillong_Airport"
+    },
+    {
+      "id": "iata:SLV",
+      "name": "Shimla Airport",
+      "kind": "airport",
+      "city": "jubbarhatti",
+      "aliases": [
+        "Jubbarhatti",
+        "Jubbarhatti Airport",
+        "SLV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26576; ident=VISM; IATA=SLV; ICAO=VISM; GPS=VISM)",
+      "iata_code": "SLV",
+      "icao_code": "VISM",
+      "gps_code": "VISM",
+      "ident": "VISM",
+      "municipality": "Jubbarhatti",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shimla_Airport"
+    },
+    {
+      "id": "iata:SSE",
+      "name": "Solapur Airport",
+      "kind": "airport",
+      "city": "solapur",
+      "aliases": [
+        "Sholapur",
+        "Solapur",
+        "SSE"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26460; ident=VASL; IATA=SSE; ICAO=VASL; GPS=VASL)",
+      "iata_code": "SSE",
+      "icao_code": "VASL",
+      "gps_code": "VASL",
+      "ident": "VASL",
+      "municipality": "Solapur",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Solapur_Airport"
+    },
+    {
+      "id": "iata:STV",
+      "name": "Surat International Airport",
+      "kind": "airport",
+      "city": "surat",
+      "aliases": [
+        "STV",
+        "Surat",
+        "Surat Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26461; ident=VASU; IATA=STV; ICAO=VASU; GPS=VASU)",
+      "iata_code": "STV",
+      "icao_code": "VASU",
+      "gps_code": "VASU",
+      "ident": "VASU",
+      "municipality": "Surat",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Surat_Airport"
+    },
+    {
+      "id": "iata:SWN",
+      "name": "Sarsawa Air Force Station",
+      "kind": "airport",
+      "city": "sherpur-naqeebpur",
+      "aliases": [
+        "Sarsawan",
+        "Sherpur Naqeebpur",
+        "Sherpur Naqeebpur Airport",
+        "SWN"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26577; ident=VISP; IATA=SWN; ICAO=; GPS=VISP)",
+      "iata_code": "SWN",
+      "icao_code": "",
+      "gps_code": "VISP",
+      "ident": "VISP",
+      "municipality": "Sherpur Naqeebpur",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Sarsawa_Air_Force_Station"
+    },
+    {
+      "id": "iata:SXR",
+      "name": "Srinagar International Airport",
+      "kind": "airport",
+      "city": "srinagar",
+      "aliases": [
+        "Srinagar",
+        "Srinagar Air Force Station",
+        "Srinagar Airport",
+        "SXR"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26578; ident=VISR; IATA=SXR; ICAO=VISR; GPS=VISR)",
+      "iata_code": "SXR",
+      "icao_code": "VISR",
+      "gps_code": "VISR",
+      "ident": "VISR",
+      "municipality": "Srinagar",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Srinagar_Airport"
+    },
+    {
+      "id": "iata:SXV",
+      "name": "Salem Airport",
+      "kind": "airport",
+      "city": "salem",
+      "aliases": [
+        "Salem",
+        "SXV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26624; ident=VOSM; IATA=SXV; ICAO=VOSM; GPS=VOSM)",
+      "iata_code": "SXV",
+      "icao_code": "VOSM",
+      "gps_code": "VOSM",
+      "ident": "VOSM",
+      "municipality": "Salem",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Salem_Airport_(India)"
+    },
+    {
+      "id": "iata:TCR",
+      "name": "Tuticorin Airport",
+      "kind": "airport",
+      "city": "vagaikulam",
+      "aliases": [
+        "TCR",
+        "Thoothukudi",
+        "Tuticorin Southwest Airport",
+        "Vagaikulam",
+        "Vagaikulam Airport",
+        "VO80"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=3342; ident=VOTK; IATA=TCR; ICAO=VOTK; GPS=VOTK)",
+      "iata_code": "TCR",
+      "icao_code": "VOTK",
+      "gps_code": "VOTK",
+      "ident": "VOTK",
+      "municipality": "Vagaikulam",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tuticorin_Airport"
+    },
+    {
+      "id": "iata:TEI",
+      "name": "Tezu Airport",
+      "kind": "airport",
+      "city": "tezu",
+      "aliases": [
+        "TEI",
+        "Teju New Airport",
+        "Tezu"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=32433; ident=VETJ; IATA=TEI; ICAO=VETJ; GPS=VETJ)",
+      "iata_code": "TEI",
+      "icao_code": "VETJ",
+      "gps_code": "VETJ",
+      "ident": "VETJ",
+      "municipality": "Tezu",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tezu_Airport"
+    },
+    {
+      "id": "iata:TEZ",
+      "name": "Tezpur Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "Salonibari Airport",
+        "TEZ",
+        "Tezpur Air Force Station"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26521; ident=VETZ; IATA=TEZ; ICAO=VETZ; GPS=VETZ)",
+      "iata_code": "TEZ",
+      "icao_code": "VETZ",
+      "gps_code": "VETZ",
+      "ident": "VETZ",
+      "municipality": "",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tezpur_Airport"
+    },
+    {
+      "id": "iata:TIR",
+      "name": "Tirupati International Airport",
+      "kind": "airport",
+      "city": "tirupati",
+      "aliases": [
+        "TIR",
+        "Tirupati",
+        "Tirupati Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26627; ident=VOTP; IATA=TIR; ICAO=VOTP; GPS=VOTP)",
+      "iata_code": "TIR",
+      "icao_code": "VOTP",
+      "gps_code": "VOTP",
+      "ident": "VOTP",
+      "municipality": "Tirupati",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tirupati_Airport"
+    },
+    {
+      "id": "iata:TJV",
+      "name": "Thanjavur Air Force Station",
+      "kind": "airport",
+      "city": "thanjavur",
+      "aliases": [
+        "Tanjavur",
+        "Tanjore Air Force Base",
+        "Thanjavur",
+        "Thanjavur Airport",
+        "TJV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26626; ident=VOTJ; IATA=TJV; ICAO=VOTJ; GPS=VOTJ)",
+      "iata_code": "TJV",
+      "icao_code": "VOTJ",
+      "gps_code": "VOTJ",
+      "ident": "VOTJ",
+      "municipality": "Thanjavur",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Thanjavur_Air_Force_Station"
+    },
+    {
+      "id": "iata:TNI",
+      "name": "Satna Airport",
+      "kind": "airport",
+      "city": "unknown",
+      "aliases": [
+        "TNI",
+        "VIST"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26579; ident=VIST; IATA=TNI; ICAO=; GPS=VEST)",
+      "iata_code": "TNI",
+      "icao_code": "",
+      "gps_code": "VEST",
+      "ident": "VIST",
+      "municipality": "",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Satna_Airport"
+    },
+    {
+      "id": "iata:TRV",
+      "name": "Thiruvananthapuram International Airport",
+      "kind": "airport",
+      "city": "thiruvananthapuram",
+      "aliases": [
+        "Thiruvananthapuram",
+        "Thiruvananthapuram Airport",
+        "Trivandrum Air Force Station",
+        "TRV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26629; ident=VOTV; IATA=TRV; ICAO=VOTV; GPS=VOTV)",
+      "iata_code": "TRV",
+      "icao_code": "VOTV",
+      "gps_code": "VOTV",
+      "ident": "VOTV",
+      "municipality": "Thiruvananthapuram",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Trivandrum_International_Airport"
+    },
+    {
+      "id": "iata:TRZ",
+      "name": "Tiruchirappalli International Airport",
+      "kind": "airport",
+      "city": "tiruchirappalli",
+      "aliases": [
+        "RAF Kajamalai",
+        "Tiruchirappalli",
+        "Tiruchirappalli Airport",
+        "Trichinopoly",
+        "Trichy",
+        "TRZ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26628; ident=VOTR; IATA=TRZ; ICAO=VOTR; GPS=VOTR)",
+      "iata_code": "TRZ",
+      "icao_code": "VOTR",
+      "gps_code": "VOTR",
+      "ident": "VOTR",
+      "municipality": "Tiruchirappalli",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Tiruchirappalli_International_Airport"
+    },
+    {
+      "id": "iata:UDR",
+      "name": "Maharana Pratap Airport",
+      "kind": "airport",
+      "city": "udaipur",
+      "aliases": [
+        "Dabok Airport",
+        "Udaipur",
+        "Udaipur Airport",
+        "UDR"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26462; ident=VAUD; IATA=UDR; ICAO=VAUD; GPS=VAUD)",
+      "iata_code": "UDR",
+      "icao_code": "VAUD",
+      "gps_code": "VAUD",
+      "ident": "VAUD",
+      "municipality": "Udaipur",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Udaipur_Airport"
+    },
+    {
+      "id": "iata:UKE",
+      "name": "Utkela Airport",
+      "kind": "airport",
+      "city": "bhawanipatna",
+      "aliases": [
+        "Bhawanipatna",
+        "Bhawanipatna Airport",
+        "UKE"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26522; ident=VEUK; IATA=UKE; ICAO=VEUK; GPS=VEUK)",
+      "iata_code": "UKE",
+      "icao_code": "VEUK",
+      "gps_code": "VEUK",
+      "ident": "VEUK",
+      "municipality": "Bhawanipatna",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Utkela_Airport"
+    },
+    {
+      "id": "iata:VDY",
+      "name": "Jindal Vijaynagar Airport",
+      "kind": "airport",
+      "city": "toranagallu",
+      "aliases": [
+        "JSW",
+        "Toranagallu",
+        "Toranagallu Airport",
+        "VDY",
+        "Vidyanagar",
+        "Vijayanagar"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=301040; ident=VOJV; IATA=VDY; ICAO=VOJV; GPS=VOJV)",
+      "iata_code": "VDY",
+      "icao_code": "VOJV",
+      "gps_code": "VOJV",
+      "ident": "VOJV",
+      "municipality": "Toranagallu",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Jindal_Vijaynagar_Airport"
+    },
+    {
+      "id": "iata:VGA",
+      "name": "Vijayawada International Airport",
+      "kind": "airport",
+      "city": "vijayawada",
+      "aliases": [
+        "VGA",
+        "Vijayawada",
+        "Vijayawada Airport"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26606; ident=VOBZ; IATA=VGA; ICAO=VOBZ; GPS=VOBZ)",
+      "iata_code": "VGA",
+      "icao_code": "VOBZ",
+      "gps_code": "VOBZ",
+      "ident": "VOBZ",
+      "municipality": "Vijayawada",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Vijayawada_Airport"
+    },
+    {
+      "id": "iata:VNS",
+      "name": "Lal Bahadur Shastri International Airport",
+      "kind": "airport",
+      "city": "varanasi",
+      "aliases": [
+        "Babatpur Airport",
+        "Varanasi",
+        "Varanasi Airport",
+        "VIBN",
+        "VNS"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26545; ident=VEBN; IATA=VNS; ICAO=VEBN; GPS=VEBN)",
+      "iata_code": "VNS",
+      "icao_code": "VEBN",
+      "gps_code": "VEBN",
+      "ident": "VEBN",
+      "municipality": "Varanasi",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Lal_Bahadur_Shastri_Airport"
+    },
+    {
+      "id": "iata:VSV",
+      "name": "Shravasti Airport",
+      "kind": "airport",
+      "city": "shravasti",
+      "aliases": [
+        "Shravasti",
+        "VSV"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=525168; ident=VISV; IATA=VSV; ICAO=VISV; GPS=VISV)",
+      "iata_code": "VSV",
+      "icao_code": "VISV",
+      "gps_code": "VISV",
+      "ident": "VISV",
+      "municipality": "Shravasti",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Shravasti_Airport"
+    },
+    {
+      "id": "iata:VTZ",
+      "name": "Alluri Sitarama Raju International Airport (Vizag)",
+      "kind": "airport",
+      "city": "visakhapatnam",
+      "aliases": [
+        "Visakhapatnam",
+        "Visakhapatnam Airport",
+        "Vizag",
+        "VTZ"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=610317; ident=VOVI; IATA=VTZ; ICAO=VOVI; GPS=VOVI)",
+      "iata_code": "VTZ",
+      "icao_code": "VOVI",
+      "gps_code": "VOVI",
+      "ident": "VOVI",
+      "municipality": "Visakhapatnam",
+      "scheduled_service": true,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Alluri_Sitarama_Raju_International_Airport"
+    },
+    {
+      "id": "iata:WGC",
+      "name": "Warangal Airport",
+      "kind": "airport",
+      "city": "warangal",
+      "aliases": [
+        "Mamnoor",
+        "Warangal",
+        "Warrangal",
+        "WGC"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=32647; ident=VOWA; IATA=WGC; ICAO=VOWA; GPS=VOWA)",
+      "iata_code": "WGC",
+      "icao_code": "VOWA",
+      "gps_code": "VOWA",
+      "ident": "VOWA",
+      "municipality": "Warangal",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Warangal_Airport"
+    },
+    {
+      "id": "iata:ZER",
+      "name": "Ziro Airport",
+      "kind": "airport",
+      "city": "ziro",
+      "aliases": [
+        "ZER",
+        "Ziro"
+      ],
+      "source": "https://davidmegginson.github.io/ourairports-data/airports.csv (public domain; retrieved 2026-12-10; OurAirports id=26524; ident=VEZO; IATA=ZER; ICAO=VEZO; GPS=VEZO)",
+      "iata_code": "ZER",
+      "icao_code": "VEZO",
+      "gps_code": "VEZO",
+      "ident": "VEZO",
+      "municipality": "Ziro",
+      "scheduled_service": false,
+      "wikipedia_link": "https://en.wikipedia.org/wiki/Zero_Airport"
+    }
+  ]
+}

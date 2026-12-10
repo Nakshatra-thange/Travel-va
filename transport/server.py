@@ -48,16 +48,21 @@ async def local_only(request, handler):
 
 
 def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT / "metrics" / "transport.jsonl",
-               session_factory=Session, on_audio=None, speech=None, voice_factory=None, preconnect_tts=False):
+               session_factory=Session, on_audio=None, speech=None, voice_factory=None, preconnect_tts=False,
+               debug_recording=None, debug_consented=None, debug_recording_root=None):
     if simulated_agent and (speech is None or speech.turn_settings is None):
         raise ValueError("Simulated playback requires conversational turns")
     if voice_factory and (not speech or not speech.travel or not speech.turn_settings or simulated_agent):
         raise ValueError("Synthesized playback requires travel turns and exclusive playback ownership")
     if speech is not None and on_audio is not None:
         raise ValueError("Provide one audio consumer")
-    app = web.Application(middlewares=[local_only], client_max_size=4096)
+    from .debug_recording import DEFAULT_ROOT, debug_recording_consented, debug_recording_enabled, read_consent_file
+
+
+    app = web.Application(middlewares=[local_only], client_max_size=16384)
     metrics = Metrics(metrics_path)
     active = {}
+    active_sessions = {}
     rnnoise_library = None
     try:
         rnnoise_library = RNNoiseLibrary()
@@ -80,6 +85,7 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
             await writer
 
     async def own(session, ready):
+        active_sessions[session.name] = session
         try:
             await session.connect()
             if not ready.done():
@@ -94,8 +100,11 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
                 await session.close()
             finally:
                 active.pop(session.name, None)
+                active_sessions.pop(session.name, None)
                 if speech is not None:
                     speech.close_room(session.name)
+                elif getattr(session, "debug", None):
+                    session.debug.close()
 
     async def issue(request):
         try:
@@ -112,25 +121,39 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
             raise web.HTTPTooManyRequests(text="All local session slots are in use.")
         name = "phase1-" + uuid.uuid4().hex
         identity = "browser-" + uuid.uuid4().hex
-        session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library, on_audio=speech if speech is not None else on_audio)
+        session_debug = None
+        session_consent = request.query.get("debug_recording", "").casefold() in ("true", "1", "yes")
+        if session_consent:
+            enabled = debug_recording if debug_recording is not None else debug_recording_enabled()
+            consented = debug_consented if debug_consented is not None else debug_recording_consented()
+            if enabled and consented:
+                from .debug_recording import open_room
+
+                destination = debug_recording_root or read_consent_file().get("directory") or DEFAULT_ROOT
+                session_debug = open_room(destination, name, consented=True)
+        session_kwargs = {}
+        if session_debug:
+            session_kwargs["debug"] = session_debug
+        session = session_factory(config, metrics, name, identity, tone, settings, rnnoise_library,
+                                  on_audio=speech if speech is not None else on_audio, **session_kwargs)
         if speech is not None:
             if voice_factory:
                 session.voice_agent = voice_factory(speech.travel.registry)
                 session.preconnect_tts = preconnect_tts
                 speech.open_room(name, session.emit, on_commit=session.voice_turn_committed,
                                  on_interrupt=session.interrupt_response, on_travel_result=session.schedule_voice, agent_snapshot=session.voice_agent.snapshot,
-                                 on_generation=session.voice_generation_changed)
+                                 on_generation=session.voice_generation_changed, **session_kwargs)
             elif simulated_agent:
                 session.simulated_agent = True
-                speech.open_room(name, session.emit, session.schedule_response, session.interrupt_response)
+                speech.open_room(name, session.emit, session.schedule_response, session.interrupt_response, **session_kwargs)
             else:
-                speech.open_room(name, session.emit)
+                speech.open_room(name, session.emit, **session_kwargs)
         ready = asyncio.get_running_loop().create_future()
         active[name] = asyncio.create_task(own(session, ready))
         if not await ready:
             raise web.HTTPBadGateway(text="The Python receiver could not connect to LiveKit.")
         return web.json_response(
-            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None and speech.provider is not None},
+            {"url": config.url, "token": config.token(name, identity, publish=True), "session": name, "noise_mode": settings.noise_mode, "audio": settings.as_dict(), "transcription": speech is not None and speech.provider is not None, "debug_recording": session_debug is not None},
             headers={"Cache-Control": "no-store"},
         )
 
@@ -183,6 +206,90 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
             raise web.HTTPNotFound()
         return web.json_response(snapshot, headers={"Cache-Control": "no-store"})
 
+    async def debug_event(request):
+        name = request.match_info["session"]
+        session = active_sessions.get(name)
+        if session is None or not getattr(session, "debug", None):
+            raise web.HTTPNotFound()
+        try:
+            body = await request.json()
+        except ValueError:
+            raise web.HTTPBadRequest() from None
+        if not isinstance(body, dict) or not isinstance(body.get("event"), str):
+            raise web.HTTPBadRequest()
+        event = body["event"][:120]
+        fields = body.get("fields", {})
+        if not isinstance(fields, dict):
+            raise web.HTTPBadRequest()
+        session.debug.event("browser_" + event, fields=fields)
+        return web.Response(status=204)
+
+    async def debug_audio(request):
+        name = request.match_info["session"]
+        session = active_sessions.get(name)
+        if session is None or not getattr(session, "debug", None):
+            raise web.HTTPNotFound()
+        stream = request.match_info["stream"]
+        if stream != "browser_mic":
+            raise web.HTTPBadRequest(text="Only browser_mic uploads are accepted.")
+        try:
+            sample_rate = int(request.query.get("sample_rate", "48000"))
+        except ValueError:
+            raise web.HTTPBadRequest() from None
+        if not 8000 <= sample_rate <= 192000:
+            raise web.HTTPBadRequest(text="Invalid sample rate.")
+        pcm = await request.read()
+        if len(pcm) > 1_000_000:
+            raise web.HTTPBadRequest(text="Audio chunk is too large.")
+        if len(pcm) % 2:
+            raise web.HTTPBadRequest(text="PCM16 requires an even number of bytes.")
+        session.debug.record_audio(
+            "browser_mic", pcm, sample_rate, source="browser",
+            sequence=request.query.get("sequence"), captured_monotonic_ms=request.query.get("captured_monotonic_ms"),
+            captured_epoch_ms=request.query.get("captured_epoch_ms"), num_samples=len(pcm)//2,
+        )
+        return web.Response(status=204)
+
+    async def inject_text(request):
+        name = request.match_info["session"]
+        session = active_sessions.get(name)
+        if session is None or speech is None:
+            raise web.HTTPNotFound()
+        try:
+            body = await request.json()
+        except ValueError:
+            raise web.HTTPBadRequest() from None
+        if not isinstance(body, dict) or not isinstance(body.get("text"), str):
+            raise web.HTTPBadRequest(text="Provide a text field.")
+        text = body["text"].strip()
+        if not text:
+            raise web.HTTPBadRequest(text="Text cannot be empty.")
+        if len(text) > 2000:
+            raise web.HTTPBadRequest(text="Text is too long.")
+        manager = speech.turns.get(name)
+        if manager is None or not speech.travel:
+            raise web.HTTPConflict(text="Travel conversation is not enabled.")
+        if manager.track is None:
+            raise web.HTTPConflict(text="Wait for the microphone track to connect, then send the typed turn.")
+        if session.response:
+            from perception.turns import Interruption
+
+            old_generation = session.response[0]
+            event = Interruption(
+                session_id=name, track_id=manager.track or "text-input", generation_id=old_generation,
+                speech_start_sample=manager.sample, decision_sample=manager.sample, confirmation_ms=0,
+            )
+            session.interrupt_response(event)
+        committed = manager.submit_text(text)
+        return web.json_response({
+            "accepted": committed is not None,
+            "session": name,
+            "turn_id": committed.turn_id if committed else None,
+            "generation_id": committed.generation_id if committed else None,
+            "transcript": committed.transcript if committed else None,
+            "bypass": "ASR only; dialogue, entities, tools, response generation and playback are shared",
+        }, headers={"Cache-Control": "no-store"})
+
     app.cleanup_ctx.append(lifecycle)
     from .evaluation_web import add_evaluation_routes
 
@@ -193,12 +300,16 @@ def create_app(config, *, tone=False, simulated_agent=False, metrics_path=ROOT /
     app.router.add_post("/token", issue)
     app.router.add_get("/transcripts/{session}", transcripts)
     app.router.add_post("/metrics/{session}", ingest)
+    app.router.add_post("/debug/{session}/event", debug_event)
+    app.router.add_post("/debug/{session}/audio/{stream}", debug_audio)
+    app.router.add_post("/text/{session}", inject_text)
     return app
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--replay", action="store_true", help="Serve verified traces and dashboard without credentials")
+    parser.add_argument("--diagnostic-half-duplex", action="store_true", help="Send silence to ASR during agent playback; disables audio barge-in")
     parser.add_argument("--test-tone", action="store_true", help="Send a short tone when the browser joins")
     parser.add_argument("--asr-provider", choices=("off", "sarvam", "assemblyai"), default="off",
                         help="Enable optional live transcription (default off)")
@@ -224,6 +335,8 @@ def main():
     parser.add_argument("--vad", action="store_true", help="Enable local Silero speech detection without ASR")
     parser.add_argument("--vad-threshold", type=float, default=.5, help="Silero speech start probability")
     args = parser.parse_args()
+    if args.diagnostic_half_duplex and not args.voice_agent:
+        parser.error("--diagnostic-half-duplex requires --voice-agent")
     if args.replay:
         from .evaluation_web import replay_app
 
@@ -288,7 +401,7 @@ def main():
             parser.error("Silero is unavailable. Install requirements and run sh scripts/install-silero.sh")
         speech = SpeechService(provider, model, ActivitySettings(
             start_threshold=args.vad_threshold, stop_threshold=min(.35, args.vad_threshold),
-        ), turns=turns, turn_model=turn_model, travel=travel)
+        ), turns=turns, turn_model=turn_model, travel=travel, half_duplex=args.diagnostic_half_duplex)
     try:
         config = Config.load()
     except ValueError as error:

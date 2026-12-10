@@ -400,6 +400,53 @@ class TurnManager:
         self.transcript = TranscriptAccumulator()
         self.state = State.LISTENING
 
+    def submit_text(self, text, reason="text_input"):
+        """Inject a committed typed turn into the normal dialogue pipeline.
+
+        This bypasses ASR and speech evidence only; intent, slots, canonical
+        entities, tools, dialogue state and response generation are unchanged.
+        """
+        if not isinstance(text, str) or not text.strip():
+            return None
+        if len(text) > 2000:
+            raise ValueError("Text turn is too long")
+        if self.track is None:
+            self.attach("text-input")
+        # Supersede any in-flight spoken generation with the explicit typed turn.
+        self.generation += 1
+        self.turn_id += 1
+        self.start = self.end = self.sample
+        self.resume_sample = self.prediction = None
+        self.candidate = None
+        generation = self.generation
+        turn = CommittedTurn(
+            session_id=self.session_id,
+            track_id=self.track,
+            turn_id=self.turn_id,
+            generation_id=generation,
+            transcript=text.strip(),
+            raw_history=(),
+            finalized_segments=(),
+            speech_start_sample=self.sample,
+            speech_end_sample=self.sample,
+            decision_sample=self.sample,
+            sample_rate=16000,
+            confidence=None,
+            repairs=TranscriptAccumulator.repairs(text, "committed"),
+            used_partial=False,
+            reason=reason,
+            history_truncated=False,
+        )
+        self.retire()
+        self.staged.clear()
+        self.state = State.TURN_COMMITTED
+        self.committed = turn
+        self.emit("turn_committed", turn_id=turn.turn_id, generation_id=generation,
+                  used_partial=False, repairs=0, history_truncated=False, source="text_input")
+        if self.on_commit:
+            self.on_commit(turn)
+        return turn
+
     def commit(self, text, reason):
         self.report("EOT", reason)
         partial = self.transcript.partial is not None

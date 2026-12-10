@@ -1,0 +1,447 @@
+{
+  "scope": "Text oracle through TravelDialogue; fixed reference time; no microphone or ASR",
+  "before": {
+    "A-English": [
+      {
+        "text": "I want to book a flight from Pune to Bhopal tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Which airport did you mean by Bhopal?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      }
+    ],
+    "B-Hinglish": [
+      {
+        "text": "Mujhe kal Pune se Bhopal jaana hai, flight se.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Which airport did you mean by Bhopal?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      }
+    ],
+    "C-D-clarification-correction": [
+      {
+        "text": "I want a flight from Pune.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Bhopal.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ"
+        },
+        "clarification": {
+          "slot": "intent",
+          "question": "I can help with train and flight searches, PNR status, fares and policies.",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Actually, make it three passengers.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11",
+          "passengers": 3
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      }
+    ],
+    "unknown-and-restart": [
+      {
+        "text": "I want a flight from Pune tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Zzzunknown.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "intent",
+          "question": "I can help with train and flight searches, PNR status, fares and policies.",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Zzzunknown.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "intent",
+          "question": "I can help with train and flight searches, PNR status, fares and policies.",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Start over",
+        "intent": null,
+        "entities": {},
+        "slots": {},
+        "clarification": {
+          "slot": "intent",
+          "question": "What trip would you like to plan?",
+          "options": []
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      }
+    ]
+  },
+  "after": {
+    "A-English": [
+      {
+        "text": "I want to book a flight from Pune to Bhopal tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": null,
+        "tool": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11",
+          "passengers": 1,
+          "mode": "air"
+        },
+        "error": null,
+        "offers": 5
+      }
+    ],
+    "B-Hinglish": [
+      {
+        "text": "Mujhe kal Pune se Bhopal jaana hai, flight se.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": null,
+        "tool": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11",
+          "passengers": 1,
+          "mode": "air"
+        },
+        "error": null,
+        "offers": 5
+      }
+    ],
+    "C-D-clarification-correction": [
+      {
+        "text": "I want a flight from Pune.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": false
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Bhopal.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "clarification": {
+          "slot": "travel_date",
+          "question": "What date would you like to travel?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": false,
+          "candidates_from_evidence": false
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": null,
+        "tool": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11",
+          "passengers": 1,
+          "mode": "air"
+        },
+        "error": null,
+        "offers": 5
+      },
+      {
+        "text": "Actually, make it three passengers.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11",
+          "passengers": 3
+        },
+        "clarification": null,
+        "tool": {
+          "tool": "search_flights",
+          "origin": "iata:PNQ",
+          "destination": "iata:BHO",
+          "travel_date": "2026-12-11",
+          "passengers": 3,
+          "mode": "air"
+        },
+        "error": null,
+        "offers": 5
+      }
+    ],
+    "unknown-and-restart": [
+      {
+        "text": "I want a flight from Pune tomorrow.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Where would you like to go?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": false
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Zzzunknown.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Which airport did you mean by Zzzunknown?",
+          "options": [
+            "city:unknown"
+          ],
+          "attempts": 2,
+          "exhausted": false,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Zzzunknown.",
+        "intent": "search_flights",
+        "entities": {
+          "origin": "iata:PNQ"
+        },
+        "slots": {
+          "origin": "iata:PNQ",
+          "travel_date": "2026-12-11"
+        },
+        "clarification": {
+          "slot": "destination",
+          "question": "Which airport did you mean by Zzzunknown?",
+          "options": [
+            "city:unknown"
+          ],
+          "attempts": 3,
+          "exhausted": true,
+          "restart_allowed": true,
+          "allow_spell_or_type": true,
+          "candidates_from_evidence": true
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      },
+      {
+        "text": "Start over",
+        "intent": null,
+        "entities": {},
+        "slots": {},
+        "clarification": {
+          "slot": "intent",
+          "question": "What trip would you like to plan?",
+          "options": [],
+          "attempts": 1,
+          "exhausted": false,
+          "restart_allowed": false,
+          "allow_spell_or_type": false,
+          "candidates_from_evidence": false
+        },
+        "tool": null,
+        "error": null,
+        "offers": 0
+      }
+    ]
+  }
+}

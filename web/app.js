@@ -16,11 +16,111 @@ export function captureOptions({ echoCancellation = true, noiseMode = 'webrtc', 
   return { channelCount: 1, echoCancellation, noiseSuppression: noiseMode === 'webrtc', autoGainControl };
 }
 
+function debugEvent(session, event, fields = {}) {
+  if (!session?.id || !session.debugRecording) return;
+  fetch(`/debug/${session.id}/event`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, fields }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
+function pcm16FromFloat32(input) {
+  const output = new Int16Array(input.length);
+  for (let index = 0; index < input.length; index += 1) {
+    const sample = Math.max(-1, Math.min(1, input[index]));
+    output[index] = sample < 0 ? sample * 32768 : sample * 32767;
+  }
+  return output;
+}
+
+async function flushDebugMic(session) {
+  if (session.debugMicSending || !session.debugMicQueue?.length) return;
+  session.debugMicSending = true;
+  try {
+    while (session.debugMicQueue.length) {
+      const chunk = session.debugMicQueue.shift();
+      const params = new URLSearchParams({
+        sample_rate: String(chunk.sampleRate),
+        sequence: String(chunk.sequence),
+        captured_monotonic_ms: String(chunk.capturedMonotonicMs),
+        captured_epoch_ms: String(chunk.capturedEpochMs),
+      });
+      await fetch(`/debug/${session.id}/audio/browser_mic?${params}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: chunk.pcm,
+      });
+    }
+  } catch {
+    // Local diagnostic capture must not alter conversation behavior.
+  } finally {
+    session.debugMicSending = false;
+    if (session.debugMicQueue?.length) void flushDebugMic(session);
+  }
+}
+
+function startDebugMic(session) {
+  if (!session.debugRecording || session.debugProcessor || !session.mic?.mediaStreamTrack) return;
+  const source = session.context.createMediaStreamSource(new MediaStream([session.mic.mediaStreamTrack]));
+  const processor = session.context.createScriptProcessor(4096, 1, 1);
+  const silence = session.context.createGain();
+  silence.gain.value = 0;
+  session.debugMicQueue = [];
+  session.debugMicSequence = 0;
+  session.debugMicSource = source;
+  session.debugMicGain = silence;
+  session.debugProcessor = processor;
+  processor.onaudioprocess = event => {
+    if (!session.debugRecording) return;
+    const input = event.inputBuffer.getChannelData(0);
+    const pcm = session.mic.isMuted ? new Int16Array(input.length) : pcm16FromFloat32(input);
+    const sequence = ++session.debugMicSequence;
+    if (session.debugMicQueue.length >= 24) return;
+    session.debugMicQueue.push({
+      pcm: new Uint8Array(pcm.buffer),
+      sampleRate: session.context.sampleRate,
+      sequence,
+      capturedMonotonicMs: performance.now(),
+      capturedEpochMs: Date.now(),
+    });
+    void flushDebugMic(session);
+  };
+  source.connect(processor);
+  processor.connect(silence);
+  silence.connect(session.context.destination);
+}
+
+function stopDebugMic(session) {
+  if (session.debugProcessor) session.debugProcessor.onaudioprocess = null;
+  session.debugProcessor?.disconnect();
+  session.debugMicSource?.disconnect();
+  session.debugMicGain?.disconnect();
+  session.debugProcessor = session.debugMicSource = session.debugMicGain = undefined;
+  void flushDebugMic(session);
+}
+
+function instrumentPlayback(session, element, trackSid = '') {
+  if (!session.debugRecording || !element || element.__voiceAiPlaybackInstrumented) return;
+  element.__voiceAiPlaybackInstrumented = true;
+  session.remoteAudio ??= [];
+  session.remoteAudio.push(element);
+  const snapshot = name => debugEvent(session, 'playback_state', {
+    transition: name, track_sid: trackSid, paused: element.paused, ended: element.ended,
+    current_time: element.currentTime, ready_state: element.readyState, muted: element.muted,
+    observed_monotonic_ms: performance.now(), observed_epoch_ms: Date.now(), volume: element.volume, can_playback_audio: session.room?.canPlaybackAudio ?? null,
+  });
+  for (const name of ['loadstart', 'canplay', 'playing', 'pause', 'ended', 'waiting', 'stalled', 'suspend', 'play', 'volumechange', 'muted', 'unmuted']) {
+    element.addEventListener(name, () => snapshot(name));
+  }
+}
+
 if (typeof document !== 'undefined') initialize();
 
 function initialize() {
   const ui = Object.fromEntries(
-    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics']
+    ['status', 'error', 'capture-controls', 'aec', 'ns', 'agc', 'resample', 'connect', 'disconnect', 'mute', 'play', 'level', 'diagnostics', 'remote', 'transcript', 'transcript-status', 'transcript-final', 'transcript-partial', 'conversation', 'turn-diagnostics', 'committed-turn', 'travel', 'travel-status', 'travel-diagnostics', 'agent', 'agent-state', 'agent-history', 'offer-cards', 'clarification', 'response-diagnostics', 'text-input', 'text-submit', 'debug-recording-consent']
       .map(id => [id, document.getElementById(id)]),
   );
   const sdk = window.LivekitClient;
@@ -75,7 +175,7 @@ function initialize() {
           const details = travel ? JSON.stringify(travel, null, 2) : '';
           if (ui['travel-diagnostics'].textContent !== details) ui['travel-diagnostics'].textContent = details;
         }
-        if (feed.status === 'finished' || feed.status === 'error') return;
+        if ((feed.status === 'finished' || feed.status === 'error') && !feed.agent) return;
       }
     } catch {
       // The next poll can recover from a temporary local HTTP error.
@@ -132,7 +232,9 @@ function initialize() {
         return item;
       }));
     }
-    const question = travel?.clarification?.question ?? '';
+    const question = travel?.clarification?.exhausted
+      ? 'Type the exact detail, or say or type “start over” to restart.'
+      : travel?.clarification?.question ?? '';
     ui.clarification.textContent = question;
     ui.clarification.hidden = !question;
     const offers = travel?.tool_result?.offers?.slice(0, 3) ?? [];
@@ -180,6 +282,7 @@ function initialize() {
   function release(session) {
     clearInterval(session.timer);
     if (session.animation) cancelAnimationFrame(session.animation);
+    stopDebugMic(session);
     session.mic?.stop();
     session.context?.close().catch(() => {});
     if (current === session) {
@@ -259,6 +362,7 @@ function initialize() {
       echo_cancellation: capture.echoCancellation,
       auto_gain_control: capture.autoGainControl,
       resample: ui.resample.checked,
+      debug_recording: Boolean(ui['debug-recording-consent']?.checked),
     };
     transcriptSession = undefined;
     ui.transcript.hidden = true;
@@ -295,18 +399,24 @@ function initialize() {
       status('Microphone ready. Connecting audio…');
       const response = await fetch(`/token?${new URLSearchParams(requested)}`, { method: 'POST' });
       if (!response.ok) throw new Error(await response.text());
-      const { url, token, session: id, audio, transcription } = await response.json();
-      if (!audio || Object.entries(requested).some(([name, value]) => audio[name] !== value)) {
+      const { url, token, session: id, audio, transcription, debug_recording: recording } = await response.json();
+      if (!audio || Object.entries(requested).some(([name, value]) => name !== 'debug_recording' && audio[name] !== value)) {
         throw new Error('Server did not confirm the selected microphone processing settings.');
       }
       session.id = id;
+      session.debugRecording = recording;
+      if (requested.debug_recording && !recording) error('Local recording is disabled on the server.');
       if (transcription) {
         transcriptSession = session;
         ui.transcript.hidden = false;
         pollTranscript(session);
       }
       room.on(RoomEvent.TrackSubscribed, track => {
-        if (track.kind === Track.Kind.Audio) ui.remote.append(track.attach());
+        if (track.kind === Track.Kind.Audio) {
+          const element = track.attach();
+          instrumentPlayback(session, element, track.sid);
+          ui.remote.append(element);
+        }
       });
       room.on(RoomEvent.TrackUnsubscribed, track => track.detach().forEach(element => element.remove()));
       room.on(RoomEvent.AudioPlaybackStatusChanged, () => { ui.play.hidden = room.canPlaybackAudio; });
@@ -350,6 +460,8 @@ function initialize() {
         auto_gain_control: settings.autoGainControl ?? null,
       };
       report(session, 'capture', session.capture);
+      debugEvent(session, 'microphone_settings', session.capture);
+      startDebugMic(session);
       ui.diagnostics.textContent = JSON.stringify({ capture: session.capture }, null, 2);
       meter(session);
       session.timer = setInterval(() => collectStats(session), 5000);
@@ -368,7 +480,35 @@ function initialize() {
     }
   }
 
+  async function submitTyped() {
+    const session = current;
+    if (!session?.id || !session.mediaReady) {
+      error('Connect before sending a typed turn.');
+      return;
+    }
+    const text = ui['text-input'].value.trim();
+    if (!text) return;
+    ui['text-submit'].disabled = true;
+    try {
+      const response = await fetch(`/text/${session.id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+      if (!response.ok) throw new Error(await response.text());
+      if (current === session) ui['text-input'].value = '';
+    } catch (cause) {
+      error(cause instanceof Error ? cause.message : 'Typed turn failed.');
+    } finally {
+      ui['text-submit'].disabled = false;
+    }
+  }
+
   ui.connect.addEventListener('click', connect);
+  ui['text-submit'].addEventListener('click', submitTyped);
+  ui['text-input'].addEventListener('keydown', event => {
+    if (event.key === 'Enter') submitTyped();
+  });
   ui.disconnect.addEventListener('click', async () => {
     const session = current;
     ui.disconnect.disabled = true;

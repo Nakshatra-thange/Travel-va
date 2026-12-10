@@ -3,6 +3,8 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+import json
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -15,12 +17,16 @@ from perception.travel import TERMS
 RAIL = "https://indianrailways.gov.in/station_name.pdf"
 AIR = "https://www.airindiaexpress.com/en-in/book-flights/domestic-flights"
 MINISTRY = "https://www.civilaviation.gov.in/sites/default/files/2025-03/Annual%20Report%20Civil%20Aviation%20for%20the%20year%202024-25%20English_0.pdf"
+OURAIRPORTS = "https://ourairports.com/about.html (public domain); https://davidmegginson.github.io/ourairports-data/airports.csv"
+BHOPAL_RAIL = "https://indianrailways.gov.in/Railway_station_zone-category_wise_list.pdf"
+DATA = Path(__file__).resolve().parent / "data"
 
 CITIES = (
     ("mumbai", "Mumbai", "Bombay|मुंबई"),
     ("delhi", "Delhi", "Dilli|New Delhi|दिल्ली|नई दिल्ली"),
     ("bengaluru", "Bengaluru", "Bangalore|बैंगलोर|बेंगलुरु"),
-    ("pune", "Pune", "Poona|पुणे"),
+    ("pune", "Pune", "Poona|पुणे|पुना"),
+    ("bhopal", "Bhopal", "Bhojpal|Bhoopal|Bhupal|भोपाल|भोजपाल|भूपाल|भोपाल"),
     ("ahmedabad", "Ahmedabad", "Ahmadabad|अहमदाबाद"),
     ("chennai", "Chennai", "Madras|चेन्नई"),
     ("hyderabad", "Hyderabad", "हैदराबाद"),
@@ -38,7 +44,9 @@ RAILS = (
     ("DLI", "Delhi Junction", "delhi", "Old Delhi station|पुरानी दिल्ली"),
     ("SBC", "KSR Bengaluru", "bengaluru", "Bengaluru City Junction|Bangalore City Junction|KSR Bangalore"),
     ("YPR", "Yesvantpur Junction", "bengaluru", "Yeshwantpur Junction|Yesvantpur|यशवंतपुर"),
-    ("PA", "Pune Junction", "pune", "Pune station|Poona Junction|पुणे जंक्शन"),
+    ("PA", "Pune Junction", "pune", "Pune station|Poona Junction|पुणे जंक्शन|पुणे जंक्शन"),
+    ("BPL", "Bhopal Junction", "bhopal", "Bhopal Jn|Bhopal Junction railway station|Bhopal station|Bhopal Railway Station|भोपाल जंक्शन|भोपाल जंक्शन रेलवे स्टेशन"),
+    ("RKMP", "Rani Kamlapati railway station", "bhopal", "Rani Kamalapati railway station|Rani Kamlapati Railway Station|Rani Kamalapati Railway Station|Rani Kamlapati station|Rani Kamalapati station|Rani Kamlapati|Rani Kamalapati|Rani Kamlapati Bhopal|Rani Kamalapati Bhopal|रानी कमलापति रेलवे स्टेशन|रानी कमलापती रेलवे स्टेशन|रानी कमलापति रेलवे स्टेशन|Habibganj|Habibganj railway station|Habibganj Junction|HBJ"),
     ("ADI", "Ahmedabad Junction", "ahmedabad", "Kalupur station|Ahmedabad station|अहमदाबाद जंक्शन|अहमदाबाद Junction"),
     ("MAS", "MGR Chennai Central", "chennai", "Chennai Central|Madras Central|चेन्नई सेंट्रल"),
     ("SC", "Secunderabad Junction", "hyderabad", "Secunderabad|सिकंदराबाद जंक्शन"),
@@ -97,14 +105,45 @@ class Resolution:
 
 def catalog():
     prior = {row.id: row for row in TERMS}
+    entities = {}
+
+    def add(entity):
+        previous = entities.get(entity.id)
+        if previous is None:
+            entities[entity.id] = entity
+            return
+        aliases = tuple(dict.fromkeys((*previous.aliases, *entity.aliases, entity.name)))
+        source = previous.source
+        if entity.source and entity.source not in source:
+            source = f"{source}; {entity.source}"
+        entities[entity.id] = Entity(previous.id, previous.name, previous.kind, previous.city, aliases, source)
+
     for code, name, aliases in CITIES:
-        yield Entity(f"city:{code}", name, "city", code, tuple(aliases.split("|")), MINISTRY)
+        add(Entity(f"city:{code}", name, "city", code, tuple(aliases.split("|")), MINISTRY))
     for prefix, kind, rows, source in (("rail", "station", RAILS, RAIL), ("iata", "airport", AIRPORTS, AIR)):
         for code, name, city, aliases in rows:
             identifier = f"{prefix}:{code}"
             previous = prior.get(identifier)
             editorial = tuple(aliases.split("|")) + (previous.aliases if previous else ())
-            yield Entity(identifier, name, kind, city, tuple(dict.fromkeys((code, *editorial))), source)
+            add(Entity(identifier, name, kind, city, tuple(dict.fromkeys((code, *editorial))),
+                       BHOPAL_RAIL if city == "bhopal" and kind == "station" else source))
+
+    snapshot = DATA / "indian_airports.json"
+    if snapshot.exists():
+        payload = json.loads(snapshot.read_text(encoding="utf-8"))
+        records = payload.get("records", payload if isinstance(payload, list) else [])
+        generated_cities = {}
+        for row in records:
+            city = row.get("city") or "unknown"
+            generated_cities.setdefault(city, row.get("municipality") or city.replace("-", " ").title())
+        for city, name in generated_cities.items():
+            if f"city:{city}" not in entities:
+                add(Entity(f"city:{city}", name, "city", city, (name,), OURAIRPORTS))
+        for row in records:
+            city = row.get("city") or "unknown"
+            add(Entity(row["id"], row["name"], "airport", city,
+                       tuple(row.get("aliases", ())), row.get("source", OURAIRPORTS)))
+    return tuple(entities.values())
 
 
 @lru_cache(maxsize=2048)
@@ -204,6 +243,11 @@ class Registry:
         first = ranked[0]
         if not exact and (first.score < 84 or len(query.split()) == 1 and len(query) < 6):
             return Resolution(None, ranked, "weak_match")
+        if exact:
+            cities = [candidate for candidate in ranked if candidate.kind == "city"]
+            if len(cities) == 1 and all(self.entities[c.id].city == self.entities[cities[0].id].city
+                                       for c in ranked):
+                return Resolution(cities[0].id, ranked, cities[0].evidence)
         if len(ranked) > 1 and (first.score - ranked[1].score < (1 if exact else 5)) and first.context <= ranked[1].context + 4:
             return Resolution(None, ranked, "ambiguous")
         return Resolution(first.id, ranked, first.evidence)

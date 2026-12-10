@@ -7,3 +7,6 @@ __pycache__/
 metrics/
 
 .native/
+
+.debug_recording
+debug_recordings/

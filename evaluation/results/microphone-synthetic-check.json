@@ -1,0 +1,328 @@
+{
+  "scope": "Synthetic integration only; no real microphone or speaker echo",
+  "runs": [
+    {
+      "passed": false,
+      "failure": "TimeoutError",
+      "checks": [
+        "intent",
+        "slot_origin",
+        "slot_destination",
+        "tool",
+        "inventory",
+        "response",
+        "tts",
+        "decoded",
+        "turn_count"
+      ],
+      "turns": [
+        {
+          "expected": {
+            "text": "I want to book a flight from Pune to Bhopal tomorrow.",
+            "intent": "search_flights",
+            "slots": {
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO"
+            },
+            "tool": "search_flights"
+          },
+          "asr_transcript": null,
+          "predicted_intent": null,
+          "slots": null,
+          "clarification": null,
+          "tool": null,
+          "tool_result": null,
+          "response": null,
+          "tts_status": null,
+          "browser_decoded": false,
+          "latency_ms": null,
+          "checks": {
+            "intent": false,
+            "slot_origin": false,
+            "slot_destination": false,
+            "tool": false,
+            "inventory": false,
+            "response": false,
+            "tts": false,
+            "decoded": false
+          }
+        }
+      ],
+      "wav_summary": {
+        "backend_received_pcm.wav": {
+          "sample_rate": 48000,
+          "samples": 480
+        },
+        "browser_mic.wav": {
+          "sample_rate": 48000,
+          "samples": 831488
+        }
+      },
+      "event_counts": {
+        "session_started": 1,
+        "backend_connected": 1,
+        "browser_microphone_settings": 1,
+        "preprocessing_mode": 1,
+        "first_frame": 1,
+        "frame": 1,
+        "audio_error": 1,
+        "preprocessing_end": 1,
+        "audio_chunk": 203,
+        "session_closed": 1
+      },
+      "synthetic_fixture": "eSpeak NG English through a synthetic Chrome microphone"
+    },
+    {
+      "passed": true,
+      "failure": null,
+      "checks": [],
+      "turns": [
+        {
+          "expected": {
+            "text": "I want to book a flight from Pune to Bhopal tomorrow.",
+            "intent": "search_flights",
+            "slots": {
+              "origin": "iata:PNQ",
+              "destination": "iata:BHO"
+            },
+            "tool": "search_flights"
+          },
+          "asr_transcript": "I want to book a flight from Pune to Bhopal tomorrow.",
+          "predicted_intent": "search_flights",
+          "slots": {
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "return_date": null,
+            "departure_time": null,
+            "arrival_time": null,
+            "departure_relation": null,
+            "arrival_relation": null,
+            "passengers": null,
+            "adults": null,
+            "children": null,
+            "budget_paise": null,
+            "currency": null,
+            "travel_class": null,
+            "seat": null,
+            "train_number": null,
+            "flight_number": null,
+            "pnr": null
+          },
+          "clarification": null,
+          "tool": {
+            "tool": "search_flights",
+            "origin": "iata:PNQ",
+            "destination": "iata:BHO",
+            "travel_date": "2026-12-11",
+            "return_date": null,
+            "passengers": 1,
+            "adults": null,
+            "children": null,
+            "budget_paise": null,
+            "departure_time": null,
+            "arrival_time": null,
+            "departure_relation": null,
+            "arrival_relation": null,
+            "travel_class": null,
+            "seat": null,
+            "train_number": null,
+            "flight_number": null,
+            "pnr": null,
+            "mode": "air",
+            "quote_expires_at": null
+          },
+          "tool_result": {
+            "tool": "search_flights",
+            "simulated": true,
+            "offers": [
+              {
+                "id": "mock-e5149e8b5509",
+                "service_number": "SIM7025",
+                "origin": "iata:PNQ",
+                "destination": "iata:BHO",
+                "departure": "2026-12-11T06:15:00+05:30",
+                "arrival": "2026-12-11T08:38:00+05:30",
+                "duration_minutes": 143,
+                "travel_class": "economy",
+                "seats_available": 40,
+                "passengers": 1,
+                "fare_paise": 282500,
+                "currency": "INR",
+                "quoted_at": "2026-12-10T17:34:49.745648+05:30",
+                "expires_at": "2026-12-10T17:44:49.745648+05:30",
+                "leg": "outbound",
+                "paired_offer_ids": []
+              },
+              {
+                "id": "mock-cd5a0a343ebc",
+                "service_number": "SIM3812",
+                "origin": "iata:PNQ",
+                "destination": "iata:BHO",
+                "departure": "2026-12-11T09:00:00+05:30",
+                "arrival": "2026-12-11T10:38:00+05:30",
+                "duration_minutes": 98,
+                "travel_class": "business",
+                "seats_available": 27,
+                "passengers": 1,
+                "fare_paise": 293700,
+                "currency": "INR",
+                "quoted_at": "2026-12-10T17:34:49.745648+05:30",
+                "expires_at": "2026-12-10T17:44:49.745648+05:30",
+                "leg": "outbound",
+                "paired_offer_ids": []
+              },
+              {
+                "id": "mock-b127ece7ecad",
+                "service_number": "SIM3277",
+                "origin": "iata:PNQ",
+                "destination": "iata:BHO",
+                "departure": "2026-12-11T12:15:00+05:30",
+                "arrival": "2026-12-11T14:10:00+05:30",
+                "duration_minutes": 115,
+                "travel_class": "economy",
+                "seats_available": 7,
+                "passengers": 1,
+                "fare_paise": 308700,
+                "currency": "INR",
+                "quoted_at": "2026-12-10T17:34:49.745648+05:30",
+                "expires_at": "2026-12-10T17:44:49.745648+05:30",
+                "leg": "outbound",
+                "paired_offer_ids": []
+              },
+              {
+                "id": "mock-83732506109a",
+                "service_number": "SIM9154",
+                "origin": "iata:PNQ",
+                "destination": "iata:BHO",
+                "departure": "2026-12-11T15:30:00+05:30",
+                "arrival": "2026-12-11T18:10:00+05:30",
+                "duration_minutes": 160,
+                "travel_class": "business",
+                "seats_available": 9,
+                "passengers": 1,
+                "fare_paise": 316900,
+                "currency": "INR",
+                "quoted_at": "2026-12-10T17:34:49.745648+05:30",
+                "expires_at": "2026-12-10T17:44:49.745648+05:30",
+                "leg": "outbound",
+                "paired_offer_ids": []
+              },
+              {
+                "id": "mock-2ddbb5afe8cc",
+                "service_number": "SIM2236",
+                "origin": "iata:PNQ",
+                "destination": "iata:BHO",
+                "departure": "2026-12-11T18:00:00+05:30",
+                "arrival": "2026-12-11T19:22:00+05:30",
+                "duration_minutes": 82,
+                "travel_class": "economy",
+                "seats_available": 11,
+                "passengers": 1,
+                "fare_paise": 317600,
+                "currency": "INR",
+                "quoted_at": "2026-12-10T17:34:49.745648+05:30",
+                "expires_at": "2026-12-10T17:44:49.745648+05:30",
+                "leg": "outbound",
+                "paired_offer_ids": []
+              }
+            ],
+            "detail": null,
+            "error": null,
+            "attempts": 1
+          },
+          "response": "A simulated option from Pune Airport to Raja Bhoj Airport on 2026-12-11. Service SIM7025 departs at 06:15 and arrives at 08:38. The fare is INR 2,825 for 1 passenger.",
+          "tts_status": "complete",
+          "browser_decoded": true,
+          "latency_ms": 2730.595833351215,
+          "checks": {
+            "intent": true,
+            "slot_origin": true,
+            "slot_destination": true,
+            "tool": true,
+            "inventory": true,
+            "response": true,
+            "tts": true,
+            "decoded": true
+          }
+        }
+      ],
+      "wav_summary": {
+        "agent_synthesized_audio.wav": {
+          "sample_rate": 24000,
+          "samples": 444960
+        },
+        "asr_input_pcm.wav": {
+          "sample_rate": 16000,
+          "samples": 403360
+        },
+        "backend_received_pcm.wav": {
+          "sample_rate": 48000,
+          "samples": 1210080
+        },
+        "browser_mic.wav": {
+          "sample_rate": 48000,
+          "samples": 1183744
+        },
+        "resampled_pcm.wav": {
+          "sample_rate": 16000,
+          "samples": 403360
+        }
+      },
+      "event_counts": {
+        "session_started": 1,
+        "backend_connected": 1,
+        "browser_microphone_settings": 1,
+        "preprocessing_mode": 1,
+        "first_frame": 1,
+        "frame": 2521,
+        "audio_chunk": 6262,
+        "first_pcm_output": 1,
+        "vad_probability": 787,
+        "asr_connected": 1,
+        "asr_status": 2,
+        "asr_audio_send": 253,
+        "turn_speech_start": 1,
+        "speech_start": 1,
+        "speech_activity": 86,
+        "worker_wait": 26,
+        "audio_input_levels": 25,
+        "preprocessing_latency": 26,
+        "frame_rate": 25,
+        "delivery_gaps": 26,
+        "asr_transcript": 4,
+        "raw_asr_partial": 3,
+        "turn_stable_partial": 1,
+        "turn_vad_speech_end": 1,
+        "turn_decision": 4,
+        "speech_end": 1,
+        "asr_provider_speech_end": 1,
+        "raw_asr_final": 1,
+        "turn_committed": 1,
+        "committed_transcript": 1,
+        "entity_candidates": 1,
+        "dialogue_state": 1,
+        "tool_request": 1,
+        "voice_response_started": 1,
+        "voice_text_ready": 1,
+        "agent_response_text": 1,
+        "voice_tts_request": 1,
+        "voice_tts_chunk": 14,
+        "voice_tts_first_audio": 1,
+        "voice_track_published": 1,
+        "voice_first_frame_accepted": 1,
+        "browser_playback_state": 6,
+        "voice_tts_complete": 1,
+        "voice_local_playout_drained": 1,
+        "voice_response_retired": 1,
+        "asr_finalize_request": 1,
+        "vad_track_end": 1,
+        "asr_session_end": 1,
+        "asr_audio_accounting": 1,
+        "preprocessing_end": 1,
+        "session_closed": 1
+      },
+      "synthetic_fixture": "eSpeak NG English through a synthetic Chrome microphone"
+    }
+  ]
+}

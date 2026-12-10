@@ -53,7 +53,8 @@ async def consume(stream, emit, track_sid, on_frame=None):
 
 
 class Session:
-    def __init__(self, config, metrics, name, identity, tone=False, audio_settings=AudioSettings(), rnnoise_library=None, on_audio=None):
+    def __init__(self, config, metrics, name, identity, tone=False, audio_settings=AudioSettings(), rnnoise_library=None, on_audio=None,
+                 debug=None):
         self.config = config
         self.metrics = metrics
         self.name = name
@@ -72,6 +73,7 @@ class Session:
         self.audio_settings = audio_settings
         self.on_audio = on_audio
         self.rnnoise_library = rnnoise_library
+        self.debug = debug
         self.room = rtc.Room()
         self.joined = asyncio.Event()
         self.finished = asyncio.Event()
@@ -89,6 +91,8 @@ class Session:
 
     def emit(self, event, **fields):
         self.metrics.emit(event, self.name, **fields)
+        if getattr(self, "debug", None) and event != "backend_webrtc":
+            self.debug.event(event, **fields)
 
     def participant_connected(self, participant):
         if participant.identity == self.identity:
@@ -161,6 +165,11 @@ class Session:
             if frame.sample_rate != INPUT_RATE or frame.num_channels != 1:
                 raise ValueError("Unexpected LiveKit PCM format")
             pcm = np.frombuffer(frame.data, dtype=np.int16)
+            if getattr(self, "debug", None):
+                self.debug.record_audio(
+                    "backend_received_pcm", pcm.tobytes(), frame.sample_rate, track_id=track.sid,
+                    arrival_ns=arrival_ns, num_samples=len(pcm),
+                )
             submitted = asyncio.create_task(asyncio.to_thread(run, pcm, arrival_ns, time.monotonic_ns()))
             chunk, levels, latency, waiting = await asyncio.shield(submitted)
             wait_ms.append(waiting)
@@ -336,6 +345,30 @@ class Session:
         if (self.closing or not manager or result.session_id != self.name
                 or not manager.is_current(result.generation_id)):
             return
+        if getattr(self, "debug", None):
+            self.debug.event(
+                "entity_candidates", entity_candidates=result.entity_candidates,
+                canonical_entities=result.canonical_entities, provisional=result.dialogue_state.provisional,
+                turn_id=result.turn_id, generation_id=result.generation_id,
+            )
+            self.debug.event(
+                "dialogue_state", dialogue_state=result.dialogue_state.model_dump(mode="json"),
+                intent=result.effective_intent, parsed_intent=result.intent.model_dump(mode="json"),
+                validated_slots=result.validated_slots.model_dump(mode="json", exclude_none=True),
+                clarification=result.clarification.model_dump(mode="json") if result.clarification else None,
+                turn_id=result.turn_id, generation_id=result.generation_id,
+            )
+            self.debug.event(
+                "tool_request", tool_arguments=result.tool_arguments.model_dump(mode="json", exclude_none=True) if result.tool_arguments else None,
+                tool_result=result.tool_result.model_dump(mode="json") if result.tool_result else None,
+                error=result.error, tool_dispatched=result.tool_arguments is not None,
+                turn_id=result.turn_id, generation_id=result.generation_id,
+            )
+        if result.clarification and result.clarification.awaiting_manual_recovery:
+            self.voice_agent.status = "listening"
+            self.emit("clarification_waiting_for_recovery", generation_id=result.generation_id,
+                      turn_id=result.turn_id)
+            return
         if self.response_task is not None:
             if self.response and self.response[0] != result.generation_id:
                 self.pending_voice = result
@@ -431,6 +464,10 @@ class Session:
                 reply = await agent.prepare(result, current, record, emit, languages)
                 if not reply or not current():
                     return
+                if getattr(self, "debug", None):
+                    self.debug.event("agent_response_text", display=reply.display, speech=list(reply.speech),
+                                     language=reply.language, kind=reply.kind, turn_id=result.turn_id,
+                                     generation_id=generation)
                 rate = agent.tts.sample_rate
                 frame_samples = rate // 100
                 frame_bytes = frame_samples * 2
@@ -443,6 +480,12 @@ class Session:
                 async def push(data):
                     self.voice_last_frame_ns = time.monotonic_ns()
                     self.voice_frames += 1
+                    if getattr(self, "debug", None):
+                        self.debug.record_audio(
+                            "agent_synthesized_audio", data, rate, track_id=manager.track,
+                            frame_index=self.voice_frames, num_samples=len(data)//2,
+                            generation_id=generation, turn_id=result.turn_id,
+                        )
                     await source.capture_frame(rtc.AudioFrame(data, rate, 1, len(data)//2))
                     if self.voice_frames == 1 and current():
                         record["status"] = agent.status = "speaking"

@@ -42,6 +42,11 @@
         <p id="clarification" hidden></p>
         <ul id="offer-cards"></ul>
       </section>
+      <div class="controls" aria-label="Typed diagnostic input">
+        <label for="text-input">Type the exact travel request</label>
+        <input id="text-input" type="text" maxlength="2000" autocomplete="off">
+        <button id="text-submit" type="button">Send typed turn</button>
+      </div>
     </section>
     <details class="panel engineering">
       <summary>Engineering diagnostics</summary>
@@ -56,6 +61,7 @@
       </select>
       <label><input id="agc" type="checkbox" checked> Automatic gain control</label>
       <label><input id="resample" type="checkbox" checked> 16 kHz backend output</label>
+      <label><input id="debug-recording-consent" type="checkbox"> I consent to local debug recording (audio, transcripts, tool arguments)</label>
       <p id="capture-help">Disconnect to change these settings.</p>
     </fieldset>
       <h3>Audio capture and WebRTC</h3>

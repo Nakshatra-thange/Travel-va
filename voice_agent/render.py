@@ -151,6 +151,40 @@ CLARIFY = {
     "intent": ("Would you like to search for a train or a flight?", "आप ट्रेन ढूँढना चाहते हैं या उड़ान?",
                "Aap train search karna chahenge ya flight?"),
 }
+CLARIFY_MORE = {
+    "origin": ("What is the exact origin city, airport or railway station name? You can spell it or type it.",
+                "शुरुआती स्थान का सही शहर, हवाई अड्डा या रेलवे स्टेशन का नाम क्या है? आप स्पेलिंग बता सकते हैं या टाइप कर सकते हैं।",
+                "Origin ka exact city, airport ya railway station ka naam kya hai? Aap spelling bata sakte hain ya type kar sakte hain."),
+    "destination": ("What is the exact destination city, airport or railway station name? You can spell it or type it.",
+                     "गंतव्य का सही शहर, हवाई अड्डा या रेलवे स्टेशन का नाम क्या है? आप स्पेलिंग बता सकते हैं या टाइप कर सकते हैं।",
+                     "Destination ka exact city, airport ya railway station ka naam kya hai? Aap spelling bata sakte hain ya type kar sakte hain."),
+}
+CLARIFY_FINAL = {
+    "origin": ("I still can't match the origin. Please type or spell the exact name, choose a shown candidate, or say 'start over' to restart. I won't guess a location.",
+                "मैं शुरुआती स्थान नहीं पहचान पा रहा हूँ। सही नाम टाइप या स्पेल करें, दिखाया गया विकल्प चुनें, या नए सिरे से शुरू करने के लिए 'start over' कहें। मैं स्थान अनुमानित नहीं करूँगा।",
+                "Main origin match nahi kar pa raha. Exact naam type/spell kijiye, shown candidate choose kijiye, ya restart ke liye 'start over' kahiye. Main location guess nahi karunga."),
+    "destination": ("I still can't match the destination. Please type or spell the exact name, choose a shown candidate, or say 'start over' to restart. I won't guess a location.",
+                     "मैं गंतव्य नहीं पहचान पा रहा हूँ। सही नाम टाइप या स्पेल करें, दिखाया गया विकल्प चुनें, या नए सिरे से शुरू करने के लिए 'start over' कहें। मैं स्थान अनुमानित नहीं करूँगा।",
+                     "Main destination match nahi kar pa raha. Exact naam type/spell kijiye, shown candidate choose kijiye, ya restart ke liye 'start over' kahiye. Main location guess nahi karunga."),
+}
+CLARIFY_FINAL_GENERAL = (
+    "I can't match that. Please type it exactly, choose a shown candidate, or say 'start over' to restart.",
+    "मैं मिलान नहीं कर पा रहा हूँ। सही नाम टाइप करें, दिखाया गया विकल्प चुनें, या 'start over' कहें।",
+    "Match nahi ho pa raha. Exact naam type kijiye, shown candidate choose kijiye, ya 'start over' kahiye.",
+)
+
+
+def clarification_prompt(slot, language, attempts=1, exhausted=False):
+    if attempts >= 3 or exhausted:
+        return pick(language, *CLARIFY_FINAL.get(slot, CLARIFY_FINAL_GENERAL))
+    if attempts == 2 and slot in CLARIFY_MORE:
+        return pick(language, *CLARIFY_MORE[slot])
+    if attempts == 2:
+        return pick(language, *CLARIFY.get(slot, CLARIFY["transcript"])) + " " + pick(
+            language, "Please type it exactly.", "कृपया सही नाम टाइप करें।", "Please exact type kijiye.")
+    return pick(language, *CLARIFY.get(slot, CLARIFY["transcript"]))
+
+
 ERRORS = {
     "no_availability": ("I found no simulated offers that match. Could you change the date or budget?",
                         "कोई मेल खाता सिम्युलेटेड विकल्प नहीं मिला। तारीख़ या बजट बदलेंगे?",
@@ -242,19 +276,24 @@ class GroundedRenderer:
         if preference:
             return text((pick(language, "I'll reply in English.", "मैं हिंदी में जवाब दूँगा।", "Main Hinglish mein reply karunga."),), "language")
         if result.clarification:
-            if result.effective_intent == "general_travel_query" and result.clarification.slot == "intent":
+            clarification = result.clarification
+            slot = clarification.slot
+            if result.effective_intent == "general_travel_query" and slot == "intent":
                 return text((pick(language, *TOPICS[topic or "support"]),), "fallback" if fallback else "general")
-            if result.intent.confidence == "unsupported_action" or result.clarification.slot == "intent" and not result.effective_intent:
+            if result.intent.confidence == "unsupported_action" or slot == "intent" and not result.effective_intent:
                 return text((pick(language, *TOPICS["support"]),), "unsupported" if result.intent.confidence == "unsupported_action" else "clarification")
-            options = [self.registry.entities[key] for key in result.clarification.options[:3]
+            attempts = result.dialogue_state.clarification_attempts.get(slot, clarification.attempts)
+            prompt = clarification_prompt(slot, language, attempts=attempts, exhausted=clarification.exhausted)
+            options = [self.registry.entities[key] for key in clarification.options[:3]
                        if key in self.registry.entities]
-            if options and result.clarification.slot in ("origin", "destination"):
-                prefix = pick(language, "Which location should I use?", "कौन सा स्थान चुनें?", "Kaunsi location use karun?")
+            if options and slot in ("origin", "destination") and clarification.candidates_from_evidence:
                 names = [self.name(entity.id, language, True) for entity in options]
-                display = prefix + " " + ", ".join(entity.name for entity in options) + "?"
+                candidate_note = pick(language, "Supported candidates:", "समर्थित संभावित स्थान:", "Supported candidates:")
+                display = prompt + " " + candidate_note + " " + ", ".join(entity.name for entity in options) + "."
+                speech_prompt = prompt + " " + candidate_note + " " + ", ".join(names) + "."
                 return Reply(result.session_id, result.turn_id, result.generation_id, language, display,
-                             (prefix + " " + ", ".join(names) + "?",), "clarification")
-            return text((pick(language, *CLARIFY.get(result.clarification.slot, CLARIFY["transcript"])),), "clarification")
+                             (speech_prompt,), "clarification")
+            return text((prompt,), "clarification")
         if not result.tool_result and not result.error:
             return text((pick(language, *TOPICS[topic or "support"]),), "fallback" if fallback else "general")
         if result.error or (result.tool_result and result.tool_result.error):

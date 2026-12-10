@@ -19,6 +19,12 @@ class Clarification(BaseModel):
     slot: str
     question: str
     options: list[str] = Field(default_factory=list)
+    attempts: int = 1
+    exhausted: bool = False
+    restart_allowed: bool = False
+    allow_spell_or_type: bool = False
+    candidates_from_evidence: bool = False
+    awaiting_manual_recovery: bool = False
 
 
 class DialogueState(BaseModel):
@@ -36,6 +42,7 @@ class DialogueState(BaseModel):
     incomplete_fields: list[str] = Field(default_factory=list)
     previous_turns: list[int] = Field(default_factory=list)
     pending_clarification: Clarification | None = None
+    clarification_attempts: dict[str, int] = Field(default_factory=dict)
     last_tool_result: ToolResult | None = None
     last_tool_generation_id: int | None = None
 
@@ -62,6 +69,7 @@ class StructuredResult(BaseModel):
 
 
 ENTITY_SLOT = ("origin", "destination")
+MAX_CLARIFICATION_ATTEMPTS = 3
 QUESTIONS = {
     "intent": "Would you like to search for a train or a flight?",
     "origin": "Where are you leaving from?",
@@ -72,6 +80,18 @@ QUESTIONS = {
     "mode": "Is this for a train or a flight?",
 }
 ROUTE_INTENTS = {"search_trains", "search_flights", "compare_fares"}
+
+
+def pending_entity_value(transcript):
+    """Extract a short answer without stealing an unrelated slot update."""
+    value = transcript.strip().strip(" \t\r\n.?!।,;:").strip()
+    value = re.sub(r"^(?:actually|sorry|no|nahi|nahin|matlab)[,\s]+", "", value, flags=re.I)
+    value = re.sub(r"^(?:it is|it's|destination is|destination|origin is|origin)\s+", "", value, flags=re.I)
+    value = value.strip().strip(".?!।,;").strip()
+    spelling = re.sub(r"^spell(?:ed)?\s+", "", value, flags=re.I)
+    if re.fullmatch(r"[A-Za-z](?:[ .-]+[A-Za-z]){2,23}", spelling):
+        return re.sub(r"[ .-]+", "", spelling)
+    return value
 
 
 class TravelDialogue:
@@ -95,7 +115,14 @@ class TravelDialogue:
             state.provisional.update({key: parsed.evidence.get(key, turn.transcript) for key in state.incomplete_fields})
             question = "I missed part of that request. Could you repeat the complete request?"
             state.pending_issues["transcript"] = question
-            return state, {}, Clarification(slot="transcript", question=question), resolution_ms
+            attempts = min(MAX_CLARIFICATION_ATTEMPTS, previous.clarification_attempts.get("transcript", 0) + 1)
+            state.clarification_attempts["transcript"] = attempts
+            return state, {}, Clarification(slot="transcript", question=question, attempts=attempts,
+                                             exhausted=attempts == MAX_CLARIFICATION_ATTEMPTS,
+                                             restart_allowed=True, allow_spell_or_type=True,
+                                             awaiting_manual_recovery=bool(previous.pending_clarification
+                                                 and previous.pending_clarification.slot == "transcript"
+                                                 and previous.pending_clarification.exhausted)), resolution_ms
         update = recognized in ("modify_preferences", "unsupported_or_unknown")
         exact_reply = self.registry.resolve(turn.transcript.strip(), stage="exact").selected
         normalized_turn = normalize(turn.transcript)
@@ -140,9 +167,16 @@ class TravelDialogue:
             for key in ENTITY_SLOT:
                 if key not in parsed_values and key in previous.evidence:
                     parsed_values[key] = previous.evidence[key]
-        if (update and exact_reply and pending_slot in ENTITY_SLOT
-                and pending_slot not in parsed_values):
-            parsed_values[pending_slot] = exact_reply
+        if pending_slot in ENTITY_SLOT and pending_slot not in parsed_values:
+            if update and exact_reply:
+                parsed_values[pending_slot] = exact_reply
+            elif (not parsed_values and not parsed.issues and update
+                  and parsed.intent.confidence != "unsupported_action"):
+                value = pending_entity_value(turn.transcript)
+                if value and len(value.split()) <= 6:
+                    # A short reply answers the pending entity slot; it is not
+                    # a new unrelated request. Unknown names remain unresolved.
+                    parsed_values[pending_slot] = value
         if pending_slot == "pnr" and re.fullmatch(r"[0-9]{10}", turn.transcript.strip()):
             parsed_values["pnr"] = turn.transcript.strip()
         if pending_slot == "train_number" and re.fullmatch(r"[0-9]{5}", turn.transcript.strip()):
@@ -153,6 +187,7 @@ class TravelDialogue:
                 parsed_values.update(budget_paise=retry.slots.budget_paise, currency="INR")
 
         if (update and not parsed_values and not parsed.issues
+                and pending_slot in (None, "intent")
                 and not (explicit_mode and pending_slot == "mode")):
             state.pending_issues["intent"] = (
                 "I can help with train and flight searches, PNR status, fares and policies."
@@ -209,7 +244,12 @@ class TravelDialogue:
             else:
                 state.provisional[key] = value
                 if key not in state.pending_issues:
-                    state.ambiguous_entities[key] = [c.id for c in result.candidates]
+                    # Weak fuzzy hits are not evidence for offering a candidate.
+                    evidence_options = [c.id for c in result.candidates if c.score >= 70][:3]
+                    if result.reason == "ambiguous" or result.reason == "weak_match" and evidence_options:
+                        state.ambiguous_entities[key] = evidence_options
+                    else:
+                        state.ambiguous_entities[key] = []
                     state.pending_issues[key] = f"Which {kind or 'location'} did you mean by {value}?"
 
         if "passengers" in parsed_values and not {"adults", "children"} & parsed_values.keys():
@@ -245,14 +285,30 @@ class TravelDialogue:
             state.pending_issues.pop("transcript", None)
             state.incomplete_fields.clear()
         clarification = None
-        if state.pending_issues:
+        if not state.intent or state.intent == "general_travel_query":
+            clarification = Clarification(slot="intent", question=QUESTIONS["intent"])
+        elif state.pending_issues:
             key, question = next(iter(state.pending_issues.items()))
             clarification = Clarification(slot=key, question=question, options=state.ambiguous_entities.get(key, []))
         elif state.missing_required:
             key = state.missing_required[0]
             clarification = Clarification(slot=key, question=QUESTIONS[key])
-        elif not state.intent or state.intent == "general_travel_query":
-            clarification = Clarification(slot="intent", question=QUESTIONS["intent"])
+        if clarification:
+            attempts = min(MAX_CLARIFICATION_ATTEMPTS, state.clarification_attempts.get(clarification.slot, 0) + 1)
+            state.clarification_attempts = {
+                key: value for key, value in previous.clarification_attempts.items() if key != clarification.slot
+            }
+            state.clarification_attempts[clarification.slot] = attempts
+            clarification.attempts = attempts
+            clarification.exhausted = attempts >= MAX_CLARIFICATION_ATTEMPTS
+            clarification.restart_allowed = True
+            clarification.allow_spell_or_type = clarification.slot in ENTITY_SLOT + ("transcript", "request")
+            clarification.candidates_from_evidence = bool(clarification.options)
+            clarification.awaiting_manual_recovery = bool(
+                previous.pending_clarification and previous.pending_clarification.slot == clarification.slot
+                and previous.pending_clarification.exhausted and clarification.exhausted)
+        else:
+            state.clarification_attempts = {}
         return state, candidates, clarification, resolution_ms
 
     async def consume(self, turn, current, reference=None, draft=None):

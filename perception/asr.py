@@ -56,12 +56,13 @@ class AsrStream:
     FINAL_DRAIN_SECONDS = 10
     STARTUP_SECONDS = 3.5
 
-    def __init__(self, provider, on_event, metric, capacity=40, packet_ms=100):
+    def __init__(self, provider, on_event, metric, capacity=40, packet_ms=100, audio_tap=None):
         if not isinstance(packet_ms, int) or not 20 <= packet_ms <= 100:
             raise ValueError("ASR packet duration must be an integer between 20 and 100 ms")
         self.packet_bytes = packet_ms * 32
         self.provider = provider
         self.on_event, self.metric = on_event, metric
+        self.audio_tap = audio_tap
         self.queue = asyncio.Queue(maxsize=capacity)
         self.capacity = capacity
         self.pending = bytearray()
@@ -208,6 +209,8 @@ class AsrStream:
                     self.metric("asr_audio_unconfirmed", start_sample=packet.start_sample,
                                 end_sample=packet.end_sample)
                     raise
+                if self.audio_tap:
+                    self.audio_tap(packet.pcm, packet.start_sample, packet.end_sample)
                 self.metric("asr_audio_send", start_sample=packet.start_sample,
                             end_sample=packet.end_sample, queue_wait_ms=wait_ms, queue_depth=self.queue.qsize(),
                             submission_ms=(monotonic_ns() - submitting) / 1e6)
